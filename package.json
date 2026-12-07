@@ -59,17 +59,7 @@
     "prettier": "^3.10.1",
     "typescript": "^7.0.2"
   },
-  "allowScripts": {
-    "@radically-straightforward/ffmpeg@1.0.2": true,
-    "xxhash-addon@2.1.0": true,
-    "fsevents@2.3.3": true,
-    "sharp@0.34.5": true,
-    "protobufjs@7.6.6": true,
-    "esbuild@0.28.2": true,
-    "onnxruntime-node@1.30.0": true,
-    "@radically-straightforward/caddy@2.0.13": true,
-    "@radically-straightforward/typescript@1.0.6": true
-  },
+  "allowScripts": {},
   "overrides": {
     "sharp": "$sharp"
   },
