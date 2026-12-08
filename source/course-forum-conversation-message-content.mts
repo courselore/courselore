@@ -475,7 +475,7 @@ export default async (application: Application): Promise<void> => {
             <div
               key="courseForumConversationMessageContentEditor--mention--courseParticipations"
               css="${css`
-                height: var(--size--28);
+                height: var(--size--7rem);
                 padding: var(--size--0-25rem) var(--size--0-5rem);
                 margin: var(--size---0-25rem) var(--size---0-5rem);
                 overflow: auto;
@@ -897,7 +897,7 @@ export default async (application: Application): Promise<void> => {
           required
           css="${css`
             font-family: "Roboto Mono Variable", var(--font-family--monospace);
-            height: var(--size--44);
+            height: var(--size--11rem);
             border-bottom-left-radius: var(--border-radius--1);
             border-bottom-right-radius: var(--border-radius--1);
             transition-property: var(--transition-property--colors);
@@ -980,12 +980,12 @@ ${courseForumConversationMessageContent}</textarea>
         <div
           key="courseForumConversationMessageContentEditor--loading"
           css="${css`
-            font-size: var(--size--12);
+            font-size: var(--size--3rem);
             color: light-dark(
               var(--color--slate--4),
               var(--color--slate--6)
             );
-            height: var(--size--44);
+            height: var(--size--11rem);
             display: flex;
             justify-content: center;
             align-items: center;

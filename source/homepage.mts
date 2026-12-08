@@ -132,12 +132,12 @@ export default async (application: Application): Promise<void> => {
             >
               <div
                 css="${css`
-                  padding: var(--size--20) var(--size--1rem) var(--size--0rem)
+                  padding: var(--size--5rem) var(--size--1rem) var(--size--0rem)
                     var(--size--1rem);
                   display: flex;
                   flex-direction: column;
                   align-items: center;
-                  gap: var(--size--32);
+                  gap: var(--size--8rem);
                   @media (prefers-color-scheme: light) {
                     background-image: url("data:image/svg+xml,${encodeURIComponent(
                       html`
@@ -336,11 +336,11 @@ export default async (application: Application): Promise<void> => {
                     var(--color--fuchsia--2)
                   );
                   min-height: 100vh;
-                  padding: var(--size--20) var(--size--1rem);
+                  padding: var(--size--5rem) var(--size--1rem);
                   display: flex;
                   align-items: center;
                   justify-content: center;
-                  gap: var(--size--20);
+                  gap: var(--size--5rem);
                   @media (max-width: 999px) {
                     flex-direction: column;
                   }
@@ -562,11 +562,11 @@ export default async (application: Application): Promise<void> => {
                     var(--color--blue--2)
                   );
                   min-height: 100vh;
-                  padding: var(--size--20) var(--size--1rem);
+                  padding: var(--size--5rem) var(--size--1rem);
                   display: flex;
                   align-items: center;
                   justify-content: center;
-                  gap: var(--size--20);
+                  gap: var(--size--5rem);
                   @media (max-width: 999px) {
                     flex-direction: column;
                   }

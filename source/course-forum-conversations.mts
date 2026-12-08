@@ -2222,7 +2222,7 @@ export default async (application: Application): Promise<void> => {
                             <div
                               key="courseForumConversationParticipations--courseParticipations"
                               css="${css`
-                                max-height: var(--size--36);
+                                max-height: var(--size--9rem);
                                 padding: var(--size--0-25rem) var(--size--0-5rem);
                                 margin: var(--size---0-25rem) var(--size---0-5rem);
                                 overflow: auto;
@@ -4455,7 +4455,7 @@ export default async (application: Application): Promise<void> => {
                                   <div
                                     key="courseForumConversationParticipations--courseParticipations"
                                     css="${css`
-                                      max-height: var(--size--36);
+                                      max-height: var(--size--9rem);
                                       padding: var(--size--0-25rem) var(--size--0-5rem);
                                       margin: var(--size---0-25rem) var(--size---0-5rem);
                                       overflow: auto;
@@ -6358,12 +6358,12 @@ export default async (application: Application): Promise<void> => {
                                       <div
                                         key="courseForumConversationMessage--main--content--loading"
                                         css="${css`
-                                          font-size: var(--size--12);
+                                          font-size: var(--size--3rem);
                                           color: light-dark(
                                             var(--color--slate--4),
                                             var(--color--slate--6)
                                           );
-                                          height: var(--size--44);
+                                          height: var(--size--11rem);
                                           display: flex;
                                           justify-content: center;
                                           align-items: center;

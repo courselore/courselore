@@ -1208,7 +1208,7 @@ export default async (application: Application): Promise<void> => {
                 );
                 max-width: var(--size--112);
                 position: fixed;
-                inset: var(--size--0rem) var(--size--14) var(--size--0rem)
+                inset: var(--size--0rem) var(--size--3-5rem) var(--size--0rem)
                   var(--size--0rem);
                 z-index: 100;
                 transition-property: var(--transition-property--transform);
