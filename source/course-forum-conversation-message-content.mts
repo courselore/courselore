@@ -2674,7 +2674,7 @@ You may also use the buttons on the message content editor to ${
               css="${css`
                 text-align: center;
                 max-width: 100%;
-                max-height: var(--size--128);
+                max-height: var(--size--32rem);
                 margin: var(--size--0-5rem) var(--size--0rem);
                 overflow: auto;
               `}"
@@ -2688,7 +2688,7 @@ You may also use the buttons on the message content editor to ${
               css="${css`
                 display: inline-block;
                 max-width: 100%;
-                max-height: var(--size--64);
+                max-height: var(--size--16rem);
                 vertical-align: var(--size---0-375rem);
                 overflow: auto;
                 & > svg {

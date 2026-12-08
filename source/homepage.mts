@@ -392,7 +392,7 @@ export default async (application: Application): Promise<void> => {
                 <div
                   css="${css`
                     flex: 1;
-                    max-width: var(--size--96);
+                    max-width: var(--size--24rem);
                     display: flex;
                     flex-direction: column;
                     gap: var(--size--1rem);
@@ -624,7 +624,7 @@ export default async (application: Application): Promise<void> => {
                 <div
                   css="${css`
                     flex: 1;
-                    max-width: var(--size--96);
+                    max-width: var(--size--24rem);
                   `}"
                 >
                   <div>

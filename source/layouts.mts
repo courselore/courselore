@@ -383,7 +383,7 @@ export default async (application: Application): Promise<void> => {
                       width: max-content;
                       max-width: min(
                         calc(100% - var(--size--2rem)),
-                        var(--size--96)
+                        var(--size--24rem)
                       );
                       padding: var(--size--0-25rem) var(--size--0-5rem);
                       border: var(--border-width--1) solid;
@@ -1206,7 +1206,7 @@ export default async (application: Application): Promise<void> => {
                   var(--color--white),
                   var(--color--black)
                 );
-                max-width: var(--size--112);
+                max-width: var(--size--28rem);
                 position: fixed;
                 inset: var(--size--0rem) var(--size--3-5rem) var(--size--0rem)
                   var(--size--0rem);
