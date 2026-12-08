@@ -80,7 +80,7 @@ export default async (application: Application): Promise<void> => {
                   action="/system-settings/general-settings"
                   css="${css`
                     padding: var(--size--0-5rem) var(--size--0rem);
-                    border-bottom: var(--border-width--1) solid
+                    border-bottom: var(--border-width--1px) solid
                       light-dark(
                         var(--color--slate--8),
                         var(--color--slate--2)
@@ -215,7 +215,7 @@ export default async (application: Application): Promise<void> => {
                   action="/system-settings/users"
                   css="${css`
                     padding: var(--size--0-5rem) var(--size--0rem);
-                    border-bottom: var(--border-width--1) solid
+                    border-bottom: var(--border-width--1px) solid
                       light-dark(
                         var(--color--slate--8),
                         var(--color--slate--2)
@@ -631,7 +631,7 @@ export default async (application: Application): Promise<void> => {
                 <div
                   css="${css`
                     padding: var(--size--0-5rem) var(--size--0rem);
-                    border-bottom: var(--border-width--1) solid
+                    border-bottom: var(--border-width--1px) solid
                       light-dark(
                         var(--color--slate--8),
                         var(--color--slate--2)

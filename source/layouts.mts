@@ -84,7 +84,7 @@ export default async (application: Application): Promise<void> => {
         var(--color--slate--0)
       );
       padding: var(--size--0-25rem) var(--size--0-5rem);
-      border: var(--border-width--1) solid
+      border: var(--border-width--1px) solid
         light-dark(var(--color--slate--6), var(--color--slate--4));
       border-radius: var(--border-radius--1);
       transition-property: var(--transition-property--colors);
@@ -109,7 +109,7 @@ export default async (application: Application): Promise<void> => {
       );
       width: var(--size--0-875rem);
       height: var(--size--0-875rem);
-      border: var(--border-width--1) solid
+      border: var(--border-width--1px) solid
         light-dark(var(--color--slate--6), var(--color--slate--4));
       display: inline-flex;
       justify-content: center;
@@ -217,7 +217,7 @@ export default async (application: Application): Promise<void> => {
               var(--color--${color}--5),
               var(--color--${color}--5)
             );
-            border: var(--border-width--1) solid
+            border: var(--border-width--1px) solid
               light-dark(
                 var(--color--${color}--4),
                 var(--color--${color}--4)
@@ -250,7 +250,7 @@ export default async (application: Application): Promise<void> => {
         font-weight: var(--font-weight--400);
         width: calc(var(--size--0-5rem) + 100% + var(--size--0-5rem));
         border: none;
-        border-radius: calc(var(--border-radius--1) - var(--border-width--1));
+        border-radius: calc(var(--border-radius--1) - var(--border-width--1px));
       }
     }
 
@@ -282,7 +282,7 @@ export default async (application: Application): Promise<void> => {
     }
 
     .separator {
-      border-bottom: var(--border-width--1) solid
+      border-bottom: var(--border-width--1px) solid
         light-dark(var(--color--slate--8), var(--color--slate--2));
     }
   `;
@@ -386,7 +386,7 @@ export default async (application: Application): Promise<void> => {
                         var(--size--24rem)
                       );
                       padding: var(--size--0-25rem) var(--size--0-5rem);
-                      border: var(--border-width--1) solid;
+                      border: var(--border-width--1px) solid;
                       border-radius: var(--border-radius--1);
                       margin: var(--size--0rem) auto;
                       box-shadow: var(--box-shadow--4);
@@ -472,7 +472,7 @@ export default async (application: Application): Promise<void> => {
                       var(--background-color--dark)
                     );
                     height: var(--size--0-25rem);
-                    border-bottom: var(--border-width--1) solid
+                    border-bottom: var(--border-width--1px) solid
                       light-dark(
                         var(--border-color--light),
                         var(--border-color--dark)
@@ -611,7 +611,7 @@ export default async (application: Application): Promise<void> => {
               key="header"
               css="${css`
                 padding: var(--size--0-5rem) var(--size--1rem);
-                border-bottom: var(--border-width--1) solid
+                border-bottom: var(--border-width--1px) solid
                   light-dark(var(--color--slate--8), var(--color--slate--2));
                 display: flex;
                 align-items: center;
@@ -1086,7 +1086,7 @@ export default async (application: Application): Promise<void> => {
                       key="header--course--navigation"
                       css="${css`
                         padding: var(--size--0-5rem) var(--size--1rem);
-                        border-bottom: var(--border-width--1) solid
+                        border-bottom: var(--border-width--1px) solid
                           light-dark(
                             var(--color--slate--8),
                             var(--color--slate--2)
@@ -1197,7 +1197,7 @@ export default async (application: Application): Promise<void> => {
             key="sidebar"
             style="--width: ${String(request.state.user.sidebarWidth)}px;"
             css="${css`
-              border-right: var(--border-width--1) solid
+              border-right: var(--border-width--1px) solid
                 light-dark(var(--color--slate--8), var(--color--slate--2));
               display: flex;
               flex-direction: column;
@@ -1232,7 +1232,7 @@ export default async (application: Application): Promise<void> => {
             <div
               key="sidebar--close"
               css="${css`
-                border-bottom: var(--border-width--1) solid
+                border-bottom: var(--border-width--1px) solid
                   light-dark(var(--color--slate--8), var(--color--slate--2));
                 padding: var(--size--0-5rem) var(--size--1rem);
                 display: flex;
@@ -1301,7 +1301,7 @@ export default async (application: Application): Promise<void> => {
           >
             <div
               css="${css`
-                width: var(--border-width--4);
+                width: var(--border-width--4px);
                 height: 100%;
                 position: absolute;
                 translate: -50%;

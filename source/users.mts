@@ -258,7 +258,7 @@ export default async (application: Application): Promise<void> => {
                   enctype="multipart/form-data"
                   css="${css`
                     padding: var(--size--0-5rem) var(--size--0rem);
-                    border-bottom: var(--border-width--1) solid
+                    border-bottom: var(--border-width--1px) solid
                       light-dark(
                         var(--color--slate--8),
                         var(--color--slate--2)
@@ -632,7 +632,7 @@ export default async (application: Application): Promise<void> => {
                               action="/settings/email-address"
                               css="${css`
                                 padding: var(--size--0-5rem) var(--size--0rem);
-                                border-bottom: var(--border-width--1) solid
+                                border-bottom: var(--border-width--1px) solid
                                   light-dark(
                                     var(--color--slate--8),
                                     var(--color--slate--2)
@@ -788,7 +788,7 @@ export default async (application: Application): Promise<void> => {
                               action="/settings/password"
                               css="${css`
                                 padding: var(--size--0-5rem) var(--size--0rem);
-                                border-bottom: var(--border-width--1) solid
+                                border-bottom: var(--border-width--1px) solid
                                   light-dark(
                                     var(--color--slate--8),
                                     var(--color--slate--2)
@@ -979,7 +979,7 @@ export default async (application: Application): Promise<void> => {
                                       action="/settings/two-factor-authentication"
                                       css="${css`
                                         padding: var(--size--0-5rem) var(--size--0rem);
-                                        border-bottom: var(--border-width--1)
+                                        border-bottom: var(--border-width--1px)
                                           solid
                                           light-dark(
                                             var(--color--slate--8),
@@ -1029,7 +1029,7 @@ export default async (application: Application): Promise<void> => {
                                       action="/settings/two-factor-authentication"
                                       css="${css`
                                         padding: var(--size--0-5rem) var(--size--0rem);
-                                        border-bottom: var(--border-width--1)
+                                        border-bottom: var(--border-width--1px)
                                           solid
                                           light-dark(
                                             var(--color--slate--8),
@@ -1337,7 +1337,7 @@ export default async (application: Application): Promise<void> => {
                   action="/settings/email-notifications"
                   css="${css`
                     padding: var(--size--0-5rem) var(--size--0rem);
-                    border-bottom: var(--border-width--1) solid
+                    border-bottom: var(--border-width--1px) solid
                       light-dark(
                         var(--color--slate--8),
                         var(--color--slate--2)
@@ -1512,7 +1512,7 @@ export default async (application: Application): Promise<void> => {
                   action="/settings/course-ai-provider"
                   css="${css`
                     padding: var(--size--0-5rem) var(--size--0rem);
-                    border-bottom: var(--border-width--1) solid
+                    border-bottom: var(--border-width--1px) solid
                       light-dark(
                         var(--color--slate--8),
                         var(--color--slate--2)
@@ -1888,7 +1888,7 @@ export default async (application: Application): Promise<void> => {
                 <div
                   css="${css`
                     padding: var(--size--0-5rem) var(--size--0rem);
-                    border-bottom: var(--border-width--1) solid
+                    border-bottom: var(--border-width--1px) solid
                       light-dark(
                         var(--color--slate--8),
                         var(--color--slate--2)
@@ -3709,7 +3709,7 @@ export default async (application: Application): Promise<void> => {
                     font-weight: var(--font-weight--900);
                     color: var(--color);
                     background-color: var(--background-color);
-                    border: var(--border-width--1) solid var(--border-color);
+                    border: var(--border-width--1px) solid var(--border-color);
                     border-radius: var(--border-radius--1);
                     overflow: hidden;
                     display: flex;

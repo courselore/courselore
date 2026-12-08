@@ -161,7 +161,7 @@ export default async (application: Application): Promise<void> => {
         css="${css`
           color: light-dark(var(--color--slate--4), var(--color--slate--6));
           padding: var(--size--0-375rem) var(--size--0-5rem);
-          border-bottom: var(--border-width--1) solid
+          border-bottom: var(--border-width--1px) solid
             light-dark(var(--color--slate--8), var(--color--slate--2));
           display: flex;
           justify-content: space-between;
@@ -1843,7 +1843,7 @@ You may also use the buttons on the message content editor to ${
 
                     hr {
                       margin: var(--size--0-5rem) var(--size--0rem);
-                      border-bottom: var(--border-width--1) solid
+                      border-bottom: var(--border-width--1px) solid
                         light-dark(
                           var(--color--slate--8),
                           var(--color--slate--2)
@@ -1937,9 +1937,9 @@ You may also use the buttons on the message content editor to ${
                         var(--color--slate--6)
                       );
                       padding-left: calc(
-                        var(--size--1rem) - var(--border-width--4)
+                        var(--size--1rem) - var(--border-width--4px)
                       );
-                      border-left: var(--border-width--4) solid
+                      border-left: var(--border-width--4px) solid
                         light-dark(
                           var(--color--slate--8),
                           var(--color--slate--2)
@@ -1955,7 +1955,7 @@ You may also use the buttons on the message content editor to ${
                     }
 
                     thead {
-                      border-bottom: var(--border-width--2) solid
+                      border-bottom: var(--border-width--2px) solid
                         light-dark(
                           var(--color--slate--8),
                           var(--color--slate--2)
@@ -2390,7 +2390,7 @@ You may also use the buttons on the message content editor to ${
                                   var(--color--blue--5),
                                   var(--color--blue--5)
                                 );
-                                height: var(--border-width--4);
+                                height: var(--border-width--4px);
                                 border-radius: var(--border-radius--round);
                                 position: absolute;
                                 top: var(--size--0rem);
@@ -2622,7 +2622,7 @@ You may also use the buttons on the message content editor to ${
                   var(--color--slate--6)
                 );
                 padding-top: var(--size--0-5rem);
-                border-top: var(--border-width--1) solid
+                border-top: var(--border-width--1px) solid
                   light-dark(var(--color--slate--8), var(--color--slate--2));
                 margin-top: var(--size--0-5rem);
                 & > ol {

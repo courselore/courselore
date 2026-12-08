@@ -65,7 +65,7 @@ export default async (application: Application): Promise<void> => {
         <div
           key="sidebar--menu"
           css="${css`
-            border-bottom: var(--border-width--1) solid
+            border-bottom: var(--border-width--1px) solid
               light-dark(var(--color--slate--8), var(--color--slate--2));
             padding: var(--size--0-5rem) var(--size--1rem);
             display: flex;
@@ -421,7 +421,7 @@ export default async (application: Application): Promise<void> => {
                             line-height: var(--font-size--0-75rem--line-height);
                             font-weight: var(--font-weight--600);
                             padding: var(--size--0-375rem) var(--size--1rem);
-                            border-bottom: var(--border-width--1) solid
+                            border-bottom: var(--border-width--1px) solid
                               light-dark(
                                 var(--color--slate--8),
                                 var(--color--slate--2)
@@ -554,7 +554,7 @@ export default async (application: Application): Promise<void> => {
                                   }/forum/${courseForumConversation.publicId}"
                                   css="${css`
                                     padding: var(--size--0-5rem) var(--size--1rem);
-                                    border-bottom: var(--border-width--1) solid
+                                    border-bottom: var(--border-width--1px) solid
                                       light-dark(
                                         var(--color--slate--8),
                                         var(--color--slate--2)

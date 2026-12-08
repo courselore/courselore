@@ -245,7 +245,7 @@ export default async (application: Application): Promise<void> => {
                   css="${css`
                     max-width: 100%;
                     height: auto;
-                    border: var(--border-width--1) solid
+                    border: var(--border-width--1px) solid
                       light-dark(
                         var(--color--slate--8),
                         var(--color--slate--2)
@@ -269,7 +269,7 @@ export default async (application: Application): Promise<void> => {
                   css="${css`
                     max-width: 100%;
                     height: auto;
-                    border: var(--border-width--1) solid
+                    border: var(--border-width--1px) solid
                       light-dark(
                         var(--color--slate--8),
                         var(--color--slate--2)
