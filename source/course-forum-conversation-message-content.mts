@@ -614,8 +614,8 @@ export default async (application: Application): Promise<void> => {
                           "courseParticipationRoleInstructor"
                             ? html`<span
                                 css="${css`
-                                  font-size: var(--font-size--3);
-                                  line-height: var(--font-size--3--line-height);
+                                  font-size: var(--font-size--0-75rem);
+                                  line-height: var(--font-size--0-75rem--line-height);
                                   color: light-dark(
                                     var(--color--slate--600),
                                     var(--color--slate--400)
@@ -743,8 +743,8 @@ export default async (application: Application): Promise<void> => {
                     >
                       <span
                         css="${css`
-                          font-size: var(--font-size--3);
-                          line-height: var(--font-size--3--line-height);
+                          font-size: var(--font-size--0-75rem);
+                          line-height: var(--font-size--0-75rem--line-height);
                           font-weight: 500;
                           color: light-dark(
                             var(--color--slate--400),
@@ -803,8 +803,8 @@ export default async (application: Application): Promise<void> => {
               Rich-text clipboard
               <span
                 css="${css`
-                  font-size: var(--font-size--3);
-                  line-height: var(--font-size--3--line-height);
+                  font-size: var(--font-size--0-75rem);
+                  line-height: var(--font-size--0-75rem--line-height);
                   color: light-dark(
                     var(--color--slate--600),
                     var(--color--slate--400)
@@ -1828,8 +1828,8 @@ You may also use the buttons on the message content editor to ${
                     h4,
                     h5,
                     h6 {
-                      font-size: var(--font-size--3);
-                      line-height: var(--font-size--3--line-height);
+                      font-size: var(--font-size--0-75rem);
+                      line-height: var(--font-size--0-75rem--line-height);
                       font-weight: 600;
                       color: light-dark(
                         var(--color--slate--600),
@@ -1884,8 +1884,8 @@ You may also use the buttons on the message content editor to ${
 
                     sup,
                     sub {
-                      font-size: var(--font-size--2-5);
-                      line-height: var(--font-size--2-5--line-height);
+                      font-size: var(--font-size--0-625rem);
+                      line-height: var(--font-size--0-625rem--line-height);
                     }
 
                     sup {
@@ -1997,7 +1997,7 @@ You may also use the buttons on the message content editor to ${
                     }
 
                     .shiki {
-                      font-size: var(--font-size--3);
+                      font-size: var(--font-size--0-75rem);
                       line-height: var(--font-size--3-5--line-height);
                       padding: var(--size--2) var(--size--4);
                       border-radius: var(--border-radius--1);
@@ -2371,8 +2371,8 @@ You may also use the buttons on the message content editor to ${
                 >
                   <summary
                     css="${css`
-                      font-size: var(--font-size--3);
-                      line-height: var(--font-size--3--line-height);
+                      font-size: var(--font-size--0-75rem);
+                      line-height: var(--font-size--0-75rem--line-height);
                       position: relative;
                     `}"
                   >
@@ -2492,9 +2492,9 @@ You may also use the buttons on the message content editor to ${
                                 "courseParticipationRoleInstructor"
                                   ? html`<span
                                       css="${css`
-                                        font-size: var(--font-size--3);
+                                        font-size: var(--font-size--0-75rem);
                                         line-height: var(
-                                          --font-size--3--line-height
+                                          --font-size--0-75rem--line-height
                                         );
                                         color: light-dark(
                                           var(--color--slate--600),
@@ -2521,8 +2521,8 @@ You may also use the buttons on the message content editor to ${
             html`
               <div
                 css="${css`
-                  font-size: var(--font-size--3);
-                  line-height: var(--font-size--3--line-height);
+                  font-size: var(--font-size--0-75rem);
+                  line-height: var(--font-size--0-75rem--line-height);
                   font-weight: 600;
                   color: light-dark(
                     var(--color--slate--600),
@@ -2615,8 +2615,8 @@ You may also use the buttons on the message content editor to ${
           footnotes.outerHTML = html`
             <div
               css="${css`
-                font-size: var(--font-size--3);
-                line-height: var(--font-size--3--line-height);
+                font-size: var(--font-size--0-75rem);
+                line-height: var(--font-size--0-75rem--line-height);
                 color: light-dark(
                   var(--color--slate--600),
                   var(--color--slate--400)

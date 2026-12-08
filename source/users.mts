@@ -277,8 +277,8 @@ export default async (application: Application): Promise<void> => {
                   <label>
                     <div
                       css="${css`
-                        font-size: var(--font-size--3);
-                        line-height: var(--font-size--3--line-height);
+                        font-size: var(--font-size--0-75rem);
+                        line-height: var(--font-size--0-75rem--line-height);
                         font-weight: 600;
                         color: light-dark(
                           var(--color--slate--500),
@@ -315,8 +315,8 @@ export default async (application: Application): Promise<void> => {
                   >
                     <div
                       css="${css`
-                        font-size: var(--font-size--3);
-                        line-height: var(--font-size--3--line-height);
+                        font-size: var(--font-size--0-75rem);
+                        line-height: var(--font-size--0-75rem--line-height);
                         font-weight: 600;
                         color: light-dark(
                           var(--color--slate--500),
@@ -369,8 +369,8 @@ export default async (application: Application): Promise<void> => {
                       </div>
                       <div
                         css="${css`
-                          font-size: var(--font-size--3);
-                          line-height: var(--font-size--3--line-height);
+                          font-size: var(--font-size--0-75rem);
+                          line-height: var(--font-size--0-75rem--line-height);
                           font-weight: 600;
                           color: light-dark(
                             var(--color--slate--600),
@@ -471,8 +471,8 @@ export default async (application: Application): Promise<void> => {
                   >
                     <div
                       css="${css`
-                        font-size: var(--font-size--3);
-                        line-height: var(--font-size--3--line-height);
+                        font-size: var(--font-size--0-75rem);
+                        line-height: var(--font-size--0-75rem--line-height);
                         font-weight: 600;
                         color: light-dark(
                           var(--color--slate--500),
@@ -538,8 +538,8 @@ export default async (application: Application): Promise<void> => {
                   </div>
                   <div
                     css="${css`
-                      font-size: var(--font-size--3);
-                      line-height: var(--font-size--3--line-height);
+                      font-size: var(--font-size--0-75rem);
+                      line-height: var(--font-size--0-75rem--line-height);
                     `}"
                   >
                     <button
@@ -594,8 +594,8 @@ export default async (application: Application): Promise<void> => {
                             <summary
                               class="button button--rectangle button--transparent"
                               css="${css`
-                                font-size: var(--font-size--3);
-                                line-height: var(--font-size--3--line-height);
+                                font-size: var(--font-size--0-75rem);
+                                line-height: var(--font-size--0-75rem--line-height);
                                 font-weight: 600;
                                 color: light-dark(
                                   var(--color--slate--600),
@@ -648,9 +648,9 @@ export default async (application: Application): Promise<void> => {
                               <label>
                                 <div
                                   css="${css`
-                                    font-size: var(--font-size--3);
+                                    font-size: var(--font-size--0-75rem);
                                     line-height: var(
-                                      --font-size--3--line-height
+                                      --font-size--0-75rem--line-height
                                     );
                                     font-weight: 600;
                                     color: light-dark(
@@ -688,9 +688,9 @@ export default async (application: Application): Promise<void> => {
                               <label>
                                 <div
                                   css="${css`
-                                    font-size: var(--font-size--3);
+                                    font-size: var(--font-size--0-75rem);
                                     line-height: var(
-                                      --font-size--3--line-height
+                                      --font-size--0-75rem--line-height
                                     );
                                     font-weight: 600;
                                     color: light-dark(
@@ -729,8 +729,8 @@ export default async (application: Application): Promise<void> => {
                               </label>
                               <div
                                 css="${css`
-                                  font-size: var(--font-size--3);
-                                  line-height: var(--font-size--3--line-height);
+                                  font-size: var(--font-size--0-75rem);
+                                  line-height: var(--font-size--0-75rem--line-height);
                                 `}"
                               >
                                 <button
@@ -746,8 +746,8 @@ export default async (application: Application): Promise<void> => {
                             <summary
                               class="button button--rectangle button--transparent"
                               css="${css`
-                                font-size: var(--font-size--3);
-                                line-height: var(--font-size--3--line-height);
+                                font-size: var(--font-size--0-75rem);
+                                line-height: var(--font-size--0-75rem--line-height);
                                 font-weight: 600;
                                 color: light-dark(
                                   var(--color--slate--600),
@@ -800,9 +800,9 @@ export default async (application: Application): Promise<void> => {
                               <label>
                                 <div
                                   css="${css`
-                                    font-size: var(--font-size--3);
+                                    font-size: var(--font-size--0-75rem);
                                     line-height: var(
-                                      --font-size--3--line-height
+                                      --font-size--0-75rem--line-height
                                     );
                                     font-weight: 600;
                                     color: light-dark(
@@ -834,9 +834,9 @@ export default async (application: Application): Promise<void> => {
                               <label>
                                 <div
                                   css="${css`
-                                    font-size: var(--font-size--3);
+                                    font-size: var(--font-size--0-75rem);
                                     line-height: var(
-                                      --font-size--3--line-height
+                                      --font-size--0-75rem--line-height
                                     );
                                     font-weight: 600;
                                     color: light-dark(
@@ -874,9 +874,9 @@ export default async (application: Application): Promise<void> => {
                               <label>
                                 <div
                                   css="${css`
-                                    font-size: var(--font-size--3);
+                                    font-size: var(--font-size--0-75rem);
                                     line-height: var(
-                                      --font-size--3--line-height
+                                      --font-size--0-75rem--line-height
                                     );
                                     font-weight: 600;
                                     color: light-dark(
@@ -910,8 +910,8 @@ export default async (application: Application): Promise<void> => {
                               </label>
                               <div
                                 css="${css`
-                                  font-size: var(--font-size--3);
-                                  line-height: var(--font-size--3--line-height);
+                                  font-size: var(--font-size--0-75rem);
+                                  line-height: var(--font-size--0-75rem--line-height);
                                 `}"
                               >
                                 <button
@@ -927,8 +927,8 @@ export default async (application: Application): Promise<void> => {
                             <summary
                               class="button button--rectangle button--transparent"
                               css="${css`
-                                font-size: var(--font-size--3);
-                                line-height: var(--font-size--3--line-height);
+                                font-size: var(--font-size--0-75rem);
+                                line-height: var(--font-size--0-75rem--line-height);
                                 font-weight: 600;
                                 color: light-dark(
                                   var(--color--slate--600),
@@ -982,9 +982,9 @@ export default async (application: Application): Promise<void> => {
                                     >
                                       <div
                                         css="${css`
-                                          font-size: var(--font-size--3);
+                                          font-size: var(--font-size--0-75rem);
                                           line-height: var(
-                                            --font-size--3--line-height
+                                            --font-size--0-75rem--line-height
                                           );
                                           font-weight: 600;
                                           color: light-dark(
@@ -997,9 +997,9 @@ export default async (application: Application): Promise<void> => {
                                       </div>
                                       <div
                                         css="${css`
-                                          font-size: var(--font-size--3);
+                                          font-size: var(--font-size--0-75rem);
                                           line-height: var(
-                                            --font-size--3--line-height
+                                            --font-size--0-75rem--line-height
                                           );
                                         `}"
                                       >
@@ -1037,9 +1037,9 @@ export default async (application: Application): Promise<void> => {
                                     >
                                       <div
                                         css="${css`
-                                          font-size: var(--font-size--3);
+                                          font-size: var(--font-size--0-75rem);
                                           line-height: var(
-                                            --font-size--3--line-height
+                                            --font-size--0-75rem--line-height
                                           );
                                           font-weight: 600;
                                           color: light-dark(
@@ -1053,9 +1053,9 @@ export default async (application: Application): Promise<void> => {
                                       <label>
                                         <div
                                           css="${css`
-                                            font-size: var(--font-size--3);
+                                            font-size: var(--font-size--0-75rem);
                                             line-height: var(
-                                              --font-size--3--line-height
+                                              --font-size--0-75rem--line-height
                                             );
                                             font-weight: 600;
                                             color: light-dark(
@@ -1095,9 +1095,9 @@ export default async (application: Application): Promise<void> => {
                                         <label>
                                           <div
                                             css="${css`
-                                              font-size: var(--font-size--3);
+                                              font-size: var(--font-size--0-75rem);
                                               line-height: var(
-                                                --font-size--3--line-height
+                                                --font-size--0-75rem--line-height
                                               );
                                               font-weight: 600;
                                               color: light-dark(
@@ -1128,9 +1128,9 @@ export default async (application: Application): Promise<void> => {
                                         </label>
                                         <div
                                           css="${css`
-                                            font-size: var(--font-size--3);
+                                            font-size: var(--font-size--0-75rem);
                                             line-height: var(
-                                              --font-size--3--line-height
+                                              --font-size--0-75rem--line-height
                                             );
                                             font-weight: 600;
                                             color: light-dark(
@@ -1168,9 +1168,9 @@ export default async (application: Application): Promise<void> => {
                                         <label>
                                           <div
                                             css="${css`
-                                              font-size: var(--font-size--3);
+                                              font-size: var(--font-size--0-75rem);
                                               line-height: var(
-                                                --font-size--3--line-height
+                                                --font-size--0-75rem--line-height
                                               );
                                               font-weight: 600;
                                               color: light-dark(
@@ -1203,9 +1203,9 @@ export default async (application: Application): Promise<void> => {
                                         </label>
                                         <div
                                           css="${css`
-                                            font-size: var(--font-size--3);
+                                            font-size: var(--font-size--0-75rem);
                                             line-height: var(
-                                              --font-size--3--line-height
+                                              --font-size--0-75rem--line-height
                                             );
                                             color: light-dark(
                                               var(--color--slate--600),
@@ -1221,9 +1221,9 @@ export default async (application: Application): Promise<void> => {
                                         </div>
                                         <div
                                           css="${css`
-                                            font-size: var(--font-size--3);
+                                            font-size: var(--font-size--0-75rem);
                                             line-height: var(
-                                              --font-size--3--line-height
+                                              --font-size--0-75rem--line-height
                                             );
                                             font-weight: 600;
                                             color: light-dark(
@@ -1251,9 +1251,9 @@ export default async (application: Application): Promise<void> => {
                                       </div>
                                       <div
                                         css="${css`
-                                          font-size: var(--font-size--3);
+                                          font-size: var(--font-size--0-75rem);
                                           line-height: var(
-                                            --font-size--3--line-height
+                                            --font-size--0-75rem--line-height
                                           );
                                         `}"
                                       >
@@ -1421,8 +1421,8 @@ export default async (application: Application): Promise<void> => {
                     </label>
                     <div
                       css="${css`
-                        font-size: var(--font-size--3);
-                        line-height: var(--font-size--3--line-height);
+                        font-size: var(--font-size--0-75rem);
+                        line-height: var(--font-size--0-75rem--line-height);
                         color: light-dark(
                           var(--color--slate--600),
                           var(--color--slate--400)
@@ -1435,8 +1435,8 @@ export default async (application: Application): Promise<void> => {
                   </div>
                   <div
                     css="${css`
-                      font-size: var(--font-size--3);
-                      line-height: var(--font-size--3--line-height);
+                      font-size: var(--font-size--0-75rem);
+                      line-height: var(--font-size--0-75rem--line-height);
                     `}"
                   >
                     <button
@@ -1497,8 +1497,8 @@ export default async (application: Application): Promise<void> => {
                 >
                   <div
                     css="${css`
-                      font-size: var(--font-size--3);
-                      line-height: var(--font-size--3--line-height);
+                      font-size: var(--font-size--0-75rem);
+                      line-height: var(--font-size--0-75rem--line-height);
                       color: light-dark(
                         var(--color--slate--600),
                         var(--color--slate--400)
@@ -1558,8 +1558,8 @@ export default async (application: Application): Promise<void> => {
                   >
                     <div
                       css="${css`
-                        font-size: var(--font-size--3);
-                        line-height: var(--font-size--3--line-height);
+                        font-size: var(--font-size--0-75rem);
+                        line-height: var(--font-size--0-75rem--line-height);
                         font-weight: 600;
                         color: light-dark(
                           var(--color--slate--500),
@@ -1682,8 +1682,8 @@ export default async (application: Application): Promise<void> => {
                   >
                     <div
                       css="${css`
-                        font-size: var(--font-size--3);
-                        line-height: var(--font-size--3--line-height);
+                        font-size: var(--font-size--0-75rem);
+                        line-height: var(--font-size--0-75rem--line-height);
                         font-weight: 600;
                         color: light-dark(
                           var(--color--slate--500),
@@ -1722,8 +1722,8 @@ export default async (application: Application): Promise<void> => {
                   >
                     <div
                       css="${css`
-                        font-size: var(--font-size--3);
-                        line-height: var(--font-size--3--line-height);
+                        font-size: var(--font-size--0-75rem);
+                        line-height: var(--font-size--0-75rem--line-height);
                         font-weight: 600;
                         color: light-dark(
                           var(--color--slate--500),
@@ -1777,8 +1777,8 @@ export default async (application: Application): Promise<void> => {
                   >
                     <div
                       css="${css`
-                        font-size: var(--font-size--3);
-                        line-height: var(--font-size--3--line-height);
+                        font-size: var(--font-size--0-75rem);
+                        line-height: var(--font-size--0-75rem--line-height);
                         font-weight: 600;
                         color: light-dark(
                           var(--color--slate--500),
@@ -1814,8 +1814,8 @@ export default async (application: Application): Promise<void> => {
                   </label>
                   <div
                     css="${css`
-                      font-size: var(--font-size--3);
-                      line-height: var(--font-size--3--line-height);
+                      font-size: var(--font-size--0-75rem);
+                      line-height: var(--font-size--0-75rem--line-height);
                     `}"
                   >
                     <button
@@ -1871,8 +1871,8 @@ export default async (application: Application): Promise<void> => {
                     method="POST"
                     action="/settings/delete-my-account"
                     css="${css`
-                      font-size: var(--font-size--3);
-                      line-height: var(--font-size--3--line-height);
+                      font-size: var(--font-size--0-75rem);
+                      line-height: var(--font-size--0-75rem--line-height);
                     `}"
                   >
                     <button
@@ -2277,8 +2277,8 @@ export default async (application: Application): Promise<void> => {
               >
                 <div
                   css="${css`
-                    font-size: var(--font-size--3);
-                    line-height: var(--font-size--3--line-height);
+                    font-size: var(--font-size--0-75rem);
+                    line-height: var(--font-size--0-75rem--line-height);
                     font-weight: 600;
                     color: light-dark(
                       var(--color--slate--500),
@@ -2290,8 +2290,8 @@ export default async (application: Application): Promise<void> => {
                 </div>
                 <div
                   css="${css`
-                    font-size: var(--font-size--3);
-                    line-height: var(--font-size--3--line-height);
+                    font-size: var(--font-size--0-75rem);
+                    line-height: var(--font-size--0-75rem--line-height);
                     color: light-dark(
                       var(--color--slate--600),
                       var(--color--slate--400)
@@ -2332,8 +2332,8 @@ export default async (application: Application): Promise<void> => {
                     </div>
                     <div
                       css="${css`
-                        font-size: var(--font-size--3);
-                        line-height: var(--font-size--3--line-height);
+                        font-size: var(--font-size--0-75rem);
+                        line-height: var(--font-size--0-75rem--line-height);
                         color: light-dark(
                           var(--color--slate--600),
                           var(--color--slate--400)
@@ -2358,8 +2358,8 @@ export default async (application: Application): Promise<void> => {
               >
                 <div
                   css="${css`
-                    font-size: var(--font-size--3);
-                    line-height: var(--font-size--3--line-height);
+                    font-size: var(--font-size--0-75rem);
+                    line-height: var(--font-size--0-75rem--line-height);
                     font-weight: 600;
                     color: light-dark(
                       var(--color--slate--500),
@@ -2391,8 +2391,8 @@ export default async (application: Application): Promise<void> => {
               <label>
                 <div
                   css="${css`
-                    font-size: var(--font-size--3);
-                    line-height: var(--font-size--3--line-height);
+                    font-size: var(--font-size--0-75rem);
+                    line-height: var(--font-size--0-75rem--line-height);
                     font-weight: 600;
                     color: light-dark(
                       var(--color--slate--500),
@@ -2423,8 +2423,8 @@ export default async (application: Application): Promise<void> => {
               <label>
                 <div
                   css="${css`
-                    font-size: var(--font-size--3);
-                    line-height: var(--font-size--3--line-height);
+                    font-size: var(--font-size--0-75rem);
+                    line-height: var(--font-size--0-75rem--line-height);
                     font-weight: 600;
                     color: light-dark(
                       var(--color--slate--500),
@@ -2453,8 +2453,8 @@ export default async (application: Application): Promise<void> => {
                 </div>
                 <div
                   css="${css`
-                    font-size: var(--font-size--3);
-                    line-height: var(--font-size--3--line-height);
+                    font-size: var(--font-size--0-75rem);
+                    line-height: var(--font-size--0-75rem--line-height);
                     color: light-dark(
                       var(--color--slate--600),
                       var(--color--slate--400)
@@ -2467,8 +2467,8 @@ export default async (application: Application): Promise<void> => {
               </label>
               <div
                 css="${css`
-                  font-size: var(--font-size--3);
-                  line-height: var(--font-size--3--line-height);
+                  font-size: var(--font-size--0-75rem);
+                  line-height: var(--font-size--0-75rem--line-height);
                 `}"
               >
                 <button
@@ -3074,8 +3074,8 @@ export default async (application: Application): Promise<void> => {
                 <label>
                   <div
                     css="${css`
-                      font-size: var(--font-size--3);
-                      line-height: var(--font-size--3--line-height);
+                      font-size: var(--font-size--0-75rem);
+                      line-height: var(--font-size--0-75rem--line-height);
                       font-weight: 600;
                       color: light-dark(
                         var(--color--slate--500),
@@ -3111,8 +3111,8 @@ export default async (application: Application): Promise<void> => {
                 <label>
                   <div
                     css="${css`
-                      font-size: var(--font-size--3);
-                      line-height: var(--font-size--3--line-height);
+                      font-size: var(--font-size--0-75rem);
+                      line-height: var(--font-size--0-75rem--line-height);
                       font-weight: 600;
                       color: light-dark(
                         var(--color--slate--500),
@@ -3151,8 +3151,8 @@ export default async (application: Application): Promise<void> => {
                         <label>
                           <div
                             css="${css`
-                              font-size: var(--font-size--3);
-                              line-height: var(--font-size--3--line-height);
+                              font-size: var(--font-size--0-75rem);
+                              line-height: var(--font-size--0-75rem--line-height);
                               font-weight: 600;
                               color: light-dark(
                                 var(--color--slate--500),
@@ -3197,8 +3197,8 @@ export default async (application: Application): Promise<void> => {
                           <label>
                             <div
                               css="${css`
-                                font-size: var(--font-size--3);
-                                line-height: var(--font-size--3--line-height);
+                                font-size: var(--font-size--0-75rem);
+                                line-height: var(--font-size--0-75rem--line-height);
                                 font-weight: 600;
                                 color: light-dark(
                                   var(--color--slate--500),
@@ -3228,8 +3228,8 @@ export default async (application: Application): Promise<void> => {
                           </label>
                           <div
                             css="${css`
-                              font-size: var(--font-size--3);
-                              line-height: var(--font-size--3--line-height);
+                              font-size: var(--font-size--0-75rem);
+                              line-height: var(--font-size--0-75rem--line-height);
                               font-weight: 600;
                               color: light-dark(
                                 var(--color--slate--600),
@@ -3266,8 +3266,8 @@ export default async (application: Application): Promise<void> => {
                           <label>
                             <div
                               css="${css`
-                                font-size: var(--font-size--3);
-                                line-height: var(--font-size--3--line-height);
+                                font-size: var(--font-size--0-75rem);
+                                line-height: var(--font-size--0-75rem--line-height);
                                 font-weight: 600;
                                 color: light-dark(
                                   var(--color--slate--500),
@@ -3298,8 +3298,8 @@ export default async (application: Application): Promise<void> => {
                           </label>
                           <div
                             css="${css`
-                              font-size: var(--font-size--3);
-                              line-height: var(--font-size--3--line-height);
+                              font-size: var(--font-size--0-75rem);
+                              line-height: var(--font-size--0-75rem--line-height);
                               color: light-dark(
                                 var(--color--slate--600),
                                 var(--color--slate--400)
@@ -3313,8 +3313,8 @@ export default async (application: Application): Promise<void> => {
                           </div>
                           <div
                             css="${css`
-                              font-size: var(--font-size--3);
-                              line-height: var(--font-size--3--line-height);
+                              font-size: var(--font-size--0-75rem);
+                              line-height: var(--font-size--0-75rem--line-height);
                               font-weight: 600;
                               color: light-dark(
                                 var(--color--slate--600),
@@ -3348,8 +3348,8 @@ export default async (application: Application): Promise<void> => {
                 </label>
                 <div
                   css="${css`
-                    font-size: var(--font-size--3);
-                    line-height: var(--font-size--3--line-height);
+                    font-size: var(--font-size--0-75rem);
+                    line-height: var(--font-size--0-75rem--line-height);
                   `}"
                 >
                   <button
@@ -3686,7 +3686,7 @@ export default async (application: Application): Promise<void> => {
                       ? `${
                           typeof user === "object"
                             ? css`
-                                font-size: var(--font-size--2-5);
+                                font-size: var(--font-size--0-625rem);
                               `
                             : css`
                                 font-size: var(--font-size--4);

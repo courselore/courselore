@@ -800,9 +800,9 @@ export default async (application: Application): Promise<void> => {
                                         ? html`
                                             <div
                                               css="${css`
-                                                font-size: var(--font-size--3);
+                                                font-size: var(--font-size--0-75rem);
                                                 line-height: var(
-                                                  --font-size--3--line-height
+                                                  --font-size--0-75rem--line-height
                                                 );
                                                 [key~="course-selector"]:not(
                                                     .button--blue
@@ -1027,8 +1027,8 @@ export default async (application: Application): Promise<void> => {
                             </div>
                             <div
                               css="${css`
-                                font-size: var(--font-size--3);
-                                line-height: var(--font-size--3--line-height);
+                                font-size: var(--font-size--0-75rem);
+                                line-height: var(--font-size--0-75rem--line-height);
                                 color: light-dark(
                                   var(--color--slate--600),
                                   var(--color--slate--400)
