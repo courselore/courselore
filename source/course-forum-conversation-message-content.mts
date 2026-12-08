@@ -898,8 +898,8 @@ export default async (application: Application): Promise<void> => {
           css="${css`
             font-family: "Roboto Mono Variable", var(--font-family--monospace);
             height: var(--size--11rem);
-            border-bottom-left-radius: var(--border-radius--1);
-            border-bottom-right-radius: var(--border-radius--1);
+            border-bottom-left-radius: var(--border-radius--0-25rem);
+            border-bottom-right-radius: var(--border-radius--0-25rem);
             transition-property: var(--transition-property--colors);
             transition-duration: var(--transition-duration--150);
             transition-timing-function: var(
@@ -1905,7 +1905,7 @@ You may also use the buttons on the message content editor to ${
                       );
                       max-width: 100%;
                       height: auto;
-                      border-radius: var(--border-radius--1);
+                      border-radius: var(--border-radius--0-25rem);
                     }
 
                     ul,
@@ -2000,7 +2000,7 @@ You may also use the buttons on the message content editor to ${
                       font-size: var(--font-size--0-75rem);
                       line-height: var(--font-size--0-875rem--line-height);
                       padding: var(--size--0-5rem) var(--size--1rem);
-                      border-radius: var(--border-radius--1);
+                      border-radius: var(--border-radius--0-25rem);
                       &,
                       & span {
                         color: light-dark(

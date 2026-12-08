@@ -250,8 +250,8 @@ export default async (application: Application): Promise<void> => {
                         var(--color--slate--8),
                         var(--color--slate--2)
                       );
-                    border-top-left-radius: var(--border-radius--1);
-                    border-top-right-radius: var(--border-radius--1);
+                    border-top-left-radius: var(--border-radius--0-25rem);
+                    border-top-right-radius: var(--border-radius--0-25rem);
                     && {
                       border-bottom: none;
                     }
@@ -274,8 +274,8 @@ export default async (application: Application): Promise<void> => {
                         var(--color--slate--8),
                         var(--color--slate--2)
                       );
-                    border-top-left-radius: var(--border-radius--1);
-                    border-top-right-radius: var(--border-radius--1);
+                    border-top-left-radius: var(--border-radius--0-25rem);
+                    border-top-right-radius: var(--border-radius--0-25rem);
                     && {
                       border-bottom: none;
                     }

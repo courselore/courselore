@@ -86,7 +86,7 @@ export default async (application: Application): Promise<void> => {
       padding: var(--size--0-25rem) var(--size--0-5rem);
       border: var(--border-width--1px) solid
         light-dark(var(--color--slate--6), var(--color--slate--4));
-      border-radius: var(--border-radius--1);
+      border-radius: var(--border-radius--0-25rem);
       transition-property: var(--transition-property--colors);
       transition-duration: var(--transition-duration--150);
       transition-timing-function: var(
@@ -133,7 +133,7 @@ export default async (application: Application): Promise<void> => {
 
     .input--checkbox {
       vertical-align: var(--size---0-125rem);
-      border-radius: var(--border-radius--1);
+      border-radius: var(--border-radius--0-25rem);
       &::after {
         content: "\\f633";
         font-family: "bootstrap-icons";
@@ -151,7 +151,7 @@ export default async (application: Application): Promise<void> => {
     }
 
     .button {
-      border-radius: var(--border-radius--1);
+      border-radius: var(--border-radius--0-25rem);
       cursor: pointer;
       user-select: none;
       transition-property: var(--transition-property--colors);
@@ -250,7 +250,7 @@ export default async (application: Application): Promise<void> => {
         font-weight: var(--font-weight--400);
         width: calc(var(--size--0-5rem) + 100% + var(--size--0-5rem));
         border: none;
-        border-radius: calc(var(--border-radius--1) - var(--border-width--1px));
+        border-radius: calc(var(--border-radius--0-25rem) - var(--border-width--1px));
       }
     }
 
@@ -278,7 +278,7 @@ export default async (application: Application): Promise<void> => {
         var(--color--yellow--2)
       );
       padding: var(--size--0-125rem) var(--size--0-25rem);
-      border-radius: var(--border-radius--1);
+      border-radius: var(--border-radius--0-25rem);
     }
 
     .separator {
@@ -387,7 +387,7 @@ export default async (application: Application): Promise<void> => {
                       );
                       padding: var(--size--0-25rem) var(--size--0-5rem);
                       border: var(--border-width--1px) solid;
-                      border-radius: var(--border-radius--1);
+                      border-radius: var(--border-radius--0-25rem);
                       margin: var(--size--0rem) auto;
                       box-shadow: var(--box-shadow--4);
                       position: fixed;

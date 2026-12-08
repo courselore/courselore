@@ -5346,7 +5346,7 @@ export default async (application: Application): Promise<void> => {
                           }/messages/${courseForumConversationMessage.publicId}"
                           css="${css`
                             padding: var(--size--0-5rem);
-                            border-radius: var(--border-radius--1);
+                            border-radius: var(--border-radius--0-25rem);
                             margin: var(--size---0-5rem);
                             display: flex;
                             gap: var(--size--0-5rem);

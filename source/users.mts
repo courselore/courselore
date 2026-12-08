@@ -3675,7 +3675,7 @@ export default async (application: Application): Promise<void> => {
                       var(--color--white),
                       var(--color--white)
                     );
-                    border-radius: var(--border-radius--1);
+                    border-radius: var(--border-radius--0-25rem);
                     display: block;
                     object-fit: cover;
                   `} ${
@@ -3710,7 +3710,7 @@ export default async (application: Application): Promise<void> => {
                     color: var(--color);
                     background-color: var(--background-color);
                     border: var(--border-width--1px) solid var(--border-color);
-                    border-radius: var(--border-radius--1);
+                    border-radius: var(--border-radius--0-25rem);
                     overflow: hidden;
                     display: flex;
                     justify-content: center;
