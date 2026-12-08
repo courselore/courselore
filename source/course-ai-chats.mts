@@ -972,7 +972,7 @@ export default async (application: Application): Promise<void> => {
                   flex-direction: column;
                   gap: var(--size--0-75rem);
                   > article {
-                    max-width: calc(var(--size--168) - var(--size--8));
+                    max-width: calc(var(--size--168) - var(--size--2rem));
                   }
                 `}"
                 javascript="${javascript`

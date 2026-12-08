@@ -213,9 +213,9 @@ export default async (application: Application): Promise<void> => {
                         opacity: var(--opacity--50);
                         position: absolute;
                         top: var(--size---0-25rem);
-                        right: var(--size---8);
+                        right: var(--size---2rem);
                         bottom: var(--size---0-75rem);
-                        left: var(--size---8);
+                        left: var(--size---2rem);
                         z-index: -1;
                         mask-image: url("data:image/svg+xml,${encodeURIComponent(
                           html`

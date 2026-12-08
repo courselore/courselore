@@ -382,7 +382,7 @@ export default async (application: Application): Promise<void> => {
                     & > * {
                       width: max-content;
                       max-width: min(
-                        calc(100% - var(--size--8)),
+                        calc(100% - var(--size--2rem)),
                         var(--size--96)
                       );
                       padding: var(--size--0-25rem) var(--size--0-5rem);
@@ -391,7 +391,7 @@ export default async (application: Application): Promise<void> => {
                       margin: var(--size--0rem) auto;
                       box-shadow: var(--box-shadow--4);
                       position: fixed;
-                      top: var(--size--8);
+                      top: var(--size--2rem);
                       left: var(--size--0-5rem);
                       right: var(--size--0-5rem);
                       z-index: 1500;
