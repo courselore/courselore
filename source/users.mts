@@ -3698,9 +3698,9 @@ export default async (application: Application): Promise<void> => {
             : html`
                 <div
                   style="
-                    --color: light-dark(var(--color--${color}--800), var(--color--${color}--200));
-                    --background-color: light-dark(var(--color--${color}--200), var(--color--${color}--800));
-                    --border-color: light-dark(var(--color--${color}--300), var(--color--${color}--900));
+                    --color: light-dark(var(--color--${color}--2), var(--color--${color}--8));
+                    --background-color: light-dark(var(--color--${color}--8), var(--color--${color}--2));
+                    --border-color: light-dark(var(--color--${color}--7), var(--color--${color}--1));
                   "
                   css="${css`
                     font-family:

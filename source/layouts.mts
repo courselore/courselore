@@ -214,33 +214,33 @@ export default async (application: Application): Promise<void> => {
             font-weight: var(--font-weight--600);
             color: light-dark(var(--color--white), var(--color--white));
             background-color: light-dark(
-              var(--color--${color}--500),
-              var(--color--${color}--500)
+              var(--color--${color}--5),
+              var(--color--${color}--5)
             );
             border: var(--border-width--1) solid
               light-dark(
-                var(--color--${color}--600),
-                var(--color--${color}--600)
+                var(--color--${color}--4),
+                var(--color--${color}--4)
               );
             &:hover,
             &:focus-within {
               background-color: light-dark(
-                var(--color--${color}--400),
-                var(--color--${color}--400)
+                var(--color--${color}--6),
+                var(--color--${color}--6)
               );
               border-color: light-dark(
-                var(--color--${color}--500),
-                var(--color--${color}--500)
+                var(--color--${color}--5),
+                var(--color--${color}--5)
               );
             }
             &:active {
               background-color: light-dark(
-                var(--color--${color}--600),
-                var(--color--${color}--600)
+                var(--color--${color}--4),
+                var(--color--${color}--4)
               );
               border-color: light-dark(
-                var(--color--${color}--700),
-                var(--color--${color}--700)
+                var(--color--${color}--3),
+                var(--color--${color}--3)
               );
             }
           }
@@ -418,16 +418,16 @@ export default async (application: Application): Promise<void> => {
                         (color) => css`
                           &.flash--${color} {
                             color: light-dark(
-                              var(--color--${color}--800),
-                              var(--color--${color}--200)
+                              var(--color--${color}--2),
+                              var(--color--${color}--8)
                             );
                             background-color: light-dark(
-                              var(--color--${color}--50),
-                              var(--color--${color}--950)
+                              var(--color--${color}--10),
+                              var(--color--${color}--0)
                             );
                             border-color: light-dark(
-                              var(--color--${color}--400),
-                              var(--color--${color}--600)
+                              var(--color--${color}--6),
+                              var(--color--${color}--4)
                             );
                           }
                         `,
