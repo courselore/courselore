@@ -132,7 +132,7 @@ export default async (application: Application): Promise<void> => {
     }
 
     .input--checkbox {
-      vertical-align: var(--size---0-5);
+      vertical-align: var(--size---0-125rem);
       border-radius: var(--border-radius--1);
       &::after {
         content: "\\f633";
@@ -277,7 +277,7 @@ export default async (application: Application): Promise<void> => {
         var(--color--yellow--8),
         var(--color--yellow--2)
       );
-      padding: var(--size--0-5) var(--size--1);
+      padding: var(--size--0-125rem) var(--size--1);
       border-radius: var(--border-radius--1);
     }
 
@@ -493,7 +493,7 @@ export default async (application: Application): Promise<void> => {
                     class="button button--rectangle button--transparent"
                     css="${css`
                       display: flex;
-                      gap: var(--size--0-5);
+                      gap: var(--size--0-125rem);
                     `} ${
                       request.URL.pathname.startsWith(
                         `/courses/${request.state.course.publicId}/forum/`,

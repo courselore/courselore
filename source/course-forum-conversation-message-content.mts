@@ -600,7 +600,7 @@ export default async (application: Application): Promise<void> => {
                       })}
                       <div
                         css="${css`
-                          margin-top: var(--size--0-5);
+                          margin-top: var(--size--0-125rem);
                         `}"
                       >
                         <span
@@ -2481,7 +2481,7 @@ You may also use the buttons on the message content editor to ${
                             })}
                             <div
                               css="${css`
-                                margin-top: var(--size--0-5);
+                                margin-top: var(--size--0-125rem);
                               `}"
                             >
                               ${

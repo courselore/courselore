@@ -1068,7 +1068,7 @@ export default async (application: Application): Promise<void> => {
                                 aria-label="Message options"
                                 class="button button--square button--icon button--transparent"
                                 css="${css`
-                                  margin-right: var(--size---0-5);
+                                  margin-right: var(--size---0-125rem);
                                 `}"
                                 javascript="${javascript`
                                   javascript.popover({ element: this, trigger: "click", remainOpenWhileFocused: true, placement: "bottom-end" });

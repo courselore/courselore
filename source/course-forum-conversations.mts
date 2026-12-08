@@ -2347,7 +2347,7 @@ export default async (application: Application): Promise<void> => {
                                         })}
                                         <div
                                           css="${css`
-                                            margin-top: var(--size--0-5);
+                                            margin-top: var(--size--0-125rem);
                                           `}"
                                         >
                                           <span
@@ -4614,7 +4614,7 @@ export default async (application: Application): Promise<void> => {
                                               )}
                                               <div
                                                 css="${css`
-                                                  margin-top: var(--size--0-5);
+                                                  margin-top: var(--size--0-125rem);
                                                 `}"
                                               >
                                                 <span
@@ -4864,7 +4864,7 @@ export default async (application: Application): Promise<void> => {
                                               )}
                                               <div
                                                 css="${css`
-                                                  margin-top: var(--size--0-5);
+                                                  margin-top: var(--size--0-125rem);
                                                 `}"
                                               >
                                                 ${user.name}$${
@@ -5641,7 +5641,7 @@ export default async (application: Application): Promise<void> => {
                                   type="button"
                                   class="button button--square button--icon button--transparent"
                                   css="${css`
-                                    margin-right: var(--size---0-5);
+                                    margin-right: var(--size---0-125rem);
                                   `}"
                                   javascript="${javascript`
                                     javascript.popover({ element: this, trigger: "click", remainOpenWhileFocused: true, placement: "bottom-end" });
@@ -6103,7 +6103,7 @@ export default async (application: Application): Promise<void> => {
                                                 <div
                                                   css="${css`
                                                     margin-top: var(
-                                                      --size--0-5
+                                                      --size--0-125rem
                                                     );
                                                   `}"
                                                 >
@@ -6270,7 +6270,7 @@ export default async (application: Application): Promise<void> => {
                                                       <div
                                                         css="${css`
                                                           margin-top: var(
-                                                            --size--0-5
+                                                            --size--0-125rem
                                                           );
                                                         `}"
                                                       >
