@@ -437,7 +437,7 @@ export default async (application: Application): Promise<void> => {
                   method="POST"
                   action="/authentication/sign-up${request.URL.search}"
                   css="${css`
-                    padding: var(--size--2) var(--size--0);
+                    padding: var(--size--2) var(--size--0rem);
                     border-bottom: var(--border-width--1) solid
                       light-dark(
                         var(--color--slate--8),
@@ -633,7 +633,7 @@ export default async (application: Application): Promise<void> => {
                 </summary>
                 <div
                   css="${css`
-                    padding: var(--size--2) var(--size--0);
+                    padding: var(--size--2) var(--size--0rem);
                     display: flex;
                     flex-direction: column;
                     gap: var(--size--2);
@@ -676,7 +676,7 @@ export default async (application: Application): Promise<void> => {
                       method="POST"
                       action="/authentication/sign-in${request.URL.search}"
                       css="${css`
-                        padding: var(--size--2) var(--size--0);
+                        padding: var(--size--2) var(--size--0rem);
                         border-bottom: var(--border-width--1) solid
                           light-dark(
                             var(--color--slate--8),
@@ -811,7 +811,7 @@ export default async (application: Application): Promise<void> => {
                         request.URL.search
                       }"
                       css="${css`
-                        padding: var(--size--2) var(--size--0);
+                        padding: var(--size--2) var(--size--0rem);
                         border-bottom: var(--border-width--1) solid
                           light-dark(
                             var(--color--slate--8),
@@ -907,7 +907,7 @@ export default async (application: Application): Promise<void> => {
                             </summary>
                             <div
                               css="${css`
-                                padding: var(--size--2) var(--size--0);
+                                padding: var(--size--2) var(--size--0rem);
                                 border-bottom: var(--border-width--1) solid
                                   light-dark(
                                     var(--color--slate--8),

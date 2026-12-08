@@ -132,7 +132,7 @@ export default async (application: Application): Promise<void> => {
             >
               <div
                 css="${css`
-                  padding: var(--size--20) var(--size--4) var(--size--0)
+                  padding: var(--size--20) var(--size--4) var(--size--0rem)
                     var(--size--4);
                   display: flex;
                   flex-direction: column;

@@ -111,7 +111,7 @@ export default async (application: Application): Promise<void> => {
             action="/courses/${request.state.course.publicId}/forum/search"
             css="${css`
               flex: 1;
-              min-width: var(--size--0);
+              min-width: var(--size--0rem);
               display: flex;
             `}"
             javascript="${javascript`
@@ -142,7 +142,7 @@ export default async (application: Application): Promise<void> => {
               class="input--text"
               css="${css`
                 flex: 1;
-                min-width: var(--size--0);
+                min-width: var(--size--0rem);
               `}"
             />
           </div>
@@ -667,7 +667,7 @@ export default async (application: Application): Promise<void> => {
                                   <div
                                     css="${css`
                                       flex: 1;
-                                      min-width: var(--size--0);
+                                      min-width: var(--size--0rem);
                                     `}"
                                   >
                                     <div
@@ -1041,7 +1041,7 @@ export default async (application: Application): Promise<void> => {
               max-width: var(--size--168);
               padding: var(--size--2) var(--size--4);
               @media (max-width: 899px) {
-                margin: var(--size--0) auto;
+                margin: var(--size--0rem) auto;
               }
             `}"
           >
@@ -5454,7 +5454,7 @@ export default async (application: Application): Promise<void> => {
                             key="courseForumConversationMessage--main"
                             css="${css`
                               flex: 1;
-                              min-width: var(--size--0);
+                              min-width: var(--size--0rem);
                               display: flex;
                               flex-direction: column;
                               gap: var(--size--1);
@@ -6426,7 +6426,7 @@ export default async (application: Application): Promise<void> => {
                     key="courseForumConversationMessage--main"
                     css="${css`
                       flex: 1;
-                      min-width: var(--size--0);
+                      min-width: var(--size--0rem);
                       display: flex;
                       flex-direction: column;
                       gap: var(--size--1);

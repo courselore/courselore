@@ -158,7 +158,7 @@ export default async (application: Application): Promise<void> => {
               class="input--text"
               css="${css`
                 flex: 1;
-                min-width: var(--size--0);
+                min-width: var(--size--0rem);
               `}"
             />
           </div>
@@ -384,8 +384,8 @@ export default async (application: Application): Promise<void> => {
         <div
           css="${css`
             flex: 1;
-            min-width: var(--size--0);
-            min-height: var(--size--0);
+            min-width: var(--size--0rem);
+            min-height: var(--size--0rem);
             display: flex;
             flex-direction: column;
           `}"
@@ -451,7 +451,7 @@ export default async (application: Application): Promise<void> => {
             autofocus
             css="${css`
               flex: 1;
-              min-width: var(--size--0);
+              min-width: var(--size--0rem);
               resize: vertical;
             `}"
           ></textarea>
@@ -555,7 +555,7 @@ export default async (application: Application): Promise<void> => {
               key="courseAIChat--new"
               css="${css`
                 flex: 1;
-                min-height: var(--size--0);
+                min-height: var(--size--0rem);
                 display: flex;
                 flex-direction: column;
               `}"
@@ -667,7 +667,7 @@ export default async (application: Application): Promise<void> => {
               key="courseAIChat /courses/${course.publicId}/ai/${chat.publicId}"
               css="${css`
                 flex: 1;
-                min-height: var(--size--0);
+                min-height: var(--size--0rem);
                 display: flex;
                 flex-direction: column;
               `}"
@@ -705,7 +705,7 @@ export default async (application: Application): Promise<void> => {
                     <h1
                       css="${css`
                         flex: 1;
-                        min-width: var(--size--0);
+                        min-width: var(--size--0rem);
                         overflow-wrap: anywhere;
                         font-size: var(--font-size--1rem);
                         line-height: var(--font-size--1rem--line-height);
@@ -919,7 +919,7 @@ export default async (application: Application): Promise<void> => {
                                 class="input--text"
                                 css="${css`
                                   flex: 1;
-                                  min-width: var(--size--0);
+                                  min-width: var(--size--0rem);
                                 `}"
                               />
                               <button
@@ -966,7 +966,7 @@ export default async (application: Application): Promise<void> => {
                 class="scroll"
                 css="${css`
                   flex: 1;
-                  min-height: var(--size--0);
+                  min-height: var(--size--0rem);
                   padding: var(--size--4);
                   display: flex;
                   flex-direction: column;
@@ -1014,7 +1014,7 @@ export default async (application: Application): Promise<void> => {
                         <div
                           css="${css`
                             flex: 1;
-                            min-width: var(--size--0);
+                            min-width: var(--size--0rem);
                             display: flex;
                             flex-direction: column;
                             gap: var(--size--1);
@@ -1035,7 +1035,7 @@ export default async (application: Application): Promise<void> => {
                             <div
                               css="${css`
                                 flex: 1;
-                                min-width: var(--size--0);
+                                min-width: var(--size--0rem);
                               `}"
                             >
                               <span

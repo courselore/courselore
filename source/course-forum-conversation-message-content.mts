@@ -151,7 +151,7 @@ export default async (application: Application): Promise<void> => {
       key="courseForumConversationMessageContentEditor"
       class="input--text"
       css="${css`
-        padding: var(--size--0);
+        padding: var(--size--0rem);
         display: flex;
         flex-direction: column;
       `}"
@@ -1003,7 +1003,7 @@ ${courseForumConversationMessageContent}</textarea>
         <div
           key="courseForumConversationMessageContentEditor--preview"
           css="${css`
-            min-width: var(--size--0);
+            min-width: var(--size--0rem);
             [key~="courseForumConversationMessageContentEditor"]:not(
                 [state~="preview"]
               )
@@ -1812,8 +1812,8 @@ You may also use the buttons on the message content editor to ${
                     h4,
                     h5,
                     h6 {
-                      margin: var(--size--4) var(--size--0) var(--size--2)
-                        var(--size--0);
+                      margin: var(--size--4) var(--size--0rem) var(--size--2)
+                        var(--size--0rem);
                     }
 
                     h1 {
@@ -1842,7 +1842,7 @@ You may also use the buttons on the message content editor to ${
                     }
 
                     hr {
-                      margin: var(--size--2) var(--size--0);
+                      margin: var(--size--2) var(--size--0rem);
                       border-bottom: var(--border-width--1) solid
                         light-dark(
                           var(--color--slate--8),
@@ -1910,7 +1910,7 @@ You may also use the buttons on the message content editor to ${
 
                     ul,
                     ol {
-                      margin: var(--size--2) var(--size--0) var(--size--2)
+                      margin: var(--size--2) var(--size--0rem) var(--size--2)
                         var(--size--4);
                     }
 
@@ -1944,11 +1944,11 @@ You may also use the buttons on the message content editor to ${
                           var(--color--slate--8),
                           var(--color--slate--2)
                         );
-                      margin: var(--size--2) var(--size--0);
+                      margin: var(--size--2) var(--size--0rem);
                     }
 
                     table {
-                      margin: var(--size--2) var(--size--0);
+                      margin: var(--size--2) var(--size--0rem);
                       border-collapse: collapse;
                       display: block;
                       overflow: auto hidden;
@@ -1981,7 +1981,7 @@ You may also use the buttons on the message content editor to ${
                     }
 
                     details {
-                      margin: var(--size--2) var(--size--0);
+                      margin: var(--size--2) var(--size--0rem);
                     }
 
                     summary {
@@ -1992,7 +1992,7 @@ You may also use the buttons on the message content editor to ${
                     }
 
                     pre {
-                      margin: var(--size--2) var(--size--0);
+                      margin: var(--size--2) var(--size--0rem);
                       overflow: auto hidden;
                     }
 
@@ -2015,11 +2015,11 @@ You may also use the buttons on the message content editor to ${
                     }
 
                     & > :first-child {
-                      margin-top: var(--size--0);
+                      margin-top: var(--size--0rem);
                     }
 
                     & > :last-child {
-                      margin-bottom: var(--size--0);
+                      margin-bottom: var(--size--0rem);
                     }
                   `}"
                 >
@@ -2361,11 +2361,11 @@ You may also use the buttons on the message content editor to ${
                   css="${
                     pollOption.votes.length === 0
                       ? css`
-                          margin: var(--size--0);
+                          margin: var(--size--0rem);
                         `
                       : css`
-                          margin: var(--size--1) var(--size--0) var(--size--0)
-                            var(--size--0);
+                          margin: var(--size--1) var(--size--0rem) var(--size--0rem)
+                            var(--size--0rem);
                         `
                   }"
                 >
@@ -2393,7 +2393,7 @@ You may also use the buttons on the message content editor to ${
                                 height: var(--border-width--4);
                                 border-radius: var(--border-radius--round);
                                 position: absolute;
-                                top: var(--size--0);
+                                top: var(--size--0rem);
                               `}"
                             ></div>
                           `
@@ -2528,7 +2528,7 @@ You may also use the buttons on the message content editor to ${
                     var(--color--slate--4),
                     var(--color--slate--6)
                   );
-                  margin: var(--size--2) var(--size--0);
+                  margin: var(--size--2) var(--size--0rem);
                 `}"
               >
                 <button
@@ -2626,8 +2626,8 @@ You may also use the buttons on the message content editor to ${
                   light-dark(var(--color--slate--8), var(--color--slate--2));
                 margin-top: var(--size--2);
                 & > ol {
-                  margin-top: var(--size--0);
-                  margin-bottom: var(--size--0);
+                  margin-top: var(--size--0rem);
+                  margin-bottom: var(--size--0rem);
                 }
               `}"
             >
@@ -2675,7 +2675,7 @@ You may also use the buttons on the message content editor to ${
                 text-align: center;
                 max-width: 100%;
                 max-height: var(--size--128);
-                margin: var(--size--2) var(--size--0);
+                margin: var(--size--2) var(--size--0rem);
                 overflow: auto;
               `}"
             >
@@ -2758,7 +2758,7 @@ You may also use the buttons on the message content editor to ${
                     var(--color--slate--5),
                     var(--color--slate--5)
                   );
-                  margin-left: var(--size--0);
+                  margin-left: var(--size--0rem);
                   display: block;
                   position: absolute;
                   translate: -100%;

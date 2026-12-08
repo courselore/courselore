@@ -148,13 +148,13 @@ export default async (application: Application): Promise<void> => {
             ol,
             pre,
             blockquote {
-              margin: var(--size--2) var(--size--0);
+              margin: var(--size--2) var(--size--0rem);
             }
             & > :first-child {
-              margin-top: var(--size--0);
+              margin-top: var(--size--0rem);
             }
             & > :last-child {
-              margin-bottom: var(--size--0);
+              margin-bottom: var(--size--0rem);
             }
             pre {
               overflow: auto;

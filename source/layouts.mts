@@ -141,7 +141,7 @@ export default async (application: Application): Promise<void> => {
     }
 
     .input--radio {
-      vertical-align: var(--size--px);
+      vertical-align: var(--size--1px);
       border-radius: var(--border-radius--circle);
       font-size: var(--size--1-5);
       &::after {
@@ -366,7 +366,7 @@ export default async (application: Application): Promise<void> => {
             var(--color--black)
           );
           position: fixed;
-          inset: var(--size--0);
+          inset: var(--size--0rem);
           overflow: hidden;
           display: flex;
           flex-direction: column;
@@ -388,7 +388,7 @@ export default async (application: Application): Promise<void> => {
                       padding: var(--size--1) var(--size--2);
                       border: var(--border-width--1) solid;
                       border-radius: var(--border-radius--1);
-                      margin: var(--size--0) auto;
+                      margin: var(--size--0rem) auto;
                       box-shadow: var(--box-shadow--4);
                       position: fixed;
                       top: var(--size--8);
@@ -649,7 +649,7 @@ export default async (application: Application): Promise<void> => {
                 key="header--course"
                 css="${css`
                   flex: 1;
-                  min-width: var(--size--0);
+                  min-width: var(--size--0rem);
                   display: flex;
                   gap: var(--size--4);
                 `}"
@@ -1112,7 +1112,7 @@ export default async (application: Application): Promise<void> => {
           key="main"
           css="${css`
             flex: 1;
-            min-height: var(--size--0);
+            min-height: var(--size--0rem);
           `}"
         >
           $${body}
@@ -1139,7 +1139,7 @@ export default async (application: Application): Promise<void> => {
             css="${css`
               max-width: var(--size--168);
               padding: var(--size--2) var(--size--4);
-              margin: var(--size--0) auto;
+              margin: var(--size--0rem) auto;
             `}"
           >
             $${body}
@@ -1167,7 +1167,7 @@ export default async (application: Application): Promise<void> => {
           class="button button--square button--icon button--transparent"
           css="${css`
             font-size: var(--font-size--1-25rem);
-            line-height: var(--size--0);
+            line-height: var(--size--0rem);
             @media (min-width: 900px) {
               display: none;
             }
@@ -1208,8 +1208,8 @@ export default async (application: Application): Promise<void> => {
                 );
                 max-width: var(--size--112);
                 position: fixed;
-                inset: var(--size--0) var(--size--14) var(--size--0)
-                  var(--size--0);
+                inset: var(--size--0rem) var(--size--14) var(--size--0rem)
+                  var(--size--0rem);
                 z-index: 100;
                 transition-property: var(--transition-property--transform);
                 transition-duration: var(--transition-duration--200);
@@ -1246,7 +1246,7 @@ export default async (application: Application): Promise<void> => {
                 class="button button--square button--icon button--transparent"
                 css="${css`
                   font-size: var(--font-size--1rem);
-                  line-height: var(--size--0);
+                  line-height: var(--size--0rem);
                 `}"
                 javascript="${javascript`
                   this.onclick = () => {
@@ -1267,7 +1267,7 @@ export default async (application: Application): Promise<void> => {
                 var(--color--white)
               );
               position: fixed;
-              inset: var(--size--0);
+              inset: var(--size--0rem);
               z-index: 99;
               visibility: hidden;
               opacity: var(--opacity--0);
