@@ -2091,7 +2091,7 @@ export default async (application: Application): Promise<void> => {
                                                     css="${css`
                                                       display: flex;
                                                       align-items: center;
-                                                      gap: var(--size--3);
+                                                      gap: var(--size--0-75rem);
                                                     `}"
                                                   >
                                                     <input
@@ -2469,7 +2469,7 @@ export default async (application: Application): Promise<void> => {
                                         css="${css`
                                           display: flex;
                                           align-items: center;
-                                          gap: var(--size--3);
+                                          gap: var(--size--0-75rem);
                                         `}"
                                       >
                                         <input
@@ -2825,7 +2825,7 @@ export default async (application: Application): Promise<void> => {
                                 css="${css`
                                   display: flex;
                                   align-items: center;
-                                  gap: var(--size--3);
+                                  gap: var(--size--0-75rem);
                                 `}"
                                 javascript="${javascript`
                                 if (${courseForumConversationsTag === undefined}) this.isModified = true;
