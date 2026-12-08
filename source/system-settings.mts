@@ -87,7 +87,7 @@ export default async (application: Application): Promise<void> => {
                       );
                     display: flex;
                     flex-direction: column;
-                    gap: var(--size--4);
+                    gap: var(--size--1rem);
                   `}"
                 >
                   <div
@@ -222,7 +222,7 @@ export default async (application: Application): Promise<void> => {
                       );
                     display: flex;
                     flex-direction: column;
-                    gap: var(--size--4);
+                    gap: var(--size--1rem);
                   `}"
                   javascript="${javascript`
                     this.morph = false;
@@ -388,7 +388,7 @@ export default async (application: Application): Promise<void> => {
                                   display: flex;
                                   align-items: baseline;
                                   flex-wrap: wrap;
-                                  column-gap: var(--size--4);
+                                  column-gap: var(--size--1rem);
                                   row-gap: var(--size--0-5rem);
                                 `}"
                               >
@@ -638,7 +638,7 @@ export default async (application: Application): Promise<void> => {
                       );
                     display: flex;
                     flex-direction: column;
-                    gap: var(--size--4);
+                    gap: var(--size--1rem);
                   `}"
                 >
                   $${(() => {
@@ -742,7 +742,7 @@ export default async (application: Application): Promise<void> => {
                                   display: flex;
                                   align-items: baseline;
                                   flex-wrap: wrap;
-                                  column-gap: var(--size--4);
+                                  column-gap: var(--size--1rem);
                                   row-gap: var(--size--0-5rem);
                                 `}"
                               >

@@ -610,12 +610,12 @@ export default async (application: Application): Promise<void> => {
             <div
               key="header"
               css="${css`
-                padding: var(--size--0-5rem) var(--size--4);
+                padding: var(--size--0-5rem) var(--size--1rem);
                 border-bottom: var(--border-width--1) solid
                   light-dark(var(--color--slate--8), var(--color--slate--2));
                 display: flex;
                 align-items: center;
-                gap: var(--size--4);
+                gap: var(--size--1rem);
               `}"
             >
               $${headerBefore}
@@ -651,7 +651,7 @@ export default async (application: Application): Promise<void> => {
                   flex: 1;
                   min-width: var(--size--0rem);
                   display: flex;
-                  gap: var(--size--4);
+                  gap: var(--size--1rem);
                 `}"
               >
                 $${
@@ -951,7 +951,7 @@ export default async (application: Application): Promise<void> => {
                           key="header--course--navigation"
                           css="${css`
                             display: flex;
-                            gap: var(--size--4);
+                            gap: var(--size--1rem);
                             @media (max-width: 899px) {
                               display: none;
                             }
@@ -1085,7 +1085,7 @@ export default async (application: Application): Promise<void> => {
                     <div
                       key="header--course--navigation"
                       css="${css`
-                        padding: var(--size--0-5rem) var(--size--4);
+                        padding: var(--size--0-5rem) var(--size--1rem);
                         border-bottom: var(--border-width--1) solid
                           light-dark(
                             var(--color--slate--8),
@@ -1094,7 +1094,7 @@ export default async (application: Application): Promise<void> => {
                         display: flex;
                         align-items: center;
                         flex-wrap: wrap;
-                        column-gap: var(--size--4);
+                        column-gap: var(--size--1rem);
                         row-gap: var(--size--0-5rem);
                         @media (min-width: 900px) {
                           display: none;
@@ -1138,7 +1138,7 @@ export default async (application: Application): Promise<void> => {
           <div
             css="${css`
               max-width: var(--size--168);
-              padding: var(--size--0-5rem) var(--size--4);
+              padding: var(--size--0-5rem) var(--size--1rem);
               margin: var(--size--0rem) auto;
             `}"
           >
@@ -1234,7 +1234,7 @@ export default async (application: Application): Promise<void> => {
               css="${css`
                 border-bottom: var(--border-width--1) solid
                   light-dark(var(--color--slate--8), var(--color--slate--2));
-                padding: var(--size--0-5rem) var(--size--4);
+                padding: var(--size--0-5rem) var(--size--1rem);
                 display: flex;
                 @media (min-width: 900px) {
                   display: none;

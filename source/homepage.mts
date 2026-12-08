@@ -29,7 +29,7 @@ export default async (application: Application): Promise<void> => {
             <div
               css="${css`
                 display: flex;
-                gap: var(--size--4);
+                gap: var(--size--1rem);
                 @media (max-width: 539px) {
                   align-items: center;
                 }
@@ -132,8 +132,8 @@ export default async (application: Application): Promise<void> => {
             >
               <div
                 css="${css`
-                  padding: var(--size--20) var(--size--4) var(--size--0rem)
-                    var(--size--4);
+                  padding: var(--size--20) var(--size--1rem) var(--size--0rem)
+                    var(--size--1rem);
                   display: flex;
                   flex-direction: column;
                   align-items: center;
@@ -336,7 +336,7 @@ export default async (application: Application): Promise<void> => {
                     var(--color--fuchsia--2)
                   );
                   min-height: 100vh;
-                  padding: var(--size--20) var(--size--4);
+                  padding: var(--size--20) var(--size--1rem);
                   display: flex;
                   align-items: center;
                   justify-content: center;
@@ -395,7 +395,7 @@ export default async (application: Application): Promise<void> => {
                     max-width: var(--size--96);
                     display: flex;
                     flex-direction: column;
-                    gap: var(--size--4);
+                    gap: var(--size--1rem);
                   `}"
                 >
                   <div
@@ -562,7 +562,7 @@ export default async (application: Application): Promise<void> => {
                     var(--color--blue--2)
                   );
                   min-height: 100vh;
-                  padding: var(--size--20) var(--size--4);
+                  padding: var(--size--20) var(--size--1rem);
                   display: flex;
                   align-items: center;
                   justify-content: center;

@@ -165,7 +165,7 @@ export default async (application: Application): Promise<void> => {
             light-dark(var(--color--slate--8), var(--color--slate--2));
           display: flex;
           justify-content: space-between;
-          gap: var(--size--4);
+          gap: var(--size--1rem);
         `}"
       >
         <div
@@ -1812,7 +1812,7 @@ You may also use the buttons on the message content editor to ${
                     h4,
                     h5,
                     h6 {
-                      margin: var(--size--4) var(--size--0rem) var(--size--0-5rem)
+                      margin: var(--size--1rem) var(--size--0rem) var(--size--0-5rem)
                         var(--size--0rem);
                     }
 
@@ -1911,7 +1911,7 @@ You may also use the buttons on the message content editor to ${
                     ul,
                     ol {
                       margin: var(--size--0-5rem) var(--size--0rem) var(--size--0-5rem)
-                        var(--size--4);
+                        var(--size--1rem);
                     }
 
                     li + li {
@@ -1937,7 +1937,7 @@ You may also use the buttons on the message content editor to ${
                         var(--color--slate--6)
                       );
                       padding-left: calc(
-                        var(--size--4) - var(--border-width--4)
+                        var(--size--1rem) - var(--border-width--4)
                       );
                       border-left: var(--border-width--4) solid
                         light-dark(
@@ -1999,7 +1999,7 @@ You may also use the buttons on the message content editor to ${
                     .shiki {
                       font-size: var(--font-size--0-75rem);
                       line-height: var(--font-size--0-875rem--line-height);
-                      padding: var(--size--0-5rem) var(--size--4);
+                      padding: var(--size--0-5rem) var(--size--1rem);
                       border-radius: var(--border-radius--1);
                       &,
                       & span {

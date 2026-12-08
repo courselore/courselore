@@ -445,7 +445,7 @@ export default async (application: Application): Promise<void> => {
                       );
                     display: flex;
                     flex-direction: column;
-                    gap: var(--size--4);
+                    gap: var(--size--1rem);
                   `}"
                 >
                   <input
@@ -684,7 +684,7 @@ export default async (application: Application): Promise<void> => {
                           );
                         display: flex;
                         flex-direction: column;
-                        gap: var(--size--4);
+                        gap: var(--size--1rem);
                       `}"
                     >
                       <input
@@ -819,7 +819,7 @@ export default async (application: Application): Promise<void> => {
                           );
                         display: flex;
                         flex-direction: column;
-                        gap: var(--size--4);
+                        gap: var(--size--1rem);
                       `}"
                     >
                       <label>
@@ -915,7 +915,7 @@ export default async (application: Application): Promise<void> => {
                                   );
                                 display: flex;
                                 flex-direction: column;
-                                gap: var(--size--4);
+                                gap: var(--size--1rem);
                               `}"
                             >
                               $${application.userConfiguration.saml.identityProviders.map(
@@ -1346,7 +1346,7 @@ export default async (application: Application): Promise<void> => {
                 css="${css`
                   display: flex;
                   flex-direction: column;
-                  gap: var(--size--4);
+                  gap: var(--size--1rem);
                 `}"
               >
                 <label>
@@ -1580,7 +1580,7 @@ export default async (application: Application): Promise<void> => {
                         css="${css`
                           display: flex;
                           flex-direction: column;
-                          gap: var(--size--4);
+                          gap: var(--size--1rem);
                         `}"
                       >
                         <input
@@ -1679,7 +1679,7 @@ export default async (application: Application): Promise<void> => {
                         css="${css`
                           display: flex;
                           flex-direction: column;
-                          gap: var(--size--4);
+                          gap: var(--size--1rem);
                         `}"
                       >
                         <label>
@@ -2073,7 +2073,7 @@ export default async (application: Application): Promise<void> => {
                 css="${css`
                   display: flex;
                   flex-direction: column;
-                  gap: var(--size--4);
+                  gap: var(--size--1rem);
                 `}"
               >
                 <div
@@ -2712,7 +2712,7 @@ export default async (application: Application): Promise<void> => {
                 css="${css`
                   display: flex;
                   flex-direction: column;
-                  gap: var(--size--4);
+                  gap: var(--size--1rem);
                 `}"
               >
                 <input

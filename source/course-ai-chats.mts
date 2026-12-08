@@ -119,7 +119,7 @@ export default async (application: Application): Promise<void> => {
           css="${css`
             border-bottom: var(--border-width--1) solid
               light-dark(var(--color--slate--8), var(--color--slate--2));
-            padding: var(--size--0-5rem) var(--size--4);
+            padding: var(--size--0-5rem) var(--size--1rem);
             display: flex;
             flex-direction: column;
             gap: var(--size--0-5rem);
@@ -210,7 +210,7 @@ export default async (application: Application): Promise<void> => {
                     font-size: var(--font-size--0-75rem);
                     line-height: var(--font-size--0-75rem--line-height);
                     font-weight: var(--font-weight--600);
-                    padding: var(--size--0-375rem) var(--size--4);
+                    padding: var(--size--0-375rem) var(--size--1rem);
                     border-bottom: var(--border-width--1) solid
                       light-dark(
                         var(--color--slate--8),
@@ -294,7 +294,7 @@ export default async (application: Application): Promise<void> => {
                       href="/courses/${course.publicId}/ai/${chat.publicId}"
                       $${selected ? html`aria-current="page"` : html``}
                       css="${css`
-                        padding: var(--size--0-5rem) var(--size--4);
+                        padding: var(--size--0-5rem) var(--size--1rem);
                         border-bottom: var(--border-width--1) solid
                           light-dark(
                             var(--color--slate--8),
@@ -407,7 +407,7 @@ export default async (application: Application): Promise<void> => {
       return html`
         <div
           css="${css`
-            padding: var(--size--4);
+            padding: var(--size--1rem);
             font-size: var(--font-size--0-75rem);
             font-weight: var(--font-weight--600);
             color: var(--color--red--5);
@@ -435,7 +435,7 @@ export default async (application: Application): Promise<void> => {
           }"
           css="${css`
             max-width: var(--size--168);
-            padding: var(--size--0-5rem) var(--size--4) var(--size--4);
+            padding: var(--size--0-5rem) var(--size--1rem) var(--size--1rem);
             display: flex;
             align-items: flex-end;
             gap: var(--size--0-5rem);
@@ -696,7 +696,7 @@ export default async (application: Application): Promise<void> => {
                       cursor: pointer;
                       display: flex;
                       align-items: baseline;
-                      gap: var(--size--4);
+                      gap: var(--size--1rem);
                       &::-webkit-details-marker {
                         display: none;
                       }
@@ -740,7 +740,7 @@ export default async (application: Application): Promise<void> => {
                         display: flex;
                         justify-content: space-between;
                         align-items: baseline;
-                        gap: var(--size--4);
+                        gap: var(--size--1rem);
                       `}"
                     >
                       $${
@@ -967,7 +967,7 @@ export default async (application: Application): Promise<void> => {
                 css="${css`
                   flex: 1;
                   min-height: var(--size--0rem);
-                  padding: var(--size--4);
+                  padding: var(--size--1rem);
                   display: flex;
                   flex-direction: column;
                   gap: var(--size--0-75rem);
