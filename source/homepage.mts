@@ -184,7 +184,7 @@ export default async (application: Application): Promise<void> => {
                   css="${css`
                     font-family:
                       "Roboto Serif Variable", var(--font-family--serif);
-                    font-weight: 900;
+                    font-weight: var(--font-weight--900);
                     display: flex;
                     flex-direction: column;
                     align-items: center;
@@ -350,7 +350,7 @@ export default async (application: Application): Promise<void> => {
                   css="${css`
                     font-family:
                       "Roboto Serif Variable", var(--font-family--serif);
-                    font-weight: 900;
+                    font-weight: var(--font-weight--900);
                     @media (max-width: 599px) {
                       font-size: var(--font-size--1-25rem);
                       line-height: var(--font-size--1-25rem--line-height);
@@ -364,7 +364,7 @@ export default async (application: Application): Promise<void> => {
                   <span>Courselore</span>
                   <span
                     css="${css`
-                      font-weight: 400;
+                      font-weight: var(--font-weight--400);
                       color: light-dark(
                         var(--color--fuchsia--400),
                         var(--color--fuchsia--400)
@@ -400,7 +400,7 @@ export default async (application: Application): Promise<void> => {
                 >
                   <div
                     css="${css`
-                      font-weight: 900;
+                      font-weight: var(--font-weight--900);
                     `}"
                   >
                     Courselore is made for educators, by educators.
@@ -408,7 +408,7 @@ export default async (application: Application): Promise<void> => {
                   <div>
                     <div
                       css="${css`
-                        font-weight: 900;
+                        font-weight: var(--font-weight--900);
                       `}"
                     >
                       <i class="bi bi-mortarboard-fill"></i>  For instructors
@@ -416,7 +416,7 @@ export default async (application: Application): Promise<void> => {
                     <div>
                       <span
                         css="${css`
-                          font-weight: 700;
+                          font-weight: var(--font-weight--700);
                         `}"
                       >
                         Forum:
@@ -426,7 +426,7 @@ export default async (application: Application): Promise<void> => {
                     <div>
                       <span
                         css="${css`
-                          font-weight: 700;
+                          font-weight: var(--font-weight--700);
                         `}"
                       >
                         Quality-of-life features:
@@ -438,7 +438,7 @@ export default async (application: Application): Promise<void> => {
                     <div>
                       <span
                         css="${css`
-                          font-weight: 700;
+                          font-weight: var(--font-weight--700);
                         `}"
                       >
                         Easy onboarding:
@@ -452,7 +452,7 @@ export default async (application: Application): Promise<void> => {
                   <div>
                     <div
                       css="${css`
-                        font-weight: 900;
+                        font-weight: var(--font-weight--900);
                       `}"
                     >
                       <i class="bi bi-backpack-fill"></i>  For students
@@ -460,7 +460,7 @@ export default async (application: Application): Promise<void> => {
                     <div>
                       <span
                         css="${css`
-                          font-weight: 700;
+                          font-weight: var(--font-weight--700);
                         `}"
                       >
                         Anonymity:
@@ -470,7 +470,7 @@ export default async (application: Application): Promise<void> => {
                     <div>
                       <span
                         css="${css`
-                          font-weight: 700;
+                          font-weight: var(--font-weight--700);
                         `}"
                       >
                         Privacy:
@@ -483,7 +483,7 @@ export default async (application: Application): Promise<void> => {
                   <div>
                     <div
                       css="${css`
-                        font-weight: 900;
+                        font-weight: var(--font-weight--900);
                       `}"
                     >
                       <i class="bi bi-person-arms-up"></i>  For everyone
@@ -491,7 +491,7 @@ export default async (application: Application): Promise<void> => {
                     <div>
                       <span
                         css="${css`
-                          font-weight: 700;
+                          font-weight: var(--font-weight--700);
                         `}"
                       >
                         Modern and functional design:
@@ -502,7 +502,7 @@ export default async (application: Application): Promise<void> => {
                     <div>
                       <span
                         css="${css`
-                          font-weight: 700;
+                          font-weight: var(--font-weight--700);
                         `}"
                       >
                         Rich-text messaging:
@@ -579,7 +579,7 @@ export default async (application: Application): Promise<void> => {
                   css="${css`
                     font-family:
                       "Roboto Serif Variable", var(--font-family--serif);
-                    font-weight: 900;
+                    font-weight: var(--font-weight--900);
                     @media (max-width: 599px) {
                       font-size: var(--font-size--1-25rem);
                       line-height: var(--font-size--1-25rem--line-height);
@@ -593,7 +593,7 @@ export default async (application: Application): Promise<void> => {
                   <span>Courselore</span>
                   <span
                     css="${css`
-                      font-weight: 400;
+                      font-weight: var(--font-weight--400);
                       color: light-dark(
                         var(--color--blue--400),
                         var(--color--blue--400)
@@ -630,7 +630,7 @@ export default async (application: Application): Promise<void> => {
                   <div>
                     <span
                       css="${css`
-                        font-weight: 700;
+                        font-weight: var(--font-weight--700);
                       `}"
                     >
                       For communication:
@@ -641,7 +641,7 @@ export default async (application: Application): Promise<void> => {
                   <div>
                     <span
                       css="${css`
-                        font-weight: 700;
+                        font-weight: var(--font-weight--700);
                       `}"
                     >
                       Free forever:
@@ -653,7 +653,7 @@ export default async (application: Application): Promise<void> => {
                   <div>
                     <span
                       css="${css`
-                        font-weight: 700;
+                        font-weight: var(--font-weight--700);
                       `}"
                     >
                       Constant evolution:
@@ -664,7 +664,7 @@ export default async (application: Application): Promise<void> => {
                   <div>
                     <span
                       css="${css`
-                        font-weight: 700;
+                        font-weight: var(--font-weight--700);
                       `}"
                     >
                       Open source:
@@ -674,7 +674,7 @@ export default async (application: Application): Promise<void> => {
                   <div>
                     <span
                       css="${css`
-                        font-weight: 700;
+                        font-weight: var(--font-weight--700);
                       `}"
                     >
                       Easy to self-host:
@@ -685,7 +685,7 @@ export default async (application: Application): Promise<void> => {
                   <div>
                     <span
                       css="${css`
-                        font-weight: 700;
+                        font-weight: var(--font-weight--700);
                       `}"
                     >
                       Clear business model:

@@ -211,7 +211,7 @@ export default async (application: Application): Promise<void> => {
       ].map(
         (color) => css`
           &.button--${color} {
-            font-weight: 600;
+            font-weight: var(--font-weight--600);
             color: light-dark(var(--color--white), var(--color--white));
             background-color: light-dark(
               var(--color--${color}--500),
@@ -247,7 +247,7 @@ export default async (application: Application): Promise<void> => {
         `,
       )}
       &.button--dropdown-menu {
-        font-weight: 400;
+        font-weight: var(--font-weight--400);
         width: calc(var(--size--2) + 100% + var(--size--2));
         border: none;
         border-radius: calc(var(--border-radius--1) - var(--border-width--1));
@@ -499,7 +499,7 @@ export default async (application: Application): Promise<void> => {
                         `/courses/${request.state.course.publicId}/forum/`,
                       )
                         ? css`
-                            font-weight: 800;
+                            font-weight: var(--font-weight--800);
                           `
                         : css``
                     }"
@@ -580,7 +580,7 @@ export default async (application: Application): Promise<void> => {
                                 ),
                               )
                                 ? css`
-                                    font-weight: 800;
+                                    font-weight: var(--font-weight--800);
                                   `
                                 : css``
                             }"
@@ -597,7 +597,7 @@ export default async (application: Application): Promise<void> => {
                       request.URL.pathname ===
                       `/courses/${request.state.course.publicId}/settings`
                         ? css`
-                            font-weight: 800;
+                            font-weight: var(--font-weight--800);
                           `
                         : css``
                     }"
@@ -626,7 +626,7 @@ export default async (application: Application): Promise<void> => {
                 css="${css`
                   font-family:
                     "Roboto Serif Variable", var(--font-family--serif);
-                  font-weight: 900;
+                  font-weight: var(--font-weight--900);
                   font-size: var(--font-size--1rem);
                   line-height: var(--font-size--1rem--line-height);
                   display: flex;
@@ -764,7 +764,7 @@ export default async (application: Application): Promise<void> => {
                                   >
                                     <div
                                       css="${css`
-                                        font-weight: 500;
+                                        font-weight: var(--font-weight--500);
                                       `}"
                                     >
                                       ${course.name}
@@ -775,7 +775,7 @@ export default async (application: Application): Promise<void> => {
                                         "courseStateArchived"
                                           ? html`<span
                                               css="${css`
-                                                font-weight: 700;
+                                                font-weight: var(--font-weight--700);
                                                 [key~="course-selector"]:not(
                                                     .button--blue
                                                   )
@@ -1020,7 +1020,7 @@ export default async (application: Application): Promise<void> => {
                           <div>
                             <div
                               css="${css`
-                                font-weight: 700;
+                                font-weight: var(--font-weight--700);
                               `}"
                             >
                               ${request.state.user.name}

@@ -745,7 +745,7 @@ export default async (application: Application): Promise<void> => {
                         css="${css`
                           font-size: var(--font-size--0-75rem);
                           line-height: var(--font-size--0-75rem--line-height);
-                          font-weight: 500;
+                          font-weight: var(--font-weight--500);
                           color: light-dark(
                             var(--color--slate--400),
                             var(--color--slate--600)
@@ -1237,7 +1237,7 @@ ${courseForumConversationMessageContent}</textarea>
                 css="${css`
                   font-size: var(--font-size--1rem);
                   line-height: var(--font-size--1rem--line-height);
-                  font-weight: 800;
+                  font-weight: var(--font-weight--800);
                 `}"
               >
                 Help · Message formatting
@@ -1817,7 +1817,7 @@ You may also use the buttons on the message content editor to ${
                     }
 
                     h1 {
-                      font-weight: 600;
+                      font-weight: var(--font-weight--600);
                     }
 
                     h2 {
@@ -1830,7 +1830,7 @@ You may also use the buttons on the message content editor to ${
                     h6 {
                       font-size: var(--font-size--0-75rem);
                       line-height: var(--font-size--0-75rem--line-height);
-                      font-weight: 600;
+                      font-weight: var(--font-weight--600);
                       color: light-dark(
                         var(--color--slate--600),
                         var(--color--slate--400)
@@ -1851,7 +1851,7 @@ You may also use the buttons on the message content editor to ${
                     }
 
                     strong {
-                      font-weight: 600;
+                      font-weight: var(--font-weight--600);
                     }
 
                     em {
@@ -1977,7 +1977,7 @@ You may also use the buttons on the message content editor to ${
                     }
 
                     th {
-                      font-weight: 500;
+                      font-weight: var(--font-weight--500);
                     }
 
                     details {
@@ -1985,7 +1985,7 @@ You may also use the buttons on the message content editor to ${
                     }
 
                     summary {
-                      font-weight: 500;
+                      font-weight: var(--font-weight--500);
                       details[open] > & {
                         margin-bottom: var(--size--1);
                       }
@@ -2523,7 +2523,7 @@ You may also use the buttons on the message content editor to ${
                 css="${css`
                   font-size: var(--font-size--0-75rem);
                   line-height: var(--font-size--0-75rem--line-height);
-                  font-weight: 600;
+                  font-weight: var(--font-weight--600);
                   color: light-dark(
                     var(--color--slate--600),
                     var(--color--slate--400)

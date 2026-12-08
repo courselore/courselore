@@ -164,7 +164,7 @@ export default async (application: Application): Promise<void> => {
                 "Roboto Mono Variable", var(--font-family--monospace);
             }
             strong {
-              font-weight: 600;
+              font-weight: var(--font-weight--600);
             }
             em {
               font-style: italic;

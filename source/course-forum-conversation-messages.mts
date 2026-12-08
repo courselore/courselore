@@ -878,7 +878,7 @@ export default async (application: Application): Promise<void> => {
             css="${css`
               font-size: var(--font-size--0-75rem);
               line-height: var(--font-size--0-75rem--line-height);
-              font-weight: 600;
+              font-weight: var(--font-weight--600);
               color: light-dark(
                 var(--color--slate--600),
                 var(--color--slate--400)

@@ -401,7 +401,7 @@ export default async (application: Application): Promise<void> => {
                 css="${css`
                   font-size: var(--font-size--1rem);
                   line-height: var(--font-size--1rem--line-height);
-                  font-weight: 800;
+                  font-weight: var(--font-weight--800);
                 `}"
               >
                 Authentication
@@ -410,7 +410,7 @@ export default async (application: Application): Promise<void> => {
                 <summary
                   class="button button--rectangle button--transparent"
                   css="${css`
-                    font-weight: 500;
+                    font-weight: var(--font-weight--500);
                   `}"
                 >
                   <span
@@ -460,7 +460,7 @@ export default async (application: Application): Promise<void> => {
                       css="${css`
                         font-size: var(--font-size--0-75rem);
                         line-height: var(--font-size--0-75rem--line-height);
-                        font-weight: 600;
+                        font-weight: var(--font-weight--600);
                         color: light-dark(
                           var(--color--slate--500),
                           var(--color--slate--500)
@@ -491,7 +491,7 @@ export default async (application: Application): Promise<void> => {
                       css="${css`
                         font-size: var(--font-size--0-75rem);
                         line-height: var(--font-size--0-75rem--line-height);
-                        font-weight: 600;
+                        font-weight: var(--font-weight--600);
                         color: light-dark(
                           var(--color--slate--500),
                           var(--color--slate--500)
@@ -522,7 +522,7 @@ export default async (application: Application): Promise<void> => {
                       css="${css`
                         font-size: var(--font-size--0-75rem);
                         line-height: var(--font-size--0-75rem--line-height);
-                        font-weight: 600;
+                        font-weight: var(--font-weight--600);
                         color: light-dark(
                           var(--color--slate--500),
                           var(--color--slate--500)
@@ -554,7 +554,7 @@ export default async (application: Application): Promise<void> => {
                       css="${css`
                         font-size: var(--font-size--0-75rem);
                         line-height: var(--font-size--0-75rem--line-height);
-                        font-weight: 600;
+                        font-weight: var(--font-weight--600);
                         color: light-dark(
                           var(--color--slate--500),
                           var(--color--slate--500)
@@ -609,7 +609,7 @@ export default async (application: Application): Promise<void> => {
                 <summary
                   class="button button--rectangle button--transparent"
                   css="${css`
-                    font-weight: 500;
+                    font-weight: var(--font-weight--500);
                   `}"
                 >
                   <span
@@ -645,7 +645,7 @@ export default async (application: Application): Promise<void> => {
                       css="${css`
                         font-size: var(--font-size--0-75rem);
                         line-height: var(--font-size--0-75rem--line-height);
-                        font-weight: 600;
+                        font-weight: var(--font-weight--600);
                         color: light-dark(
                           var(--color--slate--600),
                           var(--color--slate--400)
@@ -699,7 +699,7 @@ export default async (application: Application): Promise<void> => {
                           css="${css`
                             font-size: var(--font-size--0-75rem);
                             line-height: var(--font-size--0-75rem--line-height);
-                            font-weight: 600;
+                            font-weight: var(--font-weight--600);
                             color: light-dark(
                               var(--color--slate--500),
                               var(--color--slate--500)
@@ -730,7 +730,7 @@ export default async (application: Application): Promise<void> => {
                           css="${css`
                             font-size: var(--font-size--0-75rem);
                             line-height: var(--font-size--0-75rem--line-height);
-                            font-weight: 600;
+                            font-weight: var(--font-weight--600);
                             color: light-dark(
                               var(--color--slate--500),
                               var(--color--slate--500)
@@ -778,7 +778,7 @@ export default async (application: Application): Promise<void> => {
                       css="${css`
                         font-size: var(--font-size--0-75rem);
                         line-height: var(--font-size--0-75rem--line-height);
-                        font-weight: 600;
+                        font-weight: var(--font-weight--600);
                         color: light-dark(
                           var(--color--slate--600),
                           var(--color--slate--400)
@@ -827,7 +827,7 @@ export default async (application: Application): Promise<void> => {
                           css="${css`
                             font-size: var(--font-size--0-75rem);
                             line-height: var(--font-size--0-75rem--line-height);
-                            font-weight: 600;
+                            font-weight: var(--font-weight--600);
                             color: light-dark(
                               var(--color--slate--500),
                               var(--color--slate--500)
@@ -877,7 +877,7 @@ export default async (application: Application): Promise<void> => {
                               css="${css`
                                 font-size: var(--font-size--0-75rem);
                                 line-height: var(--font-size--0-75rem--line-height);
-                                font-weight: 600;
+                                font-weight: var(--font-weight--600);
                                 color: light-dark(
                                   var(--color--slate--600),
                                   var(--color--slate--400)
@@ -1331,7 +1331,7 @@ export default async (application: Application): Promise<void> => {
                 css="${css`
                   font-size: var(--font-size--1rem);
                   line-height: var(--font-size--1rem--line-height);
-                  font-weight: 800;
+                  font-weight: var(--font-weight--800);
                 `}"
               >
                 Email verification
@@ -1354,7 +1354,7 @@ export default async (application: Application): Promise<void> => {
                     css="${css`
                       font-size: var(--font-size--0-75rem);
                       line-height: var(--font-size--0-75rem--line-height);
-                      font-weight: 600;
+                      font-weight: var(--font-weight--600);
                       color: light-dark(
                         var(--color--slate--500),
                         var(--color--slate--500)
@@ -1561,7 +1561,7 @@ export default async (application: Application): Promise<void> => {
                 css="${css`
                   font-size: var(--font-size--1rem);
                   line-height: var(--font-size--1rem--line-height);
-                  font-weight: 800;
+                  font-weight: var(--font-weight--800);
                 `}"
               >
                 Email verification
@@ -1595,7 +1595,7 @@ export default async (application: Application): Promise<void> => {
                             css="${css`
                               font-size: var(--font-size--0-75rem);
                               line-height: var(--font-size--0-75rem--line-height);
-                              font-weight: 600;
+                              font-weight: var(--font-weight--600);
                               color: light-dark(
                                 var(--color--slate--500),
                                 var(--color--slate--500)
@@ -1627,7 +1627,7 @@ export default async (application: Application): Promise<void> => {
                             css="${css`
                               font-size: var(--font-size--0-75rem);
                               line-height: var(--font-size--0-75rem--line-height);
-                              font-weight: 600;
+                              font-weight: var(--font-weight--600);
                               color: light-dark(
                                 var(--color--slate--500),
                                 var(--color--slate--500)
@@ -1687,7 +1687,7 @@ export default async (application: Application): Promise<void> => {
                             css="${css`
                               font-size: var(--font-size--0-75rem);
                               line-height: var(--font-size--0-75rem--line-height);
-                              font-weight: 600;
+                              font-weight: var(--font-weight--600);
                               color: light-dark(
                                 var(--color--slate--500),
                                 var(--color--slate--500)
@@ -2059,7 +2059,7 @@ export default async (application: Application): Promise<void> => {
                 css="${css`
                   font-size: var(--font-size--1rem);
                   line-height: var(--font-size--1rem--line-height);
-                  font-weight: 800;
+                  font-weight: var(--font-weight--800);
                 `}"
               >
                 Two-factor authentication
@@ -2089,7 +2089,7 @@ export default async (application: Application): Promise<void> => {
                       css="${css`
                         font-size: var(--font-size--0-75rem);
                         line-height: var(--font-size--0-75rem--line-height);
-                        font-weight: 600;
+                        font-weight: var(--font-weight--600);
                         color: light-dark(
                           var(--color--slate--500),
                           var(--color--slate--500)
@@ -2120,7 +2120,7 @@ export default async (application: Application): Promise<void> => {
                     css="${css`
                       font-size: var(--font-size--0-75rem);
                       line-height: var(--font-size--0-75rem--line-height);
-                      font-weight: 600;
+                      font-weight: var(--font-weight--600);
                       color: light-dark(
                         var(--color--slate--600),
                         var(--color--slate--400)
@@ -2157,7 +2157,7 @@ export default async (application: Application): Promise<void> => {
                       css="${css`
                         font-size: var(--font-size--0-75rem);
                         line-height: var(--font-size--0-75rem--line-height);
-                        font-weight: 600;
+                        font-weight: var(--font-weight--600);
                         color: light-dark(
                           var(--color--slate--500),
                           var(--color--slate--500)
@@ -2207,7 +2207,7 @@ export default async (application: Application): Promise<void> => {
                     css="${css`
                       font-size: var(--font-size--0-75rem);
                       line-height: var(--font-size--0-75rem--line-height);
-                      font-weight: 600;
+                      font-weight: var(--font-weight--600);
                       color: light-dark(
                         var(--color--slate--600),
                         var(--color--slate--400)
@@ -2620,7 +2620,7 @@ export default async (application: Application): Promise<void> => {
                 css="${css`
                   font-size: var(--font-size--1rem);
                   line-height: var(--font-size--1rem--line-height);
-                  font-weight: 800;
+                  font-weight: var(--font-weight--800);
                 `}"
               >
                 Password reset
@@ -2700,7 +2700,7 @@ export default async (application: Application): Promise<void> => {
                 css="${css`
                   font-size: var(--font-size--1rem);
                   line-height: var(--font-size--1rem--line-height);
-                  font-weight: 800;
+                  font-weight: var(--font-weight--800);
                 `}"
               >
                 Reset password
@@ -2727,7 +2727,7 @@ export default async (application: Application): Promise<void> => {
                     css="${css`
                       font-size: var(--font-size--0-75rem);
                       line-height: var(--font-size--0-75rem--line-height);
-                      font-weight: 600;
+                      font-weight: var(--font-weight--600);
                       color: light-dark(
                         var(--color--slate--500),
                         var(--color--slate--500)
@@ -2759,7 +2759,7 @@ export default async (application: Application): Promise<void> => {
                     css="${css`
                       font-size: var(--font-size--0-75rem);
                       line-height: var(--font-size--0-75rem--line-height);
-                      font-weight: 600;
+                      font-weight: var(--font-weight--600);
                       color: light-dark(
                         var(--color--slate--500),
                         var(--color--slate--500)
@@ -3685,7 +3685,7 @@ export default async (application: Application): Promise<void> => {
                     css="${css`
                       font-size: var(--font-size--1rem);
                       line-height: var(--font-size--1rem--line-height);
-                      font-weight: 800;
+                      font-weight: var(--font-weight--800);
                     `}"
                   >
                     Connect a Learning Management System (LMS) course with a
@@ -3787,7 +3787,7 @@ export default async (application: Application): Promise<void> => {
                                   >
                                     <div
                                       css="${css`
-                                        font-weight: 500;
+                                        font-weight: var(--font-weight--500);
                                       `}"
                                     >
                                       ${course.name}
@@ -3925,7 +3925,7 @@ export default async (application: Application): Promise<void> => {
                     css="${css`
                       font-size: var(--font-size--1rem);
                       line-height: var(--font-size--1rem--line-height);
-                      font-weight: 800;
+                      font-weight: var(--font-weight--800);
                     `}"
                   >
                     Course configuration error
