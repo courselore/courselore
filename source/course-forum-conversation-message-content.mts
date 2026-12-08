@@ -1081,7 +1081,7 @@ ${courseForumConversationMessageContent}</textarea>
               1 < metadata.pages
             ) {
               const ratio = Math.min(
-                1280 /* var(--size--320) */ / metadata.width,
+                1280 /* var(--size--80rem) */ / metadata.width,
                 1,
               );
               const width = Math.floor((metadata.width * ratio) / 2) * 2;
@@ -1107,7 +1107,7 @@ ${courseForumConversationMessageContent}</textarea>
             }
             const thumbnail = await image
               .resize({
-                width: 1280 /* var(--size--320) */,
+                width: 1280 /* var(--size--80rem) */,
                 withoutEnlargement: true,
               })
               .toFile(`${absolutePath}.webp`);

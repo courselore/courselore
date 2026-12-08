@@ -434,7 +434,7 @@ export default async (application: Application): Promise<void> => {
               : ""
           }"
           css="${css`
-            max-width: var(--size--168);
+            max-width: var(--size--42rem);
             padding: var(--size--0-5rem) var(--size--1rem) var(--size--1rem);
             display: flex;
             align-items: flex-end;
@@ -684,7 +684,7 @@ export default async (application: Application): Promise<void> => {
                 <details
                   key="courseAIChat--header /courses/${course.publicId}/ai/${chat.publicId}"
                   css="${css`
-                    max-width: var(--size--168);
+                    max-width: var(--size--42rem);
                     padding: var(--size--0-25rem) var(--size--0-5rem);
                   `}"
                 >
@@ -972,7 +972,7 @@ export default async (application: Application): Promise<void> => {
                   flex-direction: column;
                   gap: var(--size--0-75rem);
                   > article {
-                    max-width: calc(var(--size--168) - var(--size--2rem));
+                    max-width: calc(var(--size--42rem) - var(--size--2rem));
                   }
                 `}"
                 javascript="${javascript`

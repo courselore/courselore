@@ -1038,7 +1038,7 @@ export default async (application: Application): Promise<void> => {
         >
           <div
             css="${css`
-              max-width: var(--size--168);
+              max-width: var(--size--42rem);
               padding: var(--size--0-5rem) var(--size--1rem);
               @media (max-width: 899px) {
                 margin: var(--size--0rem) auto;
