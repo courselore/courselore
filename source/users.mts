@@ -124,8 +124,8 @@ export default async (application: Application): Promise<void> => {
             >
               <div
                 css="${css`
-                  font-size: var(--font-size--4);
-                  line-height: var(--font-size--4--line-height);
+                  font-size: var(--font-size--1rem);
+                  line-height: var(--font-size--1rem--line-height);
                   font-weight: 800;
                 `}"
               >
@@ -218,8 +218,8 @@ export default async (application: Application): Promise<void> => {
             >
               <div
                 css="${css`
-                  font-size: var(--font-size--4);
-                  line-height: var(--font-size--4--line-height);
+                  font-size: var(--font-size--1rem);
+                  line-height: var(--font-size--1rem--line-height);
                   font-weight: 800;
                 `}"
               >
@@ -2261,8 +2261,8 @@ export default async (application: Application): Promise<void> => {
             >
               <div
                 css="${css`
-                  font-size: var(--font-size--4);
-                  line-height: var(--font-size--4--line-height);
+                  font-size: var(--font-size--1rem);
+                  line-height: var(--font-size--1rem--line-height);
                   font-weight: 800;
                 `}"
               >
@@ -2986,8 +2986,8 @@ export default async (application: Application): Promise<void> => {
             >
               <div
                 css="${css`
-                  font-size: var(--font-size--4);
-                  line-height: var(--font-size--4--line-height);
+                  font-size: var(--font-size--1rem);
+                  line-height: var(--font-size--1rem--line-height);
                   font-weight: 800;
                 `}"
               >
@@ -3054,8 +3054,8 @@ export default async (application: Application): Promise<void> => {
             >
               <div
                 css="${css`
-                  font-size: var(--font-size--4);
-                  line-height: var(--font-size--4--line-height);
+                  font-size: var(--font-size--1rem);
+                  line-height: var(--font-size--1rem--line-height);
                   font-weight: 800;
                 `}"
               >
@@ -3689,7 +3689,7 @@ export default async (application: Application): Promise<void> => {
                                 font-size: var(--font-size--0-625rem);
                               `
                             : css`
-                                font-size: var(--font-size--4);
+                                font-size: var(--font-size--1rem);
                               `
                         } ${css`
                           width: var(--size--6);

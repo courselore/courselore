@@ -627,8 +627,8 @@ export default async (application: Application): Promise<void> => {
                   font-family:
                     "Roboto Serif Variable", var(--font-family--serif);
                   font-weight: 900;
-                  font-size: var(--font-size--4);
-                  line-height: var(--font-size--4--line-height);
+                  font-size: var(--font-size--1rem);
+                  line-height: var(--font-size--1rem--line-height);
                   display: flex;
                   gap: var(--size--1);
                   align-items: center;
@@ -1245,7 +1245,7 @@ export default async (application: Application): Promise<void> => {
                 type="button"
                 class="button button--square button--icon button--transparent"
                 css="${css`
-                  font-size: var(--font-size--4);
+                  font-size: var(--font-size--1rem);
                   line-height: var(--size--0);
                 `}"
                 javascript="${javascript`

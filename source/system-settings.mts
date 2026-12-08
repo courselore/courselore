@@ -41,8 +41,8 @@ export default async (application: Application): Promise<void> => {
             >
               <div
                 css="${css`
-                  font-size: var(--font-size--4);
-                  line-height: var(--font-size--4--line-height);
+                  font-size: var(--font-size--1rem);
+                  line-height: var(--font-size--1rem--line-height);
                   font-weight: 800;
                 `}"
               >

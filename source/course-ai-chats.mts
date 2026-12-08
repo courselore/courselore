@@ -707,8 +707,8 @@ export default async (application: Application): Promise<void> => {
                         flex: 1;
                         min-width: var(--size--0);
                         overflow-wrap: anywhere;
-                        font-size: var(--font-size--4);
-                        line-height: var(--font-size--4--line-height);
+                        font-size: var(--font-size--1rem);
+                        line-height: var(--font-size--1rem--line-height);
                         font-weight: 800;
                       `}"
                     >

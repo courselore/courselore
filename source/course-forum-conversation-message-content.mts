@@ -1235,8 +1235,8 @@ ${courseForumConversationMessageContent}</textarea>
             >
               <div
                 css="${css`
-                  font-size: var(--font-size--4);
-                  line-height: var(--font-size--4--line-height);
+                  font-size: var(--font-size--1rem);
+                  line-height: var(--font-size--1rem--line-height);
                   font-weight: 800;
                 `}"
               >
@@ -2753,7 +2753,7 @@ You may also use the buttons on the message content editor to ${
                 href="#${id}"
                 class="button button--square button--icon button--transparent"
                 css="${css`
-                  font-size: var(--font-size--4-5);
+                  font-size: var(--font-size--1-125rem);
                   color: light-dark(
                     var(--color--slate--500),
                     var(--color--slate--500)
