@@ -1998,7 +1998,7 @@ You may also use the buttons on the message content editor to ${
 
                     .shiki {
                       font-size: var(--font-size--0-75rem);
-                      line-height: var(--font-size--3-5--line-height);
+                      line-height: var(--font-size--0-875rem--line-height);
                       padding: var(--size--2) var(--size--4);
                       border-radius: var(--border-radius--1);
                       &,

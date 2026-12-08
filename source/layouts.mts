@@ -358,8 +358,8 @@ export default async (application: Application): Promise<void> => {
       <body
         css="${css`
           font-family: "Roboto Flex Variable", var(--font-family--sans-serif);
-          font-size: var(--font-size--3-5);
-          line-height: var(--font-size--3-5--line-height);
+          font-size: var(--font-size--0-875rem);
+          line-height: var(--font-size--0-875rem--line-height);
           color: light-dark(var(--color--black), var(--color--white));
           background-color: light-dark(
             var(--color--white),
@@ -554,7 +554,7 @@ export default async (application: Application): Promise<void> => {
                             <span
                               css="${css`
                                 font-size: var(--size--1-5);
-                                line-height: var(--font-size--3-5--line-height);
+                                line-height: var(--font-size--0-875rem--line-height);
                                 color: light-dark(
                                   var(--color--blue--500),
                                   var(--color--blue--500)
@@ -832,7 +832,7 @@ export default async (application: Application): Promise<void> => {
                                     css="${css`
                                       font-size: var(--size--1-5);
                                       line-height: var(
-                                        --font-size--3-5--line-height
+                                        --font-size--0-875rem--line-height
                                       );
                                       color: light-dark(
                                         var(--color--blue--500),

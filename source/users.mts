@@ -3699,7 +3699,7 @@ export default async (application: Application): Promise<void> => {
                         ? `${
                             typeof user === "object"
                               ? css`
-                                  font-size: var(--font-size--3-5);
+                                  font-size: var(--font-size--0-875rem);
                                 `
                               : css`
                                   font-size: var(--font-size--6);
