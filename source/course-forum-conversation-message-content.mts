@@ -2332,8 +2332,8 @@ You may also use the buttons on the message content editor to ${
               <label
                 class="button button--rectangle button--transparent"
                 css="${css`
-                  padding-left: var(--size--6);
-                  margin-left: var(--size---6);
+                  padding-left: var(--size--1-5rem);
+                  margin-left: var(--size---1-5rem);
                   display: block;
                 `}"
               >

@@ -3571,7 +3571,7 @@ export default async (application: Application): Promise<void> => {
               css="${css`
                 display: flex;
                 flex-direction: column;
-                gap: var(--size--6);
+                gap: var(--size--1-5rem);
               `}"
               javascript="${javascript`
                 const element =
