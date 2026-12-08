@@ -107,8 +107,8 @@ export default async (application: Application): Promise<void> => {
         var(--color--slate--10),
         var(--color--slate--0)
       );
-      width: var(--size--3-5);
-      height: var(--size--3-5);
+      width: var(--size--0-875rem);
+      height: var(--size--0-875rem);
       border: var(--border-width--1) solid
         light-dark(var(--color--slate--6), var(--color--slate--4));
       display: inline-flex;
