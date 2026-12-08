@@ -131,7 +131,7 @@ export default async (application: Application): Promise<void> => {
               css="${css`
                 display: inline-block;
                 max-width: 100%;
-                vertical-align: var(--size---1-5);
+                vertical-align: var(--size---0-375rem);
                 overflow: auto;
               `}"
               >$${svg}</span

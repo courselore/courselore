@@ -2689,7 +2689,7 @@ You may also use the buttons on the message content editor to ${
                 display: inline-block;
                 max-width: 100%;
                 max-height: var(--size--64);
-                vertical-align: var(--size---1-5);
+                vertical-align: var(--size---0-375rem);
                 overflow: auto;
                 & > svg {
                   overflow: visible;
