@@ -194,8 +194,8 @@ export default async (application: Application): Promise<void> => {
                       line-height: var(--font-size--1-25rem--line-height);
                     }
                     @media (min-width: 600px) {
-                      font-size: var(--font-size--9);
-                      line-height: var(--font-size--9--line-height);
+                      font-size: var(--font-size--2-25rem);
+                      line-height: var(--font-size--2-25rem--line-height);
                     }
                   `}"
                 >
@@ -356,8 +356,8 @@ export default async (application: Application): Promise<void> => {
                       line-height: var(--font-size--1-25rem--line-height);
                     }
                     @media (min-width: 600px) {
-                      font-size: var(--font-size--9);
-                      line-height: var(--font-size--9--line-height);
+                      font-size: var(--font-size--2-25rem);
+                      line-height: var(--font-size--2-25rem--line-height);
                     }
                   `}"
                 >
@@ -585,8 +585,8 @@ export default async (application: Application): Promise<void> => {
                       line-height: var(--font-size--1-25rem--line-height);
                     }
                     @media (min-width: 600px) {
-                      font-size: var(--font-size--9);
-                      line-height: var(--font-size--9--line-height);
+                      font-size: var(--font-size--2-25rem);
+                      line-height: var(--font-size--2-25rem--line-height);
                     }
                   `}"
                 >

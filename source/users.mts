@@ -3702,7 +3702,7 @@ export default async (application: Application): Promise<void> => {
                                   font-size: var(--font-size--0-875rem);
                                 `
                               : css`
-                                  font-size: var(--font-size--6);
+                                  font-size: var(--font-size--1-5rem);
                                 `
                           } ${css`
                             width: var(--size--9);
