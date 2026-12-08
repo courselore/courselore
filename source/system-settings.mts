@@ -36,7 +36,7 @@ export default async (application: Application): Promise<void> => {
               css="${css`
                 display: flex;
                 flex-direction: column;
-                gap: var(--size--2);
+                gap: var(--size--0-5rem);
               `}"
             >
               <div
@@ -79,7 +79,7 @@ export default async (application: Application): Promise<void> => {
                   method="PATCH"
                   action="/system-settings/general-settings"
                   css="${css`
-                    padding: var(--size--2) var(--size--0rem);
+                    padding: var(--size--0-5rem) var(--size--0rem);
                     border-bottom: var(--border-width--1) solid
                       light-dark(
                         var(--color--slate--8),
@@ -114,7 +114,7 @@ export default async (application: Application): Promise<void> => {
                       css="${css`
                         display: flex;
                         flex-direction: column;
-                        gap: var(--size--2);
+                        gap: var(--size--0-5rem);
                       `}"
                     >
                       <label
@@ -214,7 +214,7 @@ export default async (application: Application): Promise<void> => {
                   method="PATCH"
                   action="/system-settings/users"
                   css="${css`
-                    padding: var(--size--2) var(--size--0rem);
+                    padding: var(--size--0-5rem) var(--size--0rem);
                     border-bottom: var(--border-width--1) solid
                       light-dark(
                         var(--color--slate--8),
@@ -389,7 +389,7 @@ export default async (application: Application): Promise<void> => {
                                   align-items: baseline;
                                   flex-wrap: wrap;
                                   column-gap: var(--size--4);
-                                  row-gap: var(--size--2);
+                                  row-gap: var(--size--0-5rem);
                                 `}"
                               >
                                 <button
@@ -471,7 +471,7 @@ export default async (application: Application): Promise<void> => {
                                   css="${css`
                                     display: flex;
                                     flex-direction: column;
-                                    gap: var(--size--2);
+                                    gap: var(--size--0-5rem);
                                   `}"
                                 >
                                   <button
@@ -522,7 +522,7 @@ export default async (application: Application): Promise<void> => {
                                   css="${css`
                                     display: flex;
                                     flex-direction: column;
-                                    gap: var(--size--2);
+                                    gap: var(--size--0-5rem);
                                   `}"
                                 >
                                   <div
@@ -630,7 +630,7 @@ export default async (application: Application): Promise<void> => {
                 </summary>
                 <div
                   css="${css`
-                    padding: var(--size--2) var(--size--0rem);
+                    padding: var(--size--0-5rem) var(--size--0rem);
                     border-bottom: var(--border-width--1) solid
                       light-dark(
                         var(--color--slate--8),
@@ -743,7 +743,7 @@ export default async (application: Application): Promise<void> => {
                                   align-items: baseline;
                                   flex-wrap: wrap;
                                   column-gap: var(--size--4);
-                                  row-gap: var(--size--2);
+                                  row-gap: var(--size--0-5rem);
                                 `}"
                               >
                                 <div>

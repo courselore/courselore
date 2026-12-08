@@ -96,7 +96,7 @@ export default async (application: Application): Promise<void> => {
                 css="${css`
                   display: flex;
                   flex-direction: column;
-                  gap: var(--size--2);
+                  gap: var(--size--0-5rem);
                 `}"
               >
                 <a
@@ -188,7 +188,7 @@ export default async (application: Application): Promise<void> => {
                     display: flex;
                     flex-direction: column;
                     align-items: center;
-                    gap: var(--size--2);
+                    gap: var(--size--0-5rem);
                     @media (max-width: 599px) {
                       font-size: var(--font-size--1-25rem);
                       line-height: var(--font-size--1-25rem--line-height);

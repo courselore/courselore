@@ -83,7 +83,7 @@ export default async (application: Application): Promise<void> => {
         var(--color--slate--10),
         var(--color--slate--0)
       );
-      padding: var(--size--0-25rem) var(--size--2);
+      padding: var(--size--0-25rem) var(--size--0-5rem);
       border: var(--border-width--1) solid
         light-dark(var(--color--slate--6), var(--color--slate--4));
       border-radius: var(--border-radius--1);
@@ -160,7 +160,7 @@ export default async (application: Application): Promise<void> => {
         --transition-timing-function--ease-in-out
       );
       &.button--rectangle {
-        padding: var(--size--0-25rem) var(--size--2);
+        padding: var(--size--0-25rem) var(--size--0-5rem);
       }
       &.button--square {
         aspect-ratio: var(--aspect-ratio--square);
@@ -248,7 +248,7 @@ export default async (application: Application): Promise<void> => {
       )}
       &.button--dropdown-menu {
         font-weight: var(--font-weight--400);
-        width: calc(var(--size--2) + 100% + var(--size--2));
+        width: calc(var(--size--0-5rem) + 100% + var(--size--0-5rem));
         border: none;
         border-radius: calc(var(--border-radius--1) - var(--border-width--1));
       }
@@ -385,15 +385,15 @@ export default async (application: Application): Promise<void> => {
                         calc(100% - var(--size--8)),
                         var(--size--96)
                       );
-                      padding: var(--size--0-25rem) var(--size--2);
+                      padding: var(--size--0-25rem) var(--size--0-5rem);
                       border: var(--border-width--1) solid;
                       border-radius: var(--border-radius--1);
                       margin: var(--size--0rem) auto;
                       box-shadow: var(--box-shadow--4);
                       position: fixed;
                       top: var(--size--8);
-                      left: var(--size--2);
-                      right: var(--size--2);
+                      left: var(--size--0-5rem);
+                      right: var(--size--0-5rem);
                       z-index: 1500;
 
                       ${[
@@ -610,7 +610,7 @@ export default async (application: Application): Promise<void> => {
             <div
               key="header"
               css="${css`
-                padding: var(--size--2) var(--size--4);
+                padding: var(--size--0-5rem) var(--size--4);
                 border-bottom: var(--border-width--1) solid
                   light-dark(var(--color--slate--8), var(--color--slate--2));
                 display: flex;
@@ -688,7 +688,7 @@ export default async (application: Application): Promise<void> => {
                           css="${css`
                             display: flex;
                             flex-direction: column;
-                            gap: var(--size--2);
+                            gap: var(--size--0-5rem);
                           `}"
                         >
                           $${application.database
@@ -749,7 +749,7 @@ export default async (application: Application): Promise<void> => {
                                   } button--dropdown-menu"
                                   css="${css`
                                     display: flex;
-                                    gap: var(--size--2);
+                                    gap: var(--size--0-5rem);
                                   `}"
                                   javascript="${javascript`
                                   this.onclick = () => {
@@ -1001,13 +1001,13 @@ export default async (application: Application): Promise<void> => {
                         css="${css`
                           display: flex;
                           flex-direction: column;
-                          gap: var(--size--2);
+                          gap: var(--size--0-5rem);
                         `}"
                       >
                         <div
                           css="${css`
                             display: flex;
-                            gap: var(--size--2);
+                            gap: var(--size--0-5rem);
                           `}"
                         >
                           <div>
@@ -1085,7 +1085,7 @@ export default async (application: Application): Promise<void> => {
                     <div
                       key="header--course--navigation"
                       css="${css`
-                        padding: var(--size--2) var(--size--4);
+                        padding: var(--size--0-5rem) var(--size--4);
                         border-bottom: var(--border-width--1) solid
                           light-dark(
                             var(--color--slate--8),
@@ -1095,7 +1095,7 @@ export default async (application: Application): Promise<void> => {
                         align-items: center;
                         flex-wrap: wrap;
                         column-gap: var(--size--4);
-                        row-gap: var(--size--2);
+                        row-gap: var(--size--0-5rem);
                         @media (min-width: 900px) {
                           display: none;
                         }
@@ -1138,7 +1138,7 @@ export default async (application: Application): Promise<void> => {
           <div
             css="${css`
               max-width: var(--size--168);
-              padding: var(--size--2) var(--size--4);
+              padding: var(--size--0-5rem) var(--size--4);
               margin: var(--size--0rem) auto;
             `}"
           >
@@ -1234,7 +1234,7 @@ export default async (application: Application): Promise<void> => {
               css="${css`
                 border-bottom: var(--border-width--1) solid
                   light-dark(var(--color--slate--8), var(--color--slate--2));
-                padding: var(--size--2) var(--size--4);
+                padding: var(--size--0-5rem) var(--size--4);
                 display: flex;
                 @media (min-width: 900px) {
                   display: none;

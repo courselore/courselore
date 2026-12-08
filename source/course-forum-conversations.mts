@@ -67,9 +67,9 @@ export default async (application: Application): Promise<void> => {
           css="${css`
             border-bottom: var(--border-width--1) solid
               light-dark(var(--color--slate--8), var(--color--slate--2));
-            padding: var(--size--2) var(--size--4);
+            padding: var(--size--0-5rem) var(--size--4);
             display: flex;
-            gap: var(--size--2);
+            gap: var(--size--0-5rem);
           `}"
         >
           $${
@@ -553,14 +553,14 @@ export default async (application: Application): Promise<void> => {
                                     request.state.course!.publicId
                                   }/forum/${courseForumConversation.publicId}"
                                   css="${css`
-                                    padding: var(--size--2) var(--size--4);
+                                    padding: var(--size--0-5rem) var(--size--4);
                                     border-bottom: var(--border-width--1) solid
                                       light-dark(
                                         var(--color--slate--8),
                                         var(--color--slate--2)
                                       );
                                     display: flex;
-                                    gap: var(--size--2);
+                                    gap: var(--size--0-5rem);
                                     cursor: pointer;
                                     transition-property: var(
                                       --transition-property--colors
@@ -674,7 +674,7 @@ export default async (application: Application): Promise<void> => {
                                       css="${css`
                                         display: flex;
                                         align-items: baseline;
-                                        gap: var(--size--2);
+                                        gap: var(--size--0-5rem);
                                       `}"
                                     >
                                       <div
@@ -1039,7 +1039,7 @@ export default async (application: Application): Promise<void> => {
           <div
             css="${css`
               max-width: var(--size--168);
-              padding: var(--size--2) var(--size--4);
+              padding: var(--size--0-5rem) var(--size--4);
               @media (max-width: 899px) {
                 margin: var(--size--0rem) auto;
               }
@@ -1406,7 +1406,7 @@ export default async (application: Application): Promise<void> => {
           css="${css`
             display: flex;
             flex-direction: column;
-            gap: var(--size--2);
+            gap: var(--size--0-5rem);
           `}"
         >
           $${
@@ -1924,7 +1924,7 @@ export default async (application: Application): Promise<void> => {
                           align-items: baseline;
                           flex-wrap: wrap;
                           column-gap: var(--size--4);
-                          row-gap: var(--size--2);
+                          row-gap: var(--size--0-5rem);
                         `}"
                       >
                         <button
@@ -2014,7 +2014,7 @@ export default async (application: Application): Promise<void> => {
                           css="${css`
                             display: flex;
                             flex-direction: column;
-                            gap: var(--size--2);
+                            gap: var(--size--0-5rem);
                           `}"
                         >
                           <button
@@ -2126,7 +2126,7 @@ export default async (application: Application): Promise<void> => {
                           css="${css`
                             display: flex;
                             flex-direction: column;
-                            gap: var(--size--2);
+                            gap: var(--size--0-5rem);
                           `}"
                         >
                           <button
@@ -2176,7 +2176,7 @@ export default async (application: Application): Promise<void> => {
                             css="${css`
                               display: flex;
                               flex-direction: column;
-                              gap: var(--size--2);
+                              gap: var(--size--0-5rem);
                             `}"
                             javascript="${javascript`
                               this.setHidden = () => {
@@ -2223,12 +2223,12 @@ export default async (application: Application): Promise<void> => {
                               key="courseForumConversationParticipations--courseParticipations"
                               css="${css`
                                 max-height: var(--size--36);
-                                padding: var(--size--0-25rem) var(--size--2);
+                                padding: var(--size--0-25rem) var(--size--0-5rem);
                                 margin: var(--size---0-25rem) var(--size---2);
                                 overflow: auto;
                                 display: flex;
                                 flex-direction: column;
-                                gap: var(--size--2);
+                                gap: var(--size--0-5rem);
                               `}"
                               javascript="${javascript`
                                 this.morph = false;
@@ -2304,7 +2304,7 @@ export default async (application: Application): Promise<void> => {
                                         class="button button--rectangle button--transparent button--dropdown-menu"
                                         css="${css`
                                           display: flex;
-                                          gap: var(--size--2);
+                                          gap: var(--size--0-5rem);
                                         `}"
                                         javascript="${javascript`
                                           this.courseParticipationRole = ${courseParticipation.courseParticipationRole};
@@ -2451,7 +2451,7 @@ export default async (application: Application): Promise<void> => {
                                   css="${css`
                                     display: flex;
                                     flex-direction: column;
-                                    gap: var(--size--2);
+                                    gap: var(--size--0-5rem);
                                   `}"
                                 >
                                   <button
@@ -2562,7 +2562,7 @@ export default async (application: Application): Promise<void> => {
                                     display: flex;
                                     flex-wrap: wrap;
                                     column-gap: var(--size--4);
-                                    row-gap: var(--size--2);
+                                    row-gap: var(--size--0-5rem);
                                   `}"
                                 >
                                   $${request.state.courseForumConversationsTags.map(
@@ -2651,7 +2651,7 @@ export default async (application: Application): Promise<void> => {
                                     align-items: baseline;
                                     flex-wrap: wrap;
                                     column-gap: var(--size--4);
-                                    row-gap: var(--size--2);
+                                    row-gap: var(--size--0-5rem);
                                   `}"
                                 >
                                   <button
@@ -2785,7 +2785,7 @@ export default async (application: Application): Promise<void> => {
                                     css="${css`
                                       display: flex;
                                       flex-direction: column;
-                                      gap: var(--size--2);
+                                      gap: var(--size--0-5rem);
                                     `}"
                                   >
                                     <button
@@ -3607,7 +3607,7 @@ export default async (application: Application): Promise<void> => {
                 css="${css`
                   display: flex;
                   flex-direction: column;
-                  gap: var(--size--2);
+                  gap: var(--size--0-5rem);
                 `}"
                 javascript="${javascript`
                   this.oninput = () => {
@@ -3762,7 +3762,7 @@ export default async (application: Application): Promise<void> => {
                           css="${css`
                             display: flex;
                             flex-direction: column;
-                            gap: var(--size--2);
+                            gap: var(--size--0-5rem);
                           `}"
                         >
                           <button
@@ -3838,7 +3838,7 @@ export default async (application: Application): Promise<void> => {
                                     css="${css`
                                       display: flex;
                                       flex-direction: column;
-                                      gap: var(--size--2);
+                                      gap: var(--size--0-5rem);
                                     `}"
                                   >
                                     $${courses.map(
@@ -3922,7 +3922,7 @@ export default async (application: Application): Promise<void> => {
                                     css="${css`
                                       display: flex;
                                       flex-direction: column;
-                                      gap: var(--size--2);
+                                      gap: var(--size--0-5rem);
                                     `}"
                                   >
                                     <div
@@ -3977,7 +3977,7 @@ export default async (application: Application): Promise<void> => {
                         align-items: baseline;
                         flex-wrap: wrap;
                         column-gap: var(--size--4);
-                        row-gap: var(--size--2);
+                        row-gap: var(--size--0-5rem);
                       `}"
                     >
                       $${
@@ -4047,7 +4047,7 @@ export default async (application: Application): Promise<void> => {
                                 css="${css`
                                   display: flex;
                                   flex-direction: column;
-                                  gap: var(--size--2);
+                                  gap: var(--size--0-5rem);
                                 `}"
                               >
                                 <button
@@ -4189,7 +4189,7 @@ export default async (application: Application): Promise<void> => {
                                   css="${css`
                                     display: flex;
                                     flex-direction: column;
-                                    gap: var(--size--2);
+                                    gap: var(--size--0-5rem);
                                   `}"
                                 >
                                   <button
@@ -4354,7 +4354,7 @@ export default async (application: Application): Promise<void> => {
                                 css="${css`
                                   display: flex;
                                   flex-direction: column;
-                                  gap: var(--size--2);
+                                  gap: var(--size--0-5rem);
                                 `}"
                               >
                                 <button
@@ -4406,7 +4406,7 @@ export default async (application: Application): Promise<void> => {
                                   css="${css`
                                     display: flex;
                                     flex-direction: column;
-                                    gap: var(--size--2);
+                                    gap: var(--size--0-5rem);
                                   `}"
                                   javascript="${javascript`
                                   this.setHidden = () => {
@@ -4456,12 +4456,12 @@ export default async (application: Application): Promise<void> => {
                                     key="courseForumConversationParticipations--courseParticipations"
                                     css="${css`
                                       max-height: var(--size--36);
-                                      padding: var(--size--0-25rem) var(--size--2);
+                                      padding: var(--size--0-25rem) var(--size--0-5rem);
                                       margin: var(--size---0-25rem) var(--size---2);
                                       overflow: auto;
                                       display: flex;
                                       flex-direction: column;
-                                      gap: var(--size--2);
+                                      gap: var(--size--0-5rem);
                                     `}"
                                     javascript="${javascript`
                                     this.morph = false;
@@ -4541,7 +4541,7 @@ export default async (application: Application): Promise<void> => {
                                               class="button button--rectangle button--transparent button--dropdown-menu"
                                               css="${css`
                                                 display: flex;
-                                                gap: var(--size--2);
+                                                gap: var(--size--0-5rem);
                                               `}"
                                               javascript="${javascript`
                                               this.courseParticipationRole = ${courseParticipation.courseParticipationRole};
@@ -4660,7 +4660,7 @@ export default async (application: Application): Promise<void> => {
                                     css="${css`
                                       display: flex;
                                       flex-direction: column;
-                                      gap: var(--size--2);
+                                      gap: var(--size--0-5rem);
                                     `}"
                                   >
                                     <hr class="separator" />
@@ -4779,12 +4779,12 @@ export default async (application: Application): Promise<void> => {
                                       type="popover"
                                       css="${css`
                                         max-height: var(--size--56);
-                                        padding: var(--size--0-25rem) var(--size--2);
+                                        padding: var(--size--0-25rem) var(--size--0-5rem);
                                         margin: var(--size---0-25rem) var(--size---2);
                                         overflow: auto;
                                         display: flex;
                                         flex-direction: column;
-                                        gap: var(--size--2);
+                                        gap: var(--size--0-5rem);
                                       `}"
                                     >
                                       $${courseForumConversationParticipations.map(
@@ -4854,7 +4854,7 @@ export default async (application: Application): Promise<void> => {
                                             <div
                                               css="${css`
                                                 display: flex;
-                                                gap: var(--size--2);
+                                                gap: var(--size--0-5rem);
                                               `}"
                                             >
                                               $${application.partials.userAvatar(
@@ -4973,7 +4973,7 @@ export default async (application: Application): Promise<void> => {
                                 css="${css`
                                   display: flex;
                                   flex-direction: column;
-                                  gap: var(--size--2);
+                                  gap: var(--size--0-5rem);
                                 `}"
                               >
                                 <button
@@ -5061,7 +5061,7 @@ export default async (application: Application): Promise<void> => {
                                     css="${css`
                                       display: flex;
                                       flex-direction: column;
-                                      gap: var(--size--2);
+                                      gap: var(--size--0-5rem);
                                     `}"
                                   >
                                     $${request.state.courseForumConversationsTags.map(
@@ -5345,11 +5345,11 @@ export default async (application: Application): Promise<void> => {
                             request.state.courseForumConversation!.publicId
                           }/messages/${courseForumConversationMessage.publicId}"
                           css="${css`
-                            padding: var(--size--2);
+                            padding: var(--size--0-5rem);
                             border-radius: var(--border-radius--1);
                             margin: var(--size---2);
                             display: flex;
-                            gap: var(--size--2);
+                            gap: var(--size--0-5rem);
                           `} ${
                             request.search.message ===
                             courseForumConversationMessage.publicId
@@ -5470,7 +5470,7 @@ export default async (application: Application): Promise<void> => {
                                   var(--color--slate--6)
                                 );
                                 display: flex;
-                                gap: var(--size--2);
+                                gap: var(--size--0-5rem);
                               `}"
                             >
                               <div
@@ -5654,7 +5654,7 @@ export default async (application: Application): Promise<void> => {
                                   css="${css`
                                     display: flex;
                                     flex-direction: column;
-                                    gap: var(--size--2);
+                                    gap: var(--size--0-5rem);
                                   `}"
                                 >
                                   <button
@@ -5757,7 +5757,7 @@ export default async (application: Application): Promise<void> => {
                                             css="${css`
                                               display: flex;
                                               flex-direction: column;
-                                              gap: var(--size--2);
+                                              gap: var(--size--0-5rem);
                                             `}"
                                           >
                                             <div
@@ -5895,7 +5895,7 @@ export default async (application: Application): Promise<void> => {
                                   css="${css`
                                     display: flex;
                                     flex-direction: column;
-                                    gap: var(--size--2);
+                                    gap: var(--size--0-5rem);
                                   `}"
                                 >
                                   <button
@@ -6022,7 +6022,7 @@ export default async (application: Application): Promise<void> => {
                                         css="${css`
                                           display: flex;
                                           flex-direction: column;
-                                          gap: var(--size--2);
+                                          gap: var(--size--0-5rem);
                                         `}"
                                       >
                                         $${courseForumConversationMessageLikes.map(
@@ -6090,7 +6090,7 @@ export default async (application: Application): Promise<void> => {
                                               <div
                                                 css="${css`
                                                   display: flex;
-                                                  gap: var(--size--2);
+                                                  gap: var(--size--0-5rem);
                                                 `}"
                                               >
                                                 $${application.partials.userAvatar(
@@ -6188,7 +6188,7 @@ export default async (application: Application): Promise<void> => {
                                               css="${css`
                                                 display: flex;
                                                 flex-direction: column;
-                                                gap: var(--size--2);
+                                                gap: var(--size--0-5rem);
                                               `}"
                                             >
                                               $${courseForumConversationMessageViews.map(
@@ -6257,7 +6257,7 @@ export default async (application: Application): Promise<void> => {
                                                     <div
                                                       css="${css`
                                                         display: flex;
-                                                        gap: var(--size--2);
+                                                        gap: var(--size--0-5rem);
                                                       `}"
                                                     >
                                                       $${application.partials.userAvatar(
@@ -6343,7 +6343,7 @@ export default async (application: Application): Promise<void> => {
                                             align-items: baseline;
                                             flex-wrap: wrap;
                                             column-gap: var(--size--4);
-                                            row-gap: var(--size--2);
+                                            row-gap: var(--size--0-5rem);
                                           `}"
                                         >
                                           $${courseForumConversationMessageMainContentShowFooterHTML}
@@ -6405,7 +6405,7 @@ export default async (application: Application): Promise<void> => {
                   hidden
                   css="${css`
                     display: flex;
-                    gap: var(--size--2);
+                    gap: var(--size--0-5rem);
                     animation: var(--animation--pulse);
                   `}"
                   javascript="${javascript`
@@ -6442,7 +6442,7 @@ export default async (application: Application): Promise<void> => {
                           var(--color--slate--6)
                         );
                         display: flex;
-                        gap: var(--size--2);
+                        gap: var(--size--0-5rem);
                       `}"
                     >
                       <div
@@ -6523,7 +6523,7 @@ export default async (application: Application): Promise<void> => {
                           css="${css`
                             display: flex;
                             flex-direction: column;
-                            gap: var(--size--2);
+                            gap: var(--size--0-5rem);
                           `}"
                           javascript="${javascript`
                           this.isModified = false;
@@ -6802,7 +6802,7 @@ export default async (application: Application): Promise<void> => {
                                     css="${css`
                                       display: flex;
                                       flex-direction: column;
-                                      gap: var(--size--2);
+                                      gap: var(--size--0-5rem);
                                     `}"
                                   >
                                     <button
@@ -6914,7 +6914,7 @@ export default async (application: Application): Promise<void> => {
                                     css="${css`
                                       display: flex;
                                       flex-direction: column;
-                                      gap: var(--size--2);
+                                      gap: var(--size--0-5rem);
                                     `}"
                                   >
                                     <button
@@ -7078,7 +7078,7 @@ export default async (application: Application): Promise<void> => {
                                     css="${css`
                                       display: flex;
                                       flex-direction: column;
-                                      gap: var(--size--2);
+                                      gap: var(--size--0-5rem);
                                     `}"
                                   >
                                     <button
@@ -7134,7 +7134,7 @@ export default async (application: Application): Promise<void> => {
                                         align-items: baseline;
                                         flex-wrap: wrap;
                                         column-gap: var(--size--4);
-                                        row-gap: var(--size--2);
+                                        row-gap: var(--size--0-5rem);
                                       `}"
                                     >
                                       $${courseForumConversationMessageNewOptionsHTML}

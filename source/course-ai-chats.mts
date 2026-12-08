@@ -119,16 +119,16 @@ export default async (application: Application): Promise<void> => {
           css="${css`
             border-bottom: var(--border-width--1) solid
               light-dark(var(--color--slate--8), var(--color--slate--2));
-            padding: var(--size--2) var(--size--4);
+            padding: var(--size--0-5rem) var(--size--4);
             display: flex;
             flex-direction: column;
-            gap: var(--size--2);
+            gap: var(--size--0-5rem);
           `}"
         >
           <div
             css="${css`
               display: flex;
-              gap: var(--size--2);
+              gap: var(--size--0-5rem);
             `}"
           >
             $${
@@ -294,7 +294,7 @@ export default async (application: Application): Promise<void> => {
                       href="/courses/${course.publicId}/ai/${chat.publicId}"
                       $${selected ? html`aria-current="page"` : html``}
                       css="${css`
-                        padding: var(--size--2) var(--size--4);
+                        padding: var(--size--0-5rem) var(--size--4);
                         border-bottom: var(--border-width--1) solid
                           light-dark(
                             var(--color--slate--8),
@@ -435,10 +435,10 @@ export default async (application: Application): Promise<void> => {
           }"
           css="${css`
             max-width: var(--size--168);
-            padding: var(--size--2) var(--size--4) var(--size--4);
+            padding: var(--size--0-5rem) var(--size--4) var(--size--4);
             display: flex;
             align-items: flex-end;
-            gap: var(--size--2);
+            gap: var(--size--0-5rem);
           `}"
         >
           <textarea
@@ -685,13 +685,13 @@ export default async (application: Application): Promise<void> => {
                   key="courseAIChat--header /courses/${course.publicId}/ai/${chat.publicId}"
                   css="${css`
                     max-width: var(--size--168);
-                    padding: var(--size--0-25rem) var(--size--2);
+                    padding: var(--size--0-25rem) var(--size--0-5rem);
                   `}"
                 >
                   <summary
                     class="button button--transparent"
                     css="${css`
-                      padding: var(--size--0-25rem) var(--size--2);
+                      padding: var(--size--0-25rem) var(--size--0-5rem);
                       list-style: none;
                       cursor: pointer;
                       display: flex;
@@ -729,10 +729,10 @@ export default async (application: Application): Promise<void> => {
                   </summary>
                   <div
                     css="${css`
-                      padding: var(--size--0-25rem) var(--size--2);
+                      padding: var(--size--0-25rem) var(--size--0-5rem);
                       display: flex;
                       flex-direction: column;
-                      gap: var(--size--2);
+                      gap: var(--size--0-5rem);
                     `}"
                   >
                     <div
@@ -784,7 +784,7 @@ export default async (application: Application): Promise<void> => {
                                   css="${css`
                                     display: flex;
                                     flex-direction: column;
-                                    gap: var(--size--2);
+                                    gap: var(--size--0-5rem);
                                   `}"
                                 >
                                   <button
@@ -859,7 +859,7 @@ export default async (application: Application): Promise<void> => {
                                   css="${css`
                                     display: flex;
                                     flex-direction: column;
-                                    gap: var(--size--2);
+                                    gap: var(--size--0-5rem);
                                   `}"
                                 >
                                   <button
@@ -901,7 +901,7 @@ export default async (application: Application): Promise<void> => {
                               css="${css`
                                 display: flex;
                                 align-items: baseline;
-                                gap: var(--size--2);
+                                gap: var(--size--0-5rem);
                               `}"
                               javascript="${javascript`
                                 this.onsubmit = () => {
@@ -998,7 +998,7 @@ export default async (application: Application): Promise<void> => {
                         data-course-ai-chat-message="${message.publicId}"
                         css="${css`
                           display: flex;
-                          gap: var(--size--2);
+                          gap: var(--size--0-5rem);
                         `}"
                       >
                         <div
@@ -1029,7 +1029,7 @@ export default async (application: Application): Promise<void> => {
                                 var(--color--slate--6)
                               );
                               display: flex;
-                              gap: var(--size--2);
+                              gap: var(--size--0-5rem);
                             `}"
                           >
                             <div
@@ -1081,7 +1081,7 @@ export default async (application: Application): Promise<void> => {
                                 css="${css`
                                   display: flex;
                                   flex-direction: column;
-                                  gap: var(--size--2);
+                                  gap: var(--size--0-5rem);
                                 `}"
                               >
                                 <button

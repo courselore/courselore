@@ -128,7 +128,7 @@ export default async (application: Application): Promise<void> => {
               css="${css`
                 display: flex;
                 flex-direction: column;
-                gap: var(--size--2);
+                gap: var(--size--0-5rem);
               `}"
             >
               <div
@@ -661,7 +661,7 @@ export default async (application: Application): Promise<void> => {
               css="${css`
                 display: flex;
                 flex-direction: column;
-                gap: var(--size--2);
+                gap: var(--size--0-5rem);
               `}"
             >
               <div
@@ -712,7 +712,7 @@ export default async (application: Application): Promise<void> => {
                             request.state.course.publicId
                           }/settings/general-settings"
                           css="${css`
-                            padding: var(--size--2) var(--size--0rem);
+                            padding: var(--size--0-5rem) var(--size--0rem);
                             border-bottom: var(--border-width--1) solid
                               light-dark(
                                 var(--color--slate--8),
@@ -832,10 +832,10 @@ export default async (application: Application): Promise<void> => {
                         </summary>
                         <div
                           css="${css`
-                            padding: var(--size--2) var(--size--0rem);
+                            padding: var(--size--0-5rem) var(--size--0rem);
                             display: flex;
                             flex-direction: column;
-                            gap: var(--size--2);
+                            gap: var(--size--0-5rem);
                           `}"
                         >
                           <details>
@@ -879,7 +879,7 @@ export default async (application: Application): Promise<void> => {
                                 request.state.course.publicId
                               }/settings/invitation-links"
                               css="${css`
-                                padding: var(--size--2) var(--size--0rem);
+                                padding: var(--size--0-5rem) var(--size--0rem);
                                 border-bottom: var(--border-width--1) solid
                                   light-dark(
                                     var(--color--slate--8),
@@ -904,7 +904,7 @@ export default async (application: Application): Promise<void> => {
                                     css="${css`
                                       display: flex;
                                       flex-direction: column;
-                                      gap: var(--size--2);
+                                      gap: var(--size--0-5rem);
                                     `}"
                                   >
                                     <label
@@ -986,7 +986,7 @@ export default async (application: Application): Promise<void> => {
                                         align-items: baseline;
                                         flex-wrap: wrap;
                                         column-gap: var(--size--4);
-                                        row-gap: var(--size--2);
+                                        row-gap: var(--size--0-5rem);
                                       `}"
                                     >
                                       <button
@@ -1091,7 +1091,7 @@ export default async (application: Application): Promise<void> => {
                                           css="${css`
                                             display: flex;
                                             flex-direction: column;
-                                            gap: var(--size--2);
+                                            gap: var(--size--0-5rem);
                                           `}"
                                         >
                                           <input
@@ -1187,7 +1187,7 @@ export default async (application: Application): Promise<void> => {
                                     css="${css`
                                       display: flex;
                                       flex-direction: column;
-                                      gap: var(--size--2);
+                                      gap: var(--size--0-5rem);
                                     `}"
                                   >
                                     <label
@@ -1269,7 +1269,7 @@ export default async (application: Application): Promise<void> => {
                                         align-items: baseline;
                                         flex-wrap: wrap;
                                         column-gap: var(--size--4);
-                                        row-gap: var(--size--2);
+                                        row-gap: var(--size--0-5rem);
                                       `}"
                                     >
                                       <button
@@ -1374,7 +1374,7 @@ export default async (application: Application): Promise<void> => {
                                           css="${css`
                                             display: flex;
                                             flex-direction: column;
-                                            gap: var(--size--2);
+                                            gap: var(--size--0-5rem);
                                           `}"
                                         >
                                           <input
@@ -1512,7 +1512,7 @@ export default async (application: Application): Promise<void> => {
                                 request.state.course.publicId
                               }/settings/invitation-emails"
                               css="${css`
-                                padding: var(--size--2) var(--size--0rem);
+                                padding: var(--size--0-5rem) var(--size--0rem);
                                 border-bottom: var(--border-width--1) solid
                                   light-dark(
                                     var(--color--slate--8),
@@ -1532,7 +1532,7 @@ export default async (application: Application): Promise<void> => {
                                 css="${css`
                                   display: flex;
                                   flex-direction: column;
-                                  gap: var(--size--2);
+                                  gap: var(--size--0-5rem);
                                 `}"
                               >
                                 <label
@@ -1666,7 +1666,7 @@ export default async (application: Application): Promise<void> => {
                                         request.state.course.publicId
                                       }/settings/invitation-emails"
                                       css="${css`
-                                        padding: var(--size--2) var(--size--0rem);
+                                        padding: var(--size--0-5rem) var(--size--0rem);
                                         border-bottom: var(--border-width--1)
                                           solid
                                           light-dark(
@@ -1723,7 +1723,7 @@ export default async (application: Application): Promise<void> => {
                                                 align-items: baseline;
                                                 flex-wrap: wrap;
                                                 column-gap: var(--size--4);
-                                                row-gap: var(--size--2);
+                                                row-gap: var(--size--0-5rem);
                                               `}"
                                             >
                                               <button
@@ -1792,7 +1792,7 @@ export default async (application: Application): Promise<void> => {
                                                 css="${css`
                                                   display: flex;
                                                   flex-direction: column;
-                                                  gap: var(--size--2);
+                                                  gap: var(--size--0-5rem);
                                                 `}"
                                               >
                                                 <button
@@ -1872,7 +1872,7 @@ export default async (application: Application): Promise<void> => {
                         </div>
                         <div
                           css="${css`
-                            padding: var(--size--2) var(--size--0rem);
+                            padding: var(--size--0-5rem) var(--size--0rem);
                             border-bottom: var(--border-width--1) solid
                               light-dark(
                                 var(--color--slate--8),
@@ -1896,7 +1896,7 @@ export default async (application: Application): Promise<void> => {
                                       align-items: baseline;
                                       flex-wrap: wrap;
                                       column-gap: var(--size--4);
-                                      row-gap: var(--size--2);
+                                      row-gap: var(--size--0-5rem);
                                     `}"
                                   >
                                     <div
@@ -1938,7 +1938,7 @@ export default async (application: Application): Promise<void> => {
                                       css="${css`
                                         display: flex;
                                         flex-direction: column;
-                                        gap: var(--size--2);
+                                        gap: var(--size--0-5rem);
                                       `}"
                                     >
                                       <div
@@ -2169,7 +2169,7 @@ export default async (application: Application): Promise<void> => {
                                                             --size--4
                                                           );
                                                           row-gap: var(
-                                                            --size--2
+                                                            --size--0-5rem
                                                           );
                                                         `}"
                                                       >
@@ -2264,7 +2264,7 @@ export default async (application: Application): Promise<void> => {
                                                 css="${css`
                                                   display: flex;
                                                   flex-direction: column;
-                                                  gap: var(--size--2);
+                                                  gap: var(--size--0-5rem);
                                                 `}"
                                               >
                                                 <div
@@ -2528,7 +2528,7 @@ export default async (application: Application): Promise<void> => {
                                               align-items: baseline;
                                               flex-wrap: wrap;
                                               column-gap: var(--size--4);
-                                              row-gap: var(--size--2);
+                                              row-gap: var(--size--0-5rem);
                                             `}"
                                           >
                                             <button
@@ -2595,7 +2595,7 @@ export default async (application: Application): Promise<void> => {
                                               css="${css`
                                                 display: flex;
                                                 flex-direction: column;
-                                                gap: var(--size--2);
+                                                gap: var(--size--0-5rem);
                                               `}"
                                             >
                                               <button
@@ -2635,7 +2635,7 @@ export default async (application: Application): Promise<void> => {
                                               css="${css`
                                                 display: flex;
                                                 flex-direction: column;
-                                                gap: var(--size--2);
+                                                gap: var(--size--0-5rem);
                                               `}"
                                             >
                                               <div
@@ -2758,7 +2758,7 @@ export default async (application: Application): Promise<void> => {
                             request.state.course.publicId
                           }/settings/conversation-tags"
                           css="${css`
-                            padding: var(--size--2) var(--size--0rem);
+                            padding: var(--size--0-5rem) var(--size--0rem);
                             border-bottom: var(--border-width--1) solid
                               light-dark(
                                 var(--color--slate--8),
@@ -2899,7 +2899,7 @@ export default async (application: Application): Promise<void> => {
                                     flex: 1;
                                     display: flex;
                                     flex-direction: column;
-                                    gap: var(--size--2);
+                                    gap: var(--size--0-5rem);
                                   `}"
                                 >
                                   <input
@@ -2940,7 +2940,7 @@ export default async (application: Application): Promise<void> => {
                                       align-items: baseline;
                                       flex-wrap: wrap;
                                       column-gap: var(--size--4);
-                                      row-gap: var(--size--2);
+                                      row-gap: var(--size--0-5rem);
                                     `}"
                                   >
                                     <label
@@ -3005,7 +3005,7 @@ export default async (application: Application): Promise<void> => {
                                       css="${css`
                                         display: flex;
                                         flex-direction: column;
-                                        gap: var(--size--2);
+                                        gap: var(--size--0-5rem);
                                       `}"
                                     >
                                       <div
@@ -3173,12 +3173,12 @@ export default async (application: Application): Promise<void> => {
                           css="${css`
                             display: flex;
                             flex-direction: column;
-                            gap: var(--size--2);
+                            gap: var(--size--0-5rem);
                           `}"
                         >
                           <div
                             css="${css`
-                              padding: var(--size--2) var(--size--0rem);
+                              padding: var(--size--0-5rem) var(--size--0rem);
                               border-bottom: var(--border-width--1) solid
                                 light-dark(
                                   var(--color--slate--8),
@@ -3278,7 +3278,7 @@ export default async (application: Application): Promise<void> => {
                                         request.state.course.publicId
                                       }/settings/course-ai-provider"
                                       css="${css`
-                                        padding: var(--size--2) var(--size--0rem);
+                                        padding: var(--size--0-5rem) var(--size--0rem);
                                         border-bottom: var(--border-width--1)
                                           solid
                                           light-dark(
@@ -3379,7 +3379,7 @@ export default async (application: Application): Promise<void> => {
                                           css="${css`
                                             display: flex;
                                             flex-direction: column;
-                                            gap: var(--size--2);
+                                            gap: var(--size--0-5rem);
                                           `}"
                                         >
                                           <label
@@ -3703,7 +3703,7 @@ export default async (application: Application): Promise<void> => {
                                       }/settings/course-ai-sources"
                                       enctype="multipart/form-data"
                                       css="${css`
-                                        padding: var(--size--2) var(--size--0rem);
+                                        padding: var(--size--0-5rem) var(--size--0rem);
                                         border-bottom: var(--border-width--1)
                                           solid
                                           light-dark(
@@ -3726,7 +3726,7 @@ export default async (application: Application): Promise<void> => {
                                         css="${css`
                                           display: flex;
                                           flex-direction: column;
-                                          gap: var(--size--2);
+                                          gap: var(--size--0-5rem);
                                         `}"
                                       >
                                         <div
@@ -3822,7 +3822,7 @@ export default async (application: Application): Promise<void> => {
                                             css="${css`
                                               display: flex;
                                               flex-direction: column;
-                                              gap: var(--size--2);
+                                              gap: var(--size--0-5rem);
                                             `}"
                                           >
                                             <button
@@ -3887,7 +3887,7 @@ export default async (application: Application): Promise<void> => {
                                               css="${css`
                                                 display: flex;
                                                 flex-direction: column;
-                                                gap: var(--size--2);
+                                                gap: var(--size--0-5rem);
                                               `}"
                                             >
                                               <input
@@ -3922,7 +3922,7 @@ export default async (application: Application): Promise<void> => {
                                                   align-items: baseline;
                                                   flex-wrap: wrap;
                                                   column-gap: var(--size--4);
-                                                  row-gap: var(--size--2);
+                                                  row-gap: var(--size--0-5rem);
                                                 `}"
                                               >
                                                 <button
@@ -3995,7 +3995,7 @@ export default async (application: Application): Promise<void> => {
                                                   css="${css`
                                                     display: flex;
                                                     flex-direction: column;
-                                                    gap: var(--size--2);
+                                                    gap: var(--size--0-5rem);
                                                   `}"
                                                 >
                                                   <button
@@ -4036,7 +4036,7 @@ export default async (application: Application): Promise<void> => {
                                                   css="${css`
                                                     display: flex;
                                                     flex-direction: column;
-                                                    gap: var(--size--2);
+                                                    gap: var(--size--0-5rem);
                                                   `}"
                                                 >
                                                   <div
@@ -4160,7 +4160,7 @@ export default async (application: Application): Promise<void> => {
                             request.state.course.publicId
                           }/settings/permissions"
                           css="${css`
-                            padding: var(--size--2) var(--size--0rem);
+                            padding: var(--size--0-5rem) var(--size--0rem);
                             border-bottom: var(--border-width--1) solid
                               light-dark(
                                 var(--color--slate--8),
@@ -4195,7 +4195,7 @@ export default async (application: Application): Promise<void> => {
                               css="${css`
                                 display: flex;
                                 flex-direction: column;
-                                gap: var(--size--2);
+                                gap: var(--size--0-5rem);
                               `}"
                             >
                               <label
@@ -4278,7 +4278,7 @@ export default async (application: Application): Promise<void> => {
                               css="${css`
                                 display: flex;
                                 flex-direction: column;
-                                gap: var(--size--2);
+                                gap: var(--size--0-5rem);
                               `}"
                             >
                               <label
@@ -4347,7 +4347,7 @@ export default async (application: Application): Promise<void> => {
                 </summary>
                 <div
                   css="${css`
-                    padding: var(--size--2) var(--size--0rem);
+                    padding: var(--size--0-5rem) var(--size--0rem);
                     border-bottom: var(--border-width--1) solid
                       light-dark(
                         var(--color--slate--8),
@@ -4370,7 +4370,7 @@ export default async (application: Application): Promise<void> => {
                               request.state.course.publicId
                             }/settings/course-state"
                             css="${css`
-                              padding: var(--size--2) var(--size--0rem);
+                              padding: var(--size--0-5rem) var(--size--0rem);
                               border-bottom: var(--border-width--1) solid
                                 light-dark(
                                   var(--color--slate--8),
@@ -4405,7 +4405,7 @@ export default async (application: Application): Promise<void> => {
                                 css="${css`
                                   display: flex;
                                   flex-direction: column;
-                                  gap: var(--size--2);
+                                  gap: var(--size--0-5rem);
                                 `}"
                               >
                                 <label
@@ -4496,7 +4496,7 @@ export default async (application: Application): Promise<void> => {
                       css="${css`
                         display: flex;
                         flex-direction: column;
-                        gap: var(--size--2);
+                        gap: var(--size--0-5rem);
                       `}"
                     >
                       <div
@@ -4897,7 +4897,7 @@ export default async (application: Application): Promise<void> => {
                 css="${css`
                   display: flex;
                   flex-direction: column;
-                  gap: var(--size--2);
+                  gap: var(--size--0-5rem);
                 `}"
               >
                 <div
@@ -4931,7 +4931,7 @@ export default async (application: Application): Promise<void> => {
               css="${css`
                 display: flex;
                 flex-direction: column;
-                gap: var(--size--2);
+                gap: var(--size--0-5rem);
               `}"
             >
               <div
@@ -5385,7 +5385,7 @@ export default async (application: Application): Promise<void> => {
                 css="${css`
                   display: flex;
                   flex-direction: column;
-                  gap: var(--size--2);
+                  gap: var(--size--0-5rem);
                 `}"
               >
                 <div
@@ -5419,7 +5419,7 @@ export default async (application: Application): Promise<void> => {
               css="${css`
                 display: flex;
                 flex-direction: column;
-                gap: var(--size--2);
+                gap: var(--size--0-5rem);
               `}"
             >
               <div

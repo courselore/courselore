@@ -148,7 +148,7 @@ export default async (application: Application): Promise<void> => {
             ol,
             pre,
             blockquote {
-              margin: var(--size--2) var(--size--0rem);
+              margin: var(--size--0-5rem) var(--size--0rem);
             }
             & > :first-child {
               margin-top: var(--size--0rem);

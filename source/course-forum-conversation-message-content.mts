@@ -160,7 +160,7 @@ export default async (application: Application): Promise<void> => {
         key="courseForumConversationMessageContentEditor--menu"
         css="${css`
           color: light-dark(var(--color--slate--4), var(--color--slate--6));
-          padding: var(--size--0-375rem) var(--size--2);
+          padding: var(--size--0-375rem) var(--size--0-5rem);
           border-bottom: var(--border-width--1) solid
             light-dark(var(--color--slate--8), var(--color--slate--2));
           display: flex;
@@ -171,7 +171,7 @@ export default async (application: Application): Promise<void> => {
         <div
           css="${css`
             display: flex;
-            gap: var(--size--2);
+            gap: var(--size--0-5rem);
           `}"
         >
           <button
@@ -404,7 +404,7 @@ export default async (application: Application): Promise<void> => {
             css="${css`
               display: flex;
               flex-direction: column;
-              gap: var(--size--2);
+              gap: var(--size--0-5rem);
             `}"
           >
             <button
@@ -476,12 +476,12 @@ export default async (application: Application): Promise<void> => {
               key="courseForumConversationMessageContentEditor--mention--courseParticipations"
               css="${css`
                 height: var(--size--28);
-                padding: var(--size--0-25rem) var(--size--2);
+                padding: var(--size--0-25rem) var(--size--0-5rem);
                 margin: var(--size---0-25rem) var(--size---2);
                 overflow: auto;
                 display: flex;
                 flex-direction: column;
-                gap: var(--size--2);
+                gap: var(--size--0-5rem);
               `}"
             >
               $${application.database
@@ -583,7 +583,7 @@ export default async (application: Application): Promise<void> => {
                       class="button button--rectangle button--transparent button--dropdown-menu"
                       css="${css`
                         display: flex;
-                        gap: var(--size--2);
+                        gap: var(--size--0-5rem);
                       `}"
                       javascript="${javascript`
                         this.onclick = () => {
@@ -659,7 +659,7 @@ export default async (application: Application): Promise<void> => {
             css="${css`
               display: flex;
               flex-direction: column;
-              gap: var(--size--2);
+              gap: var(--size--0-5rem);
             `}"
           >
             <input
@@ -685,12 +685,12 @@ export default async (application: Application): Promise<void> => {
               key="courseForumConversationMessageContentEditor--reference--courseForumConversations"
               css="${css`
                 height: var(--size--60);
-                padding: var(--size--0-25rem) var(--size--2);
+                padding: var(--size--0-25rem) var(--size--0-5rem);
                 margin: var(--size---0-25rem) var(--size---2);
                 overflow: auto;
                 display: flex;
                 flex-direction: column;
-                gap: var(--size--2);
+                gap: var(--size--0-5rem);
               `}"
             >
               $${application.database
@@ -769,7 +769,7 @@ export default async (application: Application): Promise<void> => {
         <div
           css="${css`
             display: flex;
-            gap: var(--size--2);
+            gap: var(--size--0-5rem);
           `}"
         >
           <label
@@ -887,7 +887,7 @@ export default async (application: Application): Promise<void> => {
           align-items: center;
           & > * {
             flex: 1;
-            padding: var(--size--0-25rem) var(--size--2);
+            padding: var(--size--0-25rem) var(--size--0-5rem);
           }
         `}"
       >
@@ -1227,7 +1227,7 @@ ${courseForumConversationMessageContent}</textarea>
               css="${css`
                 display: flex;
                 flex-direction: column;
-                gap: var(--size--2);
+                gap: var(--size--0-5rem);
               `}"
               javascript="${javascript`
                 this.isModified = false;
@@ -1812,7 +1812,7 @@ You may also use the buttons on the message content editor to ${
                     h4,
                     h5,
                     h6 {
-                      margin: var(--size--4) var(--size--0rem) var(--size--2)
+                      margin: var(--size--4) var(--size--0rem) var(--size--0-5rem)
                         var(--size--0rem);
                     }
 
@@ -1838,11 +1838,11 @@ You may also use the buttons on the message content editor to ${
                     }
 
                     p + p {
-                      margin-top: var(--size--2);
+                      margin-top: var(--size--0-5rem);
                     }
 
                     hr {
-                      margin: var(--size--2) var(--size--0rem);
+                      margin: var(--size--0-5rem) var(--size--0rem);
                       border-bottom: var(--border-width--1) solid
                         light-dark(
                           var(--color--slate--8),
@@ -1910,12 +1910,12 @@ You may also use the buttons on the message content editor to ${
 
                     ul,
                     ol {
-                      margin: var(--size--2) var(--size--0rem) var(--size--2)
+                      margin: var(--size--0-5rem) var(--size--0rem) var(--size--0-5rem)
                         var(--size--4);
                     }
 
                     li + li {
-                      margin-top: var(--size--2);
+                      margin-top: var(--size--0-5rem);
                     }
 
                     ul > li {
@@ -1944,11 +1944,11 @@ You may also use the buttons on the message content editor to ${
                           var(--color--slate--8),
                           var(--color--slate--2)
                         );
-                      margin: var(--size--2) var(--size--0rem);
+                      margin: var(--size--0-5rem) var(--size--0rem);
                     }
 
                     table {
-                      margin: var(--size--2) var(--size--0rem);
+                      margin: var(--size--0-5rem) var(--size--0rem);
                       border-collapse: collapse;
                       display: block;
                       overflow: auto hidden;
@@ -1964,7 +1964,7 @@ You may also use the buttons on the message content editor to ${
 
                     th,
                     td {
-                      padding: var(--size--0-25rem) var(--size--2);
+                      padding: var(--size--0-25rem) var(--size--0-5rem);
                       &[align="left"] {
                         text-align: left;
                       }
@@ -1981,7 +1981,7 @@ You may also use the buttons on the message content editor to ${
                     }
 
                     details {
-                      margin: var(--size--2) var(--size--0rem);
+                      margin: var(--size--0-5rem) var(--size--0rem);
                     }
 
                     summary {
@@ -1992,14 +1992,14 @@ You may also use the buttons on the message content editor to ${
                     }
 
                     pre {
-                      margin: var(--size--2) var(--size--0rem);
+                      margin: var(--size--0-5rem) var(--size--0rem);
                       overflow: auto hidden;
                     }
 
                     .shiki {
                       font-size: var(--font-size--0-75rem);
                       line-height: var(--font-size--0-875rem--line-height);
-                      padding: var(--size--2) var(--size--4);
+                      padding: var(--size--0-5rem) var(--size--4);
                       border-radius: var(--border-radius--1);
                       &,
                       & span {
@@ -2406,7 +2406,7 @@ You may also use the buttons on the message content editor to ${
                     css="${css`
                       display: flex;
                       flex-direction: column;
-                      gap: var(--size--2);
+                      gap: var(--size--0-5rem);
                     `}"
                   >
                     $${pollOption.votes.map(
@@ -2471,7 +2471,7 @@ You may also use the buttons on the message content editor to ${
                           <div
                             css="${css`
                               display: flex;
-                              gap: var(--size--2);
+                              gap: var(--size--0-5rem);
                             `}"
                           >
                             $${application.partials.userAvatar({
@@ -2528,7 +2528,7 @@ You may also use the buttons on the message content editor to ${
                     var(--color--slate--4),
                     var(--color--slate--6)
                   );
-                  margin: var(--size--2) var(--size--0rem);
+                  margin: var(--size--0-5rem) var(--size--0rem);
                 `}"
               >
                 <button
@@ -2621,10 +2621,10 @@ You may also use the buttons on the message content editor to ${
                   var(--color--slate--4),
                   var(--color--slate--6)
                 );
-                padding-top: var(--size--2);
+                padding-top: var(--size--0-5rem);
                 border-top: var(--border-width--1) solid
                   light-dark(var(--color--slate--8), var(--color--slate--2));
-                margin-top: var(--size--2);
+                margin-top: var(--size--0-5rem);
                 & > ol {
                   margin-top: var(--size--0rem);
                   margin-bottom: var(--size--0rem);
@@ -2675,7 +2675,7 @@ You may also use the buttons on the message content editor to ${
                 text-align: center;
                 max-width: 100%;
                 max-height: var(--size--128);
-                margin: var(--size--2) var(--size--0rem);
+                margin: var(--size--0-5rem) var(--size--0rem);
                 overflow: auto;
               `}"
             >

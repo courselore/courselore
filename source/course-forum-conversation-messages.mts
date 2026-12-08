@@ -858,7 +858,7 @@ export default async (application: Application): Promise<void> => {
           css="${css`
             display: flex;
             flex-direction: column;
-            gap: var(--size--2);
+            gap: var(--size--0-5rem);
           `}"
           javascript="${javascript`
             this.onsubmit = () => {
@@ -1019,7 +1019,7 @@ export default async (application: Application): Promise<void> => {
                       css="${css`
                         display: flex;
                         flex-direction: column;
-                        gap: var(--size--2);
+                        gap: var(--size--0-5rem);
                       `}"
                     >
                       <button
@@ -1132,7 +1132,7 @@ export default async (application: Application): Promise<void> => {
                       css="${css`
                         display: flex;
                         flex-direction: column;
-                        gap: var(--size--2);
+                        gap: var(--size--0-5rem);
                       `}"
                     >
                       <button
@@ -1266,7 +1266,7 @@ export default async (application: Application): Promise<void> => {
                       css="${css`
                         display: flex;
                         flex-direction: column;
-                        gap: var(--size--2);
+                        gap: var(--size--0-5rem);
                       `}"
                     >
                       <button
@@ -1321,7 +1321,7 @@ export default async (application: Application): Promise<void> => {
                           align-items: baseline;
                           flex-wrap: wrap;
                           column-gap: var(--size--4);
-                          row-gap: var(--size--2);
+                          row-gap: var(--size--0-5rem);
                         `}"
                       >
                         $${courseForumConversationMessageEditOptionsHTML}
