@@ -3686,8 +3686,8 @@ export default async (application: Application): Promise<void> => {
                         `
                       : size === 9
                         ? css`
-                            width: var(--size--9);
-                            height: var(--size--9);
+                            width: var(--size--2-25rem);
+                            height: var(--size--2-25rem);
                           `
                         : (() => {
                             throw new Error();
@@ -3739,8 +3739,8 @@ export default async (application: Application): Promise<void> => {
                                   font-size: var(--font-size--1-5rem);
                                 `
                           } ${css`
-                            width: var(--size--9);
-                            height: var(--size--9);
+                            width: var(--size--2-25rem);
+                            height: var(--size--2-25rem);
                           `}`
                         : (() => {
                             throw new Error();
