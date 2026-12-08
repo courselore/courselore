@@ -171,7 +171,7 @@ export default async (application: Application): Promise<void> => {
       }
       &.button--transparent {
         &.button--rectangle {
-          margin: var(--size---0-25rem) var(--size---2);
+          margin: var(--size---0-25rem) var(--size---0-5rem);
         }
         &.button--square {
           margin: var(--size---0-25rem);

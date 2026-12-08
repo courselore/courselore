@@ -2224,7 +2224,7 @@ export default async (application: Application): Promise<void> => {
                               css="${css`
                                 max-height: var(--size--36);
                                 padding: var(--size--0-25rem) var(--size--0-5rem);
-                                margin: var(--size---0-25rem) var(--size---2);
+                                margin: var(--size---0-25rem) var(--size---0-5rem);
                                 overflow: auto;
                                 display: flex;
                                 flex-direction: column;
@@ -4457,7 +4457,7 @@ export default async (application: Application): Promise<void> => {
                                     css="${css`
                                       max-height: var(--size--36);
                                       padding: var(--size--0-25rem) var(--size--0-5rem);
-                                      margin: var(--size---0-25rem) var(--size---2);
+                                      margin: var(--size---0-25rem) var(--size---0-5rem);
                                       overflow: auto;
                                       display: flex;
                                       flex-direction: column;
@@ -4780,7 +4780,7 @@ export default async (application: Application): Promise<void> => {
                                       css="${css`
                                         max-height: var(--size--56);
                                         padding: var(--size--0-25rem) var(--size--0-5rem);
-                                        margin: var(--size---0-25rem) var(--size---2);
+                                        margin: var(--size---0-25rem) var(--size---0-5rem);
                                         overflow: auto;
                                         display: flex;
                                         flex-direction: column;
@@ -5347,7 +5347,7 @@ export default async (application: Application): Promise<void> => {
                           css="${css`
                             padding: var(--size--0-5rem);
                             border-radius: var(--border-radius--1);
-                            margin: var(--size---2);
+                            margin: var(--size---0-5rem);
                             display: flex;
                             gap: var(--size--0-5rem);
                           `} ${
