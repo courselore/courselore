@@ -3654,13 +3654,13 @@ export default async (application: Application): Promise<void> => {
             : html`
                 <div
                   style="
-                --color--light: var(--color--${color}--800);
-                --color--dark: var(--color--${color}--200);
-                --background-color--light: var(--color--${color}--200);
-                --background-color--dark: var(--color--${color}--800);
-                --border-color--light: var(--color--${color}--300);
-                --border-color--dark: var(--color--${color}--900);
-              "
+                    --color--light: var(--color--${color}--800);
+                    --color--dark: var(--color--${color}--200);
+                    --background-color--light: var(--color--${color}--200);
+                    --background-color--dark: var(--color--${color}--800);
+                    --border-color--light: var(--color--${color}--300);
+                    --border-color--dark: var(--color--${color}--900);
+                  "
                   css="${css`
                     font-family:
                       "Roboto Serif Variable", var(--font-family--serif);
