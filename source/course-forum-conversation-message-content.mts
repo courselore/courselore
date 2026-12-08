@@ -684,7 +684,7 @@ export default async (application: Application): Promise<void> => {
             <div
               key="courseForumConversationMessageContentEditor--reference--courseForumConversations"
               css="${css`
-                height: var(--size--60);
+                height: var(--size--15rem);
                 padding: var(--size--0-25rem) var(--size--0-5rem);
                 margin: var(--size---0-25rem) var(--size---0-5rem);
                 overflow: auto;

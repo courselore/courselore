@@ -2348,7 +2348,7 @@ export default async (application: Application): Promise<void> => {
                     >
                       <div
                         css="${css`
-                          max-width: var(--size--48);
+                          max-width: var(--size--12rem);
                           width: 100%;
                         `}"
                       >

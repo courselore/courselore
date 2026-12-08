@@ -1149,7 +1149,7 @@ export default async (application: Application): Promise<void> => {
                                     >
                                       <div
                                         css="${css`
-                                          max-width: var(--size--48);
+                                          max-width: var(--size--12rem);
                                           width: 100%;
                                         `}"
                                       >
@@ -1432,7 +1432,7 @@ export default async (application: Application): Promise<void> => {
                                     >
                                       <div
                                         css="${css`
-                                          max-width: var(--size--48);
+                                          max-width: var(--size--12rem);
                                           width: 100%;
                                         `}"
                                       >
@@ -1567,7 +1567,7 @@ export default async (application: Application): Promise<void> => {
                                   font-family:
                                     "Roboto Mono Variable",
                                     var(--font-family--monospace);
-                                  height: var(--size--48);
+                                  height: var(--size--12rem);
                                 `}"
                                 javascript="${javascript`
                                 this.onvalidate = () => {

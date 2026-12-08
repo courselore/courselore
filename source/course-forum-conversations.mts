@@ -4778,7 +4778,7 @@ export default async (application: Application): Promise<void> => {
                                     <div
                                       type="popover"
                                       css="${css`
-                                        max-height: var(--size--56);
+                                        max-height: var(--size--14rem);
                                         padding: var(--size--0-25rem) var(--size--0-5rem);
                                         margin: var(--size---0-25rem) var(--size---0-5rem);
                                         overflow: auto;
