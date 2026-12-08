@@ -1166,7 +1166,7 @@ export default async (application: Application): Promise<void> => {
           type="button"
           class="button button--square button--icon button--transparent"
           css="${css`
-            font-size: var(--font-size--5);
+            font-size: var(--font-size--1-25rem);
             line-height: var(--size--0);
             @media (min-width: 900px) {
               display: none;

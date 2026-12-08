@@ -190,8 +190,8 @@ export default async (application: Application): Promise<void> => {
                     align-items: center;
                     gap: var(--size--2);
                     @media (max-width: 599px) {
-                      font-size: var(--font-size--5);
-                      line-height: var(--font-size--5--line-height);
+                      font-size: var(--font-size--1-25rem);
+                      line-height: var(--font-size--1-25rem--line-height);
                     }
                     @media (min-width: 600px) {
                       font-size: var(--font-size--9);
@@ -352,8 +352,8 @@ export default async (application: Application): Promise<void> => {
                       "Roboto Serif Variable", var(--font-family--serif);
                     font-weight: 900;
                     @media (max-width: 599px) {
-                      font-size: var(--font-size--5);
-                      line-height: var(--font-size--5--line-height);
+                      font-size: var(--font-size--1-25rem);
+                      line-height: var(--font-size--1-25rem--line-height);
                     }
                     @media (min-width: 600px) {
                       font-size: var(--font-size--9);
@@ -581,8 +581,8 @@ export default async (application: Application): Promise<void> => {
                       "Roboto Serif Variable", var(--font-family--serif);
                     font-weight: 900;
                     @media (max-width: 599px) {
-                      font-size: var(--font-size--5);
-                      line-height: var(--font-size--5--line-height);
+                      font-size: var(--font-size--1-25rem);
+                      line-height: var(--font-size--1-25rem--line-height);
                     }
                     @media (min-width: 600px) {
                       font-size: var(--font-size--9);
