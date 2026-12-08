@@ -78,8 +78,8 @@ export default async (application: Application): Promise<void> => {
                 class="button button--square button--icon button--transparent"
                 css="${css`
                   color: light-dark(
-                    var(--color--slate--600),
-                    var(--color--slate--400)
+                    var(--color--slate--4),
+                    var(--color--slate--6)
                   );
                   @media (min-width: 540px) {
                     display: none;
@@ -207,8 +207,8 @@ export default async (application: Application): Promise<void> => {
                       &::before {
                         content: "";
                         background-color: light-dark(
-                          var(--color--yellow--300),
-                          var(--color--yellow--700)
+                          var(--color--yellow--7),
+                          var(--color--yellow--3)
                         );
                         opacity: var(--opacity--50);
                         position: absolute;
@@ -247,8 +247,8 @@ export default async (application: Application): Promise<void> => {
                     height: auto;
                     border: var(--border-width--1) solid
                       light-dark(
-                        var(--color--slate--200),
-                        var(--color--slate--800)
+                        var(--color--slate--8),
+                        var(--color--slate--2)
                       );
                     border-top-left-radius: var(--border-radius--1);
                     border-top-right-radius: var(--border-radius--1);
@@ -271,8 +271,8 @@ export default async (application: Application): Promise<void> => {
                     height: auto;
                     border: var(--border-width--1) solid
                       light-dark(
-                        var(--color--slate--200),
-                        var(--color--slate--800)
+                        var(--color--slate--8),
+                        var(--color--slate--2)
                       );
                     border-top-left-radius: var(--border-radius--1);
                     border-top-right-radius: var(--border-radius--1);
@@ -289,8 +289,8 @@ export default async (application: Application): Promise<void> => {
               <div
                 css="${css`
                   color: light-dark(
-                    var(--color--fuchsia--100),
-                    var(--color--fuchsia--100)
+                    var(--color--fuchsia--9),
+                    var(--color--fuchsia--9)
                   );
                   background-image:
                     url("data:image/svg+xml,${encodeURIComponent(html`
@@ -318,22 +318,22 @@ export default async (application: Application): Promise<void> => {
                     radial-gradient(
                       ellipse at top,
                       light-dark(
-                        var(--color--violet--800),
-                        var(--color--violet--800)
+                        var(--color--violet--2),
+                        var(--color--violet--2)
                       ),
                       transparent
                     ),
                     radial-gradient(
                       ellipse at bottom,
                       light-dark(
-                        var(--color--rose--800),
-                        var(--color--rose--800)
+                        var(--color--rose--2),
+                        var(--color--rose--2)
                       ),
                       transparent
                     );
                   background-color: light-dark(
-                    var(--color--fuchsia--800),
-                    var(--color--fuchsia--800)
+                    var(--color--fuchsia--2),
+                    var(--color--fuchsia--2)
                   );
                   min-height: 100vh;
                   padding: var(--size--20) var(--size--4);
@@ -366,8 +366,8 @@ export default async (application: Application): Promise<void> => {
                     css="${css`
                       font-weight: var(--font-weight--400);
                       color: light-dark(
-                        var(--color--fuchsia--400),
-                        var(--color--fuchsia--400)
+                        var(--color--fuchsia--6),
+                        var(--color--fuchsia--6)
                       );
                     `}"
                     >vs</span
@@ -515,8 +515,8 @@ export default async (application: Application): Promise<void> => {
               <div
                 css="${css`
                   color: light-dark(
-                    var(--color--blue--100),
-                    var(--color--blue--100)
+                    var(--color--blue--9),
+                    var(--color--blue--9)
                   );
                   background-image:
                     url("data:image/svg+xml,${encodeURIComponent(html`
@@ -544,22 +544,22 @@ export default async (application: Application): Promise<void> => {
                     radial-gradient(
                       ellipse at top,
                       light-dark(
-                        var(--color--cyan--800),
-                        var(--color--cyan--800)
+                        var(--color--cyan--2),
+                        var(--color--cyan--2)
                       ),
                       transparent
                     ),
                     radial-gradient(
                       ellipse at bottom,
                       light-dark(
-                        var(--color--violet--800),
-                        var(--color--violet--800)
+                        var(--color--violet--2),
+                        var(--color--violet--2)
                       ),
                       transparent
                     );
                   background-color: light-dark(
-                    var(--color--blue--800),
-                    var(--color--blue--800)
+                    var(--color--blue--2),
+                    var(--color--blue--2)
                   );
                   min-height: 100vh;
                   padding: var(--size--20) var(--size--4);
@@ -595,8 +595,8 @@ export default async (application: Application): Promise<void> => {
                     css="${css`
                       font-weight: var(--font-weight--400);
                       color: light-dark(
-                        var(--color--blue--400),
-                        var(--color--blue--400)
+                        var(--color--blue--6),
+                        var(--color--blue--6)
                       );
                     `}"
                     >vs</span

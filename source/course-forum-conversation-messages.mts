@@ -880,8 +880,8 @@ export default async (application: Application): Promise<void> => {
               line-height: var(--font-size--0-75rem--line-height);
               font-weight: var(--font-weight--600);
               color: light-dark(
-                var(--color--slate--600),
-                var(--color--slate--400)
+                var(--color--slate--4),
+                var(--color--slate--6)
               );
               display: flex;
               justify-content: space-between;
@@ -938,8 +938,8 @@ export default async (application: Application): Promise<void> => {
                         <span
                           css="${css`
                             color: light-dark(
-                              var(--color--slate--500),
-                              var(--color--slate--500)
+                              var(--color--slate--5),
+                              var(--color--slate--5)
                             );
                           `}"
                           >Type:</span
@@ -979,8 +979,8 @@ export default async (application: Application): Promise<void> => {
                         /><span
                           css="${css`
                             color: light-dark(
-                              var(--color--green--500),
-                              var(--color--green--500)
+                              var(--color--green--5),
+                              var(--color--green--5)
                             );
                             :not(:checked) + & {
                               display: none;
@@ -1003,8 +1003,8 @@ export default async (application: Application): Promise<void> => {
                         /><span
                           css="${css`
                             color: light-dark(
-                              var(--color--red--500),
-                              var(--color--red--500)
+                              var(--color--red--5),
+                              var(--color--red--5)
                             );
                             :not(:checked) + & {
                               display: none;
@@ -1075,8 +1075,8 @@ export default async (application: Application): Promise<void> => {
                         <span
                           css="${css`
                             color: light-dark(
-                              var(--color--slate--500),
-                              var(--color--slate--500)
+                              var(--color--slate--5),
+                              var(--color--slate--5)
                             );
                           `}"
                           >Visibility:</span
@@ -1116,8 +1116,8 @@ export default async (application: Application): Promise<void> => {
                         /><span
                           css="${css`
                             color: light-dark(
-                              var(--color--blue--500),
-                              var(--color--blue--500)
+                              var(--color--blue--5),
+                              var(--color--blue--5)
                             );
                             :not(:checked) + & {
                               display: none;
@@ -1181,8 +1181,8 @@ export default async (application: Application): Promise<void> => {
                         <span
                           css="${css`
                             color: light-dark(
-                              var(--color--slate--500),
-                              var(--color--slate--500)
+                              var(--color--slate--5),
+                              var(--color--slate--5)
                             );
                           `}"
                           >Anonymity:</span

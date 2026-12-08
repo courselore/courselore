@@ -260,8 +260,8 @@ export default async (application: Application): Promise<void> => {
                     padding: var(--size--2) var(--size--0);
                     border-bottom: var(--border-width--1) solid
                       light-dark(
-                        var(--color--slate--200),
-                        var(--color--slate--800)
+                        var(--color--slate--8),
+                        var(--color--slate--2)
                       );
                     display: flex;
                     flex-direction: column;
@@ -281,8 +281,8 @@ export default async (application: Application): Promise<void> => {
                         line-height: var(--font-size--0-75rem--line-height);
                         font-weight: var(--font-weight--600);
                         color: light-dark(
-                          var(--color--slate--500),
-                          var(--color--slate--500)
+                          var(--color--slate--5),
+                          var(--color--slate--5)
                         );
                       `}"
                     >
@@ -319,8 +319,8 @@ export default async (application: Application): Promise<void> => {
                         line-height: var(--font-size--0-75rem--line-height);
                         font-weight: var(--font-weight--600);
                         color: light-dark(
-                          var(--color--slate--500),
-                          var(--color--slate--500)
+                          var(--color--slate--5),
+                          var(--color--slate--5)
                         );
                       `}"
                     >
@@ -373,8 +373,8 @@ export default async (application: Application): Promise<void> => {
                           line-height: var(--font-size--0-75rem--line-height);
                           font-weight: var(--font-weight--600);
                           color: light-dark(
-                            var(--color--slate--600),
-                            var(--color--slate--400)
+                            var(--color--slate--4),
+                            var(--color--slate--6)
                           );
                           display: flex;
                           align-items: baseline;
@@ -475,8 +475,8 @@ export default async (application: Application): Promise<void> => {
                         line-height: var(--font-size--0-75rem--line-height);
                         font-weight: var(--font-weight--600);
                         color: light-dark(
-                          var(--color--slate--500),
-                          var(--color--slate--500)
+                          var(--color--slate--5),
+                          var(--color--slate--5)
                         );
                       `}"
                     >
@@ -600,8 +600,8 @@ export default async (application: Application): Promise<void> => {
                                 );
                                 font-weight: var(--font-weight--600);
                                 color: light-dark(
-                                  var(--color--slate--600),
-                                  var(--color--slate--400)
+                                  var(--color--slate--4),
+                                  var(--color--slate--6)
                                 );
                               `}"
                             >
@@ -634,8 +634,8 @@ export default async (application: Application): Promise<void> => {
                                 padding: var(--size--2) var(--size--0);
                                 border-bottom: var(--border-width--1) solid
                                   light-dark(
-                                    var(--color--slate--200),
-                                    var(--color--slate--800)
+                                    var(--color--slate--8),
+                                    var(--color--slate--2)
                                   );
                                 display: flex;
                                 flex-direction: column;
@@ -656,8 +656,8 @@ export default async (application: Application): Promise<void> => {
                                     );
                                     font-weight: var(--font-weight--600);
                                     color: light-dark(
-                                      var(--color--slate--500),
-                                      var(--color--slate--500)
+                                      var(--color--slate--5),
+                                      var(--color--slate--5)
                                     );
                                   `}"
                                 >
@@ -696,8 +696,8 @@ export default async (application: Application): Promise<void> => {
                                     );
                                     font-weight: var(--font-weight--600);
                                     color: light-dark(
-                                      var(--color--slate--500),
-                                      var(--color--slate--500)
+                                      var(--color--slate--5),
+                                      var(--color--slate--5)
                                     );
                                   `}"
                                 >
@@ -756,8 +756,8 @@ export default async (application: Application): Promise<void> => {
                                 );
                                 font-weight: var(--font-weight--600);
                                 color: light-dark(
-                                  var(--color--slate--600),
-                                  var(--color--slate--400)
+                                  var(--color--slate--4),
+                                  var(--color--slate--6)
                                 );
                               `}"
                             >
@@ -790,8 +790,8 @@ export default async (application: Application): Promise<void> => {
                                 padding: var(--size--2) var(--size--0);
                                 border-bottom: var(--border-width--1) solid
                                   light-dark(
-                                    var(--color--slate--200),
-                                    var(--color--slate--800)
+                                    var(--color--slate--8),
+                                    var(--color--slate--2)
                                   );
                                 display: flex;
                                 flex-direction: column;
@@ -812,8 +812,8 @@ export default async (application: Application): Promise<void> => {
                                     );
                                     font-weight: var(--font-weight--600);
                                     color: light-dark(
-                                      var(--color--slate--500),
-                                      var(--color--slate--500)
+                                      var(--color--slate--5),
+                                      var(--color--slate--5)
                                     );
                                   `}"
                                 >
@@ -846,8 +846,8 @@ export default async (application: Application): Promise<void> => {
                                     );
                                     font-weight: var(--font-weight--600);
                                     color: light-dark(
-                                      var(--color--slate--500),
-                                      var(--color--slate--500)
+                                      var(--color--slate--5),
+                                      var(--color--slate--5)
                                     );
                                   `}"
                                 >
@@ -886,8 +886,8 @@ export default async (application: Application): Promise<void> => {
                                     );
                                     font-weight: var(--font-weight--600);
                                     color: light-dark(
-                                      var(--color--slate--500),
-                                      var(--color--slate--500)
+                                      var(--color--slate--5),
+                                      var(--color--slate--5)
                                     );
                                   `}"
                                 >
@@ -941,8 +941,8 @@ export default async (application: Application): Promise<void> => {
                                 );
                                 font-weight: var(--font-weight--600);
                                 color: light-dark(
-                                  var(--color--slate--600),
-                                  var(--color--slate--400)
+                                  var(--color--slate--4),
+                                  var(--color--slate--6)
                                 );
                               `}"
                             >
@@ -982,8 +982,8 @@ export default async (application: Application): Promise<void> => {
                                         border-bottom: var(--border-width--1)
                                           solid
                                           light-dark(
-                                            var(--color--slate--200),
-                                            var(--color--slate--800)
+                                            var(--color--slate--8),
+                                            var(--color--slate--2)
                                           );
                                         display: flex;
                                         flex-direction: column;
@@ -998,8 +998,8 @@ export default async (application: Application): Promise<void> => {
                                           );
                                           font-weight: var(--font-weight--600);
                                           color: light-dark(
-                                            var(--color--red--500),
-                                            var(--color--red--500)
+                                            var(--color--red--5),
+                                            var(--color--red--5)
                                           );
                                         `}"
                                       >
@@ -1032,8 +1032,8 @@ export default async (application: Application): Promise<void> => {
                                         border-bottom: var(--border-width--1)
                                           solid
                                           light-dark(
-                                            var(--color--slate--200),
-                                            var(--color--slate--800)
+                                            var(--color--slate--8),
+                                            var(--color--slate--2)
                                           );
                                         display: flex;
                                         flex-direction: column;
@@ -1053,8 +1053,8 @@ export default async (application: Application): Promise<void> => {
                                           );
                                           font-weight: var(--font-weight--600);
                                           color: light-dark(
-                                            var(--color--green--500),
-                                            var(--color--green--500)
+                                            var(--color--green--5),
+                                            var(--color--green--5)
                                           );
                                         `}"
                                       >
@@ -1073,8 +1073,8 @@ export default async (application: Application): Promise<void> => {
                                               --font-weight--600
                                             );
                                             color: light-dark(
-                                              var(--color--slate--500),
-                                              var(--color--slate--500)
+                                              var(--color--slate--5),
+                                              var(--color--slate--5)
                                             );
                                           `}"
                                         >
@@ -1119,8 +1119,8 @@ export default async (application: Application): Promise<void> => {
                                                 --font-weight--600
                                               );
                                               color: light-dark(
-                                                var(--color--slate--500),
-                                                var(--color--slate--500)
+                                                var(--color--slate--5),
+                                                var(--color--slate--5)
                                               );
                                             `}"
                                           >
@@ -1156,8 +1156,8 @@ export default async (application: Application): Promise<void> => {
                                               --font-weight--600
                                             );
                                             color: light-dark(
-                                              var(--color--slate--600),
-                                              var(--color--slate--400)
+                                              var(--color--slate--4),
+                                              var(--color--slate--6)
                                             );
                                           `}"
                                         >
@@ -1200,8 +1200,8 @@ export default async (application: Application): Promise<void> => {
                                                 --font-weight--600
                                               );
                                               color: light-dark(
-                                                var(--color--slate--500),
-                                                var(--color--slate--500)
+                                                var(--color--slate--5),
+                                                var(--color--slate--5)
                                               );
                                             `}"
                                           >
@@ -1236,8 +1236,8 @@ export default async (application: Application): Promise<void> => {
                                               --font-size--0-75rem--line-height
                                             );
                                             color: light-dark(
-                                              var(--color--slate--600),
-                                              var(--color--slate--400)
+                                              var(--color--slate--4),
+                                              var(--color--slate--6)
                                             );
                                           `}"
                                         >
@@ -1259,8 +1259,8 @@ export default async (application: Application): Promise<void> => {
                                               --font-weight--600
                                             );
                                             color: light-dark(
-                                              var(--color--slate--600),
-                                              var(--color--slate--400)
+                                              var(--color--slate--4),
+                                              var(--color--slate--6)
                                             );
                                           `}"
                                         >
@@ -1339,8 +1339,8 @@ export default async (application: Application): Promise<void> => {
                     padding: var(--size--2) var(--size--0);
                     border-bottom: var(--border-width--1) solid
                       light-dark(
-                        var(--color--slate--200),
-                        var(--color--slate--800)
+                        var(--color--slate--8),
+                        var(--color--slate--2)
                       );
                     display: flex;
                     flex-direction: column;
@@ -1456,8 +1456,8 @@ export default async (application: Application): Promise<void> => {
                         font-size: var(--font-size--0-75rem);
                         line-height: var(--font-size--0-75rem--line-height);
                         color: light-dark(
-                          var(--color--slate--600),
-                          var(--color--slate--400)
+                          var(--color--slate--4),
+                          var(--color--slate--6)
                         );
                       `}"
                     >
@@ -1514,8 +1514,8 @@ export default async (application: Application): Promise<void> => {
                     padding: var(--size--2) var(--size--0);
                     border-bottom: var(--border-width--1) solid
                       light-dark(
-                        var(--color--slate--200),
-                        var(--color--slate--800)
+                        var(--color--slate--8),
+                        var(--color--slate--2)
                       );
                     display: flex;
                     flex-direction: column;
@@ -1532,8 +1532,8 @@ export default async (application: Application): Promise<void> => {
                       font-size: var(--font-size--0-75rem);
                       line-height: var(--font-size--0-75rem--line-height);
                       color: light-dark(
-                        var(--color--slate--600),
-                        var(--color--slate--400)
+                        var(--color--slate--4),
+                        var(--color--slate--6)
                       );
                     `}"
                   >
@@ -1594,8 +1594,8 @@ export default async (application: Application): Promise<void> => {
                         line-height: var(--font-size--0-75rem--line-height);
                         font-weight: var(--font-weight--600);
                         color: light-dark(
-                          var(--color--slate--500),
-                          var(--color--slate--500)
+                          var(--color--slate--5),
+                          var(--color--slate--5)
                         );
                       `}"
                     >
@@ -1718,8 +1718,8 @@ export default async (application: Application): Promise<void> => {
                         line-height: var(--font-size--0-75rem--line-height);
                         font-weight: var(--font-weight--600);
                         color: light-dark(
-                          var(--color--slate--500),
-                          var(--color--slate--500)
+                          var(--color--slate--5),
+                          var(--color--slate--5)
                         );
                       `}"
                     >
@@ -1758,8 +1758,8 @@ export default async (application: Application): Promise<void> => {
                         line-height: var(--font-size--0-75rem--line-height);
                         font-weight: var(--font-weight--600);
                         color: light-dark(
-                          var(--color--slate--500),
-                          var(--color--slate--500)
+                          var(--color--slate--5),
+                          var(--color--slate--5)
                         );
                       `}"
                     >
@@ -1813,8 +1813,8 @@ export default async (application: Application): Promise<void> => {
                         line-height: var(--font-size--0-75rem--line-height);
                         font-weight: var(--font-weight--600);
                         color: light-dark(
-                          var(--color--slate--500),
-                          var(--color--slate--500)
+                          var(--color--slate--5),
+                          var(--color--slate--5)
                         );
                       `}"
                     >
@@ -1890,8 +1890,8 @@ export default async (application: Application): Promise<void> => {
                     padding: var(--size--2) var(--size--0);
                     border-bottom: var(--border-width--1) solid
                       light-dark(
-                        var(--color--slate--200),
-                        var(--color--slate--800)
+                        var(--color--slate--8),
+                        var(--color--slate--2)
                       );
                     display: flex;
                     flex-direction: column;
@@ -2313,8 +2313,8 @@ export default async (application: Application): Promise<void> => {
                     line-height: var(--font-size--0-75rem--line-height);
                     font-weight: var(--font-weight--600);
                     color: light-dark(
-                      var(--color--slate--500),
-                      var(--color--slate--500)
+                      var(--color--slate--5),
+                      var(--color--slate--5)
                     );
                   `}"
                 >
@@ -2325,8 +2325,8 @@ export default async (application: Application): Promise<void> => {
                     font-size: var(--font-size--0-75rem);
                     line-height: var(--font-size--0-75rem--line-height);
                     color: light-dark(
-                      var(--color--slate--600),
-                      var(--color--slate--400)
+                      var(--color--slate--4),
+                      var(--color--slate--6)
                     );
                   `}"
                 >
@@ -2367,8 +2367,8 @@ export default async (application: Application): Promise<void> => {
                         font-size: var(--font-size--0-75rem);
                         line-height: var(--font-size--0-75rem--line-height);
                         color: light-dark(
-                          var(--color--slate--600),
-                          var(--color--slate--400)
+                          var(--color--slate--4),
+                          var(--color--slate--6)
                         );
                       `}"
                     >
@@ -2394,8 +2394,8 @@ export default async (application: Application): Promise<void> => {
                     line-height: var(--font-size--0-75rem--line-height);
                     font-weight: var(--font-weight--600);
                     color: light-dark(
-                      var(--color--slate--500),
-                      var(--color--slate--500)
+                      var(--color--slate--5),
+                      var(--color--slate--5)
                     );
                   `}"
                 >
@@ -2427,8 +2427,8 @@ export default async (application: Application): Promise<void> => {
                     line-height: var(--font-size--0-75rem--line-height);
                     font-weight: var(--font-weight--600);
                     color: light-dark(
-                      var(--color--slate--500),
-                      var(--color--slate--500)
+                      var(--color--slate--5),
+                      var(--color--slate--5)
                     );
                   `}"
                 >
@@ -2459,8 +2459,8 @@ export default async (application: Application): Promise<void> => {
                     line-height: var(--font-size--0-75rem--line-height);
                     font-weight: var(--font-weight--600);
                     color: light-dark(
-                      var(--color--slate--500),
-                      var(--color--slate--500)
+                      var(--color--slate--5),
+                      var(--color--slate--5)
                     );
                   `}"
                 >
@@ -2488,8 +2488,8 @@ export default async (application: Application): Promise<void> => {
                     font-size: var(--font-size--0-75rem);
                     line-height: var(--font-size--0-75rem--line-height);
                     color: light-dark(
-                      var(--color--slate--600),
-                      var(--color--slate--400)
+                      var(--color--slate--4),
+                      var(--color--slate--6)
                     );
                   `}"
                 >
@@ -3110,8 +3110,8 @@ export default async (application: Application): Promise<void> => {
                       line-height: var(--font-size--0-75rem--line-height);
                       font-weight: var(--font-weight--600);
                       color: light-dark(
-                        var(--color--slate--500),
-                        var(--color--slate--500)
+                        var(--color--slate--5),
+                        var(--color--slate--5)
                       );
                     `}"
                   >
@@ -3147,8 +3147,8 @@ export default async (application: Application): Promise<void> => {
                       line-height: var(--font-size--0-75rem--line-height);
                       font-weight: var(--font-weight--600);
                       color: light-dark(
-                        var(--color--slate--500),
-                        var(--color--slate--500)
+                        var(--color--slate--5),
+                        var(--color--slate--5)
                       );
                     `}"
                   >
@@ -3189,8 +3189,8 @@ export default async (application: Application): Promise<void> => {
                               );
                               font-weight: var(--font-weight--600);
                               color: light-dark(
-                                var(--color--slate--500),
-                                var(--color--slate--500)
+                                var(--color--slate--5),
+                                var(--color--slate--5)
                               );
                             `}"
                           >
@@ -3237,8 +3237,8 @@ export default async (application: Application): Promise<void> => {
                                 );
                                 font-weight: var(--font-weight--600);
                                 color: light-dark(
-                                  var(--color--slate--500),
-                                  var(--color--slate--500)
+                                  var(--color--slate--5),
+                                  var(--color--slate--5)
                                 );
                               `}"
                             >
@@ -3270,8 +3270,8 @@ export default async (application: Application): Promise<void> => {
                               );
                               font-weight: var(--font-weight--600);
                               color: light-dark(
-                                var(--color--slate--600),
-                                var(--color--slate--400)
+                                var(--color--slate--4),
+                                var(--color--slate--6)
                               );
                             `}"
                           >
@@ -3310,8 +3310,8 @@ export default async (application: Application): Promise<void> => {
                                 );
                                 font-weight: var(--font-weight--600);
                                 color: light-dark(
-                                  var(--color--slate--500),
-                                  var(--color--slate--500)
+                                  var(--color--slate--5),
+                                  var(--color--slate--5)
                                 );
                               `}"
                             >
@@ -3343,8 +3343,8 @@ export default async (application: Application): Promise<void> => {
                                 --font-size--0-75rem--line-height
                               );
                               color: light-dark(
-                                var(--color--slate--600),
-                                var(--color--slate--400)
+                                var(--color--slate--4),
+                                var(--color--slate--6)
                               );
                             `}"
                           >
@@ -3361,8 +3361,8 @@ export default async (application: Application): Promise<void> => {
                               );
                               font-weight: var(--font-weight--600);
                               color: light-dark(
-                                var(--color--slate--600),
-                                var(--color--slate--400)
+                                var(--color--slate--4),
+                                var(--color--slate--6)
                               );
                             `}"
                           >
@@ -3799,8 +3799,8 @@ export default async (application: Application): Promise<void> => {
                     font-size: var(--size--1-5);
                     line-height: var(--size--0);
                     color: light-dark(
-                      var(--color--green--500),
-                      var(--color--green--500)
+                      var(--color--green--5),
+                      var(--color--green--5)
                     );
                     justify-self: end;
                     align-self: end;

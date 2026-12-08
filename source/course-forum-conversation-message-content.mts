@@ -159,10 +159,10 @@ export default async (application: Application): Promise<void> => {
       <div
         key="courseForumConversationMessageContentEditor--menu"
         css="${css`
-          color: light-dark(var(--color--slate--600), var(--color--slate--400));
+          color: light-dark(var(--color--slate--4), var(--color--slate--6));
           padding: var(--size--1-5) var(--size--2);
           border-bottom: var(--border-width--1) solid
-            light-dark(var(--color--slate--200), var(--color--slate--800));
+            light-dark(var(--color--slate--8), var(--color--slate--2));
           display: flex;
           justify-content: space-between;
           gap: var(--size--4);
@@ -295,8 +295,8 @@ export default async (application: Application): Promise<void> => {
                       <div
                         css="${css`
                           color: light-dark(
-                            var(--color--slate--600),
-                            var(--color--slate--400)
+                            var(--color--slate--4),
+                            var(--color--slate--6)
                           );
                           animation: var(--animation--pulse);
                         `}"
@@ -617,8 +617,8 @@ export default async (application: Application): Promise<void> => {
                                   font-size: var(--font-size--0-75rem);
                                   line-height: var(--font-size--0-75rem--line-height);
                                   color: light-dark(
-                                    var(--color--slate--600),
-                                    var(--color--slate--400)
+                                    var(--color--slate--4),
+                                    var(--color--slate--6)
                                   );
                                 `}"
                               >
@@ -747,8 +747,8 @@ export default async (application: Application): Promise<void> => {
                           line-height: var(--font-size--0-75rem--line-height);
                           font-weight: var(--font-weight--500);
                           color: light-dark(
-                            var(--color--slate--400),
-                            var(--color--slate--600)
+                            var(--color--slate--6),
+                            var(--color--slate--4)
                           );
                         `}"
                         >#${courseForumConversation.publicId}</span
@@ -806,8 +806,8 @@ export default async (application: Application): Promise<void> => {
                   font-size: var(--font-size--0-75rem);
                   line-height: var(--font-size--0-75rem--line-height);
                   color: light-dark(
-                    var(--color--slate--600),
-                    var(--color--slate--400)
+                    var(--color--slate--4),
+                    var(--color--slate--6)
                   );
                 `}"
                 >(Enable this option to paste spreadsheets, formatted web pages,
@@ -907,8 +907,8 @@ export default async (application: Application): Promise<void> => {
             );
             &[state~="dragging"] {
               background-color: light-dark(
-                var(--color--blue--200),
-                var(--color--blue--800)
+                var(--color--blue--8),
+                var(--color--blue--2)
               );
             }
             [key~="courseForumConversationMessageContentEditor"][state] & {
@@ -982,8 +982,8 @@ ${courseForumConversationMessageContent}</textarea>
           css="${css`
             font-size: var(--size--12);
             color: light-dark(
-              var(--color--slate--600),
-              var(--color--slate--400)
+              var(--color--slate--4),
+              var(--color--slate--6)
             );
             height: var(--size--44);
             display: flex;
@@ -1832,8 +1832,8 @@ You may also use the buttons on the message content editor to ${
                       line-height: var(--font-size--0-75rem--line-height);
                       font-weight: var(--font-weight--600);
                       color: light-dark(
-                        var(--color--slate--600),
-                        var(--color--slate--400)
+                        var(--color--slate--4),
+                        var(--color--slate--6)
                       );
                     }
 
@@ -1845,8 +1845,8 @@ You may also use the buttons on the message content editor to ${
                       margin: var(--size--2) var(--size--0);
                       border-bottom: var(--border-width--1) solid
                         light-dark(
-                          var(--color--slate--200),
-                          var(--color--slate--800)
+                          var(--color--slate--8),
+                          var(--color--slate--2)
                         );
                     }
 
@@ -1869,16 +1869,16 @@ You may also use the buttons on the message content editor to ${
 
                     ins {
                       color: light-dark(
-                        var(--color--green--600),
-                        var(--color--green--600)
+                        var(--color--green--4),
+                        var(--color--green--4)
                       );
                     }
 
                     del {
                       text-decoration: line-through;
                       color: light-dark(
-                        var(--color--red--600),
-                        var(--color--red--600)
+                        var(--color--red--4),
+                        var(--color--red--4)
                       );
                     }
 
@@ -1933,16 +1933,16 @@ You may also use the buttons on the message content editor to ${
 
                     blockquote {
                       color: light-dark(
-                        var(--color--slate--600),
-                        var(--color--slate--400)
+                        var(--color--slate--4),
+                        var(--color--slate--6)
                       );
                       padding-left: calc(
                         var(--size--4) - var(--border-width--4)
                       );
                       border-left: var(--border-width--4) solid
                         light-dark(
-                          var(--color--slate--200),
-                          var(--color--slate--800)
+                          var(--color--slate--8),
+                          var(--color--slate--2)
                         );
                       margin: var(--size--2) var(--size--0);
                     }
@@ -1957,8 +1957,8 @@ You may also use the buttons on the message content editor to ${
                     thead {
                       border-bottom: var(--border-width--2) solid
                         light-dark(
-                          var(--color--slate--200),
-                          var(--color--slate--800)
+                          var(--color--slate--8),
+                          var(--color--slate--2)
                         );
                     }
 
@@ -2387,8 +2387,8 @@ You may also use the buttons on the message content editor to ${
                               )}%;"
                               css="${css`
                                 background-color: light-dark(
-                                  var(--color--blue--500),
-                                  var(--color--blue--500)
+                                  var(--color--blue--5),
+                                  var(--color--blue--5)
                                 );
                                 height: var(--border-width--4);
                                 border-radius: var(--border-radius--round);
@@ -2497,8 +2497,8 @@ You may also use the buttons on the message content editor to ${
                                           --font-size--0-75rem--line-height
                                         );
                                         color: light-dark(
-                                          var(--color--slate--600),
-                                          var(--color--slate--400)
+                                          var(--color--slate--4),
+                                          var(--color--slate--6)
                                         );
                                       `}"
                                     >
@@ -2525,8 +2525,8 @@ You may also use the buttons on the message content editor to ${
                   line-height: var(--font-size--0-75rem--line-height);
                   font-weight: var(--font-weight--600);
                   color: light-dark(
-                    var(--color--slate--600),
-                    var(--color--slate--400)
+                    var(--color--slate--4),
+                    var(--color--slate--6)
                   );
                   margin: var(--size--2) var(--size--0);
                 `}"
@@ -2618,12 +2618,12 @@ You may also use the buttons on the message content editor to ${
                 font-size: var(--font-size--0-75rem);
                 line-height: var(--font-size--0-75rem--line-height);
                 color: light-dark(
-                  var(--color--slate--600),
-                  var(--color--slate--400)
+                  var(--color--slate--4),
+                  var(--color--slate--6)
                 );
                 padding-top: var(--size--2);
                 border-top: var(--border-width--1) solid
-                  light-dark(var(--color--slate--200), var(--color--slate--800));
+                  light-dark(var(--color--slate--8), var(--color--slate--2));
                 margin-top: var(--size--2);
                 & > ol {
                   margin-top: var(--size--0);
@@ -2755,8 +2755,8 @@ You may also use the buttons on the message content editor to ${
                 css="${css`
                   font-size: var(--font-size--1-125rem);
                   color: light-dark(
-                    var(--color--slate--500),
-                    var(--color--slate--500)
+                    var(--color--slate--5),
+                    var(--color--slate--5)
                   );
                   margin-left: var(--size--0);
                   display: block;

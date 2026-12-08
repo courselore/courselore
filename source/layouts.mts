@@ -80,12 +80,12 @@ export default async (application: Application): Promise<void> => {
 
     .input--text {
       background-color: light-dark(
-        var(--color--slate--50),
-        var(--color--slate--950)
+        var(--color--slate--10),
+        var(--color--slate--0)
       );
       padding: var(--size--1) var(--size--2);
       border: var(--border-width--1) solid
-        light-dark(var(--color--slate--400), var(--color--slate--600));
+        light-dark(var(--color--slate--6), var(--color--slate--4));
       border-radius: var(--border-radius--1);
       transition-property: var(--transition-property--colors);
       transition-duration: var(--transition-duration--150);
@@ -94,23 +94,23 @@ export default async (application: Application): Promise<void> => {
       );
       &:focus-within {
         border-color: light-dark(
-          var(--color--blue--500),
-          var(--color--blue--500)
+          var(--color--blue--5),
+          var(--color--blue--5)
         );
       }
     }
 
     .input--checkbox,
     .input--radio {
-      color: light-dark(var(--color--slate--50), var(--color--slate--950));
+      color: light-dark(var(--color--slate--10), var(--color--slate--0));
       background-color: light-dark(
-        var(--color--slate--50),
-        var(--color--slate--950)
+        var(--color--slate--10),
+        var(--color--slate--0)
       );
       width: var(--size--3-5);
       height: var(--size--3-5);
       border: var(--border-width--1) solid
-        light-dark(var(--color--slate--400), var(--color--slate--600));
+        light-dark(var(--color--slate--6), var(--color--slate--4));
       display: inline-flex;
       justify-content: center;
       align-items: center;
@@ -121,12 +121,12 @@ export default async (application: Application): Promise<void> => {
       );
       &:checked {
         background-color: light-dark(
-          var(--color--blue--500),
-          var(--color--blue--500)
+          var(--color--blue--5),
+          var(--color--blue--5)
         );
         border-color: light-dark(
-          var(--color--blue--600),
-          var(--color--blue--600)
+          var(--color--blue--4),
+          var(--color--blue--4)
         );
       }
     }
@@ -179,14 +179,14 @@ export default async (application: Application): Promise<void> => {
         &:hover,
         &:focus-within {
           background-color: light-dark(
-            var(--color--slate--100),
-            var(--color--slate--800)
+            var(--color--slate--9),
+            var(--color--slate--2)
           );
         }
         &:active {
           background-color: light-dark(
-            var(--color--slate--200),
-            var(--color--slate--900)
+            var(--color--slate--8),
+            var(--color--slate--1)
           );
         }
       }
@@ -256,7 +256,7 @@ export default async (application: Application): Promise<void> => {
 
     .link {
       text-decoration: underline;
-      color: light-dark(var(--color--blue--500), var(--color--blue--500));
+      color: light-dark(var(--color--blue--5), var(--color--blue--5));
       cursor: pointer;
       transition-property: var(--transition-property--colors);
       transition-duration: var(--transition-duration--150);
@@ -265,17 +265,17 @@ export default async (application: Application): Promise<void> => {
       );
       &:hover,
       &:focus-within {
-        color: light-dark(var(--color--blue--400), var(--color--blue--400));
+        color: light-dark(var(--color--blue--6), var(--color--blue--6));
       }
       &:active {
-        color: light-dark(var(--color--blue--600), var(--color--blue--600));
+        color: light-dark(var(--color--blue--4), var(--color--blue--4));
       }
     }
 
     .highlight {
       background-color: light-dark(
-        var(--color--yellow--200),
-        var(--color--yellow--800)
+        var(--color--yellow--8),
+        var(--color--yellow--2)
       );
       padding: var(--size--0-5) var(--size--1);
       border-radius: var(--border-radius--1);
@@ -283,7 +283,7 @@ export default async (application: Application): Promise<void> => {
 
     .separator {
       border-bottom: var(--border-width--1) solid
-        light-dark(var(--color--slate--200), var(--color--slate--800));
+        light-dark(var(--color--slate--8), var(--color--slate--2));
     }
   `;
 
@@ -556,8 +556,8 @@ export default async (application: Application): Promise<void> => {
                                 font-size: var(--size--1-5);
                                 line-height: var(--font-size--0-875rem--line-height);
                                 color: light-dark(
-                                  var(--color--blue--500),
-                                  var(--color--blue--500)
+                                  var(--color--blue--5),
+                                  var(--color--blue--5)
                                 );
                               `}"
                             >
@@ -612,7 +612,7 @@ export default async (application: Application): Promise<void> => {
               css="${css`
                 padding: var(--size--2) var(--size--4);
                 border-bottom: var(--border-width--1) solid
-                  light-dark(var(--color--slate--200), var(--color--slate--800));
+                  light-dark(var(--color--slate--8), var(--color--slate--2));
                 display: flex;
                 align-items: center;
                 gap: var(--size--4);
@@ -781,8 +781,8 @@ export default async (application: Application): Promise<void> => {
                                                   )
                                                   & {
                                                   color: light-dark(
-                                                    var(--color--red--500),
-                                                    var(--color--red--500)
+                                                    var(--color--red--5),
+                                                    var(--color--red--5)
                                                   );
                                                 }
                                               `}"
@@ -809,15 +809,15 @@ export default async (application: Application): Promise<void> => {
                                                   )
                                                   & {
                                                   color: light-dark(
-                                                    var(--color--slate--600),
-                                                    var(--color--slate--400)
+                                                    var(--color--slate--4),
+                                                    var(--color--slate--6)
                                                   );
                                                 }
                                                 [key~="course-selector"].button--blue
                                                   & {
                                                   color: light-dark(
-                                                    var(--color--blue--200),
-                                                    var(--color--blue--200)
+                                                    var(--color--blue--8),
+                                                    var(--color--blue--8)
                                                   );
                                                 }
                                               `}"
@@ -835,8 +835,8 @@ export default async (application: Application): Promise<void> => {
                                         --font-size--0-875rem--line-height
                                       );
                                       color: light-dark(
-                                        var(--color--blue--500),
-                                        var(--color--blue--500)
+                                        var(--color--blue--5),
+                                        var(--color--blue--5)
                                       );
                                     `} ${
                                       request.state.course!.id === course.id ||
@@ -1030,8 +1030,8 @@ export default async (application: Application): Promise<void> => {
                                 font-size: var(--font-size--0-75rem);
                                 line-height: var(--font-size--0-75rem--line-height);
                                 color: light-dark(
-                                  var(--color--slate--600),
-                                  var(--color--slate--400)
+                                  var(--color--slate--4),
+                                  var(--color--slate--6)
                                 );
                               `}"
                             >
@@ -1088,8 +1088,8 @@ export default async (application: Application): Promise<void> => {
                         padding: var(--size--2) var(--size--4);
                         border-bottom: var(--border-width--1) solid
                           light-dark(
-                            var(--color--slate--200),
-                            var(--color--slate--800)
+                            var(--color--slate--8),
+                            var(--color--slate--2)
                           );
                         display: flex;
                         align-items: center;
@@ -1198,7 +1198,7 @@ export default async (application: Application): Promise<void> => {
             style="--width: ${String(request.state.user.sidebarWidth)}px;"
             css="${css`
               border-right: var(--border-width--1) solid
-                light-dark(var(--color--slate--200), var(--color--slate--800));
+                light-dark(var(--color--slate--8), var(--color--slate--2));
               display: flex;
               flex-direction: column;
               @media (max-width: 899px) {
@@ -1233,7 +1233,7 @@ export default async (application: Application): Promise<void> => {
               key="sidebar--close"
               css="${css`
                 border-bottom: var(--border-width--1) solid
-                  light-dark(var(--color--slate--200), var(--color--slate--800));
+                  light-dark(var(--color--slate--8), var(--color--slate--2));
                 padding: var(--size--2) var(--size--4);
                 display: flex;
                 @media (min-width: 900px) {
@@ -1317,8 +1317,8 @@ export default async (application: Application): Promise<void> => {
                 &:hover,
                 &[state~="active"] {
                   background-color: light-dark(
-                    var(--color--blue--500),
-                    var(--color--blue--500)
+                    var(--color--blue--5),
+                    var(--color--blue--5)
                   );
                 }
               `}"

@@ -66,7 +66,7 @@ export default async (application: Application): Promise<void> => {
           key="sidebar--menu"
           css="${css`
             border-bottom: var(--border-width--1) solid
-              light-dark(var(--color--slate--200), var(--color--slate--800));
+              light-dark(var(--color--slate--8), var(--color--slate--2));
             padding: var(--size--2) var(--size--4);
             display: flex;
             gap: var(--size--2);
@@ -150,8 +150,8 @@ export default async (application: Application): Promise<void> => {
             <div
               css="${css`
                 color: light-dark(
-                  var(--color--slate--600),
-                  var(--color--slate--400)
+                  var(--color--slate--4),
+                  var(--color--slate--6)
                 );
                 animation: var(--animation--pulse);
               `}"
@@ -423,8 +423,8 @@ export default async (application: Application): Promise<void> => {
                             padding: var(--size--1-5) var(--size--4);
                             border-bottom: var(--border-width--1) solid
                               light-dark(
-                                var(--color--slate--200),
-                                var(--color--slate--800)
+                                var(--color--slate--8),
+                                var(--color--slate--2)
                               );
                             cursor: pointer;
                             user-select: none;
@@ -441,24 +441,24 @@ export default async (application: Application): Promise<void> => {
                             !courseForumConversationsCurrent
                               ? css`
                                   color: light-dark(
-                                    var(--color--slate--500),
-                                    var(--color--slate--500)
+                                    var(--color--slate--5),
+                                    var(--color--slate--5)
                                   );
                                   background-color: light-dark(
-                                    var(--color--slate--100),
-                                    var(--color--slate--900)
+                                    var(--color--slate--9),
+                                    var(--color--slate--1)
                                   );
                                   &:hover,
                                   &:focus-within {
                                     background-color: light-dark(
-                                      var(--color--slate--200),
-                                      var(--color--slate--800)
+                                      var(--color--slate--8),
+                                      var(--color--slate--2)
                                     );
                                   }
                                   &:active {
                                     background-color: light-dark(
-                                      var(--color--slate--300),
-                                      var(--color--slate--700)
+                                      var(--color--slate--7),
+                                      var(--color--slate--3)
                                     );
                                   }
                                 `
@@ -468,20 +468,20 @@ export default async (application: Application): Promise<void> => {
                                     var(--color--white)
                                   );
                                   background-color: light-dark(
-                                    var(--color--blue--500),
-                                    var(--color--blue--500)
+                                    var(--color--blue--5),
+                                    var(--color--blue--5)
                                   );
                                   &:hover,
                                   &:focus-within {
                                     background-color: light-dark(
-                                      var(--color--blue--400),
-                                      var(--color--blue--400)
+                                      var(--color--blue--6),
+                                      var(--color--blue--6)
                                     );
                                   }
                                   &:active {
                                     background-color: light-dark(
-                                      var(--color--blue--600),
-                                      var(--color--blue--600)
+                                      var(--color--blue--4),
+                                      var(--color--blue--4)
                                     );
                                   }
                                 `
@@ -498,8 +498,8 @@ export default async (application: Application): Promise<void> => {
                                     css="${css`
                                       font-size: var(--size--1-5);
                                       color: light-dark(
-                                        var(--color--blue--500),
-                                        var(--color--blue--500)
+                                        var(--color--blue--5),
+                                        var(--color--blue--5)
                                       );
                                       position: absolute;
                                       translate: calc(-100% - var(--size--1));
@@ -556,8 +556,8 @@ export default async (application: Application): Promise<void> => {
                                     padding: var(--size--2) var(--size--4);
                                     border-bottom: var(--border-width--1) solid
                                       light-dark(
-                                        var(--color--slate--200),
-                                        var(--color--slate--800)
+                                        var(--color--slate--8),
+                                        var(--color--slate--2)
                                       );
                                     display: flex;
                                     gap: var(--size--2);
@@ -577,14 +577,14 @@ export default async (application: Application): Promise<void> => {
                                           &:hover,
                                           &:focus-within {
                                             background-color: light-dark(
-                                              var(--color--slate--50),
-                                              var(--color--slate--950)
+                                              var(--color--slate--10),
+                                              var(--color--slate--0)
                                             );
                                           }
                                           &:active {
                                             background-color: light-dark(
-                                              var(--color--slate--100),
-                                              var(--color--slate--900)
+                                              var(--color--slate--9),
+                                              var(--color--slate--1)
                                             );
                                           }
                                         `
@@ -594,20 +594,20 @@ export default async (application: Application): Promise<void> => {
                                             var(--color--white)
                                           );
                                           background-color: light-dark(
-                                            var(--color--blue--500),
-                                            var(--color--blue--500)
+                                            var(--color--blue--5),
+                                            var(--color--blue--5)
                                           );
                                           &:hover,
                                           &:focus-within {
                                             background-color: light-dark(
-                                              var(--color--blue--400),
-                                              var(--color--blue--400)
+                                              var(--color--blue--6),
+                                              var(--color--blue--6)
                                             );
                                           }
                                           &:active {
                                             background-color: light-dark(
-                                              var(--color--blue--600),
-                                              var(--color--blue--600)
+                                              var(--color--blue--4),
+                                              var(--color--blue--4)
                                             );
                                           }
                                         `
@@ -637,8 +637,8 @@ export default async (application: Application): Promise<void> => {
                                                 css="${css`
                                                   font-size: var(--size--1-5);
                                                   color: light-dark(
-                                                    var(--color--blue--500),
-                                                    var(--color--blue--500)
+                                                    var(--color--blue--5),
+                                                    var(--color--blue--5)
                                                   );
                                                   position: absolute;
                                                   translate: calc(
@@ -709,10 +709,10 @@ export default async (application: Application): Promise<void> => {
                                                       ? css`
                                                           color: light-dark(
                                                             var(
-                                                              --color--red--400
+                                                              --color--red--6
                                                             ),
                                                             var(
-                                                              --color--red--600
+                                                              --color--red--4
                                                             )
                                                           );
                                                         `
@@ -745,14 +745,14 @@ export default async (application: Application): Promise<void> => {
                                           !courseForumConversationCurrent
                                             ? css`
                                                 color: light-dark(
-                                                  var(--color--slate--400),
-                                                  var(--color--slate--600)
+                                                  var(--color--slate--6),
+                                                  var(--color--slate--4)
                                                 );
                                               `
                                             : css`
                                                 color: light-dark(
-                                                  var(--color--blue--300),
-                                                  var(--color--blue--300)
+                                                  var(--color--blue--7),
+                                                  var(--color--blue--7)
                                                 );
                                               `
                                         }"
@@ -770,14 +770,14 @@ export default async (application: Application): Promise<void> => {
                                         !courseForumConversationCurrent
                                           ? css`
                                               color: light-dark(
-                                                var(--color--slate--600),
-                                                var(--color--slate--400)
+                                                var(--color--slate--4),
+                                                var(--color--slate--6)
                                               );
                                             `
                                           : css`
                                               color: light-dark(
-                                                var(--color--blue--200),
-                                                var(--color--blue--200)
+                                                var(--color--blue--8),
+                                                var(--color--blue--8)
                                               );
                                             `
                                       }"
@@ -838,14 +838,14 @@ export default async (application: Application): Promise<void> => {
                                         !courseForumConversationCurrent
                                           ? css`
                                               color: light-dark(
-                                                var(--color--slate--600),
-                                                var(--color--slate--400)
+                                                var(--color--slate--4),
+                                                var(--color--slate--6)
                                               );
                                             `
                                           : css`
                                               color: light-dark(
-                                                var(--color--blue--200),
-                                                var(--color--blue--200)
+                                                var(--color--blue--8),
+                                                var(--color--blue--8)
                                               );
                                             `
                                       }"
@@ -880,10 +880,10 @@ export default async (application: Application): Promise<void> => {
                                                             ? css`
                                                                 color: light-dark(
                                                                   var(
-                                                                    --color--red--500
+                                                                    --color--red--5
                                                                   ),
                                                                   var(
-                                                                    --color--red--500
+                                                                    --color--red--5
                                                                   )
                                                                 );
                                                               `
@@ -897,10 +897,10 @@ export default async (application: Application): Promise<void> => {
                                                             ? css`
                                                                 color: light-dark(
                                                                   var(
-                                                                    --color--green--500
+                                                                    --color--green--5
                                                                   ),
                                                                   var(
-                                                                    --color--green--500
+                                                                    --color--green--5
                                                                   )
                                                                 );
                                                               `
@@ -957,15 +957,15 @@ export default async (application: Application): Promise<void> => {
                                                   ? css`
                                                       color: light-dark(
                                                         var(
-                                                          --color--green--500
+                                                          --color--green--5
                                                         ),
-                                                        var(--color--green--500)
+                                                        var(--color--green--5)
                                                       );
                                                     `
                                                   : css`
                                                       color: light-dark(
-                                                        var(--color--blue--200),
-                                                        var(--color--blue--200)
+                                                        var(--color--blue--8),
+                                                        var(--color--blue--8)
                                                       );
                                                     `
                                               }"
@@ -988,14 +988,14 @@ export default async (application: Application): Promise<void> => {
                                         !courseForumConversationCurrent
                                           ? css`
                                               color: light-dark(
-                                                var(--color--slate--400),
-                                                var(--color--slate--600)
+                                                var(--color--slate--6),
+                                                var(--color--slate--4)
                                               );
                                             `
                                           : css`
                                               color: light-dark(
-                                                var(--color--blue--300),
-                                                var(--color--blue--300)
+                                                var(--color--blue--7),
+                                                var(--color--blue--7)
                                               );
                                             `
                                       }"
@@ -1186,8 +1186,8 @@ export default async (application: Application): Promise<void> => {
                   line-height: var(--font-size--0-75rem--line-height);
                   font-weight: var(--font-weight--500);
                   color: light-dark(
-                    var(--color--slate--400),
-                    var(--color--slate--600)
+                    var(--color--slate--6),
+                    var(--color--slate--4)
                   );
                 `}"
                 >#${courseForumConversation.publicId}</span
@@ -1357,8 +1357,8 @@ export default async (application: Application): Promise<void> => {
                     line-height: var(--font-size--0-75rem--line-height);
                     font-weight: var(--font-weight--500);
                     color: light-dark(
-                      var(--color--slate--400),
-                      var(--color--slate--600)
+                      var(--color--slate--6),
+                      var(--color--slate--4)
                     );
                   `}"
                   >#${courseForumConversation.publicId}</span
@@ -1370,8 +1370,8 @@ export default async (application: Application): Promise<void> => {
                   font-size: var(--font-size--0-75rem);
                   line-height: var(--font-size--0-75rem--line-height);
                   color: light-dark(
-                    var(--color--slate--600),
-                    var(--color--slate--400)
+                    var(--color--slate--4),
+                    var(--color--slate--6)
                   );
                 `}"
               >
@@ -1416,8 +1416,8 @@ export default async (application: Application): Promise<void> => {
                   <div
                     css="${css`
                       color: light-dark(
-                        var(--color--slate--400),
-                        var(--color--slate--600)
+                        var(--color--slate--6),
+                        var(--color--slate--4)
                       );
                     `}"
                   >
@@ -1834,8 +1834,8 @@ export default async (application: Application): Promise<void> => {
                               line-height: var(--font-size--0-75rem--line-height);
                               font-weight: var(--font-weight--600);
                               color: light-dark(
-                                var(--color--slate--500),
-                                var(--color--slate--500)
+                                var(--color--slate--5),
+                                var(--color--slate--5)
                               );
                             `}"
                           >
@@ -1891,8 +1891,8 @@ export default async (application: Application): Promise<void> => {
                           line-height: var(--font-size--0-75rem--line-height);
                           font-weight: var(--font-weight--600);
                           color: light-dark(
-                            var(--color--slate--600),
-                            var(--color--slate--400)
+                            var(--color--slate--4),
+                            var(--color--slate--6)
                           );
                           display: flex;
                           flex-direction: column;
@@ -1902,8 +1902,8 @@ export default async (application: Application): Promise<void> => {
                         <div
                           css="${css`
                             color: light-dark(
-                              var(--color--slate--500),
-                              var(--color--slate--500)
+                              var(--color--slate--5),
+                              var(--color--slate--5)
                             );
                           `}"
                         >
@@ -1917,8 +1917,8 @@ export default async (application: Application): Promise<void> => {
                           line-height: var(--font-size--0-75rem--line-height);
                           font-weight: var(--font-weight--600);
                           color: light-dark(
-                            var(--color--slate--600),
-                            var(--color--slate--400)
+                            var(--color--slate--4),
+                            var(--color--slate--6)
                           );
                           display: flex;
                           align-items: baseline;
@@ -1938,8 +1938,8 @@ export default async (application: Application): Promise<void> => {
                             <span
                               css="${css`
                                 color: light-dark(
-                                  var(--color--slate--500),
-                                  var(--color--slate--500)
+                                  var(--color--slate--5),
+                                  var(--color--slate--5)
                                 );
                               `}"
                               >Type:</span
@@ -2051,8 +2051,8 @@ export default async (application: Application): Promise<void> => {
                             <span
                               css="${css`
                                 color: light-dark(
-                                  var(--color--slate--500),
-                                  var(--color--slate--500)
+                                  var(--color--slate--5),
+                                  var(--color--slate--5)
                                 );
                               `}"
                               >Visibility:</span
@@ -2368,8 +2368,8 @@ export default async (application: Application): Promise<void> => {
                                                       --font-size--0-75rem--line-height
                                                     );
                                                     color: light-dark(
-                                                      var(--color--slate--600),
-                                                      var(--color--slate--400)
+                                                      var(--color--slate--4),
+                                                      var(--color--slate--6)
                                                     );
                                                   `}"
                                                 >
@@ -2401,8 +2401,8 @@ export default async (application: Application): Promise<void> => {
                                     <span
                                       css="${css`
                                         color: light-dark(
-                                          var(--color--slate--500),
-                                          var(--color--slate--500)
+                                          var(--color--slate--5),
+                                          var(--color--slate--5)
                                         );
                                       `}"
                                       >Pin:</span
@@ -2499,8 +2499,8 @@ export default async (application: Application): Promise<void> => {
                                   line-height: var(--font-size--0-75rem--line-height);
                                   font-weight: var(--font-weight--600);
                                   color: light-dark(
-                                    var(--color--slate--600),
-                                    var(--color--slate--400)
+                                    var(--color--slate--4),
+                                    var(--color--slate--6)
                                   );
                                 `}"
                               >
@@ -2538,8 +2538,8 @@ export default async (application: Application): Promise<void> => {
                                   line-height: var(--font-size--0-75rem--line-height);
                                   font-weight: var(--font-weight--600);
                                   color: light-dark(
-                                    var(--color--slate--600),
-                                    var(--color--slate--400)
+                                    var(--color--slate--4),
+                                    var(--color--slate--6)
                                   );
                                   display: flex;
                                   align-items: baseline;
@@ -2549,8 +2549,8 @@ export default async (application: Application): Promise<void> => {
                                 <div
                                   css="${css`
                                     color: light-dark(
-                                      var(--color--slate--500),
-                                      var(--color--slate--500)
+                                      var(--color--slate--5),
+                                      var(--color--slate--5)
                                     );
                                   `}"
                                 >
@@ -2617,8 +2617,8 @@ export default async (application: Application): Promise<void> => {
                           line-height: var(--font-size--0-75rem--line-height);
                           font-weight: var(--font-weight--600);
                           color: light-dark(
-                            var(--color--slate--600),
-                            var(--color--slate--400)
+                            var(--color--slate--4),
+                            var(--color--slate--6)
                           );
                           display: flex;
                           align-items: baseline;
@@ -2677,8 +2677,8 @@ export default async (application: Application): Promise<void> => {
                                       <span
                                         css="${css`
                                           color: light-dark(
-                                            var(--color--slate--500),
-                                            var(--color--slate--500)
+                                            var(--color--slate--5),
+                                            var(--color--slate--5)
                                           );
                                         `}"
                                         >Anonymity:</span
@@ -2845,8 +2845,8 @@ export default async (application: Application): Promise<void> => {
                             line-height: var(--font-size--0-75rem--line-height);
                             font-weight: var(--font-weight--600);
                             color: light-dark(
-                              var(--color--red--500),
-                              var(--color--red--500)
+                              var(--color--red--5),
+                              var(--color--red--5)
                             );
                           `}"
                         >
@@ -3038,8 +3038,8 @@ export default async (application: Application): Promise<void> => {
                 <span
                   css="${css`
                     color: light-dark(
-                      var(--color--slate--500),
-                      var(--color--slate--500)
+                      var(--color--slate--5),
+                      var(--color--slate--5)
                     );
                   `}"
                   >#${courseForumConversation.publicId}</span
@@ -3643,8 +3643,8 @@ export default async (application: Application): Promise<void> => {
                                 line-height: var(--font-size--0-75rem--line-height);
                                 font-weight: var(--font-weight--600);
                                 color: light-dark(
-                                  var(--color--red--500),
-                                  var(--color--red--500)
+                                  var(--color--red--5),
+                                  var(--color--red--5)
                                 );
                               `}"
                             >
@@ -3721,8 +3721,8 @@ export default async (application: Application): Promise<void> => {
                                         );
                                         font-weight: var(--font-weight--600);
                                         color: light-dark(
-                                          var(--color--slate--600),
-                                          var(--color--slate--400)
+                                          var(--color--slate--4),
+                                          var(--color--slate--6)
                                         );
                                       `}"
                                       javascript="${javascript`
@@ -3747,8 +3747,8 @@ export default async (application: Application): Promise<void> => {
                           class="button button--square button--icon button--transparent"
                           css="${css`
                             color: light-dark(
-                              var(--color--slate--600),
-                              var(--color--slate--400)
+                              var(--color--slate--4),
+                              var(--color--slate--6)
                             );
                           `}"
                           javascript="${javascript`
@@ -3877,9 +3877,9 @@ export default async (application: Application): Promise<void> => {
                                                       );
                                                       color: light-dark(
                                                         var(
-                                                          --color--slate--600
+                                                          --color--slate--4
                                                         ),
-                                                        var(--color--slate--400)
+                                                        var(--color--slate--6)
                                                       );
                                                     `}"
                                                   >
@@ -3933,8 +3933,8 @@ export default async (application: Application): Promise<void> => {
                                         );
                                         font-weight: var(--font-weight--600);
                                         color: light-dark(
-                                          var(--color--red--500),
-                                          var(--color--red--500)
+                                          var(--color--red--5),
+                                          var(--color--red--5)
                                         );
                                       `}"
                                     >
@@ -3970,8 +3970,8 @@ export default async (application: Application): Promise<void> => {
                         line-height: var(--font-size--0-75rem--line-height);
                         font-weight: var(--font-weight--600);
                         color: light-dark(
-                          var(--color--slate--600),
-                          var(--color--slate--400)
+                          var(--color--slate--4),
+                          var(--color--slate--6)
                         );
                         display: flex;
                         align-items: baseline;
@@ -3994,8 +3994,8 @@ export default async (application: Application): Promise<void> => {
                                   <span
                                     css="${css`
                                       color: light-dark(
-                                        var(--color--slate--500),
-                                        var(--color--slate--500)
+                                        var(--color--slate--5),
+                                        var(--color--slate--5)
                                       );
                                     `}"
                                     >Type:</span
@@ -4081,8 +4081,8 @@ export default async (application: Application): Promise<void> => {
                                 <span
                                   css="${css`
                                     color: light-dark(
-                                      var(--color--slate--500),
-                                      var(--color--slate--500)
+                                      var(--color--slate--5),
+                                      var(--color--slate--5)
                                     );
                                   `}"
                                   >Type:</span
@@ -4126,8 +4126,8 @@ export default async (application: Application): Promise<void> => {
                                     <span
                                       css="${css`
                                         color: light-dark(
-                                          var(--color--slate--500),
-                                          var(--color--slate--500)
+                                          var(--color--slate--5),
+                                          var(--color--slate--5)
                                         );
                                       `}"
                                       >Question:</span
@@ -4148,8 +4148,8 @@ export default async (application: Application): Promise<void> => {
                                     /><span
                                       css="${css`
                                         color: light-dark(
-                                          var(--color--red--500),
-                                          var(--color--red--500)
+                                          var(--color--red--5),
+                                          var(--color--red--5)
                                         );
                                         :not(:checked) + & {
                                           display: none;
@@ -4173,8 +4173,8 @@ export default async (application: Application): Promise<void> => {
                                     /><span
                                       css="${css`
                                         color: light-dark(
-                                          var(--color--green--500),
-                                          var(--color--green--500)
+                                          var(--color--green--5),
+                                          var(--color--green--5)
                                         );
                                         :not(:checked) + & {
                                           display: none;
@@ -4225,8 +4225,8 @@ export default async (application: Application): Promise<void> => {
                                   <span
                                     css="${css`
                                       color: light-dark(
-                                        var(--color--slate--500),
-                                        var(--color--slate--500)
+                                        var(--color--slate--5),
+                                        var(--color--slate--5)
                                       );
                                     `}"
                                     >Question:</span
@@ -4238,8 +4238,8 @@ export default async (application: Application): Promise<void> => {
                                       ? html`<span
                                           css="${css`
                                             color: light-dark(
-                                              var(--color--red--500),
-                                              var(--color--red--500)
+                                              var(--color--red--5),
+                                              var(--color--red--5)
                                             );
                                           `}"
                                           >Unresolved</span
@@ -4252,8 +4252,8 @@ export default async (application: Application): Promise<void> => {
                                         ? html`<span
                                             css="${css`
                                               color: light-dark(
-                                                var(--color--green--500),
-                                                var(--color--green--500)
+                                                var(--color--green--5),
+                                                var(--color--green--5)
                                               );
                                             `}"
                                             >Resolved</span
@@ -4280,8 +4280,8 @@ export default async (application: Application): Promise<void> => {
                                   <span
                                     css="${css`
                                       color: light-dark(
-                                        var(--color--slate--500),
-                                        var(--color--slate--500)
+                                        var(--color--slate--5),
+                                        var(--color--slate--5)
                                       );
                                     `}"
                                     >Visibility:</span
@@ -4636,10 +4636,10 @@ export default async (application: Application): Promise<void> => {
                                                           );
                                                           color: light-dark(
                                                             var(
-                                                              --color--slate--600
+                                                              --color--slate--4
                                                             ),
                                                             var(
-                                                              --color--slate--400
+                                                              --color--slate--6
                                                             )
                                                           );
                                                         `}"
@@ -4713,8 +4713,8 @@ export default async (application: Application): Promise<void> => {
                                       <span
                                         css="${css`
                                           color: light-dark(
-                                            var(--color--slate--500),
-                                            var(--color--slate--500)
+                                            var(--color--slate--5),
+                                            var(--color--slate--5)
                                           );
                                         `}"
                                         >Visibility:</span
@@ -4750,8 +4750,8 @@ export default async (application: Application): Promise<void> => {
                                       <span
                                         css="${css`
                                           color: light-dark(
-                                            var(--color--slate--500),
-                                            var(--color--slate--500)
+                                            var(--color--slate--5),
+                                            var(--color--slate--5)
                                           );
                                         `}"
                                         >Visibility:</span
@@ -4880,10 +4880,10 @@ export default async (application: Application): Promise<void> => {
                                                           );
                                                           color: light-dark(
                                                             var(
-                                                              --color--slate--600
+                                                              --color--slate--4
                                                             ),
                                                             var(
-                                                              --color--slate--400
+                                                              --color--slate--6
                                                             )
                                                           );
                                                         `}"
@@ -4918,8 +4918,8 @@ export default async (application: Application): Promise<void> => {
                                   <span
                                     css="${css`
                                       color: light-dark(
-                                        var(--color--slate--500),
-                                        var(--color--slate--500)
+                                        var(--color--slate--5),
+                                        var(--color--slate--5)
                                       );
                                     `}"
                                     >Pin:</span
@@ -5008,8 +5008,8 @@ export default async (application: Application): Promise<void> => {
                                   <span
                                     css="${css`
                                       color: light-dark(
-                                        var(--color--slate--500),
-                                        var(--color--slate--500)
+                                        var(--color--slate--5),
+                                        var(--color--slate--5)
                                       );
                                     `}"
                                     >Pin:</span
@@ -5049,8 +5049,8 @@ export default async (application: Application): Promise<void> => {
                                     <span
                                       css="${css`
                                         color: light-dark(
-                                          var(--color--slate--500),
-                                          var(--color--slate--500)
+                                          var(--color--slate--5),
+                                          var(--color--slate--5)
                                         );
                                       `}"
                                       >Tags: <i class="bi bi-chevron-down"></i
@@ -5129,8 +5129,8 @@ export default async (application: Application): Promise<void> => {
                                 <div
                                   css="${css`
                                     color: light-dark(
-                                      var(--color--slate--500),
-                                      var(--color--slate--500)
+                                      var(--color--slate--5),
+                                      var(--color--slate--5)
                                     );
                                   `}"
                                 >
@@ -5164,8 +5164,8 @@ export default async (application: Application): Promise<void> => {
                                       );
                                       font-weight: var(--font-weight--600);
                                       color: light-dark(
-                                        var(--color--slate--600),
-                                        var(--color--slate--400)
+                                        var(--color--slate--4),
+                                        var(--color--slate--6)
                                       );
                                       display: flex;
                                       align-items: baseline;
@@ -5355,8 +5355,8 @@ export default async (application: Application): Promise<void> => {
                             courseForumConversationMessage.publicId
                               ? css`
                                   background-color: light-dark(
-                                    var(--color--slate--50),
-                                    var(--color--slate--950)
+                                    var(--color--slate--10),
+                                    var(--color--slate--0)
                                   );
                                 `
                               : css``
@@ -5388,8 +5388,8 @@ export default async (application: Application): Promise<void> => {
                                         css="${css`
                                           font-size: var(--size--1-5);
                                           color: light-dark(
-                                            var(--color--blue--500),
-                                            var(--color--blue--500)
+                                            var(--color--blue--5),
+                                            var(--color--blue--5)
                                           );
                                           position: absolute;
                                           translate: calc(
@@ -5466,8 +5466,8 @@ export default async (application: Application): Promise<void> => {
                                 font-size: var(--font-size--0-75rem);
                                 line-height: var(--font-size--0-75rem--line-height);
                                 color: light-dark(
-                                  var(--color--slate--600),
-                                  var(--color--slate--400)
+                                  var(--color--slate--4),
+                                  var(--color--slate--6)
                                 );
                                 display: flex;
                                 gap: var(--size--2);
@@ -5555,8 +5555,8 @@ export default async (application: Application): Promise<void> => {
                                           css="${css`
                                             font-weight: var(--font-weight--700);
                                             color: light-dark(
-                                              var(--color--green--500),
-                                              var(--color--green--500)
+                                              var(--color--green--5),
+                                              var(--color--green--5)
                                             );
                                           `}"
                                           >Answer</span
@@ -5571,8 +5571,8 @@ export default async (application: Application): Promise<void> => {
                                           css="${css`
                                             font-weight: var(--font-weight--700);
                                             color: light-dark(
-                                              var(--color--red--500),
-                                              var(--color--red--500)
+                                              var(--color--red--5),
+                                              var(--color--red--5)
                                             );
                                           `}"
                                           >Follow-up question</span
@@ -5589,8 +5589,8 @@ export default async (application: Application): Promise<void> => {
                                         css="${css`
                                           font-weight: var(--font-weight--700);
                                           color: light-dark(
-                                            var(--color--blue--500),
-                                            var(--color--blue--500)
+                                            var(--color--blue--5),
+                                            var(--color--blue--5)
                                           );
                                         `}"
                                         >Visible by instructors only</span
@@ -5614,8 +5614,8 @@ export default async (application: Application): Promise<void> => {
                                         css="${css`
                                           font-weight: var(--font-weight--700);
                                           color: light-dark(
-                                            var(--color--green--500),
-                                            var(--color--green--500)
+                                            var(--color--green--5),
+                                            var(--color--green--5)
                                           );
                                         `}"
                                         >Liked by instructor</span
@@ -5768,8 +5768,8 @@ export default async (application: Application): Promise<void> => {
                                                 );
                                                 font-weight: var(--font-weight--600);
                                                 color: light-dark(
-                                                  var(--color--red--500),
-                                                  var(--color--red--500)
+                                                  var(--color--red--5),
+                                                  var(--color--red--5)
                                                 );
                                               `}"
                                             >
@@ -5974,8 +5974,8 @@ export default async (application: Application): Promise<void> => {
                                                 class="button button--rectangle button--transparent"
                                                 css="${css`
                                                   color: light-dark(
-                                                    var(--color--blue--500),
-                                                    var(--color--blue--500)
+                                                    var(--color--blue--5),
+                                                    var(--color--blue--5)
                                                   );
                                                 `}"
                                               >
@@ -6123,10 +6123,10 @@ export default async (application: Application): Promise<void> => {
                                                             );
                                                             color: light-dark(
                                                               var(
-                                                                --color--slate--600
+                                                                --color--slate--4
                                                               ),
                                                               var(
-                                                                --color--slate--400
+                                                                --color--slate--6
                                                               )
                                                             );
                                                           `}"
@@ -6287,10 +6287,10 @@ export default async (application: Application): Promise<void> => {
                                                             );
                                                             color: light-dark(
                                                               var(
-                                                                --color--slate--600
+                                                                --color--slate--4
                                                               ),
                                                               var(
-                                                                --color--slate--400
+                                                                --color--slate--6
                                                               )
                                                             );
                                                           `}"
@@ -6336,8 +6336,8 @@ export default async (application: Application): Promise<void> => {
                                             );
                                             font-weight: var(--font-weight--600);
                                             color: light-dark(
-                                              var(--color--slate--600),
-                                              var(--color--slate--400)
+                                              var(--color--slate--4),
+                                              var(--color--slate--6)
                                             );
                                             display: flex;
                                             align-items: baseline;
@@ -6360,8 +6360,8 @@ export default async (application: Application): Promise<void> => {
                                         css="${css`
                                           font-size: var(--size--12);
                                           color: light-dark(
-                                            var(--color--slate--600),
-                                            var(--color--slate--400)
+                                            var(--color--slate--4),
+                                            var(--color--slate--6)
                                           );
                                           height: var(--size--44);
                                           display: flex;
@@ -6438,8 +6438,8 @@ export default async (application: Application): Promise<void> => {
                         font-size: var(--font-size--0-75rem);
                         line-height: var(--font-size--0-75rem--line-height);
                         color: light-dark(
-                          var(--color--slate--600),
-                          var(--color--slate--400)
+                          var(--color--slate--4),
+                          var(--color--slate--6)
                         );
                         display: flex;
                         gap: var(--size--2);
@@ -6574,8 +6574,8 @@ export default async (application: Application): Promise<void> => {
                                               --font-size--0-75rem--line-height
                                             );
                                             color: light-dark(
-                                              var(--color--green--500),
-                                              var(--color--green--500)
+                                              var(--color--green--5),
+                                              var(--color--green--5)
                                             );
                                           `}"
                                         >
@@ -6659,8 +6659,8 @@ export default async (application: Application): Promise<void> => {
                               line-height: var(--font-size--0-75rem--line-height);
                               font-weight: var(--font-weight--600);
                               color: light-dark(
-                                var(--color--slate--600),
-                                var(--color--slate--400)
+                                var(--color--slate--4),
+                                var(--color--slate--6)
                               );
                               display: flex;
                               align-items: baseline;
@@ -6694,8 +6694,8 @@ export default async (application: Application): Promise<void> => {
                                       <span
                                         css="${css`
                                           color: light-dark(
-                                            var(--color--slate--500),
-                                            var(--color--slate--500)
+                                            var(--color--slate--5),
+                                            var(--color--slate--5)
                                           );
                                         `}"
                                         >Type:</span
@@ -6763,8 +6763,8 @@ export default async (application: Application): Promise<void> => {
                                       /><span
                                         css="${css`
                                           color: light-dark(
-                                            var(--color--green--500),
-                                            var(--color--green--500)
+                                            var(--color--green--5),
+                                            var(--color--green--5)
                                           );
                                           :not(:checked) + & {
                                             display: none;
@@ -6786,8 +6786,8 @@ export default async (application: Application): Promise<void> => {
                                       /><span
                                         css="${css`
                                           color: light-dark(
-                                            var(--color--red--500),
-                                            var(--color--red--500)
+                                            var(--color--red--5),
+                                            var(--color--red--5)
                                           );
                                           :not(:checked) + & {
                                             display: none;
@@ -6857,8 +6857,8 @@ export default async (application: Application): Promise<void> => {
                                       <span
                                         css="${css`
                                           color: light-dark(
-                                            var(--color--slate--500),
-                                            var(--color--slate--500)
+                                            var(--color--slate--5),
+                                            var(--color--slate--5)
                                           );
                                         `}"
                                         >Visibility:</span
@@ -6898,8 +6898,8 @@ export default async (application: Application): Promise<void> => {
                                       /><span
                                         css="${css`
                                           color: light-dark(
-                                            var(--color--blue--500),
-                                            var(--color--blue--500)
+                                            var(--color--blue--5),
+                                            var(--color--blue--5)
                                           );
                                           :not(:checked) + & {
                                             display: none;
@@ -6976,8 +6976,8 @@ export default async (application: Application): Promise<void> => {
                                       <span
                                         css="${css`
                                           color: light-dark(
-                                            var(--color--slate--500),
-                                            var(--color--slate--500)
+                                            var(--color--slate--5),
+                                            var(--color--slate--5)
                                           );
                                         `}"
                                         >Anonymity:</span
