@@ -5172,7 +5172,7 @@ export default async (application: Application): Promise<void> => {
                                     `} ${
                                       mayEditcourseForumConversation
                                         ? css`
-                                            gap: var(--size--2-5);
+                                            gap: var(--size--0-625rem);
                                           `
                                         : css`
                                             gap: var(--size--0-375rem);
