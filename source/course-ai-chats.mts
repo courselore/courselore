@@ -685,13 +685,13 @@ export default async (application: Application): Promise<void> => {
                   key="courseAIChat--header /courses/${course.publicId}/ai/${chat.publicId}"
                   css="${css`
                     max-width: var(--size--168);
-                    padding: var(--size--1) var(--size--2);
+                    padding: var(--size--0-25rem) var(--size--2);
                   `}"
                 >
                   <summary
                     class="button button--transparent"
                     css="${css`
-                      padding: var(--size--1) var(--size--2);
+                      padding: var(--size--0-25rem) var(--size--2);
                       list-style: none;
                       cursor: pointer;
                       display: flex;
@@ -729,7 +729,7 @@ export default async (application: Application): Promise<void> => {
                   </summary>
                   <div
                     css="${css`
-                      padding: var(--size--1) var(--size--2);
+                      padding: var(--size--0-25rem) var(--size--2);
                       display: flex;
                       flex-direction: column;
                       gap: var(--size--2);
@@ -1017,7 +1017,7 @@ export default async (application: Application): Promise<void> => {
                             min-width: var(--size--0rem);
                             display: flex;
                             flex-direction: column;
-                            gap: var(--size--1);
+                            gap: var(--size--0-25rem);
                           `}"
                         >
                           <div

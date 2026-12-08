@@ -212,7 +212,7 @@ export default async (application: Application): Promise<void> => {
                         );
                         opacity: var(--opacity--50);
                         position: absolute;
-                        top: var(--size---1);
+                        top: var(--size---0-25rem);
                         right: var(--size---8);
                         bottom: var(--size---3);
                         left: var(--size---8);

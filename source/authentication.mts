@@ -2081,7 +2081,7 @@ export default async (application: Application): Promise<void> => {
                   css="${css`
                     display: flex;
                     flex-direction: column;
-                    gap: var(--size--1);
+                    gap: var(--size--0-25rem);
                   `}"
                 >
                   <label>
@@ -2149,7 +2149,7 @@ export default async (application: Application): Promise<void> => {
                   css="${css`
                     display: flex;
                     flex-direction: column;
-                    gap: var(--size--1);
+                    gap: var(--size--0-25rem);
                   `}"
                 >
                   <label>

@@ -476,8 +476,8 @@ export default async (application: Application): Promise<void> => {
               key="courseForumConversationMessageContentEditor--mention--courseParticipations"
               css="${css`
                 height: var(--size--28);
-                padding: var(--size--1) var(--size--2);
-                margin: var(--size---1) var(--size---2);
+                padding: var(--size--0-25rem) var(--size--2);
+                margin: var(--size---0-25rem) var(--size---2);
                 overflow: auto;
                 display: flex;
                 flex-direction: column;
@@ -685,8 +685,8 @@ export default async (application: Application): Promise<void> => {
               key="courseForumConversationMessageContentEditor--reference--courseForumConversations"
               css="${css`
                 height: var(--size--60);
-                padding: var(--size--1) var(--size--2);
-                margin: var(--size---1) var(--size---2);
+                padding: var(--size--0-25rem) var(--size--2);
+                margin: var(--size---0-25rem) var(--size---2);
                 overflow: auto;
                 display: flex;
                 flex-direction: column;
@@ -887,7 +887,7 @@ export default async (application: Application): Promise<void> => {
           align-items: center;
           & > * {
             flex: 1;
-            padding: var(--size--1) var(--size--2);
+            padding: var(--size--0-25rem) var(--size--2);
           }
         `}"
       >
@@ -1889,11 +1889,11 @@ You may also use the buttons on the message content editor to ${
                     }
 
                     sup {
-                      vertical-align: var(--size--1);
+                      vertical-align: var(--size--0-25rem);
                     }
 
                     sub {
-                      vertical-align: var(--size---1);
+                      vertical-align: var(--size---0-25rem);
                     }
 
                     img,
@@ -1928,7 +1928,7 @@ You may also use the buttons on the message content editor to ${
 
                     input {
                       position: absolute;
-                      translate: calc(-100% - var(--size--1)) 20%;
+                      translate: calc(-100% - var(--size--0-25rem)) 20%;
                     }
 
                     blockquote {
@@ -1964,7 +1964,7 @@ You may also use the buttons on the message content editor to ${
 
                     th,
                     td {
-                      padding: var(--size--1) var(--size--2);
+                      padding: var(--size--0-25rem) var(--size--2);
                       &[align="left"] {
                         text-align: left;
                       }
@@ -1987,7 +1987,7 @@ You may also use the buttons on the message content editor to ${
                     summary {
                       font-weight: var(--font-weight--500);
                       details[open] > & {
-                        margin-bottom: var(--size--1);
+                        margin-bottom: var(--size--0-25rem);
                       }
                     }
 
@@ -2364,7 +2364,7 @@ You may also use the buttons on the message content editor to ${
                           margin: var(--size--0rem);
                         `
                       : css`
-                          margin: var(--size--1) var(--size--0rem) var(--size--0rem)
+                          margin: var(--size--0-25rem) var(--size--0rem) var(--size--0rem)
                             var(--size--0rem);
                         `
                   }"

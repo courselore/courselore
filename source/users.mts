@@ -310,7 +310,7 @@ export default async (application: Application): Promise<void> => {
                     css="${css`
                       display: flex;
                       flex-direction: column;
-                      gap: var(--size--1);
+                      gap: var(--size--0-25rem);
                     `}"
                   >
                     <div
@@ -466,7 +466,7 @@ export default async (application: Application): Promise<void> => {
                     css="${css`
                       display: flex;
                       flex-direction: column;
-                      gap: var(--size--1);
+                      gap: var(--size--0-25rem);
                     `}"
                   >
                     <div
@@ -1103,7 +1103,7 @@ export default async (application: Application): Promise<void> => {
                                         css="${css`
                                           display: flex;
                                           flex-direction: column;
-                                          gap: var(--size--1);
+                                          gap: var(--size--0-25rem);
                                         `}"
                                       >
                                         <label>
@@ -1184,7 +1184,7 @@ export default async (application: Application): Promise<void> => {
                                         css="${css`
                                           display: flex;
                                           flex-direction: column;
-                                          gap: var(--size--1);
+                                          gap: var(--size--0-25rem);
                                         `}"
                                       >
                                         <label>
@@ -1584,7 +1584,7 @@ export default async (application: Application): Promise<void> => {
                     css="${css`
                       display: flex;
                       flex-direction: column;
-                      gap: var(--size--1);
+                      gap: var(--size--0-25rem);
                     `}"
                     $${typeof request.state.user.courseAIProviderType !== "string" ? html`disabled hidden` : html``}
                   >
@@ -3225,7 +3225,7 @@ export default async (application: Application): Promise<void> => {
                           css="${css`
                             display: flex;
                             flex-direction: column;
-                            gap: var(--size--1);
+                            gap: var(--size--0-25rem);
                           `}"
                         >
                           <label>
@@ -3298,7 +3298,7 @@ export default async (application: Application): Promise<void> => {
                           css="${css`
                             display: flex;
                             flex-direction: column;
-                            gap: var(--size--1);
+                            gap: var(--size--0-25rem);
                           `}"
                         >
                           <label>
