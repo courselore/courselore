@@ -420,7 +420,7 @@ export default async (application: Application): Promise<void> => {
                             font-size: var(--font-size--0-75rem);
                             line-height: var(--font-size--0-75rem--line-height);
                             font-weight: var(--font-weight--600);
-                            padding: var(--size--1-5) var(--size--4);
+                            padding: var(--size--0-375rem) var(--size--4);
                             border-bottom: var(--border-width--1) solid
                               light-dark(
                                 var(--color--slate--8),
@@ -496,7 +496,7 @@ export default async (application: Application): Promise<void> => {
                               ? html`
                                   <div
                                     css="${css`
-                                      font-size: var(--size--1-5);
+                                      font-size: var(--size--0-375rem);
                                       color: light-dark(
                                         var(--color--blue--5),
                                         var(--color--blue--5)
@@ -635,7 +635,7 @@ export default async (application: Application): Promise<void> => {
                                           ? html`
                                               <div
                                                 css="${css`
-                                                  font-size: var(--size--1-5);
+                                                  font-size: var(--size--0-375rem);
                                                   color: light-dark(
                                                     var(--color--blue--5),
                                                     var(--color--blue--5)
@@ -2543,7 +2543,7 @@ export default async (application: Application): Promise<void> => {
                                   );
                                   display: flex;
                                   align-items: baseline;
-                                  gap: var(--size--1-5);
+                                  gap: var(--size--0-375rem);
                                 `}"
                               >
                                 <div
@@ -3071,7 +3071,7 @@ export default async (application: Application): Promise<void> => {
                 css="${css`
                   display: flex;
                   flex-direction: column;
-                  gap: var(--size--1-5);
+                  gap: var(--size--0-375rem);
                 `}"
               >
                 $${results}
@@ -5175,7 +5175,7 @@ export default async (application: Application): Promise<void> => {
                                             gap: var(--size--2-5);
                                           `
                                         : css`
-                                            gap: var(--size--1-5);
+                                            gap: var(--size--0-375rem);
                                           `
                                     }"
                                   >
@@ -5386,7 +5386,7 @@ export default async (application: Application): Promise<void> => {
                                       <div
                                         key="courseForumConversationMessage--sidebar--courseForumConversationMessageView"
                                         css="${css`
-                                          font-size: var(--size--1-5);
+                                          font-size: var(--size--0-375rem);
                                           color: light-dark(
                                             var(--color--blue--5),
                                             var(--color--blue--5)

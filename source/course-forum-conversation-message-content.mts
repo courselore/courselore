@@ -160,7 +160,7 @@ export default async (application: Application): Promise<void> => {
         key="courseForumConversationMessageContentEditor--menu"
         css="${css`
           color: light-dark(var(--color--slate--4), var(--color--slate--6));
-          padding: var(--size--1-5) var(--size--2);
+          padding: var(--size--0-375rem) var(--size--2);
           border-bottom: var(--border-width--1) solid
             light-dark(var(--color--slate--8), var(--color--slate--2));
           display: flex;

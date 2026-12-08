@@ -210,7 +210,7 @@ export default async (application: Application): Promise<void> => {
                     font-size: var(--font-size--0-75rem);
                     line-height: var(--font-size--0-75rem--line-height);
                     font-weight: var(--font-weight--600);
-                    padding: var(--size--1-5) var(--size--4);
+                    padding: var(--size--0-375rem) var(--size--4);
                     border-bottom: var(--border-width--1) solid
                       light-dark(
                         var(--color--slate--8),

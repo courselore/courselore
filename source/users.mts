@@ -330,7 +330,7 @@ export default async (application: Application): Promise<void> => {
                       css="${css`
                         display: flex;
                         flex-direction: column;
-                        gap: var(--size--1-5);
+                        gap: var(--size--0-375rem);
                       `}"
                     >
                       <div
@@ -3796,7 +3796,7 @@ export default async (application: Application): Promise<void> => {
             ? html`
                 <div
                   css="${css`
-                    font-size: var(--size--1-5);
+                    font-size: var(--size--0-375rem);
                     line-height: var(--size--0rem);
                     color: light-dark(
                       var(--color--green--5),

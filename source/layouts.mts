@@ -143,7 +143,7 @@ export default async (application: Application): Promise<void> => {
     .input--radio {
       vertical-align: var(--size--1px);
       border-radius: var(--border-radius--circle);
-      font-size: var(--size--1-5);
+      font-size: var(--size--0-375rem);
       &::after {
         content: "\\f287";
         font-family: "bootstrap-icons";
@@ -553,7 +553,7 @@ export default async (application: Application): Promise<void> => {
                         ? html`
                             <span
                               css="${css`
-                                font-size: var(--size--1-5);
+                                font-size: var(--size--0-375rem);
                                 line-height: var(--font-size--0-875rem--line-height);
                                 color: light-dark(
                                   var(--color--blue--5),
@@ -830,7 +830,7 @@ export default async (application: Application): Promise<void> => {
                                   </div>
                                   <div
                                     css="${css`
-                                      font-size: var(--size--1-5);
+                                      font-size: var(--size--0-375rem);
                                       line-height: var(
                                         --font-size--0-875rem--line-height
                                       );
