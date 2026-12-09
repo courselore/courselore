@@ -203,7 +203,7 @@ export default async (application: Application): Promise<void> => {
                   <div
                     css="${css`
                       position: relative;
-                      z-index: 0;
+                      z-index: var(--z-index--main);
                       &::before {
                         content: "";
                         background-color: light-dark(
@@ -216,7 +216,7 @@ export default async (application: Application): Promise<void> => {
                         right: var(--size---2rem);
                         bottom: var(--size---0-75rem);
                         left: var(--size---2rem);
-                        z-index: -1;
+                        z-index: var(--z-index--background);
                         mask-image: url("data:image/svg+xml,${encodeURIComponent(
                           html`
                             <svg
@@ -246,10 +246,7 @@ export default async (application: Application): Promise<void> => {
                     max-width: 100%;
                     height: auto;
                     border: var(--border-width--1px) solid
-                      light-dark(
-                        var(--color--slate--8),
-                        var(--color--slate--2)
-                      );
+                      light-dark(var(--color--slate--8), var(--color--slate--2));
                     border-top-left-radius: var(--border-radius--0-25rem);
                     border-top-right-radius: var(--border-radius--0-25rem);
                     && {
@@ -270,10 +267,7 @@ export default async (application: Application): Promise<void> => {
                     max-width: 100%;
                     height: auto;
                     border: var(--border-width--1px) solid
-                      light-dark(
-                        var(--color--slate--8),
-                        var(--color--slate--2)
-                      );
+                      light-dark(var(--color--slate--8), var(--color--slate--2));
                     border-top-left-radius: var(--border-radius--0-25rem);
                     border-top-right-radius: var(--border-radius--0-25rem);
                     && {
@@ -325,10 +319,7 @@ export default async (application: Application): Promise<void> => {
                     ),
                     radial-gradient(
                       ellipse at bottom,
-                      light-dark(
-                        var(--color--rose--2),
-                        var(--color--rose--2)
-                      ),
+                      light-dark(var(--color--rose--2), var(--color--rose--2)),
                       transparent
                     );
                   background-color: light-dark(
@@ -543,10 +534,7 @@ export default async (application: Application): Promise<void> => {
                     `)}"),
                     radial-gradient(
                       ellipse at top,
-                      light-dark(
-                        var(--color--cyan--2),
-                        var(--color--cyan--2)
-                      ),
+                      light-dark(var(--color--cyan--2), var(--color--cyan--2)),
                       transparent
                     ),
                     radial-gradient(

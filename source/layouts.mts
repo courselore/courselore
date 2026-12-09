@@ -93,10 +93,7 @@ export default async (application: Application): Promise<void> => {
         --transition-timing-function--ease-in-out
       );
       &:focus-within {
-        border-color: light-dark(
-          var(--color--blue--5),
-          var(--color--blue--5)
-        );
+        border-color: light-dark(var(--color--blue--5), var(--color--blue--5));
       }
     }
 
@@ -124,10 +121,7 @@ export default async (application: Application): Promise<void> => {
           var(--color--blue--5),
           var(--color--blue--5)
         );
-        border-color: light-dark(
-          var(--color--blue--4),
-          var(--color--blue--4)
-        );
+        border-color: light-dark(var(--color--blue--4), var(--color--blue--4));
       }
     }
 
@@ -218,10 +212,7 @@ export default async (application: Application): Promise<void> => {
               var(--color--${color}--5)
             );
             border: var(--border-width--1px) solid
-              light-dark(
-                var(--color--${color}--4),
-                var(--color--${color}--4)
-              );
+              light-dark(var(--color--${color}--4), var(--color--${color}--4));
             &:hover,
             &:focus-within {
               background-color: light-dark(
@@ -250,7 +241,9 @@ export default async (application: Application): Promise<void> => {
         font-weight: var(--font-weight--400);
         width: calc(var(--size--0-5rem) + 100% + var(--size--0-5rem));
         border: none;
-        border-radius: calc(var(--border-radius--0-25rem) - var(--border-width--1px));
+        border-radius: calc(
+          var(--border-radius--0-25rem) - var(--border-width--1px)
+        );
       }
     }
 
@@ -394,7 +387,7 @@ export default async (application: Application): Promise<void> => {
                       top: var(--size--2rem);
                       left: var(--size--0-5rem);
                       right: var(--size--0-5rem);
-                      z-index: 1500;
+                      z-index: var(--z-index--flash);
 
                       ${[
                         "red",
@@ -554,7 +547,9 @@ export default async (application: Application): Promise<void> => {
                             <span
                               css="${css`
                                 font-size: var(--size--0-375rem);
-                                line-height: var(--font-size--0-875rem--line-height);
+                                line-height: var(
+                                  --font-size--0-875rem--line-height
+                                );
                                 color: light-dark(
                                   var(--color--blue--5),
                                   var(--color--blue--5)
@@ -775,7 +770,9 @@ export default async (application: Application): Promise<void> => {
                                         "courseStateArchived"
                                           ? html`<span
                                               css="${css`
-                                                font-weight: var(--font-weight--700);
+                                                font-weight: var(
+                                                  --font-weight--700
+                                                );
                                                 [key~="course-selector"]:not(
                                                     .button--blue
                                                   )
@@ -800,7 +797,9 @@ export default async (application: Application): Promise<void> => {
                                         ? html`
                                             <div
                                               css="${css`
-                                                font-size: var(--font-size--0-75rem);
+                                                font-size: var(
+                                                  --font-size--0-75rem
+                                                );
                                                 line-height: var(
                                                   --font-size--0-75rem--line-height
                                                 );
@@ -1028,7 +1027,9 @@ export default async (application: Application): Promise<void> => {
                             <div
                               css="${css`
                                 font-size: var(--font-size--0-75rem);
-                                line-height: var(--font-size--0-75rem--line-height);
+                                line-height: var(
+                                  --font-size--0-75rem--line-height
+                                );
                                 color: light-dark(
                                   var(--color--slate--4),
                                   var(--color--slate--6)
@@ -1210,7 +1211,7 @@ export default async (application: Application): Promise<void> => {
                 position: fixed;
                 inset: var(--size--0rem) var(--size--3-5rem) var(--size--0rem)
                   var(--size--0rem);
-                z-index: 100;
+                z-index: var(--z-index--overlay);
                 transition-property: var(--transition-property--transform);
                 transition-duration: var(--transition-duration--200);
                 transition-timing-function: var(
@@ -1268,7 +1269,7 @@ export default async (application: Application): Promise<void> => {
               );
               position: fixed;
               inset: var(--size--0rem);
-              z-index: 99;
+              z-index: var(--z-index--overlay--backdrop);
               visibility: hidden;
               opacity: var(--opacity--0);
               cursor: pointer;
@@ -1305,7 +1306,7 @@ export default async (application: Application): Promise<void> => {
                 height: 100%;
                 position: absolute;
                 translate: -50%;
-                z-index: 100;
+                z-index: var(--z-index--overlay);
                 cursor: col-resize;
                 pointer-events: auto;
                 transition-property: var(--transition-property--colors);
