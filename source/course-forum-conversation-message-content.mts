@@ -2587,7 +2587,7 @@ You may also use the buttons on the message content editor to ${
                     --transition-timing-function--ease-in-out
                   );
                   details[open] > summary > & {
-                    rotate: var(--rotate--90);
+                    rotate: var(--rotate--90deg);
                   }
                 `}"
               >

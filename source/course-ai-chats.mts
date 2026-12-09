@@ -277,7 +277,7 @@ export default async (application: Application): Promise<void> => {
                           > summary
                           > div
                           > & {
-                          rotate: var(--rotate--90);
+                          rotate: var(--rotate--90deg);
                         }
                       `}"
                     >
@@ -722,7 +722,7 @@ export default async (application: Application): Promise<void> => {
                         );
                         transition-duration: var(--transition-duration--150);
                         details[open] > summary > & {
-                          rotate: var(--rotate--180);
+                          rotate: var(--rotate--180deg);
                         }
                       `}"
                     ></i>

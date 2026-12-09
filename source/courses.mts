@@ -697,7 +697,7 @@ export default async (application: Application): Promise<void> => {
                                 --transition-timing-function--ease-in-out
                               );
                               details[open] > summary > & {
-                                rotate: var(--rotate--90);
+                                rotate: var(--rotate--90deg);
                               }
                             `}"
                           >
@@ -822,7 +822,7 @@ export default async (application: Application): Promise<void> => {
                                 --transition-timing-function--ease-in-out
                               );
                               details[open] > summary > & {
-                                rotate: var(--rotate--90);
+                                rotate: var(--rotate--90deg);
                               }
                             `}"
                           >
@@ -864,7 +864,7 @@ export default async (application: Application): Promise<void> => {
                                     --transition-timing-function--ease-in-out
                                   );
                                   details[open] > summary > & {
-                                    rotate: var(--rotate--90);
+                                    rotate: var(--rotate--90deg);
                                   }
                                 `}"
                               >
@@ -1497,7 +1497,7 @@ export default async (application: Application): Promise<void> => {
                                     --transition-timing-function--ease-in-out
                                   );
                                   details[open] > summary > & {
-                                    rotate: var(--rotate--90);
+                                    rotate: var(--rotate--90deg);
                                   }
                                 `}"
                               >
@@ -1651,7 +1651,7 @@ export default async (application: Application): Promise<void> => {
                                             --transition-timing-function--ease-in-out
                                           );
                                           details[open] > summary > & {
-                                            rotate: var(--rotate--90);
+                                            rotate: var(--rotate--90deg);
                                           }
                                         `}"
                                       >
@@ -2743,7 +2743,7 @@ export default async (application: Application): Promise<void> => {
                                 --transition-timing-function--ease-in-out
                               );
                               details[open] > summary > & {
-                                rotate: var(--rotate--90);
+                                rotate: var(--rotate--90deg);
                               }
                             `}"
                           >
@@ -3161,7 +3161,7 @@ export default async (application: Application): Promise<void> => {
                                 --transition-timing-function--ease-in-out
                               );
                               details[open] > summary > & {
-                                rotate: var(--rotate--90);
+                                rotate: var(--rotate--90deg);
                               }
                             `}"
                           >
@@ -3263,7 +3263,7 @@ export default async (application: Application): Promise<void> => {
                                             --transition-timing-function--ease-in-out
                                           );
                                           details[open] > summary > & {
-                                            rotate: var(--rotate--90);
+                                            rotate: var(--rotate--90deg);
                                           }
                                         `}"
                                       >
@@ -3687,7 +3687,7 @@ export default async (application: Application): Promise<void> => {
                                             --transition-timing-function--ease-in-out
                                           );
                                           details[open] > summary > & {
-                                            rotate: var(--rotate--90);
+                                            rotate: var(--rotate--90deg);
                                           }
                                         `}"
                                       >
@@ -4145,7 +4145,7 @@ export default async (application: Application): Promise<void> => {
                                 --transition-timing-function--ease-in-out
                               );
                               details[open] > summary > & {
-                                rotate: var(--rotate--90);
+                                rotate: var(--rotate--90deg);
                               }
                             `}"
                           >
@@ -4337,7 +4337,7 @@ export default async (application: Application): Promise<void> => {
                         --transition-timing-function--ease-in-out
                       );
                       details[open] > summary > & {
-                        rotate: var(--rotate--90);
+                        rotate: var(--rotate--90deg);
                       }
                     `}"
                   >

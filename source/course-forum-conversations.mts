@@ -527,7 +527,7 @@ export default async (application: Application): Promise<void> => {
                                   > summary
                                   > div
                                   > & {
-                                  rotate: var(--rotate--90);
+                                  rotate: var(--rotate--90deg);
                                 }
                               `}"
                             >
