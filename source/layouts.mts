@@ -389,7 +389,7 @@ export default async (application: Application): Promise<void> => {
                       border: var(--border-width--1px) solid;
                       border-radius: var(--border-radius--0-25rem);
                       margin: var(--size--0rem) auto;
-                      box-shadow: var(--box-shadow--4);
+                      box-shadow: var(--box-shadow--3);
                       position: fixed;
                       top: var(--size--2rem);
                       left: var(--size--0-5rem);
@@ -1221,7 +1221,7 @@ export default async (application: Application): Promise<void> => {
                   translate: -101%;
                 }
                 [key~="main--two-column-layout"][state~="sidebar--open"] & {
-                  box-shadow: var(--box-shadow--25);
+                  box-shadow: var(--box-shadow--6);
                 }
               }
               @media (min-width: 900px) {
