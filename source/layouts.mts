@@ -371,62 +371,6 @@ export default async (application: Application): Promise<void> => {
             ? html`
                 <div
                   key="flash"
-                  css="${css`
-                    & > * {
-                      width: max-content;
-                      max-width: min(
-                        calc(100% - var(--size--2rem)),
-                        var(--size--24rem)
-                      );
-                      padding: var(--size--0-25rem) var(--size--0-5rem);
-                      border: var(--border-width--1px) solid;
-                      border-radius: var(--border-radius--0-25rem);
-                      margin: var(--size--0rem) auto;
-                      box-shadow: var(--box-shadow--3);
-                      position: fixed;
-                      top: var(--size--2rem);
-                      left: var(--size--0-5rem);
-                      right: var(--size--0-5rem);
-                      z-index: var(--z-index--flash);
-
-                      ${[
-                        "red",
-                        "orange",
-                        "amber",
-                        "yellow",
-                        "lime",
-                        "green",
-                        "emerald",
-                        "teal",
-                        "cyan",
-                        "sky",
-                        "blue",
-                        "indigo",
-                        "violet",
-                        "purple",
-                        "fuchsia",
-                        "pink",
-                        "rose",
-                      ].map(
-                        (color) => css`
-                          &.flash--${color} {
-                            color: light-dark(
-                              var(--color--${color}--2),
-                              var(--color--${color}--8)
-                            );
-                            background-color: light-dark(
-                              var(--color--${color}--10),
-                              var(--color--${color}--0)
-                            );
-                            border-color: light-dark(
-                              var(--color--${color}--6),
-                              var(--color--${color}--4)
-                            );
-                          }
-                        `,
-                      )}
-                    }
-                  `}"
                   javascript="${javascript`
                     this.morph = false;
                     await utilities.sleep(5 * 1000);
