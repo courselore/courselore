@@ -219,7 +219,7 @@ export default async (application: Application): Promise<void> => {
                     cursor: pointer;
                     user-select: none;
                     transition-property: var(--transition-property--colors);
-                    transition-duration: var(--transition-duration--150);
+                    transition-duration: var(--transition-duration--150ms);
                     transition-timing-function: var(
                       --transition-timing-function--ease-in-out
                     );
@@ -269,7 +269,7 @@ export default async (application: Application): Promise<void> => {
                         transition-property: var(
                           --transition-property--transform
                         );
-                        transition-duration: var(--transition-duration--150);
+                        transition-duration: var(--transition-duration--150ms);
                         transition-timing-function: var(
                           --transition-timing-function--ease-in-out
                         );
@@ -305,7 +305,7 @@ export default async (application: Application): Promise<void> => {
                         font-weight: var(--font-weight--600);
                         cursor: pointer;
                         transition-property: var(--transition-property--colors);
-                        transition-duration: var(--transition-duration--150);
+                        transition-duration: var(--transition-duration--150ms);
                         transition-timing-function: var(
                           --transition-timing-function--ease-in-out
                         );
@@ -720,7 +720,7 @@ export default async (application: Application): Promise<void> => {
                         transition-property: var(
                           --transition-property--transform
                         );
-                        transition-duration: var(--transition-duration--150);
+                        transition-duration: var(--transition-duration--150ms);
                         details[open] > summary > & {
                           rotate: var(--rotate--180deg);
                         }

@@ -88,7 +88,7 @@ export default async (application: Application): Promise<void> => {
         light-dark(var(--color--slate--6), var(--color--slate--4));
       border-radius: var(--border-radius--0-25rem);
       transition-property: var(--transition-property--colors);
-      transition-duration: var(--transition-duration--150);
+      transition-duration: var(--transition-duration--150ms);
       transition-timing-function: var(
         --transition-timing-function--ease-in-out
       );
@@ -112,7 +112,7 @@ export default async (application: Application): Promise<void> => {
       justify-content: center;
       align-items: center;
       transition-property: var(--transition-property--colors);
-      transition-duration: var(--transition-duration--150);
+      transition-duration: var(--transition-duration--150ms);
       transition-timing-function: var(
         --transition-timing-function--ease-in-out
       );
@@ -149,7 +149,7 @@ export default async (application: Application): Promise<void> => {
       cursor: pointer;
       user-select: none;
       transition-property: var(--transition-property--colors);
-      transition-duration: var(--transition-duration--150);
+      transition-duration: var(--transition-duration--150ms);
       transition-timing-function: var(
         --transition-timing-function--ease-in-out
       );
@@ -252,7 +252,7 @@ export default async (application: Application): Promise<void> => {
       color: light-dark(var(--color--blue--5), var(--color--blue--5));
       cursor: pointer;
       transition-property: var(--transition-property--colors);
-      transition-duration: var(--transition-duration--150);
+      transition-duration: var(--transition-duration--150ms);
       transition-timing-function: var(
         --transition-timing-function--ease-in-out
       );
@@ -1213,7 +1213,7 @@ export default async (application: Application): Promise<void> => {
                   var(--size--0rem);
                 z-index: var(--z-index--overlay);
                 transition-property: var(--transition-property--transform);
-                transition-duration: var(--transition-duration--200);
+                transition-duration: var(--transition-duration--200ms);
                 transition-timing-function: var(
                   --transition-timing-function--ease-in-out
                 );
@@ -1274,7 +1274,7 @@ export default async (application: Application): Promise<void> => {
               opacity: var(--opacity--0);
               cursor: pointer;
               transition-property: var(--transition-property--opacity);
-              transition-duration: var(--transition-duration--200);
+              transition-duration: var(--transition-duration--200ms);
               transition-timing-function: var(
                 --transition-timing-function--ease-in-out
               );
@@ -1310,8 +1310,8 @@ export default async (application: Application): Promise<void> => {
                 cursor: col-resize;
                 pointer-events: auto;
                 transition-property: var(--transition-property--colors);
-                transition-delay: var(--transition-duration--150);
-                transition-duration: var(--transition-duration--150);
+                transition-delay: var(--transition-duration--150ms);
+                transition-duration: var(--transition-duration--150ms);
                 transition-timing-function: var(
                   --transition-timing-function--ease-in-out
                 );

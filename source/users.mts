@@ -238,7 +238,7 @@ export default async (application: Application): Promise<void> => {
                       transition-property: var(
                         --transition-property--transform
                       );
-                      transition-duration: var(--transition-duration--150);
+                      transition-duration: var(--transition-duration--150ms);
                       transition-timing-function: var(
                         --transition-timing-function--ease-in-out
                       );
@@ -568,7 +568,7 @@ export default async (application: Application): Promise<void> => {
                                 --transition-property--transform
                               );
                               transition-duration: var(
-                                --transition-duration--150
+                                --transition-duration--150ms
                               );
                               transition-timing-function: var(
                                 --transition-timing-function--ease-in-out
@@ -612,7 +612,7 @@ export default async (application: Application): Promise<void> => {
                                     --transition-property--transform
                                   );
                                   transition-duration: var(
-                                    --transition-duration--150
+                                    --transition-duration--150ms
                                   );
                                   transition-timing-function: var(
                                     --transition-timing-function--ease-in-out
@@ -768,7 +768,7 @@ export default async (application: Application): Promise<void> => {
                                     --transition-property--transform
                                   );
                                   transition-duration: var(
-                                    --transition-duration--150
+                                    --transition-duration--150ms
                                   );
                                   transition-timing-function: var(
                                     --transition-timing-function--ease-in-out
@@ -953,7 +953,7 @@ export default async (application: Application): Promise<void> => {
                                     --transition-property--transform
                                   );
                                   transition-duration: var(
-                                    --transition-duration--150
+                                    --transition-duration--150ms
                                   );
                                   transition-timing-function: var(
                                     --transition-timing-function--ease-in-out
@@ -1318,7 +1318,7 @@ export default async (application: Application): Promise<void> => {
                       transition-property: var(
                         --transition-property--transform
                       );
-                      transition-duration: var(--transition-duration--150);
+                      transition-duration: var(--transition-duration--150ms);
                       transition-timing-function: var(
                         --transition-timing-function--ease-in-out
                       );
@@ -1493,7 +1493,7 @@ export default async (application: Application): Promise<void> => {
                       transition-property: var(
                         --transition-property--transform
                       );
-                      transition-duration: var(--transition-duration--150);
+                      transition-duration: var(--transition-duration--150ms);
                       transition-timing-function: var(
                         --transition-timing-function--ease-in-out
                       );
@@ -1872,7 +1872,7 @@ export default async (application: Application): Promise<void> => {
                       transition-property: var(
                         --transition-property--transform
                       );
-                      transition-duration: var(--transition-duration--150);
+                      transition-duration: var(--transition-duration--150ms);
                       transition-timing-function: var(
                         --transition-timing-function--ease-in-out
                       );
@@ -3806,7 +3806,7 @@ export default async (application: Application): Promise<void> => {
                     align-self: end;
                     translate: 40% 40%;
                     transition-property: var(--transition-property--opacity);
-                    transition-duration: var(--transition-duration--150);
+                    transition-duration: var(--transition-duration--150ms);
                     transition-timing-function: var(
                       --transition-timing-function--ease-in-out
                     );

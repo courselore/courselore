@@ -901,7 +901,7 @@ export default async (application: Application): Promise<void> => {
             border-bottom-left-radius: var(--border-radius--0-25rem);
             border-bottom-right-radius: var(--border-radius--0-25rem);
             transition-property: var(--transition-property--colors);
-            transition-duration: var(--transition-duration--150);
+            transition-duration: var(--transition-duration--150ms);
             transition-timing-function: var(
               --transition-timing-function--ease-in-out
             );
@@ -2582,7 +2582,7 @@ You may also use the buttons on the message content editor to ${
                 css="${css`
                   display: inline-block;
                   transition-property: var(--transition-property--transform);
-                  transition-duration: var(--transition-duration--150);
+                  transition-duration: var(--transition-duration--150ms);
                   transition-timing-function: var(
                     --transition-timing-function--ease-in-out
                   );
@@ -2765,7 +2765,7 @@ You may also use the buttons on the message content editor to ${
                   transition-property:
                     var(--transition-property--opacity),
                     var(--transition-property--colors);
-                  transition-duration: var(--transition-duration--150);
+                  transition-duration: var(--transition-duration--150ms);
                   transition-timing-function: var(
                     --transition-timing-function--ease-in-out
                   );
