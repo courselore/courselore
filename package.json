@@ -1,9 +1,9 @@
 {
   "scripts": {
-    "postinstall": "node ./scripts.mjs postinstall",
+    "postinstall": "node ./package.json.scripts.mjs postinstall",
     "prepare": "tsc && build --copy-without-hash './static/**/*.*' --copy-without-hash './node_modules/@radically-straightforward/examples/avatars/webp/**/*.*'",
     "start": "nodemon --watch ./package.json --watch ./tsconfig.json --watch ./source/ --watch ./static/ --watch ./configuration/ --ext \"*\" --exec \"npm run prepare && node ./build/index.mjs ./configuration/development.mjs\"",
-    "test": "npm run prepare && prettier --check ./README.md ./CHANGELOG.md ./package.json ./scripts.mjs ./tsconfig.json ./source/ ./configuration/",
+    "test": "npm run prepare && prettier --check ./README.md ./CHANGELOG.md ./package.json ./package.json.scripts.mjs ./tsconfig.json ./source/ ./configuration/",
     "backup": "ssh root@courselore.org \"rm -f /root/courselore/data/courselore--backup.db && sqlite3 /root/courselore/data/courselore.db \\\"vacuum into '/root/courselore/data/courselore--backup.db';\\\"\" && rsync -az --delete --progress root@courselore.org:/root/courselore/ /Volumes/leafac--hd/backups/courselore/"
   },
   "dependencies": {
