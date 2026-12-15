@@ -335,7 +335,7 @@ export default async (application: Application): Promise<void> => {
       (database) => {
         const makeMessageReferenceInMessagePermanentLinkVisibleToServerForPaginationToWork =
           (text: string): string =>
-            text.replace(
+            text.replaceAll(
               new RegExp(
                 `(?<=https://${application.userConfiguration.hostname.replaceAll(
                   ".",
@@ -460,7 +460,7 @@ export default async (application: Application): Promise<void> => {
         const changeMessageReferencePermanentLinkQueryParameter = (
           text: string,
         ): string =>
-          text.replace(
+          text.replaceAll(
             new RegExp(
               `(?<=https://${application.userConfiguration.hostname.replaceAll(
                 ".",
@@ -2137,7 +2137,7 @@ export default async (application: Application): Promise<void> => {
             SELECT "id", "contentSource" FROM "messages"
           `,
         )) {
-          const messageContentSource = message.contentSource.replace(
+          const messageContentSource = message.contentSource.replaceAll(
             /(?<=^|\s)@staff(?=[^a-z0-9-]|$)/gi,
             "@course-staff",
           );
