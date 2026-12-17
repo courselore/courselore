@@ -7665,15 +7665,17 @@ export default async (application: Application): Promise<void> => {
                       ${markdown`
                         # Headings
 
-                        ${examples.text({ length: 1 + Math.floor(Math.random() * 7) })}
+                        The morning light settled across the quiet courtyard before the first delivery arrived. Teams gathered around the long oak table to review open tasks, adjust priorities for the week ahead, and share notes from recent testing. Nothing felt urgent yet, though several milestones were closer than they looked on paper.
 
                         # Heading 1
 
-                        ${examples.text({ length: 1 + Math.floor(Math.random() * 7) })}
+                        Good design rarely calls attention to itself when everything lines up as intended. Typography has room to breathe, headings guide the eye without shouting, and spacing stays consistent across narrow screens and wide monitors alike. Readers can scan for a specific detail or settle in for a longer explanation without losing their place along the way.
+
+                        Behind a calm interface usually sits a quiet set of trade-offs. Engineers balance speed against clarity, content writers trim extra words until every sentence earns its spot, and product leads decide which problems truly need solving right now. That ongoing alignment is what turns a rough draft into something people trust and return to over time.
 
                         ## Heading 2
 
-                        ${examples.text({ length: 1 + Math.floor(Math.random() * 7) })}
+                        Building reliable software takes steady habits rather than bursts of late-night effort. Clear naming, small incremental changes, and honest feedback loops keep complex systems manageable as new features arrive. Even when requirements shift halfway through a sprint, a clean structure makes it much easier to test ideas safely and roll back anything that creates friction for people using the product every day.
 
                         ### Heading 3
 
