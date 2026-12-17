@@ -7679,27 +7679,29 @@ export default async (application: Application): Promise<void> => {
 
                         ### Heading 3
 
-                        ${examples.text({ length: 1 + Math.floor(Math.random() * 7) })}
+                        A page earns its reader's patience in the first few seconds. When headings establish a clear hierarchy and body copy stays airy with comfortable line measure, people can decide quickly whether an article matches what they need right now.
+
+                        Even deep technical or analytical pieces benefit from rhythm. Alternating concise takeaways with concrete examples gives the eyes natural resting points, making it easier to return after an interruption and pick up right where attention left off.
 
                         #### Heading 4
 
-                        ${examples.text({ length: 1 + Math.floor(Math.random() * 7) })}
+                        Great handoffs happen long before a final pull request or design file is shared. A brief note outlining assumptions, open questions, and rejected alternatives gives reviewers real context instead of forcing them to reconstruct intent from scattered comments.
 
                         ##### Heading 5
 
-                        ${examples.text({ length: 1 + Math.floor(Math.random() * 7) })}
+                        Failures rarely happen on quiet afternoons; they tend to show up right when traffic spikes or someone is rushing to meet a deadline. Systems built with clear timeouts, helpful error messages, and straightforward recovery steps handle rough weather without turning minor hiccups into emergencies.
 
                         ###### Heading 6
 
-                        ${examples.text({ length: 1 + Math.floor(Math.random() * 7) })}
+                        Equally important is knowing what happens when a step only half-succeeds. Idempotent operations, visible progress indicators, and clear rollback paths turn stressful incidents into routine maintenance.
 
                         # Separator
 
-                        ${examples.text({ length: 1 + Math.floor(Math.random() * 7) })}
+                        Keeping a system maintainable requires pruning as much as building. Old flags, unused endpoints, and half-finished experiments slowly tax everyone who touches the codebase. Setting aside time each cycle to clean up finished work keeps momentum steady and onboarding straightforward.
 
                         ---
 
-                        ${examples.text({ length: 1 + Math.floor(Math.random() * 7) })}
+                        Consistency across screens builds trust quietly. When buttons behave predictably, labels match across menus and forms, and empty states explain what to do next instead of showing dead ends, people spend their attention on the task itself rather than guessing how the interface works.
 
                         # Inline
 
