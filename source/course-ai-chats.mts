@@ -1,10 +1,10 @@
-import * as serverTypes from "@radically-straightforward/server";
-import * as utilities from "@radically-straightforward/utilities";
+import * as serverTypes from "radically-straightforward/server";
+import * as utilities from "radically-straightforward/utilities";
 import natural from "natural";
-import sql from "@radically-straightforward/sqlite";
-import html, { HTML } from "@radically-straightforward/html";
-import css from "@radically-straightforward/css";
-import javascript from "@radically-straightforward/javascript";
+import sql from "radically-straightforward/sqlite";
+import html, { HTML } from "radically-straightforward/html";
+import css from "radically-straightforward/css";
+import javascript from "radically-straightforward/javascript";
 import { Application } from "./application.mjs";
 
 export type ApplicationCourseAIChats = {

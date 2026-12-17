@@ -12,8 +12,8 @@ await MathJax.init({
   loader: { load: ["input/tex-base", "ui/safe", "output/svg"] },
   svg: { fontCache: "none" },
 });
-import html, { HTML } from "@radically-straightforward/html";
-import css from "@radically-straightforward/css";
+import html, { HTML } from "radically-straightforward/html";
+import css from "radically-straightforward/css";
 import { Application } from "./application.mjs";
 
 export type ApplicationCourseAIChatMessageContent = {

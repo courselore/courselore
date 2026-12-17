@@ -1,8 +1,8 @@
 import path from "node:path";
 import fs from "node:fs/promises";
 import crypto from "node:crypto";
-import * as serverTypes from "@radically-straightforward/server";
-import * as cryptography from "@radically-straightforward/cryptography";
+import * as serverTypes from "radically-straightforward/server";
+import * as cryptography from "radically-straightforward/cryptography";
 import QRCode from "qrcode";
 import natural from "natural";
 import * as unpdf from "unpdf";
@@ -10,11 +10,11 @@ import * as langChainTextSplitters from "@langchain/textsplitters";
 import cryptoRandomString from "crypto-random-string";
 import emailAddresses from "email-addresses";
 import * as jose from "jose";
-import sql from "@radically-straightforward/sqlite";
-import html, { HTML } from "@radically-straightforward/html";
-import css from "@radically-straightforward/css";
-import javascript from "@radically-straightforward/javascript";
-import * as utilities from "@radically-straightforward/utilities";
+import sql from "radically-straightforward/sqlite";
+import html, { HTML } from "radically-straightforward/html";
+import css from "radically-straightforward/css";
+import javascript from "radically-straightforward/javascript";
+import * as utilities from "radically-straightforward/utilities";
 import { Application } from "./application.mjs";
 
 export type ApplicationCourses = {

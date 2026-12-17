@@ -1,10 +1,10 @@
 import path from "node:path";
 import readline from "node:readline/promises";
-import sql from "@radically-straightforward/sqlite";
-import * as utilities from "@radically-straightforward/utilities";
-import * as cryptography from "@radically-straightforward/cryptography";
-import { dedent as markdown } from "@radically-straightforward/utilities";
-import * as examples from "@radically-straightforward/examples";
+import sql from "radically-straightforward/sqlite";
+import * as utilities from "radically-straightforward/utilities";
+import * as cryptography from "radically-straightforward/cryptography";
+import { dedent as markdown } from "radically-straightforward/utilities";
+import * as examples from "radically-straightforward/examples";
 import cryptoRandomString from "crypto-random-string";
 import sharp from "sharp";
 import natural from "natural";
@@ -3320,7 +3320,7 @@ export default async (application: Application): Promise<void> => {
                           },
                           ${
                             Math.random() < 0.1
-                              ? `/node_modules/@radically-straightforward/examples/avatars/webp/${Math.floor(Math.random() * 263)}.webp`
+                              ? `/node_modules/radically-straightforward/examples/avatars/webp/${Math.floor(Math.random() * 263)}.webp`
                               : null
                           },
                           ${userIndex === 0 || Math.random() < 0.05 ? "userRoleSystemAdministrator" : Math.random() < 0.2 ? "userRoleStaff" : "userRoleUser"},
@@ -7188,7 +7188,7 @@ export default async (application: Application): Promise<void> => {
 
                         # Image
 
-                        ![Image](/node_modules/@radically-straightforward/examples/avatars/webp/1.webp)
+                        ![Image](/node_modules/radically-straightforward/examples/avatars/webp/1.webp)
 
                         # Animated GIF
 

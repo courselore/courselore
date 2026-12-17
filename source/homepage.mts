@@ -1,8 +1,8 @@
-import * as serverTypes from "@radically-straightforward/server";
-import html from "@radically-straightforward/html";
-import css from "@radically-straightforward/css";
-import javascript from "@radically-straightforward/javascript";
-import * as caddy from "@radically-straightforward/caddy";
+import * as serverTypes from "radically-straightforward/server";
+import html from "radically-straightforward/html";
+import css from "radically-straightforward/css";
+import javascript from "radically-straightforward/javascript";
+import * as caddy from "radically-straightforward/caddy";
 import { Application } from "./application.mjs";
 
 export default async (application: Application): Promise<void> => {

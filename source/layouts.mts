@@ -1,9 +1,9 @@
-import * as serverTypes from "@radically-straightforward/server";
-import sql from "@radically-straightforward/sqlite";
-import html, { HTML } from "@radically-straightforward/html";
-import css from "@radically-straightforward/css";
-import javascript from "@radically-straightforward/javascript";
-import * as caddy from "@radically-straightforward/caddy";
+import * as serverTypes from "radically-straightforward/server";
+import sql from "radically-straightforward/sqlite";
+import html, { HTML } from "radically-straightforward/html";
+import css from "radically-straightforward/css";
+import javascript from "radically-straightforward/javascript";
+import * as caddy from "radically-straightforward/caddy";
 import { Application } from "./application.mjs";
 
 export type ApplicationLayouts = {
@@ -70,7 +70,7 @@ export type ApplicationLayouts = {
 
 export default async (application: Application): Promise<void> => {
   css`
-    @import "@radically-straightforward/javascript/static/index.css";
+    @import "radically-straightforward/javascript/static/index.css";
     @import "@fontsource-variable/roboto-flex/slnt.css";
     @import "@fontsource-variable/roboto-serif/wght.css";
     @import "@fontsource-variable/roboto-serif/wght-italic.css";
@@ -281,9 +281,9 @@ export default async (application: Application): Promise<void> => {
   `;
 
   javascript`
-    import * as javascript from "@radically-straightforward/javascript/static/index.mjs";
-    import * as utilities from "@radically-straightforward/utilities";
-    import html from "@radically-straightforward/html";
+    import * as javascript from "radically-straightforward/javascript/static/index.mjs";
+    import * as utilities from "radically-straightforward/utilities";
+    import html from "radically-straightforward/html";
     import emailAddresses from "email-addresses";
     import { unified } from "unified";
     import rehypeParse from "rehype-parse";

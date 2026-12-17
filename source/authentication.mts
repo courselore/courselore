@@ -1,15 +1,15 @@
 import crypto from "node:crypto";
-import * as serverTypes from "@radically-straightforward/server";
+import * as serverTypes from "radically-straightforward/server";
 import cryptoRandomString from "crypto-random-string";
 import * as jose from "jose";
 import * as SAML from "@node-saml/node-saml";
-import sql from "@radically-straightforward/sqlite";
-import html from "@radically-straightforward/html";
-import css from "@radically-straightforward/css";
-import javascript from "@radically-straightforward/javascript";
-import * as utilities from "@radically-straightforward/utilities";
-import * as node from "@radically-straightforward/node";
-import * as cryptography from "@radically-straightforward/cryptography";
+import sql from "radically-straightforward/sqlite";
+import html from "radically-straightforward/html";
+import css from "radically-straightforward/css";
+import javascript from "radically-straightforward/javascript";
+import * as utilities from "radically-straightforward/utilities";
+import * as node from "radically-straightforward/node";
+import * as cryptography from "radically-straightforward/cryptography";
 import * as OTPAuth from "otpauth";
 import { Application } from "./application.mjs";
 

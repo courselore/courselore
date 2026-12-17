@@ -1,7 +1,7 @@
 import fsCallback from "node:fs";
-import server from "@radically-straightforward/server";
-import * as serverTypes from "@radically-straightforward/server";
-import * as utilities from "@radically-straightforward/utilities";
+import server from "radically-straightforward/server";
+import * as serverTypes from "radically-straightforward/server";
+import * as utilities from "radically-straightforward/utilities";
 import * as transformers from "@huggingface/transformers";
 
 transformers.env.allowRemoteModels = false;

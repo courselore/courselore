@@ -1,5 +1,5 @@
-import html from "@radically-straightforward/html";
-import css from "@radically-straightforward/css";
+import html from "radically-straightforward/html";
+import css from "radically-straightforward/css";
 import { Application } from "./application.mjs";
 
 export default async (application: Application): Promise<void> => {

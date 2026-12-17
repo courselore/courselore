@@ -20,13 +20,13 @@ await MathJax.init({
 import * as shiki from "shiki";
 import cryptoRandomString from "crypto-random-string";
 import sharp from "sharp";
-import * as serverTypes from "@radically-straightforward/server";
-import sql from "@radically-straightforward/sqlite";
-import html, { HTML } from "@radically-straightforward/html";
-import css from "@radically-straightforward/css";
-import javascript from "@radically-straightforward/javascript";
-import { dedent as markdown } from "@radically-straightforward/utilities";
-import * as utilities from "@radically-straightforward/utilities";
+import * as serverTypes from "radically-straightforward/server";
+import sql from "radically-straightforward/sqlite";
+import html, { HTML } from "radically-straightforward/html";
+import css from "radically-straightforward/css";
+import javascript from "radically-straightforward/javascript";
+import { dedent as markdown } from "radically-straightforward/utilities";
+import * as utilities from "radically-straightforward/utilities";
 import natural from "natural";
 import { Application } from "./application.mjs";
 
