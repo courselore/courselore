@@ -70,7 +70,7 @@ export type ApplicationLayouts = {
 
 export default async (application: Application): Promise<void> => {
   css`
-    @import "radically-straightforward/javascript/static/index.css";
+    @import "radically-straightforward/static/index.css";
     @import "@fontsource-variable/roboto-flex/slnt.css";
     @import "@fontsource-variable/roboto-serif/wght.css";
     @import "@fontsource-variable/roboto-serif/wght-italic.css";
@@ -281,7 +281,7 @@ export default async (application: Application): Promise<void> => {
   `;
 
   javascript`
-    import * as javascript from "radically-straightforward/javascript/static/index.mjs";
+    import * as radicallyStraightforward from "radically-straightforward/static/index.mjs";
     import * as utilities from "radically-straightforward/utilities";
     import html from "radically-straightforward/html";
     import emailAddresses from "email-addresses";
