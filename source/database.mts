@@ -3320,7 +3320,7 @@ export default async (application: Application): Promise<void> => {
                           },
                           ${
                             Math.random() < 0.1
-                              ? `/node_modules/radically-straightforward/examples/avatars/webp/${Math.floor(Math.random() * 263)}.webp`
+                              ? `/node_modules/radically-straightforward/static/avatars/${Math.floor(Math.random() * 263)}.webp`
                               : null
                           },
                           ${userIndex === 0 || Math.random() < 0.05 ? "userRoleSystemAdministrator" : Math.random() < 0.2 ? "userRoleStaff" : "userRoleUser"},
@@ -7188,7 +7188,7 @@ export default async (application: Application): Promise<void> => {
 
                         # Image
 
-                        ![Image](/node_modules/radically-straightforward/examples/avatars/webp/1.webp)
+                        ![Image](/node_modules/radically-straightforward/static/avatars/1.webp)
 
                         # Animated GIF
 
