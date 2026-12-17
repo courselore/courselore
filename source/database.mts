@@ -4,7 +4,6 @@ import sql from "radically-straightforward/sqlite";
 import * as utilities from "radically-straightforward/utilities";
 import * as cryptography from "radically-straightforward/cryptography";
 import { dedent as markdown } from "radically-straightforward/utilities";
-import * as examples from "radically-straightforward/examples";
 import cryptoRandomString from "crypto-random-string";
 import sharp from "sharp";
 import natural from "natural";
