@@ -7708,8 +7708,7 @@ export default async (application: Application): Promise<void> => {
                         **Bold**, _italics_, <u>underline</u>, [link](https://courselore.org), www.example.com, https://example.com, contact@example.com, $E=mc^2$, \`code\`, <ins>insertion</ins>, ~~deletion~~ (~one tilde~), <sup>superscript</sup>, <sub>subscript</sub>, and a line  
                         break.
 
-                        Areallylongwordwithoutbreaks${examples
-                          .text({ length: 4 })
+                        Areallylongwordwithoutbreakspneumonoultramicroscopicsilicovolcanoconiosis${"There is no single undisputed answer because lexicographers, scientists, and linguists draw the line differently between dictionary entries, coined words, and technical chemical names."
                           .toLowerCase()
                           .replaceAll(/[^a-z]/g, "")}
 
@@ -7745,7 +7744,19 @@ export default async (application: Application): Promise<void> => {
 
                         ---
 
-                        ${Array.from({ length: 3 + Math.floor(Math.random() * 4) }, () => `- ${examples.text({ length: 1 + Math.floor(Math.random() * 7) }).replaceAll("\n\n", "\n\n  ")}`).join("\n\n")}
+                        - Search & Filtering: Narrow large collections by keyword, status, owner, or date range without losing your scroll position or current selection.
+
+                          Clear defaults reduce hesitation at every step of a workflow. When a tool makes the safest option easy and keeps advanced controls tucked neatly out of the way, newcomers can get started quickly while experienced users still have room to fine-tune behavior for specific projects.
+
+                          No active alerts at the moment. All background workers are operating within normal limits.
+
+                        - Version History: Compare earlier revisions side by side, inspect who changed a field, and restore a previous snapshot in one click.
+
+                          Most bottlenecks start small. A query that runs fast with 500 records may stall once a table reaches 250,000 rows, or a layout that looks balanced on a 1,440-pixel screen can crowd its controls on a compact view. Catching those shifts early saves hours of rework later in the release cycle.
+
+                        - Keyboard Navigation: Move between items, open details, and trigger common actions without reaching for a pointing device every few seconds.
+
+                          Good documentation answers both the "what" and the "why." Showing an example with realistic inputs helps readers spot edge cases right away, while a short note on trade-offs explains why a certain pattern was chosen over an appealing shortcut.
 
                         ---
 
@@ -7755,7 +7766,20 @@ export default async (application: Application): Promise<void> => {
 
                         ---
 
-                        ${Array.from({ length: 3 + Math.floor(Math.random() * 4) }, (listItemValue, listItemIndex) => `${listItemIndex + 1}. ${examples.text({ length: 1 + Math.floor(Math.random() * 7) }).replaceAll("\n\n", "\n\n   ")}`).join("\n\n")}
+                        
+                        1. Search & Filtering: Narrow large collections by keyword, status, owner, or date range without losing your scroll position or current selection.
+
+                           Clear defaults reduce hesitation at every step of a workflow. When a tool makes the safest option easy and keeps advanced controls tucked neatly out of the way, newcomers can get started quickly while experienced users still have room to fine-tune behavior for specific projects.
+
+                           No active alerts at the moment. All background workers are operating within normal limits.
+
+                        2. Version History: Compare earlier revisions side by side, inspect who changed a field, and restore a previous snapshot in one click.
+
+                           Most bottlenecks start small. A query that runs fast with 500 records may stall once a table reaches 250,000 rows, or a layout that looks balanced on a 1,440-pixel screen can crowd its controls on a compact view. Catching those shifts early saves hours of rework later in the release cycle.
+
+                        3. Keyboard Navigation: Move between items, open details, and trigger common actions without reaching for a pointing device every few seconds.
+
+                           Good documentation answers both the "what" and the "why." Showing an example with realistic inputs helps readers spot edge cases right away, while a short note on trade-offs explains why a certain pattern was chosen over an appealing shortcut.
 
                         ---
 
@@ -7765,7 +7789,19 @@ export default async (application: Application): Promise<void> => {
 
                         ---
 
-                        ${Array.from({ length: 3 + Math.floor(Math.random() * 4) }, () => `- [${Math.random() < 0.5 ? " " : "x"}] ${examples.text({ length: 1 + Math.floor(Math.random() * 7) }).replaceAll("\n\n", "\n\n  ")}`).join("\n\n")}
+                        - [ ] Search & Filtering: Narrow large collections by keyword, status, owner, or date range without losing your scroll position or current selection.
+
+                          Clear defaults reduce hesitation at every step of a workflow. When a tool makes the safest option easy and keeps advanced controls tucked neatly out of the way, newcomers can get started quickly while experienced users still have room to fine-tune behavior for specific projects.
+
+                          No active alerts at the moment. All background workers are operating within normal limits.
+
+                        - [x] Version History: Compare earlier revisions side by side, inspect who changed a field, and restore a previous snapshot in one click.
+
+                          Most bottlenecks start small. A query that runs fast with 500 records may stall once a table reaches 250,000 rows, or a layout that looks balanced on a 1,440-pixel screen can crowd its controls on a compact view. Catching those shifts early saves hours of rework later in the release cycle.
+
+                        - [ ] Keyboard Navigation: Move between items, open details, and trigger common actions without reaching for a pointing device every few seconds.
+
+                          Good documentation answers both the "what" and the "why." Showing an example with realistic inputs helps readers spot edge cases right away, while a short note on trade-offs explains why a certain pattern was chosen over an appealing shortcut.
 
                         # Poll
 
@@ -7811,13 +7847,7 @@ export default async (application: Application): Promise<void> => {
 
                         # Blockquote
 
-                        ${examples
-                          .text({
-                            length: 1 + Math.floor(Math.random() * 7),
-                          })
-                          .split("\n")
-                          .map((paragraph) => `> ${paragraph}`)
-                          .join("\n")}
+                        > Simplicity is rarely about having fewer features for their own sake; it is about removing friction between a clear intention and a reliable outcome. Even deep technical or analytical pieces benefit from rhythm. Alternating concise takeaways with concrete examples gives the eyes natural resting points, making it easier to return after an interruption and pick up right where attention left off.
 
                         # Table
 
@@ -7836,13 +7866,13 @@ export default async (application: Application): Promise<void> => {
                         <details>
                         <summary>Example of details with summary</summary>
 
-                        ${examples.text({ length: 1 + Math.floor(Math.random() * 7) })}
+                        Here is a much larger batch of English placeholder text across common UI and editorial formats so you can test layouts, line lengths, and typography at scale.
 
                         </details>
 
                         <details>
 
-                        ${examples.text({ length: 1 + Math.floor(Math.random() * 7) })}
+                        Clean handoffs: Label sections plainly so designers, writers, and developers share the same mental model.
 
                         </details>
 
@@ -7850,13 +7880,13 @@ export default async (application: Application): Promise<void> => {
 
                         Footnote[^1] and another.[^2]
 
-                        [^1]: ${examples.text({ length: 1 })}
+                        [^1]: Building reliable software takes steady habits rather than bursts of late-night effort. Clear naming, small incremental changes, and honest feedback loops keep complex systems manageable as new features arrive. Even when requirements shift halfway through a sprint, a clean structure makes it much easier to test ideas safely and roll back anything that creates friction for people using the product every day.
 
-                        [^2]: ${examples.text({ length: 1 })}
+                        [^2]: Good design rarely calls attention to itself when everything lines up as intended. Typography has room to breathe, headings guide the eye without shouting, and spacing stays consistent across narrow screens and wide monitors alike. Readers can scan for a specific detail or settle in for a longer explanation without losing their place along the way.
 
                         # \`id="___"\`
 
-                        <p id="an-id-defined-by-the-user">${examples.text({ length: 1 })}</p>
+                        <p id="an-id-defined-by-the-user">Behind a calm interface usually sits a quiet set of trade-offs. Engineers balance speed against clarity, content writers trim extra words until every sentence earns its spot, and product leads decide which problems truly need solving right now. That ongoing alignment is what turns a rough draft into something people trust and return to over time.</p>
 
                         <a href="#an-id-defined-by-the-user">An anchor that points to that id</a>
 
@@ -7993,11 +8023,11 @@ export default async (application: Application): Promise<void> => {
 
                         # Comment
 
-                        ${examples.text({ length: 1 + Math.floor(Math.random() * 7) })}
+                        Failures rarely happen on quiet afternoons; they tend to show up right when traffic spikes or someone is rushing to meet a deadline. Systems built with clear timeouts, helpful error messages, and straightforward recovery steps handle rough weather without turning minor hiccups into emergencies.
 
                         <!-- Comments should be removed -->
 
-                        ${examples.text({ length: 1 + Math.floor(Math.random() * 7) })}
+                        Equally important is knowing what happens when a step only half-succeeds. Idempotent operations, visible progress indicators, and clear rollback paths turn stressful incidents into routine maintenance.
                       `}
                     );
                   `,
