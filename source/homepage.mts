@@ -47,7 +47,7 @@ export default async (application: Application): Promise<void> => {
                   }
                 `}"
                 javascript="${javascript`
-                  javascript.popover({ element: this });
+                  radicallyStraightforward.popover({ element: this });
                 `}"
               >
                 Meta Courselore
@@ -86,7 +86,7 @@ export default async (application: Application): Promise<void> => {
                   }
                 `}"
                 javascript="${javascript`
-                  javascript.popover({ element: this, trigger: "click", placement: "bottom-end" });
+                  radicallyStraightforward.popover({ element: this, trigger: "click", placement: "bottom-end" });
                 `}"
               >
                 <i class="bi bi-three-dots-vertical"></i>
@@ -103,7 +103,7 @@ export default async (application: Application): Promise<void> => {
                   href="https://meta.courselore.org"
                   class="button button--rectangle button--transparent button--dropdown-menu"
                   javascript="${javascript`
-                    javascript.popover({ element: this });
+                    radicallyStraightforward.popover({ element: this });
                   `}"
                 >
                   Meta Courselore

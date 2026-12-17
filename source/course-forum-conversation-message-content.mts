@@ -178,7 +178,7 @@ export default async (application: Application): Promise<void> => {
             type="button"
             class="button button--square button--icon button--transparent"
             javascript="${javascript`
-              javascript.popover({ element: this });
+              radicallyStraightforward.popover({ element: this });
               this.onclick = () => {
                 const element = this.closest('[key~="courseForumConversationMessageContentEditor"]').querySelector('[key~="courseForumConversationMessageContentEditor--textarea"]');
                 element.focus();
@@ -203,7 +203,7 @@ export default async (application: Application): Promise<void> => {
             type="button"
             class="button button--square button--icon button--transparent"
             javascript="${javascript`
-              javascript.popover({ element: this });
+              radicallyStraightforward.popover({ element: this });
               this.onclick = () => {
                 const element = this.closest('[key~="courseForumConversationMessageContentEditor"]').querySelector('[key~="courseForumConversationMessageContentEditor--textarea"]');
                 element.focus();
@@ -257,7 +257,7 @@ export default async (application: Application): Promise<void> => {
                       display: flex;
                     `}"
                     javascript="${javascript`
-                    const popover = javascript.popover({
+                    const popover = radicallyStraightforward.popover({
                       element: this.querySelector("label"),
                       target: this.querySelector("label").nextElementSibling.nextElementSibling,
                       trigger: "none",
@@ -269,7 +269,7 @@ export default async (application: Application): Promise<void> => {
                           this.getAttribute("action"), {
                             method: this.getAttribute("method"),
                             headers: { "CSRF-Protection": "true" },
-                            body: javascript.serialize(this),
+                            body: radicallyStraightforward.serialize(this),
                           }
                         )
                       ).text();
@@ -284,7 +284,7 @@ export default async (application: Application): Promise<void> => {
                     <label
                       class="button button--square button--icon button--transparent"
                       javascript="${javascript`
-                      javascript.popover({ element: this });
+                      radicallyStraightforward.popover({ element: this });
                     `}"
                     >
                       <i class="bi bi-paperclip"></i>
@@ -312,7 +312,7 @@ export default async (application: Application): Promise<void> => {
             type="button"
             class="button button--square button--icon button--transparent"
             javascript="${javascript`
-              javascript.popover({ element: this });
+              radicallyStraightforward.popover({ element: this });
               this.onclick = () => {
                 const element = this.closest('[key~="courseForumConversationMessageContentEditor"]').querySelector('[key~="courseForumConversationMessageContentEditor--textarea"]');
                 element.focus();
@@ -331,7 +331,7 @@ export default async (application: Application): Promise<void> => {
             type="button"
             class="button button--square button--icon button--transparent"
             javascript="${javascript`
-              javascript.popover({ element: this });
+              radicallyStraightforward.popover({ element: this });
               this.onclick = () => {
                 const element = this.closest('[key~="courseForumConversationMessageContentEditor"]').querySelector('[key~="courseForumConversationMessageContentEditor--textarea"]');
                 element.focus();
@@ -356,7 +356,7 @@ export default async (application: Application): Promise<void> => {
             type="button"
             class="button button--square button--icon button--transparent"
             javascript="${javascript`
-              javascript.popover({ element: this });
+              radicallyStraightforward.popover({ element: this });
               this.onclick = () => {
                 const element = this.closest('[key~="courseForumConversationMessageContentEditor"]').querySelector('[key~="courseForumConversationMessageContentEditor--textarea"]');
                 element.focus();
@@ -381,8 +381,8 @@ export default async (application: Application): Promise<void> => {
             type="button"
             class="button button--square button--icon button--transparent"
             javascript="${javascript`
-              javascript.popover({ element: this });
-              javascript.popover({
+              radicallyStraightforward.popover({ element: this });
+              radicallyStraightforward.popover({
                 element: this,
                 target: this.nextElementSibling.nextElementSibling,
                 trigger: "click",
@@ -636,8 +636,8 @@ export default async (application: Application): Promise<void> => {
             type="button"
             class="button button--square button--icon button--transparent"
             javascript="${javascript`
-              javascript.popover({ element: this });
-              javascript.popover({
+              radicallyStraightforward.popover({ element: this });
+              radicallyStraightforward.popover({
                 element: this,
                 target: this.nextElementSibling.nextElementSibling,
                 trigger: "click",
@@ -794,7 +794,7 @@ export default async (application: Application): Promise<void> => {
                 border: none;
               `}"
               javascript="${javascript`
-                javascript.popover({ element: this });
+                radicallyStraightforward.popover({ element: this });
               `}"
             >
               <i class="bi bi-clipboard-data"></i>
@@ -823,22 +823,22 @@ export default async (application: Application): Promise<void> => {
               border: none;
             `}"
             javascript="${javascript`
-              javascript.popover({ element: this });
+              radicallyStraightforward.popover({ element: this });
               this.onclick = async () => {
                 if (this.closest('[key~="courseForumConversationMessageContentEditor"]').getAttribute("state") === null)
                   try {
-                    if (!javascript.validate(this.closest('[key~="courseForumConversationMessageContentEditor"]').querySelector('[key~="courseForumConversationMessageContentEditor--textarea"]'))) return;
+                    if (!radicallyStraightforward.validate(this.closest('[key~="courseForumConversationMessageContentEditor"]').querySelector('[key~="courseForumConversationMessageContentEditor--textarea"]'))) return;
                     this.closest('[key~="courseForumConversationMessageContentEditor"]').setAttribute("state", "loading");
                     this.updateClass();
                     this.abortController = new AbortController();
-                    javascript.mount(
+                    radicallyStraightforward.mount(
                       this.closest('[key~="courseForumConversationMessageContentEditor"]').querySelector('[key~="courseForumConversationMessageContentEditor--preview"]').firstElementChild,
                       await (
                         await fetch(
                           ${`/courses/${course.publicId}${courseForumConversation !== undefined ? `/forum/${courseForumConversation.publicId}` : ""}/messages${courseForumConversationMessage !== undefined ? `/${courseForumConversationMessage.publicId}` : ""}/preview`}, {
                             method: "POST",
                             headers: { "CSRF-Protection": "true" },
-                            body: new URLSearchParams(javascript.serialize(this.closest('[key~="courseForumConversationMessageContentEditor"]').querySelector('[key~="courseForumConversationMessageContentEditor--textarea"]'))),
+                            body: new URLSearchParams(radicallyStraightforward.serialize(this.closest('[key~="courseForumConversationMessageContentEditor"]').querySelector('[key~="courseForumConversationMessageContentEditor--textarea"]'))),
                             signal: this.abortController.signal,
                           }
                         )
@@ -871,7 +871,7 @@ export default async (application: Application): Promise<void> => {
             target="_blank"
             class="button button--square button--icon button--transparent"
             javascript="${javascript`
-              javascript.popover({ element: this });
+              radicallyStraightforward.popover({ element: this });
             `}"
           >
             <i class="bi bi-question-circle"></i>
@@ -955,12 +955,12 @@ export default async (application: Application): Promise<void> => {
               this.ondragenter = (event) => {
                 if (!event.dataTransfer.types.includes("Files")) return;
                 event.preventDefault();
-                javascript.stateAdd(this, "dragging");
+                radicallyStraightforward.stateAdd(this, "dragging");
               };
               this.ondragleave = (event) => {
                 if (!event.dataTransfer.types.includes("Files")) return;
                 event.preventDefault();
-                javascript.stateRemove(this, "dragging");
+                radicallyStraightforward.stateRemove(this, "dragging");
               };
               this.ondragover = (event) => {
                 if (!event.dataTransfer.types.includes("Files")) return;
@@ -969,7 +969,7 @@ export default async (application: Application): Promise<void> => {
               this.ondrop = (event) => {
                 if (event.dataTransfer.files.length === 0) return;
                 event.preventDefault();
-                javascript.stateRemove(this, "dragging");
+                radicallyStraightforward.stateRemove(this, "dragging");
                 this.closest('[key~="courseForumConversationMessageContentEditor"]').querySelector('[name="attachments[]"]').files = event.dataTransfer.files;
                 this.closest('[key~="courseForumConversationMessageContentEditor"]').querySelector('[name="attachments[]"]').dispatchEvent(new Event("input", { bubbles: true }));
               };

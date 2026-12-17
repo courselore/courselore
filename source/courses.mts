@@ -993,7 +993,7 @@ export default async (application: Application): Promise<void> => {
                                         type="button"
                                         class="button button--rectangle button--transparent"
                                         javascript="${javascript`
-                                          const popover = javascript.popover({ element: this, trigger: "none" });
+                                          const popover = radicallyStraightforward.popover({ element: this, trigger: "none" });
                                           this.onclick = async () => {
                                             await navigator.clipboard.writeText(${`https://${
                                               application.userConfiguration
@@ -1077,7 +1077,7 @@ export default async (application: Application): Promise<void> => {
                                           type="button"
                                           class="button button--rectangle button--transparent"
                                           javascript="${javascript`
-                                            javascript.popover({ element: this, trigger: "click" });
+                                            radicallyStraightforward.popover({ element: this, trigger: "click" });
                                           `}"
                                         >
                                           Renew
@@ -1276,7 +1276,7 @@ export default async (application: Application): Promise<void> => {
                                         type="button"
                                         class="button button--rectangle button--transparent"
                                         javascript="${javascript`
-                                          const popover = javascript.popover({ element: this, trigger: "none" });
+                                          const popover = radicallyStraightforward.popover({ element: this, trigger: "none" });
                                           this.onclick = async () => {
                                             await navigator.clipboard.writeText(${`https://${
                                               application.userConfiguration
@@ -1360,7 +1360,7 @@ export default async (application: Application): Promise<void> => {
                                           type="button"
                                           class="button button--rectangle button--transparent"
                                           javascript="${javascript`
-                                            javascript.popover({ element: this, trigger: "click" });
+                                            radicallyStraightforward.popover({ element: this, trigger: "click" });
                                           `}"
                                         >
                                           Renew
@@ -1524,7 +1524,7 @@ export default async (application: Application): Promise<void> => {
                               `}"
                               javascript="${javascript`
                               this.onsubmit = () => {
-                                javascript.reset(this);
+                                radicallyStraightforward.reset(this);
                               };
                             `}"
                             >
@@ -1581,7 +1581,7 @@ export default async (application: Application): Promise<void> => {
                                         address.address.match(utilities.emailRegExp) === null
                                     )
                                   )
-                                    throw new javascript.ValidationError("Invalid email list");
+                                    throw new radicallyStraightforward.ValidationError("Invalid email list");
                                 };
                               `}"
                               ></textarea>
@@ -1730,7 +1730,7 @@ export default async (application: Application): Promise<void> => {
                                                 type="button"
                                                 class="button button--rectangle button--transparent"
                                                 javascript="${javascript`
-                                                javascript.popover({ element: this, trigger: "click" });
+                                                radicallyStraightforward.popover({ element: this, trigger: "click" });
                                               `}"
                                               >
                                                 <form>
@@ -1823,11 +1823,11 @@ export default async (application: Application): Promise<void> => {
                                                 class="button button--rectangle button--transparent"
                                                 javascript="${javascript`
                                                 this.onclick = () => {
-                                                  javascript.execute(
+                                                  radicallyStraightforward.execute(
                                                     this.closest('[type~="form"]')
                                                       .insertAdjacentElement(
                                                         "beforeend",
-                                                        javascript.stringToElement(${html`
+                                                        radicallyStraightforward.stringToElement(${html`
                                                           <input
                                                             type="hidden"
                                                             name="coursePendingInvitationEmailsPublicIdsToRemove[]"
@@ -1924,7 +1924,7 @@ export default async (application: Application): Promise<void> => {
                                       type="button"
                                       class="button button--rectangle button--red"
                                       javascript="${javascript`
-                                        javascript.popover({ element: this, trigger: "click", remainOpenWhileFocused: true });
+                                        radicallyStraightforward.popover({ element: this, trigger: "click", remainOpenWhileFocused: true });
                                       `}"
                                     >
                                       Disconnect from LMS
@@ -2253,7 +2253,7 @@ export default async (application: Application): Promise<void> => {
                                                 type="button"
                                                 class="button button--rectangle button--blue"
                                                 javascript="${javascript`
-                                                  javascript.popover({ element: this, trigger: "click" });
+                                                  radicallyStraightforward.popover({ element: this, trigger: "click" });
                                                 `}"
                                               >
                                                 Update course participants
@@ -2535,7 +2535,7 @@ export default async (application: Application): Promise<void> => {
                                               type="button"
                                               class="button button--rectangle button--transparent"
                                               javascript="${javascript`
-                                              javascript.popover({ element: this, trigger: "click" });
+                                              radicallyStraightforward.popover({ element: this, trigger: "click" });
                                             `}"
                                             >
                                               <form>
@@ -2625,7 +2625,7 @@ export default async (application: Application): Promise<void> => {
                                               type="button"
                                               class="button button--rectangle button--transparent"
                                               javascript="${javascript`
-                                              javascript.popover({ element: this, trigger: "click" });
+                                              radicallyStraightforward.popover({ element: this, trigger: "click" });
                                             `}"
                                             >
                                               Remove
@@ -2675,11 +2675,11 @@ export default async (application: Application): Promise<void> => {
                                                   `}"
                                                   javascript="${javascript`
                                                   this.onclick = () => {
-                                                    javascript.execute(
+                                                    radicallyStraightforward.execute(
                                                       this.closest('[type~="form"]')
                                                         .insertAdjacentElement(
                                                           "beforeend",
-                                                          javascript.stringToElement(${html`
+                                                          radicallyStraightforward.stringToElement(${html`
                                                             <input
                                                               type="hidden"
                                                               name="courseParticipationsPublicIdsToRemove[]"
@@ -2772,7 +2772,7 @@ export default async (application: Application): Promise<void> => {
                             this.morph = false;
                             this.onsubmit = () => {
                               delete this.morph;
-                              for (const element of javascript.children(this)) delete element.isModified;
+                              for (const element of radicallyStraightforward.children(this)) delete element.isModified;
                             };
                           `}"
                         >
@@ -2991,7 +2991,7 @@ export default async (application: Application): Promise<void> => {
                                           `,
                                         ) !== undefined
                                       })
-                                        javascript.popover({ element: this, trigger: "click" });
+                                        radicallyStraightforward.popover({ element: this, trigger: "click" });
                                       else 
                                         this.onclick = () => {
                                           this.nextElementSibling.querySelector("button").click();
@@ -3042,11 +3042,11 @@ export default async (application: Application): Promise<void> => {
                                           javascript="${javascript`
                                           this.onclick = () => {
                                             if (${courseForumConversationsTag !== undefined})
-                                              javascript.execute(
+                                              radicallyStraightforward.execute(
                                                 this.closest('[type~="form"]')
                                                   .insertAdjacentElement(
                                                     "beforeend",
-                                                    javascript.stringToElement(html\`
+                                                    radicallyStraightforward.stringToElement(html\`
                                                       <input
                                                         type="hidden"
                                                         name="courseForumConversationsTagsPublicIdsToRemove[]"
@@ -3104,12 +3104,12 @@ export default async (application: Application): Promise<void> => {
                                   class="button button--rectangle button--transparent"
                                   javascript="${javascript`
                                   this.onclick = () => {
-                                    javascript.execute(
+                                    radicallyStraightforward.execute(
                                       this.closest('[type~="form"]')
                                         .querySelector('[key~="courseForumConversationsTags"]')
                                         .insertAdjacentElement(
                                           "beforeend",
-                                          javascript.stringToElement(${courseForumConversationsTagPartial()})
+                                          radicallyStraightforward.stringToElement(${courseForumConversationsTagPartial()})
                                         )
                                     );
                                   };
@@ -3585,7 +3585,7 @@ export default async (application: Application): Promise<void> => {
                                                   if (url.protocol !== "https:" || url.hostname === "localhost" || url.hostname === "127.0.0.1")
                                                     throw new Error();
                                                 } catch {
-                                                  throw new javascript.ValidationError("Invalid URL.");
+                                                  throw new radicallyStraightforward.ValidationError("Invalid URL.");
                                                 }
                                               };
                                             `}"
@@ -3773,7 +3773,7 @@ export default async (application: Application): Promise<void> => {
                                             type="button"
                                             class="button button--rectangle button--transparent"
                                             javascript="${javascript`
-                                            javascript.popover({ element: this, trigger: "click" });
+                                            radicallyStraightforward.popover({ element: this, trigger: "click" });
                                           `}"
                                           >
                                             <form>
@@ -3929,7 +3929,7 @@ export default async (application: Application): Promise<void> => {
                                                   type="button"
                                                   class="button button--rectangle button--transparent"
                                                   javascript="${javascript`
-                                                    javascript.popover({ element: this, trigger: "click" });
+                                                    radicallyStraightforward.popover({ element: this, trigger: "click" });
                                                   `}"
                                                 >
                                                   <form>
@@ -4026,7 +4026,7 @@ export default async (application: Application): Promise<void> => {
                                                   type="button"
                                                   class="button button--rectangle button--transparent"
                                                   javascript="${javascript`
-                                                    javascript.popover({ element: this, trigger: "click" });
+                                                    radicallyStraightforward.popover({ element: this, trigger: "click" });
                                                   `}"
                                                 >
                                                   Remove
@@ -4077,10 +4077,10 @@ export default async (application: Application): Promise<void> => {
                                                       `}"
                                                       javascript="${javascript`
                                                         this.onclick = () => {
-                                                          javascript.execute(
+                                                          radicallyStraightforward.execute(
                                                             this.closest('[type~="form"]').insertAdjacentElement(
                                                               "beforeend",
-                                                              javascript.stringToElement(html\`
+                                                              radicallyStraightforward.stringToElement(html\`
                                                                 <input
                                                                   type="hidden"
                                                                   name="courseAISourcesToRemove[]"
@@ -4482,7 +4482,7 @@ export default async (application: Application): Promise<void> => {
                       type="button"
                       class="button button--rectangle button--red"
                       javascript="${javascript`
-                        javascript.popover({ element: this, trigger: "click", remainOpenWhileFocused: true });
+                        radicallyStraightforward.popover({ element: this, trigger: "click", remainOpenWhileFocused: true });
                       `}"
                     >
                       Remove myself from the course
@@ -4545,7 +4545,7 @@ export default async (application: Application): Promise<void> => {
                             javascript="${javascript`
                               this.onvalidate = () => {
                                 if (this.value !== ${request.state.course.name})
-                                  throw new javascript.ValidationError(${`Incorrect course name confirmation: “${request.state.course.name}”`});
+                                  throw new radicallyStraightforward.ValidationError(${`Incorrect course name confirmation: “${request.state.course.name}”`});
                               };
                             `}"
                           />

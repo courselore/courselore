@@ -116,16 +116,16 @@ export default async (application: Application): Promise<void> => {
             `}"
             javascript="${javascript`
               this.isModified = false;
-              const popover = javascript.popover({ element: this, trigger: "none", placement: "bottom-start" });
+              const popover = radicallyStraightforward.popover({ element: this, trigger: "none", placement: "bottom-start" });
               this.oninput = this.onfocusin = utilities.throttle(async () => {
                 if (this.querySelector('[name="search"]').value.trim() === "") {
                   popover.hidePopover();
                   return;
                 }
                 popover.showPopover();
-                javascript.mount(
+                radicallyStraightforward.mount(
                   popover.firstElementChild,
-                  await (await fetch(this.getAttribute("action") + "?" + new URLSearchParams(javascript.serialize(this)))).text()
+                  await (await fetch(this.getAttribute("action") + "?" + new URLSearchParams(radicallyStraightforward.serialize(this)))).text()
                 );
                 if (popover.matches('[state~="open"]')) popover.showPopover();
               });
@@ -719,7 +719,7 @@ export default async (application: Application): Promise<void> => {
                                                       : css``
                                                   }"
                                                   javascript="${javascript`
-                                                    javascript.popover({ element: this });
+                                                    radicallyStraightforward.popover({ element: this });
                                                   `}"
                                                 >
                                                   <i
@@ -820,7 +820,7 @@ export default async (application: Application): Promise<void> => {
                                       } ·
                                       <span
                                         javascript="${javascript`
-                                          javascript.popover({ element: this });
+                                          radicallyStraightforward.popover({ element: this });
                                         `}"
                                         >${utilities.capitalize(utilities.zonedDateTimeToRelativeTimeFormat(Temporal.Instant.from(courseForumConversation.firstcourseForumConversationMessage.createdAt).toZonedDateTimeISO(request.state.userSession!.timeZone)))}</span
                                       >
@@ -1872,7 +1872,7 @@ export default async (application: Application): Promise<void> => {
                                     this.closest('[type~="form"]').querySelector('[key~="similarQuestions"]').hidden = true;
                                     return;
                                   }
-                                  javascript.mount(
+                                  radicallyStraightforward.mount(
                                     this.closest('[type~="form"]').querySelector('[key~="similarQuestionsResults"]'),
                                     similarQuestionsResults,
                                   );
@@ -1931,7 +1931,7 @@ export default async (application: Application): Promise<void> => {
                           type="button"
                           class="button button--rectangle button--transparent"
                           javascript="${javascript`
-                            javascript.popover({ element: this, trigger: "click" });
+                            radicallyStraightforward.popover({ element: this, trigger: "click" });
                           `}"
                         >
                           <form>
@@ -2044,7 +2044,7 @@ export default async (application: Application): Promise<void> => {
                           type="button"
                           class="button button--rectangle button--transparent"
                           javascript="${javascript`
-                            javascript.popover({ element: this, trigger: "click", remainOpenWhileFocused: true });
+                            radicallyStraightforward.popover({ element: this, trigger: "click", remainOpenWhileFocused: true });
                           `}"
                         >
                           <form>
@@ -2394,7 +2394,7 @@ export default async (application: Application): Promise<void> => {
                                   type="button"
                                   class="button button--rectangle button--transparent"
                                   javascript="${javascript`
-                                    javascript.popover({ element: this, trigger: "click" });
+                                    radicallyStraightforward.popover({ element: this, trigger: "click" });
                                   `}"
                                 >
                                   <form>
@@ -2658,7 +2658,7 @@ export default async (application: Application): Promise<void> => {
                                     type="button"
                                     class="button button--rectangle button--transparent"
                                     javascript="${javascript`
-                                    javascript.popover({ element: this, trigger: "click" });
+                                    radicallyStraightforward.popover({ element: this, trigger: "click" });
                                   `}"
                                   >
                                     <form
@@ -2668,7 +2668,7 @@ export default async (application: Application): Promise<void> => {
                                           "/settings/anonymity-preferred", {
                                             method: "PATCH",
                                             headers: { "CSRF-Protection": "true" },
-                                            body: new URLSearchParams(javascript.serialize(this)),
+                                            body: new URLSearchParams(radicallyStraightforward.serialize(this)),
                                           }
                                         );
                                       };
@@ -3612,7 +3612,7 @@ export default async (application: Application): Promise<void> => {
                 javascript="${javascript`
                   this.oninput = () => {
                     for (const element of this.querySelectorAll(".hide-on-not-modified"))
-                      element.hidden = !javascript.isModified(this);
+                      element.hidden = !radicallyStraightforward.isModified(this);
                   };
                   window.setTimeout(() => {
                     this.oninput();
@@ -3729,7 +3729,7 @@ export default async (application: Application): Promise<void> => {
                                       this.onclick = () => {
                                         this.closest('[type~="form"]').querySelector('[key~="courseForumConversation--header--title--show"]').hidden = false;
                                         this.closest('[type~="form"]').querySelector('[key~="courseForumConversation--header--title--edit"]').hidden = true;
-                                        javascript.reset(this.closest('[key~="courseForumConversation--header--title--edit"]'));
+                                        radicallyStraightforward.reset(this.closest('[key~="courseForumConversation--header--title--edit"]'));
                                       };
                                     `}"
                                     >
@@ -3752,7 +3752,7 @@ export default async (application: Application): Promise<void> => {
                             );
                           `}"
                           javascript="${javascript`
-                            javascript.popover({ element: this, trigger: "click", remainOpenWhileFocused: true, placement: "bottom-end" });
+                            radicallyStraightforward.popover({ element: this, trigger: "click", remainOpenWhileFocused: true, placement: "bottom-end" });
                           `}"
                         >
                           <i class="bi bi-three-dots-vertical"></i>
@@ -3769,7 +3769,7 @@ export default async (application: Application): Promise<void> => {
                             type="button"
                             class="button button--rectangle button--transparent button--dropdown-menu"
                             javascript="${javascript`
-                              const popover = javascript.popover({ element: this, trigger: "none" });
+                              const popover = radicallyStraightforward.popover({ element: this, trigger: "none" });
                               this.onclick = async () => {
                                 await navigator.clipboard.writeText(${`https://${application.userConfiguration.hostname}/courses/${request.state.course.publicId}/forum/${request.state.courseForumConversation.publicId}`});
                                 popover.showPopover();
@@ -3828,7 +3828,7 @@ export default async (application: Application): Promise<void> => {
                                     type="button"
                                     class="button button--rectangle button--transparent button--dropdown-menu"
                                     javascript="${javascript`
-                                      javascript.popover({ element: this, trigger: "click" });
+                                      radicallyStraightforward.popover({ element: this, trigger: "click" });
                                     `}"
                                   >
                                     Reuse in another course
@@ -3905,7 +3905,7 @@ export default async (application: Application): Promise<void> => {
                                     type="button"
                                     class="button button--rectangle button--transparent button--dropdown-menu"
                                     javascript="${javascript`
-                                    javascript.popover({ element: this, trigger: "click" });
+                                    radicallyStraightforward.popover({ element: this, trigger: "click" });
                                   `}"
                                   >
                                     Delete
@@ -3987,7 +3987,7 @@ export default async (application: Application): Promise<void> => {
                                 type="button"
                                 class="button button--rectangle button--transparent"
                                 javascript="${javascript`
-                                javascript.popover({ element: this, trigger: "click" });
+                                radicallyStraightforward.popover({ element: this, trigger: "click" });
                               `}"
                               >
                                 <form>
@@ -4119,7 +4119,7 @@ export default async (application: Application): Promise<void> => {
                                   type="button"
                                   class="button button--rectangle button--transparent"
                                   javascript="${javascript`
-                                  javascript.popover({ element: this, trigger: "click" });
+                                  radicallyStraightforward.popover({ element: this, trigger: "click" });
                                 `}"
                                 >
                                   <form>
@@ -4273,7 +4273,7 @@ export default async (application: Application): Promise<void> => {
                                 type="button"
                                 class="button button--rectangle button--transparent"
                                 javascript="${javascript`
-                                javascript.popover({ element: this, trigger: "click", remainOpenWhileFocused: true });
+                                radicallyStraightforward.popover({ element: this, trigger: "click", remainOpenWhileFocused: true });
                               `}"
                               >
                                 <form>
@@ -4744,7 +4744,7 @@ export default async (application: Application): Promise<void> => {
                                       type="button"
                                       class="button button--rectangle button--transparent"
                                       javascript="${javascript`
-                                      javascript.popover({ element: this, trigger: "click" });
+                                      radicallyStraightforward.popover({ element: this, trigger: "click" });
                                     `}"
                                     >
                                       <span
@@ -4911,7 +4911,7 @@ export default async (application: Application): Promise<void> => {
                                 type="button"
                                 class="button button--rectangle button--transparent"
                                 javascript="${javascript`
-                                javascript.popover({ element: this, trigger: "click" });
+                                radicallyStraightforward.popover({ element: this, trigger: "click" });
                               `}"
                               >
                                 <form>
@@ -5043,7 +5043,7 @@ export default async (application: Application): Promise<void> => {
                                     type="button"
                                     class="button button--rectangle button--transparent"
                                     javascript="${javascript`
-                                    javascript.popover({ element: this, trigger: "click", remainOpenWhileFocused: true });
+                                    radicallyStraightforward.popover({ element: this, trigger: "click", remainOpenWhileFocused: true });
                                   `}"
                                   >
                                     <span
@@ -5415,7 +5415,7 @@ export default async (application: Application): Promise<void> => {
                                         this.intersectionObserver = new IntersectionObserver(async (entries) => {
                                           if (entries[0].isIntersecting === false) return;
                                           this.intersectionObserver.disconnect();
-                                          javascript.stateAdd(this, "viewed");
+                                          radicallyStraightforward.stateAdd(this, "viewed");
                                           await fetch(${`/courses/${
                                             request.state.course!.publicId
                                           }/forum/${
@@ -5515,7 +5515,7 @@ export default async (application: Application): Promise<void> => {
                                   courseForumConversationMessageMainHeaderBylineHTMLs.push(
                                     html`<span
                                         javascript="${javascript`
-                                          javascript.popover({ element: this });
+                                          radicallyStraightforward.popover({ element: this });
                                         `}"
                                         >${utilities.capitalize(utilities.zonedDateTimeToRelativeTimeFormat(Temporal.Instant.from(courseForumConversationMessage.createdAt).toZonedDateTimeISO(request.state.userSession!.timeZone)))}</span
                                       ><span type="popover"
@@ -5527,7 +5527,7 @@ export default async (application: Application): Promise<void> => {
                                           ? html` (updated
                                               <span
                                                 javascript="${javascript`
-                                                  javascript.popover({ element: this });
+                                                  radicallyStraightforward.popover({ element: this });
                                                 `}"
                                                 >${utilities.zonedDateTimeToRelativeTimeFormat(Temporal.Instant.from(courseForumConversationMessage.updatedAt).toZonedDateTimeISO(request.state.userSession!.timeZone), { preposition: true })}</span
                                               ><span type="popover"
@@ -5644,7 +5644,7 @@ export default async (application: Application): Promise<void> => {
                                     margin-right: var(--size---0-125rem);
                                   `}"
                                   javascript="${javascript`
-                                    javascript.popover({ element: this, trigger: "click", remainOpenWhileFocused: true, placement: "bottom-end" });
+                                    radicallyStraightforward.popover({ element: this, trigger: "click", remainOpenWhileFocused: true, placement: "bottom-end" });
                                   `}"
                                 >
                                   <i class="bi bi-three-dots-vertical"></i>
@@ -5661,7 +5661,7 @@ export default async (application: Application): Promise<void> => {
                                     type="button"
                                     class="button button--rectangle button--transparent button--dropdown-menu"
                                     javascript="${javascript`
-                                      const popover = javascript.popover({ element: this, trigger: "none" });
+                                      const popover = radicallyStraightforward.popover({ element: this, trigger: "none" });
                                       this.onclick = async () => {
                                         await navigator.clipboard.writeText(${`https://${application.userConfiguration.hostname}/courses/${request.state.course!.publicId}/forum/${request.state.courseForumConversation!.publicId}?${new URLSearchParams({ message: courseForumConversationMessage.publicId }).toString()}`});
                                         popover.showPopover();
@@ -5707,7 +5707,7 @@ export default async (application: Application): Promise<void> => {
                                             this.onclick = async () => {
                                               if (this.closest('[key~="courseForumConversationMessage"]').querySelector('[key~="courseForumConversationMessage--main--content--body"]').getAttribute("state") === null) {
                                                 this.closest('[key~="courseForumConversationMessage"]').querySelector('[key~="courseForumConversationMessage--main--content--body"]').setAttribute("state", "loading");
-                                                javascript.mount(
+                                                radicallyStraightforward.mount(
                                                   this.closest('[key~="courseForumConversationMessage"]').querySelector('[key~="courseForumConversationMessage--main--content--edit"]').firstElementChild,
                                                   await (
                                                     await fetch(
@@ -5739,7 +5739,7 @@ export default async (application: Application): Promise<void> => {
                                             type="button"
                                             class="button button--rectangle button--transparent button--dropdown-menu"
                                             javascript="${javascript`
-                                            javascript.popover({ element: this, trigger: "click" });
+                                            radicallyStraightforward.popover({ element: this, trigger: "click" });
                                           `}"
                                           >
                                             Delete
@@ -5820,7 +5820,7 @@ export default async (application: Application): Promise<void> => {
                                   key="courseForumConversationMessage--main--content--show--content"
                                   javascript="${javascript`
                                     let popoverElementBoundingClientRect;
-                                    const popover = javascript.popover({
+                                    const popover = radicallyStraightforward.popover({
                                       element: { getBoundingClientRect: () => popoverElementBoundingClientRect },
                                       target: this.nextElementSibling,
                                       trigger: "none",
@@ -6004,7 +6004,7 @@ export default async (application: Application): Promise<void> => {
                                         type="button"
                                         class="button button--rectangle button--transparent"
                                         javascript="${javascript`
-                                          javascript.popover({ element: this, trigger: "click" });
+                                          radicallyStraightforward.popover({ element: this, trigger: "click" });
                                         `}"
                                       >
                                         ${String(
@@ -6168,7 +6168,7 @@ export default async (application: Application): Promise<void> => {
                                               type="button"
                                               class="button button--rectangle button--transparent"
                                               javascript="${javascript`
-                                                javascript.popover({ element: this, trigger: "click" });
+                                                radicallyStraightforward.popover({ element: this, trigger: "click" });
                                               `}"
                                             >
                                               ${String(
@@ -6302,7 +6302,7 @@ export default async (application: Application): Promise<void> => {
                                                           } ·
                                                           <span
                                                             javascript="${javascript`
-                                                              javascript.popover({ element: this });
+                                                              radicallyStraightforward.popover({ element: this });
                                                             `}"
                                                             >${utilities.capitalize(utilities.zonedDateTimeToRelativeTimeFormat(Temporal.Instant.from(courseForumConversationMessageView.createdAt).toZonedDateTimeISO(request.state.userSession!.timeZone)))}</span
                                                           ><span type="popover"
@@ -6533,7 +6533,7 @@ export default async (application: Application): Promise<void> => {
                             }/forum/${request.state.courseForumConversation.publicId}/messages/draft`}, {
                               method: "POST",
                               headers: { "CSRF-Protection": "true" },
-                              body: new URLSearchParams(javascript.serialize(this)),
+                              body: new URLSearchParams(radicallyStraightforward.serialize(this)),
                             });
                           });
                           this.onsubmit = async () => {
@@ -6687,7 +6687,7 @@ export default async (application: Application): Promise<void> => {
                                     type="button"
                                     class="button button--rectangle button--transparent"
                                     javascript="${javascript`
-                                    javascript.popover({ element: this, trigger: "click" });
+                                    radicallyStraightforward.popover({ element: this, trigger: "click" });
                                   `}"
                                   >
                                     <form>
@@ -6850,7 +6850,7 @@ export default async (application: Application): Promise<void> => {
                                     type="button"
                                     class="button button--rectangle button--transparent"
                                     javascript="${javascript`
-                                    javascript.popover({ element: this, trigger: "click" });
+                                    radicallyStraightforward.popover({ element: this, trigger: "click" });
                                   `}"
                                   >
                                     <form>
@@ -6957,7 +6957,7 @@ export default async (application: Application): Promise<void> => {
                                     type="button"
                                     class="button button--rectangle button--transparent"
                                     javascript="${javascript`
-                                      javascript.popover({ element: this, trigger: "click" });
+                                      radicallyStraightforward.popover({ element: this, trigger: "click" });
                                     `}"
                                   >
                                     <form
@@ -6967,7 +6967,7 @@ export default async (application: Application): Promise<void> => {
                                             "/settings/anonymity-preferred", {
                                               method: "PATCH",
                                               headers: { "CSRF-Protection": "true" },
-                                              body: new URLSearchParams(javascript.serialize(this)),
+                                              body: new URLSearchParams(radicallyStraightforward.serialize(this)),
                                             }
                                           );
                                         };

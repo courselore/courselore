@@ -361,7 +361,7 @@ export default async (application: Application): Promise<void> => {
                         <time
                           datetime="${chat.createdAt.toInstant().toString()}"
                           javascript="${javascript`
-                            javascript.popover({ element: this });
+                            radicallyStraightforward.popover({ element: this });
                           `}"
                           >${utilities.capitalize(
                             utilities.zonedDateTimeToRelativeTimeFormat(
@@ -764,7 +764,7 @@ export default async (application: Application): Promise<void> => {
                                   type="button"
                                   class="button button--rectangle button--transparent"
                                   javascript="${javascript`
-                              javascript.popover({ element: this, trigger: "click" });
+                              radicallyStraightforward.popover({ element: this, trigger: "click" });
                             `}"
                                 >
                                   <span
@@ -849,7 +849,7 @@ export default async (application: Application): Promise<void> => {
                                     );
                                   `}"
                                   javascript="${javascript`
-                                    javascript.popover({ element: this, trigger: "click", remainOpenWhileFocused: true, placement: "bottom-end" });
+                                    radicallyStraightforward.popover({ element: this, trigger: "click", remainOpenWhileFocused: true, placement: "bottom-end" });
                                   `}"
                                 >
                                   <i class="bi bi-three-dots-vertical"></i>
@@ -938,7 +938,7 @@ export default async (application: Application): Promise<void> => {
                                   this.onclick = () => {
                                     const form = this.closest('[type~="form"]');
                                     form.hidden = true;
-                                    javascript.reset(form);
+                                    radicallyStraightforward.reset(form);
                                   };
                                 `}"
                               >
@@ -1051,7 +1051,7 @@ export default async (application: Application): Promise<void> => {
                               <time
                                 datetime="${message.createdAt}"
                                 javascript="${javascript`
-                                  javascript.popover({ element: this });
+                                  radicallyStraightforward.popover({ element: this });
                                 `}"
                                 >${utilities.capitalize(
                                   utilities.zonedDateTimeToRelativeTimeFormat(
@@ -1071,7 +1071,7 @@ export default async (application: Application): Promise<void> => {
                                   margin-right: var(--size---0-125rem);
                                 `}"
                                 javascript="${javascript`
-                                  javascript.popover({ element: this, trigger: "click", remainOpenWhileFocused: true, placement: "bottom-end" });
+                                  radicallyStraightforward.popover({ element: this, trigger: "click", remainOpenWhileFocused: true, placement: "bottom-end" });
                                 `}"
                               >
                                 <i class="bi bi-three-dots-vertical"></i>
@@ -1088,7 +1088,7 @@ export default async (application: Application): Promise<void> => {
                                   type="button"
                                   class="button button--rectangle button--transparent button--dropdown-menu"
                                   javascript="${javascript`
-                                    const popover = javascript.popover({ element: this, trigger: "none" });
+                                    const popover = radicallyStraightforward.popover({ element: this, trigger: "none" });
                                     this.onclick = async () => {
                                       await navigator.clipboard.writeText(${`https://${application.userConfiguration.hostname}/courses/${course.publicId}/ai/${chat.publicId}?${new URLSearchParams({ message: message.publicId }).toString()}`});
                                       popover.showPopover();

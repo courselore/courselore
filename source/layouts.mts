@@ -331,7 +331,7 @@ export default async (application: Application): Promise<void> => {
           return;
         }
         if (${response.mayStartLiveConnection()})
-          javascript.liveConnection(${request.id}, { reloadOnReconnect: ${application.userConfiguration.environment === "development"} });
+          radicallyStraightforward.liveConnection(${request.id}, { reloadOnReconnect: ${application.userConfiguration.environment === "development"} });
       `}"
     >
       <head>
@@ -608,7 +608,7 @@ export default async (application: Application): Promise<void> => {
                             align-items: center;
                           `}"
                           javascript="${javascript`
-                          javascript.popover({ element: this, trigger: "click", remainOpenWhileFocused: true });
+                          radicallyStraightforward.popover({ element: this, trigger: "click", remainOpenWhileFocused: true });
                         `}"
                         >
                           <div
@@ -878,7 +878,7 @@ export default async (application: Application): Promise<void> => {
                               type="button"
                               class="button button--rectangle button--transparent button--dropdown-menu"
                               javascript="${javascript`
-                              javascript.popover({ element: this, trigger: "click" });
+                              radicallyStraightforward.popover({ element: this, trigger: "click" });
                             `}"
                             >
                               Join an existing course
@@ -931,7 +931,7 @@ export default async (application: Application): Promise<void> => {
                         type="button"
                         class="button button--square button--transparent"
                         javascript="${javascript`
-                        javascript.popover({ element: this, trigger: "click", placement: "bottom-end" });
+                        radicallyStraightforward.popover({ element: this, trigger: "click", placement: "bottom-end" });
                       `}"
                       >
                         $${application.partials.userAvatar({
@@ -1119,7 +1119,7 @@ export default async (application: Application): Promise<void> => {
           `}"
           javascript="${javascript`
             this.onclick = () => {
-              javascript.stateAdd(document.querySelector('[key~="main--two-column-layout"]'), "sidebar--open");
+              radicallyStraightforward.stateAdd(document.querySelector('[key~="main--two-column-layout"]'), "sidebar--open");
             };
           `}"
         >
@@ -1195,7 +1195,7 @@ export default async (application: Application): Promise<void> => {
                 `}"
                 javascript="${javascript`
                   this.onclick = () => {
-                    javascript.stateRemove(document.querySelector('[key~="main--two-column-layout"]'), "sidebar--open");
+                    radicallyStraightforward.stateRemove(document.querySelector('[key~="main--two-column-layout"]'), "sidebar--open");
                   };
                 `}"
               >
@@ -1231,7 +1231,7 @@ export default async (application: Application): Promise<void> => {
             `}"
             javascript="${javascript`
               this.onclick = () => {
-                javascript.stateRemove(document.querySelector('[key~="main--two-column-layout"]'), "sidebar--open");
+                radicallyStraightforward.stateRemove(document.querySelector('[key~="main--two-column-layout"]'), "sidebar--open");
               };
             `}"
           ></div>
@@ -1270,15 +1270,15 @@ export default async (application: Application): Promise<void> => {
               javascript="${javascript`
                 this.onpointerdown = (event) => {
                   if (event.button !== 0) return;
-                  javascript.stateAdd(this, "active");
-                  javascript.stateAdd(document.querySelector("body"), "noninteractive");
+                  radicallyStraightforward.stateAdd(this, "active");
+                  radicallyStraightforward.stateAdd(document.querySelector("body"), "noninteractive");
                   document.querySelector("body").style.cursor = "col-resize";
                   document.onpointermove = (event) => {
                     this.closest('[key~="main--two-column-layout"]').querySelector('[key~="sidebar"]').style.setProperty("--width", String(Math.min(Math.max(Math.floor(event.clientX), 60 * 4), 112 * 4)) + "px");
                   };
                   document.onpointerup = () => {
-                    javascript.stateRemove(this, "active");
-                    javascript.stateRemove(document.querySelector("body"), "noninteractive");
+                    radicallyStraightforward.stateRemove(this, "active");
+                    radicallyStraightforward.stateRemove(document.querySelector("body"), "noninteractive");
                     document.querySelector("body").style.cursor = "";
                     document.onpointermove = undefined;
                     document.onpointerup = undefined;

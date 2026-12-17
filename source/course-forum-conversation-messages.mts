@@ -931,7 +931,7 @@ export default async (application: Application): Promise<void> => {
                       type="button"
                       class="button button--rectangle button--transparent"
                       javascript="${javascript`
-                        javascript.popover({ element: this, trigger: "click" });
+                        radicallyStraightforward.popover({ element: this, trigger: "click" });
                       `}"
                     >
                       <form>
@@ -1068,7 +1068,7 @@ export default async (application: Application): Promise<void> => {
                       type="button"
                       class="button button--rectangle button--transparent"
                       javascript="${javascript`
-                        javascript.popover({ element: this, trigger: "click" });
+                        radicallyStraightforward.popover({ element: this, trigger: "click" });
                       `}"
                     >
                       <form>
@@ -1174,7 +1174,7 @@ export default async (application: Application): Promise<void> => {
                       type="button"
                       class="button button--rectangle button--transparent"
                       javascript="${javascript`
-                        javascript.popover({ element: this, trigger: "click" });
+                        radicallyStraightforward.popover({ element: this, trigger: "click" });
                       `}"
                     >
                       <form>

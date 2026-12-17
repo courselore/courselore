@@ -170,7 +170,7 @@ export default async (application: Application): Promise<void> => {
                     type="button"
                     class="button button--rectangle button--transparent"
                     javascript="${javascript`
-                      javascript.popover({ element: this, trigger: "click" });
+                      radicallyStraightforward.popover({ element: this, trigger: "click" });
                     `}"
                   >
                     Join an existing course
@@ -643,7 +643,7 @@ export default async (application: Application): Promise<void> => {
                               `}"
                               javascript="${javascript`
                                 this.onsubmit = () => {
-                                  javascript.reset(this);
+                                  radicallyStraightforward.reset(this);
                                 };
                               `}"
                             >
@@ -723,7 +723,7 @@ export default async (application: Application): Promise<void> => {
                                     javascript="${javascript`
                                       this.onvalidate = () => {
                                         if (this.value === ${request.state.user.email})
-                                          throw new javascript.ValidationError("“New email address” cannot be the same as “Current email address”.");
+                                          throw new radicallyStraightforward.ValidationError("“New email address” cannot be the same as “Current email address”.");
                                       };
                                     `}"
                                   />
@@ -799,7 +799,7 @@ export default async (application: Application): Promise<void> => {
                               `}"
                               javascript="${javascript`
                                 this.onsubmit = () => {
-                                  javascript.reset(this);
+                                  radicallyStraightforward.reset(this);
                                 };
                               `}"
                             >
@@ -871,7 +871,7 @@ export default async (application: Application): Promise<void> => {
                                     javascript="${javascript`
                                       this.onvalidate = () => {
                                         if (this.value === this.closest('[type~="form"]').querySelector('[name="currentPassword"]').value)
-                                          throw new javascript.ValidationError("“New password” cannot be the same as “Current password”.");
+                                          throw new radicallyStraightforward.ValidationError("“New password” cannot be the same as “Current password”.");
                                       };
                                     `}"
                                   />
@@ -908,7 +908,7 @@ export default async (application: Application): Promise<void> => {
                                     javascript="${javascript`
                                       this.onvalidate = () => {
                                         if (this.value !== this.closest('[type~="form"]').querySelector('[name="newPassword"]').value)
-                                          throw new javascript.ValidationError("“New password” and “New password confirmation” don’t match.");
+                                          throw new radicallyStraightforward.ValidationError("“New password” and “New password confirmation” don’t match.");
                                       };
                                     `}"
                                   />
@@ -1041,7 +1041,7 @@ export default async (application: Application): Promise<void> => {
                                       `}"
                                       javascript="${javascript`
                                         this.onsubmit = () => {
-                                          javascript.reset(this);
+                                          radicallyStraightforward.reset(this);
                                         };
                                       `}"
                                     >
@@ -1797,7 +1797,7 @@ export default async (application: Application): Promise<void> => {
                               if (url.protocol !== "https:" || url.hostname === "localhost" || url.hostname === "127.0.0.1")
                                 throw new Error();
                             } catch {
-                              throw new javascript.ValidationError("Invalid URL.");
+                              throw new radicallyStraightforward.ValidationError("Invalid URL.");
                             }
                           };
                         `}"
@@ -3134,7 +3134,7 @@ export default async (application: Application): Promise<void> => {
                       javascript="${javascript`
                         this.onvalidate = () => {
                           if (this.value !== ${request.state.user.name})
-                            throw new javascript.ValidationError(${`Incorrect name confirmation: “${request.state.user.name}”`});
+                            throw new radicallyStraightforward.ValidationError(${`Incorrect name confirmation: “${request.state.user.name}”`});
                         };
                       `}"
                     />
@@ -3171,7 +3171,7 @@ export default async (application: Application): Promise<void> => {
                       javascript="${javascript`
                         this.onvalidate = () => {
                           if (this.value !== ${request.state.user.email})
-                            throw new javascript.ValidationError(${`Incorrect email confirmation: “${request.state.user.email}”`});
+                            throw new radicallyStraightforward.ValidationError(${`Incorrect email confirmation: “${request.state.user.email}”`});
                         };
                       `}"
                     />

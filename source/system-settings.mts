@@ -396,7 +396,7 @@ export default async (application: Application): Promise<void> => {
                                   type="button"
                                   class="button button--rectangle button--transparent"
                                   javascript="${javascript`
-                                    javascript.popover({ element: this, trigger: "click" });
+                                    radicallyStraightforward.popover({ element: this, trigger: "click" });
                                   `}"
                                 >
                                   <form>
@@ -512,7 +512,7 @@ export default async (application: Application): Promise<void> => {
                                   type="button"
                                   class="button button--rectangle button--transparent"
                                   javascript="${javascript`
-                                    javascript.popover({ element: this, trigger: "click" });
+                                    radicallyStraightforward.popover({ element: this, trigger: "click" });
                                   `}"
                                 >
                                   Remove
@@ -556,11 +556,11 @@ export default async (application: Application): Promise<void> => {
                                       `}"
                                       javascript="${javascript`
                                         this.onclick = () => {
-                                          javascript.execute(
+                                          radicallyStraightforward.execute(
                                             this.closest('[type~="form"]')
                                               .insertAdjacentElement(
                                                 "beforeend",
-                                                javascript.stringToElement(${html`
+                                                radicallyStraightforward.stringToElement(${html`
                                                   <input
                                                     type="hidden"
                                                     name="usersPublicIdsToRemove[]"
@@ -817,7 +817,7 @@ export default async (application: Application): Promise<void> => {
                                             >Most recent message:</span
                                           > <span
                                             javascript="${javascript`
-                                              javascript.popover({ element: this });
+                                              radicallyStraightforward.popover({ element: this });
                                             `}"
                                             >${utilities.capitalize(utilities.zonedDateTimeToRelativeTimeFormat(Temporal.Instant.from(mostRecentcourseForumConversationMessage.createdAt).toZonedDateTimeISO(request.state.userSession!.timeZone)))}</span
                                           ><span type="popover"
