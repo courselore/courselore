@@ -391,17 +391,17 @@ export default async (application: Application): Promise<void> => {
                   }"
                   style="
                     --background-color--light: var(--color--${
-                      request.state.courseParticipation.decorationColor
-                    }--5);
+                    request.state.courseParticipation.decorationColor
+                  }--5);
                     --background-color--dark: var(--color--${
-                      request.state.courseParticipation.decorationColor
-                    }--5);
+                    request.state.courseParticipation.decorationColor
+                  }--5);
                     --border-color--light: var(--color--${
-                      request.state.courseParticipation.decorationColor
-                    }--4);
+                    request.state.courseParticipation.decorationColor
+                  }--4);
                     --border-color--dark: var(--color--${
-                      request.state.courseParticipation.decorationColor
-                    }--4);
+                    request.state.courseParticipation.decorationColor
+                  }--4);
                   "
                   css="${css`
                     background-color: light-dark(
@@ -671,25 +671,25 @@ export default async (application: Application): Promise<void> => {
                                   from "courses"
                                   where "id" = ${courseParticipation.course};
                                 `,
-                                );
-                                if (course === undefined) throw new Error();
-                                return html`
-                                  <a
-                                    key="course-selector ${course.publicId}"
-                                    href="/courses/${course.publicId}"
-                                    class="button button--rectangle button--transparent ${
-                                      request.URL.pathname.match(
-                                        new RegExp(
-                                          `^/courses/${course.publicId}(?:$|/)`,
-                                        ),
-                                      )
-                                        ? "button--blue"
-                                        : ""
-                                    } button--dropdown-menu"
-                                    css="${css`
-                                      display: flex;
-                                      gap: var(--size--0-5rem);
-                                    `}"
+                              );
+                              if (course === undefined) throw new Error();
+                              return html`
+                                <a
+                                  key="course-selector ${course.publicId}"
+                                  href="/courses/${course.publicId}"
+                                  class="button button--rectangle button--transparent ${
+                                    request.URL.pathname.match(
+                                      new RegExp(
+                                        `^/courses/${course.publicId}(?:$|/)`,
+                                      ),
+                                    )
+                                      ? "button--blue"
+                                      : ""
+                                  } button--dropdown-menu"
+                                  css="${css`
+                                    display: flex;
+                                    gap: var(--size--0-5rem);
+                                  `}"
                                   javascript="${javascript`
                                     this.onclick = () => {
                                       document.querySelector("body").click();
