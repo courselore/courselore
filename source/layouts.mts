@@ -608,8 +608,8 @@ export default async (application: Application): Promise<void> => {
                             align-items: center;
                           `}"
                           javascript="${javascript`
-                          radicallyStraightforward.popover({ element: this, trigger: "click", remainOpenWhileFocused: true });
-                        `}"
+                            radicallyStraightforward.popover({ element: this, trigger: "click", remainOpenWhileFocused: true });
+                          `}"
                         >
                           <div
                             css="${css`
@@ -639,18 +639,18 @@ export default async (application: Application): Promise<void> => {
                                 | "courseParticipationRoleStudent";
                             }>(
                               sql`
-                              select
-                                "courseParticipations"."id" as "id",
-                                "courseParticipations"."course" as "course",
-                                "courseParticipations"."courseParticipationRole" as "courseParticipationRole"
-                              from "courseParticipations"
-                              join "courses" on
-                                "courseParticipations"."course" = "courses"."id" and
-                                "courseParticipations"."user" = ${request.state.user.id}
-                              order by
-                                "courses"."courseState" = 'courseStateActive' desc,
-                                "courseParticipations"."id" desc;
-                            `,
+                                select
+                                  "courseParticipations"."id" as "id",
+                                  "courseParticipations"."course" as "course",
+                                  "courseParticipations"."courseParticipationRole" as "courseParticipationRole"
+                                from "courseParticipations"
+                                join "courses" on
+                                  "courseParticipations"."course" = "courses"."id" and
+                                  "courseParticipations"."user" = ${request.state.user.id}
+                                order by
+                                  "courses"."courseState" = 'courseStateActive' desc,
+                                  "courseParticipations"."id" desc;
+                              `,
                             )
                             .map((courseParticipation) => {
                               const course = application.database.get<{
@@ -662,39 +662,39 @@ export default async (application: Application): Promise<void> => {
                                   "courseStateActive" | "courseStateArchived";
                               }>(
                                 sql`
-                                select
-                                  "id",
-                                  "publicId",
-                                  "name",
-                                  "information",
-                                  "courseState"
-                                from "courses"
-                                where "id" = ${courseParticipation.course};
-                              `,
-                              );
-                              if (course === undefined) throw new Error();
-                              return html`
-                                <a
-                                  key="course-selector ${course.publicId}"
-                                  href="/courses/${course.publicId}"
-                                  class="button button--rectangle button--transparent ${
-                                    request.URL.pathname.match(
-                                      new RegExp(
-                                        `^/courses/${course.publicId}(?:$|/)`,
-                                      ),
-                                    )
-                                      ? "button--blue"
-                                      : ""
-                                  } button--dropdown-menu"
-                                  css="${css`
-                                    display: flex;
-                                    gap: var(--size--0-5rem);
-                                  `}"
+                                  select
+                                    "id",
+                                    "publicId",
+                                    "name",
+                                    "information",
+                                    "courseState"
+                                  from "courses"
+                                  where "id" = ${courseParticipation.course};
+                                `,
+                                );
+                                if (course === undefined) throw new Error();
+                                return html`
+                                  <a
+                                    key="course-selector ${course.publicId}"
+                                    href="/courses/${course.publicId}"
+                                    class="button button--rectangle button--transparent ${
+                                      request.URL.pathname.match(
+                                        new RegExp(
+                                          `^/courses/${course.publicId}(?:$|/)`,
+                                        ),
+                                      )
+                                        ? "button--blue"
+                                        : ""
+                                    } button--dropdown-menu"
+                                    css="${css`
+                                      display: flex;
+                                      gap: var(--size--0-5rem);
+                                    `}"
                                   javascript="${javascript`
-                                  this.onclick = () => {
-                                    document.querySelector("body").click();
-                                  };
-                                `}"
+                                    this.onclick = () => {
+                                      document.querySelector("body").click();
+                                    };
+                                  `}"
                                 >
                                   <div
                                     css="${css`
