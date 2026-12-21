@@ -390,19 +390,19 @@ export default async (application: Application): Promise<void> => {
                     request.state.courseParticipation.decorationColor
                   }"
                   style="
-                  --background-color--light: var(--color--${
-                    request.state.courseParticipation.decorationColor
-                  }--500);
-                  --background-color--dark: var(--color--${
-                    request.state.courseParticipation.decorationColor
-                  }--500);
-                  --border-color--light: var(--color--${
-                    request.state.courseParticipation.decorationColor
-                  }--600);
-                  --border-color--dark: var(--color--${
-                    request.state.courseParticipation.decorationColor
-                  }--600);
-                "
+                    --background-color--light: var(--color--${
+                      request.state.courseParticipation.decorationColor
+                    }--5);
+                    --background-color--dark: var(--color--${
+                      request.state.courseParticipation.decorationColor
+                    }--5);
+                    --border-color--light: var(--color--${
+                      request.state.courseParticipation.decorationColor
+                    }--4);
+                    --border-color--dark: var(--color--${
+                      request.state.courseParticipation.decorationColor
+                    }--4);
+                  "
                   css="${css`
                     background-color: light-dark(
                       var(--background-color--light),
