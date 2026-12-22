@@ -208,30 +208,33 @@ export default async (application: Application): Promise<void> => {
             font-weight: var(--font-weight--600);
             color: light-dark(var(--color--white), var(--color--white));
             background-color: light-dark(
-              var(--color-- ${color}--5),
-              var(--color-- ${color}--5)
+              var(${`--color--${color}--5`}),
+              var(${`--color--${color}--5`})
             );
             border: var(--border-width--1px) solid
-              light-dark(var(--color-- ${color}--4), var(--color-- ${color}--4));
+              light-dark(
+                var(${`--color--${color}--4`}),
+                var(${`--color--${color}--4`})
+              );
             &:hover,
             &:focus-within {
               background-color: light-dark(
-                var(--color-- ${color}--6),
-                var(--color-- ${color}--6)
+                var(${`--color--${color}--6`}),
+                var(${`--color--${color}--6`})
               );
               border-color: light-dark(
-                var(--color-- ${color}--5),
-                var(--color-- ${color}--5)
+                var(${`--color--${color}--5`}),
+                var(${`--color--${color}--5`})
               );
             }
             &:active {
               background-color: light-dark(
-                var(--color-- ${color}--4),
-                var(--color-- ${color}--4)
+                var(${`--color--${color}--4`}),
+                var(${`--color--${color}--4`})
               );
               border-color: light-dark(
-                var(--color-- ${color}--3),
-                var(--color-- ${color}--3)
+                var(${`--color--${color}--3`}),
+                var(${`--color--${color}--3`})
               );
             }
           }

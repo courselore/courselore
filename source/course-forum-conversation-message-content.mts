@@ -1113,114 +1113,117 @@ export default async (application: Application): Promise<void> => {
           }
         `}"
       >
+        <!-- prettier-ignore -->
         <textarea
           key="courseForumConversationMessageContentEditor--textarea"
           name="content"
           required
           css="${css`
-            font-family: "Roboto Mono Variable", var(--font-family--monospace);
-            height: var(--size--11rem);
-            border-bottom-left-radius: var(--border-radius--0-25rem);
-            border-bottom-right-radius: var(--border-radius--0-25rem);
-            transition-property: var(--transition-property--colors);
-            transition-duration: var(--transition-duration--150ms);
-            transition-timing-function: var(
-              --transition-timing-function--ease-in-out
-            );
-            &[state~="dragging"] {
-              background-color: light-dark(
-                var(--color--blue--8),
-                var(--color--blue--2)
-              );
-            }
-            [key~="courseForumConversationMessageContentEditor"][state] & {
-              display: none;
-            }
-          `}"
-          javascript="${javascript`
-            const mayAttachFileOrImagesTocourseForumConversationMessageContent =
-              ${!(
-                Boolean(
-                  course.courseParticipationRoleStudentsMayAttachFileOrImagesToTheirMessages,
-                ) === false &&
-                courseParticipation.courseParticipationRole ===
-                  "courseParticipationRoleStudent"
-              )};
-            this.onpaste = async (event) => {
-              if (
-                mayAttachFileOrImagesTocourseForumConversationMessageContent &&
-                0 < event.clipboardData.files.length
-              ) {
-                event.preventDefault();
-                this.closest(
-                  '[key~="courseForumConversationMessageContentEditor"]',
-                ).querySelector('[name="attachments[]"]').files =
-                  event.clipboardData.files;
-                this.closest(
-                  '[key~="courseForumConversationMessageContentEditor"]',
-                )
-                  .querySelector('[name="attachments[]"]')
-                  .dispatchEvent(new Event("input", { bubbles: true }));
-                return;
-              }
-              if (
-                this.closest(
-                  '[key~="courseForumConversationMessageContentEditor"]',
-                ).querySelector(
-                  '[key~="courseForumConversationMessageContentEditor--richTextClipboard"]',
-                ).checked &&
-                event.clipboardData.types.includes("text/html")
-              ) {
-                event.preventDefault();
-                document.execCommand(
-                  "insertText",
-                  false,
-                  (
-                    await unified()
-                      .use(rehypeParse, { fragment: true })
-                      .use(rehypeRemark, { document: false })
-                      .use(remarkGfm, { singleTilde: false })
-                      .use(remarkMath)
-                      .use(remarkStringify)
-                      .process(event.clipboardData.getData("text/html"))
-                  ).value,
+                font-family:
+                  "Roboto Mono Variable", var(--font-family--monospace);
+                height: var(--size--11rem);
+                border-bottom-left-radius: var(--border-radius--0-25rem);
+                border-bottom-right-radius: var(--border-radius--0-25rem);
+                transition-property: var(--transition-property--colors);
+                transition-duration: var(--transition-duration--150ms);
+                transition-timing-function: var(
+                  --transition-timing-function--ease-in-out
                 );
-                return;
-              }
-            };
-            if (mayAttachFileOrImagesTocourseForumConversationMessageContent) {
-              this.ondragenter = (event) => {
-                if (!event.dataTransfer.types.includes("Files")) return;
-                event.preventDefault();
-                radicallyStraightforward.stateAdd(this, "dragging");
-              };
-              this.ondragleave = (event) => {
-                if (!event.dataTransfer.types.includes("Files")) return;
-                event.preventDefault();
-                radicallyStraightforward.stateRemove(this, "dragging");
-              };
-              this.ondragover = (event) => {
-                if (!event.dataTransfer.types.includes("Files")) return;
-                event.preventDefault();
-              };
-              this.ondrop = (event) => {
-                if (event.dataTransfer.files.length === 0) return;
-                event.preventDefault();
-                radicallyStraightforward.stateRemove(this, "dragging");
-                this.closest(
-                  '[key~="courseForumConversationMessageContentEditor"]',
-                ).querySelector('[name="attachments[]"]').files =
-                  event.dataTransfer.files;
-                this.closest(
-                  '[key~="courseForumConversationMessageContentEditor"]',
-                )
-                  .querySelector('[name="attachments[]"]')
-                  .dispatchEvent(new Event("input", { bubbles: true }));
-              };
-            }
-          `}"
-        >
-    ${courseForumConversationMessageContent}</textarea>
+                &[state~="dragging"] {
+                  background-color: light-dark(
+                    var(--color--blue--8),
+                    var(--color--blue--2)
+                  );
+                }
+                [key~="courseForumConversationMessageContentEditor"][state] & {
+                  display: none;
+                }
+              `}"
+          javascript="${javascript`
+                const mayAttachFileOrImagesTocourseForumConversationMessageContent =
+                  ${!(
+                    Boolean(
+                      course.courseParticipationRoleStudentsMayAttachFileOrImagesToTheirMessages,
+                    ) === false &&
+                    courseParticipation.courseParticipationRole ===
+                      "courseParticipationRoleStudent"
+                  )};
+                this.onpaste = async (event) => {
+                  if (
+                    mayAttachFileOrImagesTocourseForumConversationMessageContent &&
+                    0 < event.clipboardData.files.length
+                  ) {
+                    event.preventDefault();
+                    this.closest(
+                      '[key~="courseForumConversationMessageContentEditor"]',
+                    ).querySelector('[name="attachments[]"]').files =
+                      event.clipboardData.files;
+                    this.closest(
+                      '[key~="courseForumConversationMessageContentEditor"]',
+                    )
+                      .querySelector('[name="attachments[]"]')
+                      .dispatchEvent(new Event("input", { bubbles: true }));
+                    return;
+                  }
+                  if (
+                    this.closest(
+                      '[key~="courseForumConversationMessageContentEditor"]',
+                    ).querySelector(
+                      '[key~="courseForumConversationMessageContentEditor--richTextClipboard"]',
+                    ).checked &&
+                    event.clipboardData.types.includes("text/html")
+                  ) {
+                    event.preventDefault();
+                    document.execCommand(
+                      "insertText",
+                      false,
+                      (
+                        await unified()
+                          .use(rehypeParse, { fragment: true })
+                          .use(rehypeRemark, { document: false })
+                          .use(remarkGfm, { singleTilde: false })
+                          .use(remarkMath)
+                          .use(remarkStringify)
+                          .process(event.clipboardData.getData("text/html"))
+                      ).value,
+                    );
+                    return;
+                  }
+                };
+                if (
+                  mayAttachFileOrImagesTocourseForumConversationMessageContent
+                ) {
+                  this.ondragenter = (event) => {
+                    if (!event.dataTransfer.types.includes("Files")) return;
+                    event.preventDefault();
+                    radicallyStraightforward.stateAdd(this, "dragging");
+                  };
+                  this.ondragleave = (event) => {
+                    if (!event.dataTransfer.types.includes("Files")) return;
+                    event.preventDefault();
+                    radicallyStraightforward.stateRemove(this, "dragging");
+                  };
+                  this.ondragover = (event) => {
+                    if (!event.dataTransfer.types.includes("Files")) return;
+                    event.preventDefault();
+                  };
+                  this.ondrop = (event) => {
+                    if (event.dataTransfer.files.length === 0) return;
+                    event.preventDefault();
+                    radicallyStraightforward.stateRemove(this, "dragging");
+                    this.closest(
+                      '[key~="courseForumConversationMessageContentEditor"]',
+                    ).querySelector('[name="attachments[]"]').files =
+                      event.dataTransfer.files;
+                    this.closest(
+                      '[key~="courseForumConversationMessageContentEditor"]',
+                    )
+                      .querySelector('[name="attachments[]"]')
+                      .dispatchEvent(new Event("input", { bubbles: true }));
+                  };
+                }
+              `}"
+        >${courseForumConversationMessageContent}</textarea>
         <div
           key="courseForumConversationMessageContentEditor--loading"
           css="${css`
