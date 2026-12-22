@@ -63,26 +63,35 @@ export default async (application: Application): Promise<void> => {
       publicId: string;
       title: string;
       pinned: number;
-    }>(
-      sql`
-        select "id", "publicId", "title", "pinned"
-        from "courseAIChats"
-        where
-          "course" = ${course.id} and
-          "courseParticipation" = ${request.state.courseParticipation.id}
-        order by "id" desc;
-      `,
-    );
+    }>(sql`
+      select
+        "id",
+        "publicId",
+        "title",
+        "pinned"
+      from
+        "courseAIChats"
+      where
+        "course" = ${course.id}
+        and "courseParticipation" = ${request.state.courseParticipation.id}
+      order by
+        "id" desc;
+    `);
     const chatsWithFirstMessage = chats
       .map((chat) => {
         const firstMessage = application.database.get<{ createdAt: string }>(
           sql`
-          select "createdAt"
-          from "courseAIChatMessages"
-          where "courseAIChat" = ${chat.id}
-          order by "id" asc
-          limit 1;
-        `,
+            select
+              "createdAt"
+            from
+              "courseAIChatMessages"
+            where
+              "courseAIChat" = ${chat.id}
+            order by
+              "id" asc
+            limit
+              1;
+          `,
         );
         if (firstMessage === undefined)
           throw new Error("Course AI chat has no messages");
@@ -131,23 +140,21 @@ export default async (application: Application): Promise<void> => {
               gap: var(--size--0-5rem);
             `}"
           >
-            $${
-              course.courseState === "courseStateActive"
-                ? html`
-                    <a
-                      href="/courses/${course.publicId}/ai/new"
-                      class="button button--rectangle button--blue"
-                      css="${css`
-                        font-size: var(--font-size--0-75rem);
-                        line-height: var(--font-size--0-75rem--line-height);
-                        display: flex;
-                        align-items: center;
-                      `}"
-                      >New chat</a
-                    >
-                  `
-                : html``
-            }
+            $${course.courseState === "courseStateActive"
+              ? html`
+                  <a
+                    href="/courses/${course.publicId}/ai/new"
+                    class="button button--rectangle button--blue"
+                    css="${css`
+                      font-size: var(--font-size--0-75rem);
+                      line-height: var(--font-size--0-75rem--line-height);
+                      display: flex;
+                      align-items: center;
+                    `}"
+                    >New chat</a
+                  >
+                `
+              : html``}
             <input
               key="sidebar--menu--search"
               type="text"
@@ -162,37 +169,33 @@ export default async (application: Application): Promise<void> => {
               `}"
             />
           </div>
-          $${
-            request.state.courseParticipation.courseParticipationRole ===
-            "courseParticipationRoleInstructor"
-              ? html`
-                  <div
-                    css="${css`
-                      font-size: var(--font-size--0-75rem);
-                      line-height: var(--font-size--0-75rem--line-height);
-                      font-weight: var(--font-weight--600);
-                      color: light-dark(
-                        var(--color--slate--4),
-                        var(--color--slate--6)
-                      );
-                    `}"
+          $${request.state.courseParticipation.courseParticipationRole ===
+          "courseParticipationRoleInstructor"
+            ? html`
+                <div
+                  css="${css`
+                    font-size: var(--font-size--0-75rem);
+                    line-height: var(--font-size--0-75rem--line-height);
+                    font-weight: var(--font-weight--600);
+                    color: light-dark(
+                      var(--color--slate--4),
+                      var(--color--slate--6)
+                    );
+                  `}"
+                >
+                  <a
+                    href="/courses/${course.publicId}/settings?section=courseAISources"
+                    class="button button--rectangle button--transparent"
+                    >Manage sources</a
                   >
-                    <a
-                      href="/courses/${course.publicId}/settings?section=courseAISources"
-                      class="button button--rectangle button--transparent"
-                      >Manage sources</a
-                    >
-                  </div>
-                `
-              : html``
-          }
+                </div>
+              `
+            : html``}
         </div>
         <div
           key="courseAIChats /courses/${course.publicId}"
           class="scroll"
-          css="${css`
-            flex: 1;
-          `}"
+          css="${css` flex: 1; `}"
         >
           $${orderedGroups.map((group, index) => {
             const groupChats = groups.get(group);
@@ -212,10 +215,7 @@ export default async (application: Application): Promise<void> => {
                     font-weight: var(--font-weight--600);
                     padding: var(--size--0-375rem) var(--size--1rem);
                     border-bottom: var(--border-width--1px) solid
-                      light-dark(
-                        var(--color--slate--8),
-                        var(--color--slate--2)
-                      );
+                      light-dark(var(--color--slate--8), var(--color--slate--2));
                     cursor: pointer;
                     user-select: none;
                     transition-property: var(--transition-property--colors);
@@ -223,43 +223,41 @@ export default async (application: Application): Promise<void> => {
                     transition-timing-function: var(
                       --transition-timing-function--ease-in-out
                     );
-                  `} ${
-                    current
-                      ? css`
-                          color: var(--color--white);
-                          background-color: var(--color--blue--5);
-                          &:hover,
-                          &:focus-within {
-                            background-color: var(--color--blue--6);
-                          }
-                          &:active {
-                            background-color: var(--color--blue--4);
-                          }
-                        `
-                      : css`
-                          color: light-dark(
-                            var(--color--slate--5),
-                            var(--color--slate--5)
-                          );
+                  `} ${current
+                    ? css`
+                        color: var(--color--white);
+                        background-color: var(--color--blue--5);
+                        &:hover,
+                        &:focus-within {
+                          background-color: var(--color--blue--6);
+                        }
+                        &:active {
+                          background-color: var(--color--blue--4);
+                        }
+                      `
+                    : css`
+                        color: light-dark(
+                          var(--color--slate--5),
+                          var(--color--slate--5)
+                        );
+                        background-color: light-dark(
+                          var(--color--slate--9),
+                          var(--color--slate--1)
+                        );
+                        &:hover,
+                        &:focus-within {
                           background-color: light-dark(
-                            var(--color--slate--9),
-                            var(--color--slate--1)
+                            var(--color--slate--8),
+                            var(--color--slate--2)
                           );
-                          &:hover,
-                          &:focus-within {
-                            background-color: light-dark(
-                              var(--color--slate--8),
-                              var(--color--slate--2)
-                            );
-                          }
-                          &:active {
-                            background-color: light-dark(
-                              var(--color--slate--7),
-                              var(--color--slate--3)
-                            );
-                          }
-                        `
-                  }"
+                        }
+                        &:active {
+                          background-color: light-dark(
+                            var(--color--slate--7),
+                            var(--color--slate--3)
+                          );
+                        }
+                      `}"
                 >
                   <div>
                     <span
@@ -316,18 +314,16 @@ export default async (application: Application): Promise<void> => {
                             var(--color--slate--1)
                           );
                         }
-                      `} ${
-                        selected
-                          ? css`
-                              color: var(--color--white);
-                              background-color: var(--color--blue--5);
-                              &:hover,
-                              &:focus-visible {
-                                background-color: var(--color--blue--6);
-                              }
-                            `
-                          : css``
-                      }"
+                      `} ${selected
+                        ? css`
+                            color: var(--color--white);
+                            background-color: var(--color--blue--5);
+                            &:hover,
+                            &:focus-visible {
+                              background-color: var(--color--blue--6);
+                            }
+                          `
+                        : css``}"
                       javascript="${javascript`
                         if (${request.liveConnection}) return;
                         if (!${selected}) delete this.scrolled;
@@ -342,21 +338,19 @@ export default async (application: Application): Promise<void> => {
                           font-size: var(--font-size--0-75rem);
                           line-height: var(--font-size--0-75rem--line-height);
                           font-weight: var(--font-weight--400);
-                        `} ${
-                          selected
-                            ? css`
-                                color: light-dark(
-                                  var(--color--blue--8),
-                                  var(--color--blue--8)
-                                );
-                              `
-                            : css`
-                                color: light-dark(
-                                  var(--color--slate--4),
-                                  var(--color--slate--6)
-                                );
-                              `
-                        }"
+                        `} ${selected
+                          ? css`
+                              color: light-dark(
+                                var(--color--blue--8),
+                                var(--color--blue--8)
+                              );
+                            `
+                          : css`
+                              color: light-dark(
+                                var(--color--slate--4),
+                                var(--color--slate--6)
+                              );
+                            `}"
                         > ·
                         <time
                           datetime="${chat.createdAt.toInstant().toString()}"
@@ -428,11 +422,9 @@ export default async (application: Application): Promise<void> => {
           key="courseAIChatMessage--new"
           type="form"
           method="POST"
-          action="/courses/${course.publicId}/ai${
-            courseAIChat !== undefined
-              ? `/${courseAIChat.publicId}/messages`
-              : ""
-          }"
+          action="/courses/${course.publicId}/ai${courseAIChat !== undefined
+            ? `/${courseAIChat.publicId}/messages`
+            : ""}"
           css="${css`
             max-width: var(--size--42rem);
             padding: var(--size--0-5rem) var(--size--1rem) var(--size--1rem);
@@ -489,13 +481,13 @@ export default async (application: Application): Promise<void> => {
         request.state.courseParticipation === undefined
       )
         return;
-      application.database.run(
-        sql`
-          update "courseParticipations"
-          set "mostRecentlyVisitedMode" = ${"courseAI"}
-          where "id" = ${request.state.courseParticipation.id};
-        `,
-      );
+      application.database.run(sql`
+        update "courseParticipations"
+        set
+          "mostRecentlyVisitedMode" = ${"courseAI"}
+        where
+          "id" = ${request.state.courseParticipation.id};
+      `);
     },
   });
 
@@ -560,11 +552,7 @@ export default async (application: Application): Promise<void> => {
                 flex-direction: column;
               `}"
             >
-              <div
-                css="${css`
-                  flex: 1;
-                `}"
-              ></div>
+              <div css="${css` flex: 1; `}"></div>
               $${composer({ course })}
             </div>
           `,
@@ -599,16 +587,19 @@ export default async (application: Application): Promise<void> => {
         publicId: string;
         pinned: number;
         title: string;
-      }>(
-        sql`
-          select "id", "publicId", "pinned", "title"
-          from "courseAIChats"
-          where
-            "course" = ${request.state.course.id} and
-            "courseParticipation" = ${request.state.courseParticipation.id} and
-            "publicId" = ${request.pathname.courseAIChatPublicId};
-        `,
-      );
+      }>(sql`
+        select
+          "id",
+          "publicId",
+          "pinned",
+          "title"
+        from
+          "courseAIChats"
+        where
+          "course" = ${request.state.course.id}
+          and "courseParticipation" = ${request.state.courseParticipation.id}
+          and "publicId" = ${request.pathname.courseAIChatPublicId};
+      `);
     },
   });
 
@@ -645,14 +636,19 @@ export default async (application: Application): Promise<void> => {
         role: string;
         createdAt: string;
         content: string;
-      }>(
-        sql`
-          select "publicId", "role", "createdAt", "content"
-          from "courseAIChatMessages"
-          where "courseAIChat" = ${chat.id}
-          order by "id" asc;
-        `,
-      );
+      }>(sql`
+        select
+          "publicId",
+          "role",
+          "createdAt",
+          "content"
+        from
+          "courseAIChatMessages"
+        where
+          "courseAIChat" = ${chat.id}
+        order by
+          "id" asc;
+      `);
       if (messages.length === 0)
         throw new Error("Course AI chat has no messages");
       response.send(
@@ -675,10 +671,7 @@ export default async (application: Application): Promise<void> => {
               <div
                 css="${css`
                   border-bottom: var(--border-width--1px) solid
-                    light-dark(
-                      var(--color--slate--8),
-                      var(--color--slate--2)
-                    );
+                    light-dark(var(--color--slate--8), var(--color--slate--2));
                 `}"
               >
                 <details
@@ -743,16 +736,83 @@ export default async (application: Application): Promise<void> => {
                         gap: var(--size--1rem);
                       `}"
                     >
-                      $${
-                        course.courseState === "courseStateActive"
+                      $${course.courseState === "courseStateActive"
+                        ? html`
+                            <div
+                              type="form"
+                              method="PATCH"
+                              action="/courses/${course.publicId}/ai/${chat.publicId}/pin"
+                              css="${css`
+                                font-size: var(--font-size--0-75rem);
+                                line-height: var(
+                                  --font-size--0-75rem--line-height
+                                );
+                                font-weight: var(--font-weight--600);
+                                color: light-dark(
+                                  var(--color--slate--4),
+                                  var(--color--slate--6)
+                                );
+                              `}"
+                            >
+                              <button
+                                type="button"
+                                class="button button--rectangle button--transparent"
+                                javascript="${javascript`
+                                  radicallyStraightforward.popover({
+                                    element: this,
+                                    trigger: "click",
+                                  });
+                                `}"
+                              >
+                                <span
+                                  css="${css`
+                                    color: light-dark(
+                                      var(--color--slate--5),
+                                      var(--color--slate--5)
+                                    );
+                                  `}"
+                                  >Pin:</span
+                                >  ${Boolean(chat.pinned)
+                                  ? "Pinned"
+                                  : "Unpinned"} <i
+                                  class="bi bi-chevron-down"
+                                ></i>
+                              </button>
+                              <div
+                                type="popover"
+                                css="${css`
+                                  display: flex;
+                                  flex-direction: column;
+                                  gap: var(--size--0-5rem);
+                                `}"
+                              >
+                                <button
+                                  type="submit"
+                                  name="pinned"
+                                  value="false"
+                                  class="button button--rectangle button--transparent button--dropdown-menu"
+                                >
+                                  Unpinned
+                                </button>
+                                <button
+                                  type="submit"
+                                  name="pinned"
+                                  value="true"
+                                  class="button button--rectangle button--transparent button--dropdown-menu"
+                                >
+                                  Pinned
+                                </button>
+                              </div>
+                            </div>
+                          `
+                        : Boolean(chat.pinned)
                           ? html`
                               <div
-                                type="form"
-                                method="PATCH"
-                                action="/courses/${course.publicId}/ai/${chat.publicId}/pin"
                                 css="${css`
                                   font-size: var(--font-size--0-75rem);
-                                  line-height: var(--font-size--0-75rem--line-height);
+                                  line-height: var(
+                                    --font-size--0-75rem--line-height
+                                  );
                                   font-weight: var(--font-weight--600);
                                   color: light-dark(
                                     var(--color--slate--4),
@@ -760,204 +820,157 @@ export default async (application: Application): Promise<void> => {
                                   );
                                 `}"
                               >
-                                <button
-                                  type="button"
-                                  class="button button--rectangle button--transparent"
-                                  javascript="${javascript`
-                              radicallyStraightforward.popover({ element: this, trigger: "click" });
-                            `}"
-                                >
-                                  <span
-                                    css="${css`
-                                      color: light-dark(
-                                        var(--color--slate--5),
-                                        var(--color--slate--5)
-                                      );
-                                    `}"
-                                    >Pin:</span
-                                  >  ${
-                                    Boolean(chat.pinned) ? "Pinned" : "Unpinned"
-                                  } <i class="bi bi-chevron-down"></i>
-                                </button>
-                                <div
-                                  type="popover"
-                                  css="${css`
-                                    display: flex;
-                                    flex-direction: column;
-                                    gap: var(--size--0-5rem);
-                                  `}"
-                                >
-                                  <button
-                                    type="submit"
-                                    name="pinned"
-                                    value="false"
-                                    class="button button--rectangle button--transparent button--dropdown-menu"
-                                  >
-                                    Unpinned
-                                  </button>
-                                  <button
-                                    type="submit"
-                                    name="pinned"
-                                    value="true"
-                                    class="button button--rectangle button--transparent button--dropdown-menu"
-                                  >
-                                    Pinned
-                                  </button>
-                                </div>
-                              </div>
-                            `
-                          : Boolean(chat.pinned)
-                            ? html`
-                                <div
-                                  css="${css`
-                                    font-size: var(--font-size--0-75rem);
-                                    line-height: var(
-                                      --font-size--0-75rem--line-height
-                                    );
-                                    font-weight: var(--font-weight--600);
-                                    color: light-dark(
-                                      var(--color--slate--4),
-                                      var(--color--slate--6)
-                                    );
-                                  `}"
-                                >
-                                  <span
-                                    css="${css`
-                                      color: light-dark(
-                                        var(--color--slate--5),
-                                        var(--color--slate--5)
-                                      );
-                                    `}"
-                                    >Pin:</span
-                                  >  Pinned
-                                </div>
-                              `
-                            : html``
-                      }
-                      $${
-                        course.courseState === "courseStateActive"
-                          ? html`
-                              <div>
-                                <button
-                                  type="button"
-                                  aria-label="Chat options"
-                                  class="button button--square button--icon button--transparent"
+                                <span
                                   css="${css`
                                     color: light-dark(
-                                      var(--color--slate--4),
-                                      var(--color--slate--6)
+                                      var(--color--slate--5),
+                                      var(--color--slate--5)
                                     );
                                   `}"
-                                  javascript="${javascript`
-                                    radicallyStraightforward.popover({ element: this, trigger: "click", remainOpenWhileFocused: true, placement: "bottom-end" });
-                                  `}"
-                                >
-                                  <i class="bi bi-three-dots-vertical"></i>
-                                </button>
-                                <div
-                                  type="popover"
-                                  css="${css`
-                                    display: flex;
-                                    flex-direction: column;
-                                    gap: var(--size--0-5rem);
-                                  `}"
-                                >
-                                  <button
-                                    type="button"
-                                    class="button button--rectangle button--transparent button--dropdown-menu"
-                                    javascript="${javascript`
-                                      this.onclick = () => {
-                                        this.closest('[type~="popover"]').hidePopover();
-                                        const form = this.closest('details').querySelector('[key~="courseAIChat--title--edit"]');
-                                        form.hidden = false;
-                                        form.querySelector('[name="title"]').focus();
-                                        form.querySelector('[name="title"]').select();
-                                      };
-                                    `}"
-                                  >
-                                    Edit title
-                                  </button>
-                                  <button
-                                    type="button"
-                                    class="button button--rectangle button--transparent button--dropdown-menu"
-                                  >
-                                    Delete chat
-                                  </button>
-                                </div>
+                                  >Pin:</span
+                                >  Pinned
                               </div>
                             `
-                          : html``
-                      }
-                    </div>
-                    $${
-                      course.courseState === "courseStateActive"
+                          : html``}
+                      $${course.courseState === "courseStateActive"
                         ? html`
-                            <div
-                              key="courseAIChat--title--edit"
-                              type="form"
-                              method="PATCH"
-                              action="/courses/${course.publicId}/ai/${chat.publicId}/title"
-                              hidden
-                              css="${css`
-                                display: flex;
-                                align-items: baseline;
-                                gap: var(--size--0-5rem);
-                              `}"
-                              javascript="${javascript`
-                                this.onsubmit = () => {
-                                  this.hidden = true;
-                                };
-                              `}"
-                            >
-                              <input
-                                type="text"
-                                name="title"
-                                aria-label="Chat title"
-                                value="${chat.title}"
-                                required
-                                maxlength="2000"
-                                class="input--text"
-                                css="${css`
-                                  flex: 1;
-                                  min-width: var(--size--0rem);
-                                `}"
-                              />
+                            <div>
                               <button
                                 type="button"
-                                class="button button--rectangle button--transparent"
+                                aria-label="Chat options"
+                                class="button button--square button--icon button--transparent"
                                 css="${css`
-                                  font-size: var(--font-size--0-75rem);
-                                  line-height: var(--font-size--0-75rem--line-height);
-                                  font-weight: var(--font-weight--600);
                                   color: light-dark(
                                     var(--color--slate--4),
                                     var(--color--slate--6)
                                   );
                                 `}"
                                 javascript="${javascript`
-                                  this.onclick = () => {
-                                    const form = this.closest('[type~="form"]');
-                                    form.hidden = true;
-                                    radicallyStraightforward.reset(form);
-                                  };
+                                  radicallyStraightforward.popover({
+                                    element: this,
+                                    trigger: "click",
+                                    remainOpenWhileFocused: true,
+                                    placement: "bottom-end",
+                                  });
                                 `}"
                               >
-                                Cancel
+                                <i class="bi bi-three-dots-vertical"></i>
                               </button>
-                              <button
-                                type="submit"
-                                class="button button--rectangle button--blue"
+                              <div
+                                type="popover"
                                 css="${css`
-                                  font-size: var(--font-size--0-75rem);
-                                  line-height: var(--font-size--0-75rem--line-height);
+                                  display: flex;
+                                  flex-direction: column;
+                                  gap: var(--size--0-5rem);
                                 `}"
                               >
-                                Update
-                              </button>
+                                <button
+                                  type="button"
+                                  class="button button--rectangle button--transparent button--dropdown-menu"
+                                  javascript="${javascript`
+                                    this.onclick = () => {
+                                      this.closest(
+                                        '[type~="popover"]',
+                                      ).hidePopover();
+                                      const form = this.closest(
+                                        "details",
+                                      ).querySelector(
+                                        '[key~="courseAIChat--title--edit"]',
+                                      );
+                                      form.hidden = false;
+                                      form
+                                        .querySelector('[name="title"]')
+                                        .focus();
+                                      form
+                                        .querySelector('[name="title"]')
+                                        .select();
+                                    };
+                                  `}"
+                                >
+                                  Edit title
+                                </button>
+                                <button
+                                  type="button"
+                                  class="button button--rectangle button--transparent button--dropdown-menu"
+                                >
+                                  Delete chat
+                                </button>
+                              </div>
                             </div>
                           `
-                        : html``
-                    }
+                        : html``}
+                    </div>
+                    $${course.courseState === "courseStateActive"
+                      ? html`
+                          <div
+                            key="courseAIChat--title--edit"
+                            type="form"
+                            method="PATCH"
+                            action="/courses/${course.publicId}/ai/${chat.publicId}/title"
+                            hidden
+                            css="${css`
+                              display: flex;
+                              align-items: baseline;
+                              gap: var(--size--0-5rem);
+                            `}"
+                            javascript="${javascript`
+                              this.onsubmit = () => {
+                                this.hidden = true;
+                              };
+                            `}"
+                          >
+                            <input
+                              type="text"
+                              name="title"
+                              aria-label="Chat title"
+                              value="${chat.title}"
+                              required
+                              maxlength="2000"
+                              class="input--text"
+                              css="${css`
+                                flex: 1;
+                                min-width: var(--size--0rem);
+                              `}"
+                            />
+                            <button
+                              type="button"
+                              class="button button--rectangle button--transparent"
+                              css="${css`
+                                font-size: var(--font-size--0-75rem);
+                                line-height: var(
+                                  --font-size--0-75rem--line-height
+                                );
+                                font-weight: var(--font-weight--600);
+                                color: light-dark(
+                                  var(--color--slate--4),
+                                  var(--color--slate--6)
+                                );
+                              `}"
+                              javascript="${javascript`
+                                this.onclick = () => {
+                                  const form = this.closest('[type~="form"]');
+                                  form.hidden = true;
+                                  radicallyStraightforward.reset(form);
+                                };
+                              `}"
+                            >
+                              Cancel
+                            </button>
+                            <button
+                              type="submit"
+                              class="button button--rectangle button--blue"
+                              css="${css`
+                                font-size: var(--font-size--0-75rem);
+                                line-height: var(
+                                  --font-size--0-75rem--line-height
+                                );
+                              `}"
+                            >
+                              Update
+                            </button>
+                          </div>
+                        `
+                      : html``}
                   </div>
                 </details>
               </div>
@@ -977,9 +990,18 @@ export default async (application: Application): Promise<void> => {
                 `}"
                 javascript="${javascript`
                   if (this.hasScrolled !== true) {
-                    const message = ${!request.liveConnection ? request.search.message : undefined};
-                    const target = Array.from(this.querySelectorAll('[data-course-ai-chat-message]')).find((element) => element.getAttribute('data-course-ai-chat-message') === message);
-                    if (target !== undefined) target.scrollIntoView({ block: "start" });
+                    const message = ${!request.liveConnection
+                      ? request.search.message
+                      : undefined};
+                    const target = Array.from(
+                      this.querySelectorAll("[data-course-ai-chat-message]"),
+                    ).find(
+                      (element) =>
+                        element.getAttribute("data-course-ai-chat-message") ===
+                        message,
+                    );
+                    if (target !== undefined)
+                      target.scrollIntoView({ block: "start" });
                     else this.scrollTop = this.scrollHeight;
                     this.hasScrolled = true;
                   }
@@ -1001,11 +1023,7 @@ export default async (application: Application): Promise<void> => {
                           gap: var(--size--0-5rem);
                         `}"
                       >
-                        <div
-                          css="${css`
-                            flex-shrink: 0;
-                          `}"
-                        >
+                        <div css="${css` flex-shrink: 0; `}">
                           $${application.partials.userAvatar({
                             user: message.role === "user" ? user : "courseAI",
                             size: 9,
@@ -1023,7 +1041,9 @@ export default async (application: Application): Promise<void> => {
                           <div
                             css="${css`
                               font-size: var(--font-size--0-75rem);
-                              line-height: var(--font-size--0-75rem--line-height);
+                              line-height: var(
+                                --font-size--0-75rem--line-height
+                              );
                               color: light-dark(
                                 var(--color--slate--4),
                                 var(--color--slate--6)
@@ -1042,16 +1062,16 @@ export default async (application: Application): Promise<void> => {
                                 css="${css`
                                   font-weight: var(--font-weight--600);
                                 `}"
-                                >${
-                                  message.role === "user"
-                                    ? user.name
-                                    : "Course AI"
-                                }</span
+                                >${message.role === "user"
+                                  ? user.name
+                                  : "Course AI"}</span
                               > ·
                               <time
                                 datetime="${message.createdAt}"
                                 javascript="${javascript`
-                                  radicallyStraightforward.popover({ element: this });
+                                  radicallyStraightforward.popover({
+                                    element: this,
+                                  });
                                 `}"
                                 >${utilities.capitalize(
                                   utilities.zonedDateTimeToRelativeTimeFormat(
@@ -1071,7 +1091,12 @@ export default async (application: Application): Promise<void> => {
                                   margin-right: var(--size---0-125rem);
                                 `}"
                                 javascript="${javascript`
-                                  radicallyStraightforward.popover({ element: this, trigger: "click", remainOpenWhileFocused: true, placement: "bottom-end" });
+                                  radicallyStraightforward.popover({
+                                    element: this,
+                                    trigger: "click",
+                                    remainOpenWhileFocused: true,
+                                    placement: "bottom-end",
+                                  });
                                 `}"
                               >
                                 <i class="bi bi-three-dots-vertical"></i>
@@ -1088,9 +1113,15 @@ export default async (application: Application): Promise<void> => {
                                   type="button"
                                   class="button button--rectangle button--transparent button--dropdown-menu"
                                   javascript="${javascript`
-                                    const popover = radicallyStraightforward.popover({ element: this, trigger: "none" });
+                                    const popover =
+                                      radicallyStraightforward.popover({
+                                        element: this,
+                                        trigger: "none",
+                                      });
                                     this.onclick = async () => {
-                                      await navigator.clipboard.writeText(${`https://${application.userConfiguration.hostname}/courses/${course.publicId}/ai/${chat.publicId}?${new URLSearchParams({ message: message.publicId }).toString()}`});
+                                      await navigator.clipboard.writeText(
+                                        ${`https://${application.userConfiguration.hostname}/courses/${course.publicId}/ai/${chat.publicId}?${new URLSearchParams({ message: message.publicId }).toString()}`},
+                                      );
                                       popover.showPopover();
                                       await utilities.sleep(1000);
                                       popover.hidePopover();
@@ -1100,24 +1131,22 @@ export default async (application: Application): Promise<void> => {
                                   Copy permanent link
                                 </button>
                                 <div type="popover">Copied</div>
-                                $${
-                                  course.courseState === "courseStateActive"
-                                    ? html`
-                                        <button
-                                          type="button"
-                                          class="button button--rectangle button--transparent button--dropdown-menu"
-                                        >
-                                          Edit
-                                        </button>
-                                        <button
-                                          type="button"
-                                          class="button button--rectangle button--transparent button--dropdown-menu"
-                                        >
-                                          Ask in Forum
-                                        </button>
-                                      `
-                                    : html``
-                                }
+                                $${course.courseState === "courseStateActive"
+                                  ? html`
+                                      <button
+                                        type="button"
+                                        class="button button--rectangle button--transparent button--dropdown-menu"
+                                      >
+                                        Edit
+                                      </button>
+                                      <button
+                                        type="button"
+                                        class="button button--rectangle button--transparent button--dropdown-menu"
+                                      >
+                                        Ask in Forum
+                                      </button>
+                                    `
+                                  : html``}
                               </div>
                             </div>
                           </div>
@@ -1185,25 +1214,23 @@ export default async (application: Application): Promise<void> => {
           `Course AI title embedding failed: ${embeddingResponse.status}`,
         );
       const titleSemanticSearch = await embeddingResponse.text();
-      application.database.run(
-        sql`
-          update "courseAIChats"
-          set
-            "title" = ${request.body.title},
-            "titleLexicalSearch" = ${utilities
-              .tokenize(request.body.title, {
-                stopWords: application.applicationConfiguration.stopWords,
-                stem: (token) => natural.PorterStemmer.stem(token),
-              })
-              .map((tokenWithPosition) => tokenWithPosition.token)
-              .join(" ")},
-            "titleSemanticSearch" = vec_f32(${titleSemanticSearch})
-          where
-            "id" = ${request.state.courseAIChat.id} and
-            "course" = ${request.state.course.id} and
-            "courseParticipation" = ${request.state.courseParticipation.id};
-        `,
-      );
+      application.database.run(sql`
+        update "courseAIChats"
+        set
+          "title" = ${request.body.title},
+          "titleLexicalSearch" = ${utilities
+            .tokenize(request.body.title, {
+              stopWords: application.applicationConfiguration.stopWords,
+              stem: (token) => natural.PorterStemmer.stem(token),
+            })
+            .map((tokenWithPosition) => tokenWithPosition.token)
+            .join(" ")},
+          "titleSemanticSearch" = vec_f32 (${titleSemanticSearch})
+        where
+          "id" = ${request.state.courseAIChat.id}
+          and "course" = ${request.state.course.id}
+          and "courseParticipation" = ${request.state.courseParticipation.id};
+      `);
       response.redirect!(
         `/courses/${request.state.course.publicId}/ai/${request.state.courseAIChat.publicId}`,
       );
@@ -1243,16 +1270,15 @@ export default async (application: Application): Promise<void> => {
         return;
       if (request.body.pinned !== "true" && request.body.pinned !== "false")
         throw "validation";
-      application.database.run(
-        sql`
-          update "courseAIChats"
-          set "pinned" = ${Number(request.body.pinned === "true")}
-          where
-            "id" = ${request.state.courseAIChat.id} and
-            "course" = ${request.state.course.id} and
-            "courseParticipation" = ${request.state.courseParticipation.id};
-        `,
-      );
+      application.database.run(sql`
+        update "courseAIChats"
+        set
+          "pinned" = ${Number(request.body.pinned === "true")}
+        where
+          "id" = ${request.state.courseAIChat.id}
+          and "course" = ${request.state.course.id}
+          and "courseParticipation" = ${request.state.courseParticipation.id};
+      `);
       response.redirect!(
         `/courses/${request.state.course.publicId}/ai/${request.state.courseAIChat.publicId}`,
       );

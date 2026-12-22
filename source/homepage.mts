@@ -41,11 +41,7 @@ export default async (application: Application): Promise<void> => {
               <a
                 href="https://meta.courselore.org"
                 class="button button--rectangle button--transparent"
-                css="${css`
-                  @media (max-width: 539px) {
-                    display: none;
-                  }
-                `}"
+                css="${css` @media (max-width: 539px) {display: none;} `}"
                 javascript="${javascript`
                   radicallyStraightforward.popover({ element: this });
                 `}"
@@ -59,11 +55,7 @@ export default async (application: Application): Promise<void> => {
               <a
                 href="https://github.com/courselore/courselore"
                 class="button button--rectangle button--transparent"
-                css="${css`
-                  @media (max-width: 539px) {
-                    display: none;
-                  }
-                `}"
+                css="${css` @media (max-width: 539px) {display: none;} `}"
               >
                 Source code
               </a>
@@ -86,7 +78,11 @@ export default async (application: Application): Promise<void> => {
                   }
                 `}"
                 javascript="${javascript`
-                  radicallyStraightforward.popover({ element: this, trigger: "click", placement: "bottom-end" });
+                  radicallyStraightforward.popover({
+                    element: this,
+                    trigger: "click",
+                    placement: "bottom-end",
+                  });
                 `}"
               >
                 <i class="bi bi-three-dots-vertical"></i>
@@ -372,10 +368,7 @@ export default async (application: Application): Promise<void> => {
                     <span>Slack</span>
                     <span>Discord</span>
                     <span>Discourse</span>
-                    <span
-                      css="${css`
-                        text-align: center;
-                      `}"
+                    <span css="${css` text-align: center; `}"
                       ><i class="bi bi-three-dots-vertical"></i
                     ></span>
                   </span>
@@ -389,26 +382,16 @@ export default async (application: Application): Promise<void> => {
                     gap: var(--size--1rem);
                   `}"
                 >
-                  <div
-                    css="${css`
-                      font-weight: var(--font-weight--900);
-                    `}"
-                  >
+                  <div css="${css` font-weight: var(--font-weight--900); `}">
                     Courselore is made for educators, by educators.
                   </div>
                   <div>
-                    <div
-                      css="${css`
-                        font-weight: var(--font-weight--900);
-                      `}"
-                    >
+                    <div css="${css` font-weight: var(--font-weight--900); `}">
                       <i class="bi bi-mortarboard-fill"></i>  For instructors
                     </div>
                     <div>
                       <span
-                        css="${css`
-                          font-weight: var(--font-weight--700);
-                        `}"
+                        css="${css` font-weight: var(--font-weight--700); `}"
                       >
                         Forum:
                       </span>
@@ -416,9 +399,7 @@ export default async (application: Application): Promise<void> => {
                     </div>
                     <div>
                       <span
-                        css="${css`
-                          font-weight: var(--font-weight--700);
-                        `}"
+                        css="${css` font-weight: var(--font-weight--700); `}"
                       >
                         Quality-of-life features:
                       </span>
@@ -428,9 +409,7 @@ export default async (application: Application): Promise<void> => {
                     </div>
                     <div>
                       <span
-                        css="${css`
-                          font-weight: var(--font-weight--700);
-                        `}"
+                        css="${css` font-weight: var(--font-weight--700); `}"
                       >
                         Easy onboarding:
                       </span>
@@ -441,18 +420,12 @@ export default async (application: Application): Promise<void> => {
                     </div>
                   </div>
                   <div>
-                    <div
-                      css="${css`
-                        font-weight: var(--font-weight--900);
-                      `}"
-                    >
+                    <div css="${css` font-weight: var(--font-weight--900); `}">
                       <i class="bi bi-backpack-fill"></i>  For students
                     </div>
                     <div>
                       <span
-                        css="${css`
-                          font-weight: var(--font-weight--700);
-                        `}"
+                        css="${css` font-weight: var(--font-weight--700); `}"
                       >
                         Anonymity:
                       </span>
@@ -460,9 +433,7 @@ export default async (application: Application): Promise<void> => {
                     </div>
                     <div>
                       <span
-                        css="${css`
-                          font-weight: var(--font-weight--700);
-                        `}"
+                        css="${css` font-weight: var(--font-weight--700); `}"
                       >
                         Privacy:
                       </span>
@@ -472,18 +443,12 @@ export default async (application: Application): Promise<void> => {
                     </div>
                   </div>
                   <div>
-                    <div
-                      css="${css`
-                        font-weight: var(--font-weight--900);
-                      `}"
-                    >
+                    <div css="${css` font-weight: var(--font-weight--900); `}">
                       <i class="bi bi-person-arms-up"></i>  For everyone
                     </div>
                     <div>
                       <span
-                        css="${css`
-                          font-weight: var(--font-weight--700);
-                        `}"
+                        css="${css` font-weight: var(--font-weight--700); `}"
                       >
                         Modern and functional design:
                       </span>
@@ -492,9 +457,7 @@ export default async (application: Application): Promise<void> => {
                     </div>
                     <div>
                       <span
-                        css="${css`
-                          font-weight: var(--font-weight--700);
-                        `}"
+                        css="${css` font-weight: var(--font-weight--700); `}"
                       >
                         Rich-text messaging:
                       </span>
@@ -601,10 +564,7 @@ export default async (application: Application): Promise<void> => {
                     <span>Moodle</span>
                     <span>Canvas</span>
                     <span>Blackboard</span>
-                    <span
-                      css="${css`
-                        text-align: center;
-                      `}"
+                    <span css="${css` text-align: center; `}"
                       ><i class="bi bi-three-dots-vertical"></i
                     ></span>
                   </span>
@@ -616,22 +576,14 @@ export default async (application: Application): Promise<void> => {
                   `}"
                 >
                   <div>
-                    <span
-                      css="${css`
-                        font-weight: var(--font-weight--700);
-                      `}"
-                    >
+                    <span css="${css` font-weight: var(--font-weight--700); `}">
                       For communication:
                     </span>
                     Courselore does one thing, and does it well. It’s easy to
                     use and modern.
                   </div>
                   <div>
-                    <span
-                      css="${css`
-                        font-weight: var(--font-weight--700);
-                      `}"
-                    >
+                    <span css="${css` font-weight: var(--font-weight--700); `}">
                       Free forever:
                     </span>
                     For a Courselore installation on your own server. Free
@@ -639,43 +591,27 @@ export default async (application: Application): Promise<void> => {
                     limited time.
                   </div>
                   <div>
-                    <span
-                      css="${css`
-                        font-weight: var(--font-weight--700);
-                      `}"
-                    >
+                    <span css="${css` font-weight: var(--font-weight--700); `}">
                       Constant evolution:
                     </span>
                     We listen to the feedback of educators, introducing
                     refinements and new features often.
                   </div>
                   <div>
-                    <span
-                      css="${css`
-                        font-weight: var(--font-weight--700);
-                      `}"
-                    >
+                    <span css="${css` font-weight: var(--font-weight--700); `}">
                       Open source:
                     </span>
                     Codebase designed to be easy to contribute to.
                   </div>
                   <div>
-                    <span
-                      css="${css`
-                        font-weight: var(--font-weight--700);
-                      `}"
-                    >
+                    <span css="${css` font-weight: var(--font-weight--700); `}">
                       Easy to self-host:
                     </span>
                     Install Courselore on your own server in minutes. Upgrade,
                     backup, and migrate easily.
                   </div>
                   <div>
-                    <span
-                      css="${css`
-                        font-weight: var(--font-weight--700);
-                      `}"
-                    >
+                    <span css="${css` font-weight: var(--font-weight--700); `}">
                       Clear business model:
                     </span>
                     We charge for services for educational institutions. We

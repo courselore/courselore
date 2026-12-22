@@ -104,11 +104,14 @@ export default async (application: Application): Promise<void> => {
         response,
       ) => {
         if (
-          application.database.get(
-            sql`
-              select true from "sqlite_sequence" where "name" = 'userSessions';
-            `,
-          ) !== undefined ||
+          application.database.get(sql`
+            select
+              true
+            from
+              "sqlite_sequence"
+            where
+              "name" = 'userSessions';
+          `) !== undefined ||
           request.liveConnection
         )
           return;
@@ -123,30 +126,31 @@ export default async (application: Application): Promise<void> => {
           lastUsedAt: string;
           needsTwoFactorAuthentication: number;
           timeZone: string;
-        }>(
-          sql`
-            select * from "userSessions" where "id" = ${
-              application.database.run(
-                sql`
-                  insert into "userSessions" (
-                    "tokenTokenHash",
-                    "user",
-                    "lastUsedAt",
-                    "needsTwoFactorAuthentication",
-                    "timeZone"
-                  )
-                  values (
-                    ${cryptography.TokenHash.hash(userSessionToken)},
-                    ${1},
-                    ${Temporal.Now.instant().toString()},
-                    ${Number(false)},
-                    ${Temporal.Now.timeZoneId()}
-                  );
-                `,
-              ).lastInsertRowid
-            };
-          `,
-        )!;
+        }>(sql`
+          select
+            *
+          from
+            "userSessions"
+          where
+            "id" = ${application.database.run(sql`
+              insert into
+                "userSessions" (
+                  "tokenTokenHash",
+                  "user",
+                  "lastUsedAt",
+                  "needsTwoFactorAuthentication",
+                  "timeZone"
+                )
+              values
+                (
+                  ${cryptography.TokenHash.hash(userSessionToken)},
+                  ${1},
+                  ${Temporal.Now.instant().toString()},
+                  ${Number(false)},
+                  ${Temporal.Now.timeZoneId()}
+                );
+            `).lastInsertRowid};
+        `)!;
         response.setCookie!("session", userSessionToken);
         response.redirect!("/");
       },
@@ -167,15 +171,15 @@ export default async (application: Application): Promise<void> => {
         id: number;
         userRolesWhoMayCreateCourses:
           "userRoleUser" | "userRoleStaff" | "userRoleSystemAdministrator";
-      }>(
-        sql`
-          select
-            "id",
-            "userRolesWhoMayCreateCourses"
-          from "systemSettings"
-          limit 1;
-        `,
-      );
+      }>(sql`
+        select
+          "id",
+          "userRolesWhoMayCreateCourses"
+        from
+          "systemSettings"
+        limit
+          1;
+      `);
       if (request.state.systemSettings === undefined) throw new Error();
       if (typeof request.cookies.session !== "string") {
         if (
@@ -200,19 +204,21 @@ export default async (application: Application): Promise<void> => {
         lastUsedAt: string;
         needsTwoFactorAuthentication: number;
         timeZone: string;
-      }>(
-        sql`
-          select
-            "id",
-            "tokenTokenHash",
-            "user",
-            "lastUsedAt",
-            "needsTwoFactorAuthentication",
-            "timeZone"
-          from "userSessions"
-          where "tokenTokenHash" = ${cryptography.TokenHash.hash(request.cookies.session)};
-        `,
-      );
+      }>(sql`
+        select
+          "id",
+          "tokenTokenHash",
+          "user",
+          "lastUsedAt",
+          "needsTwoFactorAuthentication",
+          "timeZone"
+        from
+          "userSessions"
+        where
+          "tokenTokenHash" = ${cryptography.TokenHash.hash(
+            request.cookies.session,
+          )};
+      `);
       if (request.state.userSession === undefined) {
         if (request.liveConnection) return;
         response.deleteCookie!("session");
@@ -276,43 +282,43 @@ export default async (application: Application): Promise<void> => {
         courseAIProviderAPIKeyEncrypted: string | null;
         courseAIProviderBaseURL: string | null;
         courseAIProviderModel: string | null;
-      }>(
-        sql`
-          select
-            "id",
-            "publicId",
-            "name",
-            "email",
-            "emailVerificationEmail",
-            "emailVerificationNonceTokenHash",
-            "emailVerificationNonceCreatedAt",
-            "passwordPasswordHash",
-            "passwordResetNonceTokenHash",
-            "passwordResetNonceCreatedAt",
-            "twoFactorAuthenticationEnabled",
-            "twoFactorAuthenticationSecretEncrypted",
-            "twoFactorAuthenticationRecoveryCodesPasswordHashes",
-            "avatarColor",
-            "avatarImage",
-            "userRole",
-            "darkMode",
-            "sidebarWidth",
-            "emailNotificationsForCourseForumForAllMessages",
-            "emailNotificationsForCourseForumForMessagesIncludingAMention",
-            "emailNotificationsForCourseForumForMessagesInConversationsInWhichYouParticipated",
-            "emailNotificationsForCourseForumForMessagesInConversationsThatYouStarted",
-            "userAnonymityPreferred",
-            "mostRecentlyVisitedCourseParticipation",
-            "deleteMyAccountNonceTokenHash",
-            "deleteMyAccountNonceCreatedAt",
-            "courseAIProviderType",
-            "courseAIProviderAPIKeyEncrypted",
-            "courseAIProviderBaseURL",
-            "courseAIProviderModel"
-          from "users"
-          where "id" = ${request.state.userSession.user};
-        `,
-      );
+      }>(sql`
+        select
+          "id",
+          "publicId",
+          "name",
+          "email",
+          "emailVerificationEmail",
+          "emailVerificationNonceTokenHash",
+          "emailVerificationNonceCreatedAt",
+          "passwordPasswordHash",
+          "passwordResetNonceTokenHash",
+          "passwordResetNonceCreatedAt",
+          "twoFactorAuthenticationEnabled",
+          "twoFactorAuthenticationSecretEncrypted",
+          "twoFactorAuthenticationRecoveryCodesPasswordHashes",
+          "avatarColor",
+          "avatarImage",
+          "userRole",
+          "darkMode",
+          "sidebarWidth",
+          "emailNotificationsForCourseForumForAllMessages",
+          "emailNotificationsForCourseForumForMessagesIncludingAMention",
+          "emailNotificationsForCourseForumForMessagesInConversationsInWhichYouParticipated",
+          "emailNotificationsForCourseForumForMessagesInConversationsThatYouStarted",
+          "userAnonymityPreferred",
+          "mostRecentlyVisitedCourseParticipation",
+          "deleteMyAccountNonceTokenHash",
+          "deleteMyAccountNonceCreatedAt",
+          "courseAIProviderType",
+          "courseAIProviderAPIKeyEncrypted",
+          "courseAIProviderBaseURL",
+          "courseAIProviderModel"
+        from
+          "users"
+        where
+          "id" = ${request.state.userSession.user};
+      `);
       if (request.state.user === undefined) throw new Error();
       if (
         request.state.user.email ===
@@ -348,13 +354,13 @@ export default async (application: Application): Promise<void> => {
         return;
       }
       request.state.userSession.lastUsedAt = Temporal.Now.instant().toString();
-      application.database.run(
-        sql`
-          update "userSessions"
-          set "lastUsedAt" = ${request.state.userSession.lastUsedAt}
-          where "id" = ${request.state.userSession.id};
-        `,
-      );
+      application.database.run(sql`
+        update "userSessions"
+        set
+          "lastUsedAt" = ${request.state.userSession.lastUsedAt}
+        where
+          "id" = ${request.state.userSession.id};
+      `);
     },
   });
 
@@ -362,11 +368,14 @@ export default async (application: Application): Promise<void> => {
     node.setInterval(
       { duration: Temporal.Duration.from({ hours: 1 }).total("milliseconds") },
       () => {
-        application.database.run(
-          sql`
-            delete from "userSessions" where "lastUsedAt" < ${Temporal.Now.zonedDateTimeISO().subtract({ days: 30 }).toInstant().toString()};
-          `,
-        );
+        application.database.run(sql`
+          delete from "userSessions"
+          where
+            "lastUsedAt" < ${Temporal.Now.zonedDateTimeISO()
+              .subtract({ days: 30 })
+              .toInstant()
+              .toString()};
+        `);
       },
     );
 
@@ -409,9 +418,7 @@ export default async (application: Application): Promise<void> => {
               <details>
                 <summary
                   class="button button--rectangle button--transparent"
-                  css="${css`
-                    font-weight: var(--font-weight--500);
-                  `}"
+                  css="${css` font-weight: var(--font-weight--500); `}"
                 >
                   <span
                     css="${css`
@@ -439,10 +446,7 @@ export default async (application: Application): Promise<void> => {
                   css="${css`
                     padding: var(--size--0-5rem) var(--size--0rem);
                     border-bottom: var(--border-width--1px) solid
-                      light-dark(
-                        var(--color--slate--8),
-                        var(--color--slate--2)
-                      );
+                      light-dark(var(--color--slate--8), var(--color--slate--2));
                     display: flex;
                     flex-direction: column;
                     gap: var(--size--1rem);
@@ -452,7 +456,8 @@ export default async (application: Application): Promise<void> => {
                     type="hidden"
                     name="timeZone"
                     javascript="${javascript`
-                      this.value = Intl.DateTimeFormat().resolvedOptions().timeZone;
+                      this.value =
+                        Intl.DateTimeFormat().resolvedOptions().timeZone;
                     `}"
                   />
                   <label>
@@ -469,20 +474,14 @@ export default async (application: Application): Promise<void> => {
                     >
                       Name
                     </div>
-                    <div
-                      css="${css`
-                        display: flex;
-                      `}"
-                    >
+                    <div css="${css` display: flex; `}">
                       <input
                         type="text"
                         name="name"
                         required
                         maxlength="2000"
                         class="input--text"
-                        css="${css`
-                          flex: 1;
-                        `}"
+                        css="${css` flex: 1; `}"
                       />
                     </div>
                   </label>
@@ -500,20 +499,14 @@ export default async (application: Application): Promise<void> => {
                     >
                       Email
                     </div>
-                    <div
-                      css="${css`
-                        display: flex;
-                      `}"
-                    >
+                    <div css="${css` display: flex; `}">
                       <input
                         type="email"
                         name="email"
                         required
                         maxlength="2000"
                         class="input--text"
-                        css="${css`
-                          flex: 1;
-                        `}"
+                        css="${css` flex: 1; `}"
                       />
                     </div>
                   </label>
@@ -531,11 +524,7 @@ export default async (application: Application): Promise<void> => {
                     >
                       Password
                     </div>
-                    <div
-                      css="${css`
-                        display: flex;
-                      `}"
-                    >
+                    <div css="${css` display: flex; `}">
                       <input
                         type="password"
                         name="password"
@@ -543,9 +532,7 @@ export default async (application: Application): Promise<void> => {
                         minlength="8"
                         maxlength="2000"
                         class="input--text"
-                        css="${css`
-                          flex: 1;
-                        `}"
+                        css="${css` flex: 1; `}"
                       />
                     </div>
                   </label>
@@ -563,24 +550,25 @@ export default async (application: Application): Promise<void> => {
                     >
                       Password confirmation
                     </div>
-                    <div
-                      css="${css`
-                        display: flex;
-                      `}"
-                    >
+                    <div css="${css` display: flex; `}">
                       <input
                         type="password"
                         required
                         minlength="8"
                         maxlength="2000"
                         class="input--text"
-                        css="${css`
-                          flex: 1;
-                        `}"
+                        css="${css` flex: 1; `}"
                         javascript="${javascript`
                           this.onvalidate = () => {
-                            if (this.value !== this.closest('[type~="form"]').querySelector('[name="password"]').value)
-                              throw new radicallyStraightforward.ValidationError("“Password” and “Password confirmation” don’t match.");
+                            if (
+                              this.value !==
+                              this.closest('[type~="form"]').querySelector(
+                                '[name="password"]',
+                              ).value
+                            )
+                              throw new radicallyStraightforward.ValidationError(
+                                "“Password” and “Password confirmation” don’t match.",
+                              );
                           };
                         `}"
                       />
@@ -601,16 +589,10 @@ export default async (application: Application): Promise<void> => {
                   </div>
                 </div>
               </details>
-              <details
-                javascript="${javascript`
-                  this.isModified = false;
-                `}"
-              >
+              <details javascript="${javascript` this.isModified = false; `}">
                 <summary
                   class="button button--rectangle button--transparent"
-                  css="${css`
-                    font-weight: var(--font-weight--500);
-                  `}"
+                  css="${css` font-weight: var(--font-weight--500); `}"
                 >
                   <span
                     css="${css`
@@ -658,7 +640,9 @@ export default async (application: Application): Promise<void> => {
                           transition-property: var(
                             --transition-property--transform
                           );
-                          transition-duration: var(--transition-duration--150ms);
+                          transition-duration: var(
+                            --transition-duration--150ms
+                          );
                           transition-timing-function: var(
                             --transition-timing-function--ease-in-out
                           );
@@ -691,7 +675,8 @@ export default async (application: Application): Promise<void> => {
                         type="hidden"
                         name="timeZone"
                         javascript="${javascript`
-                          this.value = Intl.DateTimeFormat().resolvedOptions().timeZone;
+                          this.value =
+                            Intl.DateTimeFormat().resolvedOptions().timeZone;
                         `}"
                       />
                       <label>
@@ -708,20 +693,14 @@ export default async (application: Application): Promise<void> => {
                         >
                           Email
                         </div>
-                        <div
-                          css="${css`
-                            display: flex;
-                          `}"
-                        >
+                        <div css="${css` display: flex; `}">
                           <input
                             type="email"
                             name="email"
                             required
                             maxlength="2000"
                             class="input--text"
-                            css="${css`
-                              flex: 1;
-                            `}"
+                            css="${css` flex: 1; `}"
                           />
                         </div>
                       </label>
@@ -739,11 +718,7 @@ export default async (application: Application): Promise<void> => {
                         >
                           Password
                         </div>
-                        <div
-                          css="${css`
-                            display: flex;
-                          `}"
-                        >
+                        <div css="${css` display: flex; `}">
                           <input
                             type="password"
                             name="password"
@@ -751,9 +726,7 @@ export default async (application: Application): Promise<void> => {
                             minlength="8"
                             maxlength="2000"
                             class="input--text"
-                            css="${css`
-                              flex: 1;
-                            `}"
+                            css="${css` flex: 1; `}"
                           />
                         </div>
                       </label>
@@ -791,7 +764,9 @@ export default async (application: Application): Promise<void> => {
                           transition-property: var(
                             --transition-property--transform
                           );
-                          transition-duration: var(--transition-duration--150ms);
+                          transition-duration: var(
+                            --transition-duration--150ms
+                          );
                           transition-timing-function: var(
                             --transition-timing-function--ease-in-out
                           );
@@ -807,9 +782,8 @@ export default async (application: Application): Promise<void> => {
                     <div
                       type="form"
                       method="POST"
-                      action="/authentication/reset-password${
-                        request.URL.search
-                      }"
+                      action="/authentication/reset-password${request.URL
+                        .search}"
                       css="${css`
                         padding: var(--size--0-5rem) var(--size--0rem);
                         border-bottom: var(--border-width--1px) solid
@@ -836,20 +810,14 @@ export default async (application: Application): Promise<void> => {
                         >
                           Email
                         </div>
-                        <div
-                          css="${css`
-                            display: flex;
-                          `}"
-                        >
+                        <div css="${css` display: flex; `}">
                           <input
                             type="email"
                             name="email"
                             required
                             maxlength="2000"
                             class="input--text"
-                            css="${css`
-                              flex: 1;
-                            `}"
+                            css="${css` flex: 1; `}"
                           />
                         </div>
                       </label>
@@ -868,72 +836,77 @@ export default async (application: Application): Promise<void> => {
                       </div>
                     </div>
                   </details>
-                  $${
-                    application.userConfiguration.saml !== undefined
-                      ? html`
-                          <details>
-                            <summary
-                              class="button button--rectangle button--transparent"
+                  $${application.userConfiguration.saml !== undefined
+                    ? html`
+                        <details>
+                          <summary
+                            class="button button--rectangle button--transparent"
+                            css="${css`
+                              font-size: var(--font-size--0-75rem);
+                              line-height: var(
+                                --font-size--0-75rem--line-height
+                              );
+                              font-weight: var(--font-weight--600);
+                              color: light-dark(
+                                var(--color--slate--4),
+                                var(--color--slate--6)
+                              );
+                            `}"
+                          >
+                            <span
                               css="${css`
-                                font-size: var(--font-size--0-75rem);
-                                line-height: var(--font-size--0-75rem--line-height);
-                                font-weight: var(--font-weight--600);
-                                color: light-dark(
-                                  var(--color--slate--4),
-                                  var(--color--slate--6)
+                                display: inline-block;
+                                transition-property: var(
+                                  --transition-property--transform
                                 );
+                                transition-duration: var(
+                                  --transition-duration--150ms
+                                );
+                                transition-timing-function: var(
+                                  --transition-timing-function--ease-in-out
+                                );
+                                details[open] > summary > & {
+                                  rotate: var(--rotate--90deg);
+                                }
                               `}"
                             >
-                              <span
-                                css="${css`
-                                  display: inline-block;
-                                  transition-property: var(
-                                    --transition-property--transform
-                                  );
-                                  transition-duration: var(
-                                    --transition-duration--150ms
-                                  );
-                                  transition-timing-function: var(
-                                    --transition-timing-function--ease-in-out
-                                  );
-                                  details[open] > summary > & {
-                                    rotate: var(--rotate--90deg);
-                                  }
-                                `}"
-                              >
-                                <i class="bi bi-chevron-right"></i>
-                              </span>
-                              Institution credentials
-                            </summary>
-                            <div
-                              css="${css`
-                                padding: var(--size--0-5rem) var(--size--0rem);
-                                border-bottom: var(--border-width--1px) solid
-                                  light-dark(
-                                    var(--color--slate--8),
-                                    var(--color--slate--2)
-                                  );
-                                display: flex;
-                                flex-direction: column;
-                                gap: var(--size--1rem);
-                              `}"
-                            >
-                              $${application.userConfiguration.saml.identityProviders.map(
-                                (identityProvider) => html`
-                                  <div>
-                                    <a
-                                      href="/authentication/saml/initiate?${new URLSearchParams({ ...request.search, idpIssuer: identityProvider.idpIssuer! }).toString()}"
-                                      class="link"
-                                      >${identityProvider.name}</a
-                                    >
-                                  </div>
-                                `,
-                              )}
-                            </div>
-                          </details>
-                        `
-                      : html``
-                  }
+                              <i class="bi bi-chevron-right"></i>
+                            </span>
+                            Institution credentials
+                          </summary>
+                          <div
+                            css="${css`
+                              padding: var(--size--0-5rem) var(--size--0rem);
+                              border-bottom: var(--border-width--1px) solid
+                                light-dark(
+                                  var(--color--slate--8),
+                                  var(--color--slate--2)
+                                );
+                              display: flex;
+                              flex-direction: column;
+                              gap: var(--size--1rem);
+                            `}"
+                          >
+                            $${application.userConfiguration.saml.identityProviders.map(
+                              (identityProvider) => html`
+                                <div>
+                                  <a
+                                    href="/authentication/saml/initiate?${new URLSearchParams(
+                                      {
+                                        ...request.search,
+                                        idpIssuer: identityProvider.idpIssuer!,
+                                      },
+                                    ).toString()}"
+                                    class="link"
+                                    >${identityProvider.name}</a
+                                  >
+                                </div>
+                              `,
+                            )}
+                          </div>
+                        </details>
+                      `
+                    : html``}
                 </div>
               </details>
             </div>
@@ -985,13 +958,14 @@ export default async (application: Application): Promise<void> => {
       );
       application.database.transaction(() => {
         if (
-          application.database.get(
-            sql`
-              select true
-              from "users"
-              where "email" = ${request.body.email!};
-            `,
-          ) !== undefined
+          application.database.get(sql`
+            select
+              true
+            from
+              "users"
+            where
+              "email" = ${request.body.email!};
+          `) !== undefined
         ) {
           application.database.backgroundJob({
             type: "email",
@@ -1009,30 +983,27 @@ export default async (application: Application): Promise<void> => {
                   If it was you, please sign in instead (if you don’t remember
                   your password use the “Forgot password” feature):
                   <a
-                    href="https://${
-                      application.userConfiguration.hostname
-                    }/authentication${request.URL.search}"
-                    >https://${
-                      application.userConfiguration.hostname
-                    }/authentication${request.URL.search}</a
+                    href="https://${application.userConfiguration
+                      .hostname}/authentication${request.URL.search}"
+                    >https://${application.userConfiguration
+                      .hostname}/authentication${request.URL.search}</a
                   >
                 </p>
                 <p>
                   If it was not you, please report the issue to
                   <a
-                    href="mailto:${
-                      application.userConfiguration.systemAdministratorEmail ??
-                      "system-administrator@courselore.org"
-                    }?${new URLSearchParams({
-                      subject: "Potential impersonation",
-                      body: `Email: ${request.body.email}`,
-                    })
+                    href="mailto:${application.userConfiguration
+                      .systemAdministratorEmail ??
+                    "system-administrator@courselore.org"}?${new URLSearchParams(
+                      {
+                        subject: "Potential impersonation",
+                        body: `Email: ${request.body.email}`,
+                      },
+                    )
                       .toString()
                       .replaceAll("+", "%20")}"
-                    >${
-                      application.userConfiguration.systemAdministratorEmail ??
-                      "system-administrator@courselore.org"
-                    }</a
+                    >${application.userConfiguration.systemAdministratorEmail ??
+                    "system-administrator@courselore.org"}</a
                   >
                 </p>
               `,
@@ -1094,98 +1065,96 @@ export default async (application: Application): Promise<void> => {
           courseAIProviderAPIKeyEncrypted: string | null;
           courseAIProviderBaseURL: string | null;
           courseAIProviderModel: string | null;
-        }>(
-          sql`
-            select * from "users" where "id" = ${
-              application.database.run(
-                sql`
-                  insert into "users" (
-                    "publicId",
-                    "name",
-                    "email",
-                    "emailVerificationEmail",
-                    "emailVerificationNonceTokenHash",
-                    "emailVerificationNonceCreatedAt",
-                    "passwordPasswordHash",
-                    "passwordResetNonceTokenHash",
-                    "passwordResetNonceCreatedAt",
-                    "twoFactorAuthenticationEnabled",
-                    "twoFactorAuthenticationSecretEncrypted",
-                    "twoFactorAuthenticationRecoveryCodesPasswordHashes",
-                    "avatarColor",
-                    "avatarImage",
-                    "userRole",
-                    "darkMode",
-                    "sidebarWidth",
-                    "emailNotificationsForCourseForumForAllMessages",
-                    "emailNotificationsForCourseForumForMessagesIncludingAMention",
-                    "emailNotificationsForCourseForumForMessagesInConversationsInWhichYouParticipated",
-                    "emailNotificationsForCourseForumForMessagesInConversationsThatYouStarted",
-                    "userAnonymityPreferred",
-                    "mostRecentlyVisitedCourseParticipation",
-                    "deleteMyAccountNonceTokenHash",
-                    "deleteMyAccountNonceCreatedAt"
-                  )
-                  values (
-                    ${cryptoRandomString({ length: 20, type: "numeric" })},
-                    ${request.body.name!},
-                    ${request.body.email!},
-                    ${request.body.email!},
-                    ${emailVerificationNonceTokenHash},
-                    ${Temporal.Now.instant().toString()},
-                    ${passwordPasswordHash},
-                    ${null},
-                    ${null},
-                    ${Number(false)},
-                    ${null},
-                    ${null},
-                    ${
-                      [
-                        "red",
-                        "orange",
-                        "amber",
-                        "yellow",
-                        "lime",
-                        "green",
-                        "emerald",
-                        "teal",
-                        "cyan",
-                        "sky",
-                        "blue",
-                        "indigo",
-                        "violet",
-                        "purple",
-                        "fuchsia",
-                        "pink",
-                        "rose",
-                      ][Math.floor(Math.random() * 17)]
-                    },
-                    ${null},
-                    ${
-                      application.database.get<{ count: number }>(
-                        sql`
-                          select count(*) as "count" from "users";
-                        `,
-                      )!.count === 0
-                        ? "userRoleSystemAdministrator"
-                        : "userRoleUser"
-                    },
-                    ${"userDarkModeSystem"},
-                    ${80 * 4},
-                    ${Number(false)},
-                    ${Number(true)},
-                    ${Number(true)},
-                    ${Number(true)},
-                    ${"userAnonymityPreferredNone"},
-                    ${null},
-                    ${null},
-                    ${null}
-                  );
-                `,
-              ).lastInsertRowid
-            };
-          `,
-        )!;
+        }>(sql`
+          select
+            *
+          from
+            "users"
+          where
+            "id" = ${application.database.run(sql`
+              insert into
+                "users" (
+                  "publicId",
+                  "name",
+                  "email",
+                  "emailVerificationEmail",
+                  "emailVerificationNonceTokenHash",
+                  "emailVerificationNonceCreatedAt",
+                  "passwordPasswordHash",
+                  "passwordResetNonceTokenHash",
+                  "passwordResetNonceCreatedAt",
+                  "twoFactorAuthenticationEnabled",
+                  "twoFactorAuthenticationSecretEncrypted",
+                  "twoFactorAuthenticationRecoveryCodesPasswordHashes",
+                  "avatarColor",
+                  "avatarImage",
+                  "userRole",
+                  "darkMode",
+                  "sidebarWidth",
+                  "emailNotificationsForCourseForumForAllMessages",
+                  "emailNotificationsForCourseForumForMessagesIncludingAMention",
+                  "emailNotificationsForCourseForumForMessagesInConversationsInWhichYouParticipated",
+                  "emailNotificationsForCourseForumForMessagesInConversationsThatYouStarted",
+                  "userAnonymityPreferred",
+                  "mostRecentlyVisitedCourseParticipation",
+                  "deleteMyAccountNonceTokenHash",
+                  "deleteMyAccountNonceCreatedAt"
+                )
+              values
+                (
+                  ${cryptoRandomString({ length: 20, type: "numeric" })},
+                  ${request.body.name!},
+                  ${request.body.email!},
+                  ${request.body.email!},
+                  ${emailVerificationNonceTokenHash},
+                  ${Temporal.Now.instant().toString()},
+                  ${passwordPasswordHash},
+                  ${null},
+                  ${null},
+                  ${Number(false)},
+                  ${null},
+                  ${null},
+                  ${[
+                    "red",
+                    "orange",
+                    "amber",
+                    "yellow",
+                    "lime",
+                    "green",
+                    "emerald",
+                    "teal",
+                    "cyan",
+                    "sky",
+                    "blue",
+                    "indigo",
+                    "violet",
+                    "purple",
+                    "fuchsia",
+                    "pink",
+                    "rose",
+                  ][Math.floor(Math.random() * 17)]},
+                  ${null},
+                  ${application.database.get<{ count: number }>(sql`
+                    select
+                      count(*) as "count"
+                    from
+                      "users";
+                  `)!.count === 0
+                    ? "userRoleSystemAdministrator"
+                    : "userRoleUser"},
+                  ${"userDarkModeSystem"},
+                  ${80 * 4},
+                  ${Number(false)},
+                  ${Number(true)},
+                  ${Number(true)},
+                  ${Number(true)},
+                  ${"userAnonymityPreferredNone"},
+                  ${null},
+                  ${null},
+                  ${null}
+                );
+            `).lastInsertRowid};
+        `)!;
         const userSessionToken = cryptoRandomString({
           length: 100,
           type: "alphanumeric",
@@ -1197,30 +1166,31 @@ export default async (application: Application): Promise<void> => {
           lastUsedAt: string;
           needsTwoFactorAuthentication: number;
           timeZone: string;
-        }>(
-          sql`
-            select * from "userSessions" where "id" = ${
-              application.database.run(
-                sql`
-                  insert into "userSessions" (
-                    "tokenTokenHash",
-                    "user",
-                    "lastUsedAt",
-                    "needsTwoFactorAuthentication",
-                    "timeZone"
-                  )
-                  values (
-                    ${cryptography.TokenHash.hash(userSessionToken)},
-                    ${request.state.user.id},
-                    ${Temporal.Now.instant().toString()},
-                    ${Number(false)},
-                    ${request.body.timeZone!}
-                  );
-                `,
-              ).lastInsertRowid
-            };
-          `,
-        )!;
+        }>(sql`
+          select
+            *
+          from
+            "userSessions"
+          where
+            "id" = ${application.database.run(sql`
+              insert into
+                "userSessions" (
+                  "tokenTokenHash",
+                  "user",
+                  "lastUsedAt",
+                  "needsTwoFactorAuthentication",
+                  "timeZone"
+                )
+              values
+                (
+                  ${cryptography.TokenHash.hash(userSessionToken)},
+                  ${request.state.user.id},
+                  ${Temporal.Now.instant().toString()},
+                  ${Number(false)},
+                  ${request.body.timeZone!}
+                );
+            `).lastInsertRowid};
+        `)!;
         response.setCookie!("session", userSessionToken);
         application.database.backgroundJob({
           type: "email",
@@ -1237,34 +1207,27 @@ export default async (application: Application): Promise<void> => {
               <p>
                 If it was you, please confirm your email:
                 <a
-                  href="https://${
-                    application.userConfiguration.hostname
-                  }/authentication/email-verification/${emailVerificationNonce}${
-                    request.URL.search
-                  }"
-                  >https://${
-                    application.userConfiguration.hostname
-                  }/authentication/email-verification/${emailVerificationNonce}${
-                    request.URL.search
-                  }</a
+                  href="https://${application.userConfiguration
+                    .hostname}/authentication/email-verification/${emailVerificationNonce}${request
+                    .URL.search}"
+                  >https://${application.userConfiguration
+                    .hostname}/authentication/email-verification/${emailVerificationNonce}${request
+                    .URL.search}</a
                 >
               </p>
               <p>
                 If it was not you, please report the issue to
                 <a
-                  href="mailto:${
-                    application.userConfiguration.systemAdministratorEmail ??
-                    "system-administrator@courselore.org"
-                  }?${new URLSearchParams({
+                  href="mailto:${application.userConfiguration
+                    .systemAdministratorEmail ??
+                  "system-administrator@courselore.org"}?${new URLSearchParams({
                     subject: "Potential impersonation",
                     body: `Email: ${request.state.user.email}`,
                   })
                     .toString()
                     .replaceAll("+", "%20")}"
-                  >${
-                    application.userConfiguration.systemAdministratorEmail ??
-                    "system-administrator@courselore.org"
-                  }</a
+                  >${application.userConfiguration.systemAdministratorEmail ??
+                  "system-administrator@courselore.org"}</a
                 >
               </p>
             `,
@@ -1284,15 +1247,16 @@ export default async (application: Application): Promise<void> => {
         duration: Temporal.Duration.from({ minutes: 1 }).total("milliseconds"),
       },
       () => {
-        application.database.run(
-          sql`
-            update "users"
-            set
-              "emailVerificationNonceTokenHash" = null,
-              "emailVerificationNonceCreatedAt" = null
-            where "emailVerificationNonceCreatedAt" < ${Temporal.Now.instant().subtract({ minutes: 15 }).toString()};
-          `,
-        );
+        application.database.run(sql`
+          update "users"
+          set
+            "emailVerificationNonceTokenHash" = null,
+            "emailVerificationNonceCreatedAt" = null
+          where
+            "emailVerificationNonceCreatedAt" < ${Temporal.Now.instant()
+              .subtract({ minutes: 15 })
+              .toString()};
+        `);
       },
     );
 
@@ -1340,9 +1304,8 @@ export default async (application: Application): Promise<void> => {
               <div
                 type="form"
                 method="POST"
-                action="/authentication/email-verification/resend${
-                  request.URL.search
-                }"
+                action="/authentication/email-verification/resend${request.URL
+                  .search}"
                 css="${css`
                   display: flex;
                   flex-direction: column;
@@ -1363,19 +1326,13 @@ export default async (application: Application): Promise<void> => {
                   >
                     Email
                   </div>
-                  <div
-                    css="${css`
-                      display: flex;
-                    `}"
-                  >
+                  <div css="${css` display: flex; `}">
                     <input
                       type="email"
                       value="${request.state.user.emailVerificationEmail}"
                       disabled
                       class="input--text"
-                      css="${css`
-                        flex: 1;
-                      `}"
+                      css="${css` flex: 1; `}"
                     />
                   </div>
                 </label>
@@ -1385,27 +1342,34 @@ export default async (application: Application): Promise<void> => {
                     line-height: var(--font-size--0-75rem--line-height);
                   `}"
                 >
-                  $${
-                    typeof request.state.user
-                      .emailVerificationNonceCreatedAt === "string" &&
-                    Temporal.Now.instant().subtract({ minutes: 5 }).toString() <
-                      request.state.user.emailVerificationNonceCreatedAt
-                      ? html`
-                          <p>
-                            Wait until
-                            ${utilities.formatTime(Temporal.Instant.from(request.state.user.emailVerificationNonceCreatedAt).toZonedDateTimeISO(request.state.userSession!.timeZone).add({ minutes: 6 }))}
-                            before you can request a new email verification.
-                          </p>
-                        `
-                      : html`
-                          <button
-                            type="submit"
-                            class="button button--rectangle button--blue"
-                          >
-                            Send new email verification
-                          </button>
-                        `
-                  }
+                  $${typeof request.state.user
+                    .emailVerificationNonceCreatedAt === "string" &&
+                  Temporal.Now.instant().subtract({ minutes: 5 }).toString() <
+                    request.state.user.emailVerificationNonceCreatedAt
+                    ? html`
+                        <p>
+                          Wait until
+                          ${utilities.formatTime(
+                            Temporal.Instant.from(
+                              request.state.user
+                                .emailVerificationNonceCreatedAt,
+                            )
+                              .toZonedDateTimeISO(
+                                request.state.userSession!.timeZone,
+                              )
+                              .add({ minutes: 6 }),
+                          )}
+                          before you can request a new email verification.
+                        </p>
+                      `
+                    : html`
+                        <button
+                          type="submit"
+                          class="button button--rectangle button--blue"
+                        >
+                          Send new email verification
+                        </button>
+                      `}
                 </div>
               </div>
             </div>
@@ -1448,15 +1412,16 @@ export default async (application: Application): Promise<void> => {
         cryptography.TokenHash.hash(emailVerificationNonce);
       request.state.user.emailVerificationNonceCreatedAt =
         Temporal.Now.instant().toString();
-      application.database.run(
-        sql`
-          update "users"
-          set
-            "emailVerificationNonceTokenHash" = ${request.state.user.emailVerificationNonceTokenHash},
-            "emailVerificationNonceCreatedAt" = ${request.state.user.emailVerificationNonceCreatedAt}
-          where "id" = ${request.state.user.id};
-        `,
-      );
+      application.database.run(sql`
+        update "users"
+        set
+          "emailVerificationNonceTokenHash" = ${request.state.user
+            .emailVerificationNonceTokenHash},
+          "emailVerificationNonceCreatedAt" = ${request.state.user
+            .emailVerificationNonceCreatedAt}
+        where
+          "id" = ${request.state.user.id};
+      `);
       application.database.backgroundJob({
         type: "email",
         parameters: {
@@ -1472,34 +1437,27 @@ export default async (application: Application): Promise<void> => {
             <p>
               If it was you, please confirm your email:
               <a
-                href="https://${
-                  application.userConfiguration.hostname
-                }/authentication/email-verification/${emailVerificationNonce}${
-                  request.URL.search
-                }"
-                >https://${
-                  application.userConfiguration.hostname
-                }/authentication/email-verification/${emailVerificationNonce}${
-                  request.URL.search
-                }</a
+                href="https://${application.userConfiguration
+                  .hostname}/authentication/email-verification/${emailVerificationNonce}${request
+                  .URL.search}"
+                >https://${application.userConfiguration
+                  .hostname}/authentication/email-verification/${emailVerificationNonce}${request
+                  .URL.search}</a
               >
             </p>
             <p>
               If it was not you, please report the issue to
               <a
-                href="mailto:${
-                  application.userConfiguration.systemAdministratorEmail ??
-                  "system-administrator@courselore.org"
-                }?${new URLSearchParams({
+                href="mailto:${application.userConfiguration
+                  .systemAdministratorEmail ??
+                "system-administrator@courselore.org"}?${new URLSearchParams({
                   subject: "Potential impersonation",
                   body: `Email: ${request.state.user.emailVerificationEmail}`,
                 })
                   .toString()
                   .replaceAll("+", "%20")}"
-                >${
-                  application.userConfiguration.systemAdministratorEmail ??
-                  "system-administrator@courselore.org"
-                }</a
+                >${application.userConfiguration.systemAdministratorEmail ??
+                "system-administrator@courselore.org"}</a
               >
             </p>
           `,
@@ -1566,170 +1524,149 @@ export default async (application: Application): Promise<void> => {
               >
                 Email verification
               </div>
-              $${
-                request.state.user === undefined
-                  ? html`
-                      <div
-                        type="form"
-                        method="POST"
-                        action="/authentication/sign-in?${new URLSearchParams({
-                          redirect: `/authentication/email-verification/${
-                            request.pathname.emailVerificationNonce
-                          }${request.URL.search}`,
-                        }).toString()}"
-                        css="${css`
-                          display: flex;
-                          flex-direction: column;
-                          gap: var(--size--1rem);
-                        `}"
-                      >
-                        <input
-                          type="hidden"
-                          name="timeZone"
-                          javascript="${javascript`
-                            this.value = Intl.DateTimeFormat().resolvedOptions().timeZone;
-                          `}"
-                        />
-                        <label>
-                          <div
-                            css="${css`
-                              font-size: var(--font-size--0-75rem);
-                              line-height: var(--font-size--0-75rem--line-height);
-                              font-weight: var(--font-weight--600);
-                              color: light-dark(
-                                var(--color--slate--5),
-                                var(--color--slate--5)
-                              );
-                            `}"
-                          >
-                            Email
-                          </div>
-                          <div
-                            css="${css`
-                              display: flex;
-                            `}"
-                          >
-                            <input
-                              type="email"
-                              name="email"
-                              required
-                              maxlength="2000"
-                              autofocus
-                              class="input--text"
-                              css="${css`
-                                flex: 1;
-                              `}"
-                            />
-                          </div>
-                        </label>
-                        <label>
-                          <div
-                            css="${css`
-                              font-size: var(--font-size--0-75rem);
-                              line-height: var(--font-size--0-75rem--line-height);
-                              font-weight: var(--font-weight--600);
-                              color: light-dark(
-                                var(--color--slate--5),
-                                var(--color--slate--5)
-                              );
-                            `}"
-                          >
-                            Password
-                          </div>
-                          <div
-                            css="${css`
-                              display: flex;
-                            `}"
-                          >
-                            <input
-                              type="password"
-                              name="password"
-                              required
-                              minlength="8"
-                              maxlength="2000"
-                              class="input--text"
-                              css="${css`
-                                flex: 1;
-                              `}"
-                            />
-                          </div>
-                        </label>
-                        <div
-                          css="${css`
-                            font-size: var(--font-size--0-75rem);
-                            line-height: var(--font-size--0-75rem--line-height);
-                          `}"
-                        >
-                          <button
-                            type="submit"
-                            class="button button--rectangle button--blue"
-                          >
-                            Sign in
-                          </button>
-                        </div>
-                      </div>
-                    `
-                  : html`
-                      <div
-                        type="form"
-                        method="POST"
-                        action="/authentication/email-verification/${
+              $${request.state.user === undefined
+                ? html`
+                    <div
+                      type="form"
+                      method="POST"
+                      action="/authentication/sign-in?${new URLSearchParams({
+                        redirect: `/authentication/email-verification/${
                           request.pathname.emailVerificationNonce
-                        }${request.URL.search}"
-                        css="${css`
-                          display: flex;
-                          flex-direction: column;
-                          gap: var(--size--1rem);
+                        }${request.URL.search}`,
+                      }).toString()}"
+                      css="${css`
+                        display: flex;
+                        flex-direction: column;
+                        gap: var(--size--1rem);
+                      `}"
+                    >
+                      <input
+                        type="hidden"
+                        name="timeZone"
+                        javascript="${javascript`
+                          this.value =
+                            Intl.DateTimeFormat().resolvedOptions().timeZone;
                         `}"
-                      >
-                        <label>
-                          <div
-                            css="${css`
-                              font-size: var(--font-size--0-75rem);
-                              line-height: var(--font-size--0-75rem--line-height);
-                              font-weight: var(--font-weight--600);
-                              color: light-dark(
-                                var(--color--slate--5),
-                                var(--color--slate--5)
-                              );
-                            `}"
-                          >
-                            Email
-                          </div>
-                          <div
-                            css="${css`
-                              display: flex;
-                            `}"
-                          >
-                            <input
-                              type="email"
-                              value="${
-                                request.state.user.emailVerificationEmail!
-                              }"
-                              disabled
-                              class="input--text"
-                              css="${css`
-                                flex: 1;
-                              `}"
-                            />
-                          </div>
-                        </label>
+                      />
+                      <label>
                         <div
                           css="${css`
                             font-size: var(--font-size--0-75rem);
                             line-height: var(--font-size--0-75rem--line-height);
+                            font-weight: var(--font-weight--600);
+                            color: light-dark(
+                              var(--color--slate--5),
+                              var(--color--slate--5)
+                            );
                           `}"
                         >
-                          <button
-                            type="submit"
-                            class="button button--rectangle button--blue"
-                          >
-                            Verify email
-                          </button>
+                          Email
                         </div>
+                        <div css="${css` display: flex; `}">
+                          <input
+                            type="email"
+                            name="email"
+                            required
+                            maxlength="2000"
+                            autofocus
+                            class="input--text"
+                            css="${css` flex: 1; `}"
+                          />
+                        </div>
+                      </label>
+                      <label>
+                        <div
+                          css="${css`
+                            font-size: var(--font-size--0-75rem);
+                            line-height: var(--font-size--0-75rem--line-height);
+                            font-weight: var(--font-weight--600);
+                            color: light-dark(
+                              var(--color--slate--5),
+                              var(--color--slate--5)
+                            );
+                          `}"
+                        >
+                          Password
+                        </div>
+                        <div css="${css` display: flex; `}">
+                          <input
+                            type="password"
+                            name="password"
+                            required
+                            minlength="8"
+                            maxlength="2000"
+                            class="input--text"
+                            css="${css` flex: 1; `}"
+                          />
+                        </div>
+                      </label>
+                      <div
+                        css="${css`
+                          font-size: var(--font-size--0-75rem);
+                          line-height: var(--font-size--0-75rem--line-height);
+                        `}"
+                      >
+                        <button
+                          type="submit"
+                          class="button button--rectangle button--blue"
+                        >
+                          Sign in
+                        </button>
                       </div>
-                    `
-              }
+                    </div>
+                  `
+                : html`
+                    <div
+                      type="form"
+                      method="POST"
+                      action="/authentication/email-verification/${request
+                        .pathname.emailVerificationNonce}${request.URL.search}"
+                      css="${css`
+                        display: flex;
+                        flex-direction: column;
+                        gap: var(--size--1rem);
+                      `}"
+                    >
+                      <label>
+                        <div
+                          css="${css`
+                            font-size: var(--font-size--0-75rem);
+                            line-height: var(--font-size--0-75rem--line-height);
+                            font-weight: var(--font-weight--600);
+                            color: light-dark(
+                              var(--color--slate--5),
+                              var(--color--slate--5)
+                            );
+                          `}"
+                        >
+                          Email
+                        </div>
+                        <div css="${css` display: flex; `}">
+                          <input
+                            type="email"
+                            value="${request.state.user
+                              .emailVerificationEmail!}"
+                            disabled
+                            class="input--text"
+                            css="${css` flex: 1; `}"
+                          />
+                        </div>
+                      </label>
+                      <div
+                        css="${css`
+                          font-size: var(--font-size--0-75rem);
+                          line-height: var(--font-size--0-75rem--line-height);
+                        `}"
+                      >
+                        <button
+                          type="submit"
+                          class="button button--rectangle button--blue"
+                        >
+                          Verify email
+                        </button>
+                      </div>
+                    </div>
+                  `}
             </div>
           `,
         }),
@@ -1787,25 +1724,25 @@ export default async (application: Application): Promise<void> => {
       request.state.user.emailVerificationEmail = null;
       request.state.user.emailVerificationNonceTokenHash = null;
       request.state.user.emailVerificationNonceCreatedAt = null;
-      application.database.run(
-        sql`
-          update "users"
-          set
-            "email" = ${request.state.user.email},
-            "emailVerificationEmail" = ${request.state.user.emailVerificationEmail},
-            "emailVerificationNonceTokenHash" = ${request.state.user.emailVerificationNonceTokenHash},
-            "emailVerificationNonceCreatedAt" = ${request.state.user.emailVerificationNonceCreatedAt}
-          where "id" = ${request.state.user.id};
-        `,
-      );
-      application.database.run(
-        sql`
-          delete from "userSessions"
-          where
-            "id" != ${request.state.userSession.id} and
-            "user" = ${request.state.user.id};
-        `,
-      );
+      application.database.run(sql`
+        update "users"
+        set
+          "email" = ${request.state.user.email},
+          "emailVerificationEmail" = ${request.state.user
+            .emailVerificationEmail},
+          "emailVerificationNonceTokenHash" = ${request.state.user
+            .emailVerificationNonceTokenHash},
+          "emailVerificationNonceCreatedAt" = ${request.state.user
+            .emailVerificationNonceCreatedAt}
+        where
+          "id" = ${request.state.user.id};
+      `);
+      application.database.run(sql`
+        delete from "userSessions"
+        where
+          "id" != ${request.state.userSession.id}
+          and "user" = ${request.state.user.id};
+      `);
       response.setFlash!(html`
         <div class="flash--green">The email was verified successfully.</div>
       `);
@@ -1899,43 +1836,43 @@ export default async (application: Application): Promise<void> => {
         courseAIProviderAPIKeyEncrypted: string | null;
         courseAIProviderBaseURL: string | null;
         courseAIProviderModel: string | null;
-      }>(
-        sql`
-          select
-            "id",
-            "publicId",
-            "name",
-            "email",
-            "emailVerificationEmail",
-            "emailVerificationNonceTokenHash",
-            "emailVerificationNonceCreatedAt",
-            "passwordPasswordHash",
-            "passwordResetNonceTokenHash",
-            "passwordResetNonceCreatedAt",
-            "twoFactorAuthenticationEnabled",
-            "twoFactorAuthenticationSecretEncrypted",
-            "twoFactorAuthenticationRecoveryCodesPasswordHashes",
-            "avatarColor",
-            "avatarImage",
-            "userRole",
-            "darkMode",
-            "sidebarWidth",
-            "emailNotificationsForCourseForumForAllMessages",
-            "emailNotificationsForCourseForumForMessagesIncludingAMention",
-            "emailNotificationsForCourseForumForMessagesInConversationsInWhichYouParticipated",
-            "emailNotificationsForCourseForumForMessagesInConversationsThatYouStarted",
-            "userAnonymityPreferred",
-            "mostRecentlyVisitedCourseParticipation",
-            "deleteMyAccountNonceTokenHash",
-            "deleteMyAccountNonceCreatedAt",
-            "courseAIProviderType",
-            "courseAIProviderAPIKeyEncrypted",
-            "courseAIProviderBaseURL",
-            "courseAIProviderModel"
-          from "users"
-          where "email" = ${request.body.email};
-        `,
-      );
+      }>(sql`
+        select
+          "id",
+          "publicId",
+          "name",
+          "email",
+          "emailVerificationEmail",
+          "emailVerificationNonceTokenHash",
+          "emailVerificationNonceCreatedAt",
+          "passwordPasswordHash",
+          "passwordResetNonceTokenHash",
+          "passwordResetNonceCreatedAt",
+          "twoFactorAuthenticationEnabled",
+          "twoFactorAuthenticationSecretEncrypted",
+          "twoFactorAuthenticationRecoveryCodesPasswordHashes",
+          "avatarColor",
+          "avatarImage",
+          "userRole",
+          "darkMode",
+          "sidebarWidth",
+          "emailNotificationsForCourseForumForAllMessages",
+          "emailNotificationsForCourseForumForMessagesIncludingAMention",
+          "emailNotificationsForCourseForumForMessagesInConversationsInWhichYouParticipated",
+          "emailNotificationsForCourseForumForMessagesInConversationsThatYouStarted",
+          "userAnonymityPreferred",
+          "mostRecentlyVisitedCourseParticipation",
+          "deleteMyAccountNonceTokenHash",
+          "deleteMyAccountNonceCreatedAt",
+          "courseAIProviderType",
+          "courseAIProviderAPIKeyEncrypted",
+          "courseAIProviderBaseURL",
+          "courseAIProviderModel"
+        from
+          "users"
+        where
+          "email" = ${request.body.email};
+      `);
       if (
         !(await cryptography.PasswordHash.verify(
           request.state.user?.passwordPasswordHash ??
@@ -1961,30 +1898,31 @@ export default async (application: Application): Promise<void> => {
         lastUsedAt: string;
         needsTwoFactorAuthentication: number;
         timeZone: string;
-      }>(
-        sql`
-          select * from "userSessions" where "id" = ${
-            application.database.run(
-              sql`
-                insert into "userSessions" (
-                  "tokenTokenHash",
-                  "user",
-                  "lastUsedAt",
-                  "needsTwoFactorAuthentication",
-                  "timeZone"
-                )
-                values (
-                  ${cryptography.TokenHash.hash(userSessionToken)},
-                  ${request.state.user.id},
-                  ${Temporal.Now.instant().toString()},
-                  ${request.state.user.twoFactorAuthenticationEnabled},
-                  ${request.body.timeZone}
-                );
-              `,
-            ).lastInsertRowid
-          };
-        `,
-      )!;
+      }>(sql`
+        select
+          *
+        from
+          "userSessions"
+        where
+          "id" = ${application.database.run(sql`
+            insert into
+              "userSessions" (
+                "tokenTokenHash",
+                "user",
+                "lastUsedAt",
+                "needsTwoFactorAuthentication",
+                "timeZone"
+              )
+            values
+              (
+                ${cryptography.TokenHash.hash(userSessionToken)},
+                ${request.state.user.id},
+                ${Temporal.Now.instant().toString()},
+                ${request.state.user.twoFactorAuthenticationEnabled},
+                ${request.body.timeZone}
+              );
+          `).lastInsertRowid};
+      `)!;
       response.setCookie!("session", userSessionToken);
       application.database.backgroundJob({
         type: "email",
@@ -2000,19 +1938,16 @@ export default async (application: Application): Promise<void> => {
             <p>
               If it was not you, please report the issue to
               <a
-                href="mailto:${
-                  application.userConfiguration.systemAdministratorEmail ??
-                  "system-administrator@courselore.org"
-                }?${new URLSearchParams({
+                href="mailto:${application.userConfiguration
+                  .systemAdministratorEmail ??
+                "system-administrator@courselore.org"}?${new URLSearchParams({
                   subject: "Potential impersonation",
                   body: `Email: ${request.state.user.email}`,
                 })
                   .toString()
                   .replaceAll("+", "%20")}"
-                >${
-                  application.userConfiguration.systemAdministratorEmail ??
-                  "system-administrator@courselore.org"
-                }</a
+                >${application.userConfiguration.systemAdministratorEmail ??
+                "system-administrator@courselore.org"}</a
               >
             </p>
           `,
@@ -2067,9 +2002,8 @@ export default async (application: Application): Promise<void> => {
               <div
                 type="form"
                 method="POST"
-                action="/authentication/sign-in/two-factor-authentication${
-                  request.URL.search
-                }"
+                action="/authentication/sign-in/two-factor-authentication${request
+                  .URL.search}"
                 css="${css`
                   display: flex;
                   flex-direction: column;
@@ -2098,11 +2032,7 @@ export default async (application: Application): Promise<void> => {
                     >
                       Two-factor authentication code
                     </div>
-                    <div
-                      css="${css`
-                        display: flex;
-                      `}"
-                    >
+                    <div css="${css` display: flex; `}">
                       <input
                         type="text"
                         inputmode="numeric"
@@ -2110,9 +2040,7 @@ export default async (application: Application): Promise<void> => {
                         required
                         minlength="6"
                         class="input--text"
-                        css="${css`
-                          flex: 1;
-                        `}"
+                        css="${css` flex: 1; `}"
                       />
                     </div>
                   </label>
@@ -2132,10 +2060,18 @@ export default async (application: Application): Promise<void> => {
                       class="button button--rectangle button--transparent"
                       javascript="${javascript`
                         this.onclick = () => {
-                          this.closest('[type~="form"]').querySelector('[key~="twoFactorAuthenticationCode"]').hidden = true;
-                          this.closest('[type~="form"]').querySelector('[name="twoFactorAuthenticationCode"]').disabled = true;
-                          this.closest('[type~="form"]').querySelector('[key~="twoFactorAuthenticationRecoveryCode"]').hidden = false;
-                          this.closest('[type~="form"]').querySelector('[name="twoFactorAuthenticationRecoveryCode"]').disabled = false;
+                          this.closest('[type~="form"]').querySelector(
+                            '[key~="twoFactorAuthenticationCode"]',
+                          ).hidden = true;
+                          this.closest('[type~="form"]').querySelector(
+                            '[name="twoFactorAuthenticationCode"]',
+                          ).disabled = true;
+                          this.closest('[type~="form"]').querySelector(
+                            '[key~="twoFactorAuthenticationRecoveryCode"]',
+                          ).hidden = false;
+                          this.closest('[type~="form"]').querySelector(
+                            '[name="twoFactorAuthenticationRecoveryCode"]',
+                          ).disabled = false;
                         };
                       `}"
                     >
@@ -2166,11 +2102,7 @@ export default async (application: Application): Promise<void> => {
                     >
                       Two-factor authentication recovery code
                     </div>
-                    <div
-                      css="${css`
-                        display: flex;
-                      `}"
-                    >
+                    <div css="${css` display: flex; `}">
                       <input
                         type="text"
                         inputmode="numeric"
@@ -2179,9 +2111,7 @@ export default async (application: Application): Promise<void> => {
                         minlength="10"
                         disabled
                         class="input--text"
-                        css="${css`
-                          flex: 1;
-                        `}"
+                        css="${css` flex: 1; `}"
                       />
                     </div>
                   </label>
@@ -2219,10 +2149,18 @@ export default async (application: Application): Promise<void> => {
                       class="button button--rectangle button--transparent"
                       javascript="${javascript`
                         this.onclick = () => {
-                          this.closest('[type~="form"]').querySelector('[key~="twoFactorAuthenticationCode"]').hidden = false;
-                          this.closest('[type~="form"]').querySelector('[name="twoFactorAuthenticationCode"]').disabled = false;
-                          this.closest('[type~="form"]').querySelector('[key~="twoFactorAuthenticationRecoveryCode"]').hidden = true;
-                          this.closest('[type~="form"]').querySelector('[name="twoFactorAuthenticationRecoveryCode"]').disabled = true;
+                          this.closest('[type~="form"]').querySelector(
+                            '[key~="twoFactorAuthenticationCode"]',
+                          ).hidden = false;
+                          this.closest('[type~="form"]').querySelector(
+                            '[name="twoFactorAuthenticationCode"]',
+                          ).disabled = false;
+                          this.closest('[type~="form"]').querySelector(
+                            '[key~="twoFactorAuthenticationRecoveryCode"]',
+                          ).hidden = true;
+                          this.closest('[type~="form"]').querySelector(
+                            '[name="twoFactorAuthenticationRecoveryCode"]',
+                          ).disabled = true;
                         };
                       `}"
                     >
@@ -2327,16 +2265,14 @@ export default async (application: Application): Promise<void> => {
         response.setFlash!(html`
           <div class="flash--red">
             Invalid
-            ${
-              typeof request.body.twoFactorAuthenticationCode === "string"
-                ? "“Two-factor authentication code”"
-                : typeof request.body.twoFactorAuthenticationRecoveryCode ===
-                    "string"
-                  ? "“Two-factor authentication recovery code”"
-                  : (() => {
-                      throw new Error();
-                    })()
-            }.
+            ${typeof request.body.twoFactorAuthenticationCode === "string"
+              ? "“Two-factor authentication code”"
+              : typeof request.body.twoFactorAuthenticationRecoveryCode ===
+                  "string"
+                ? "“Two-factor authentication recovery code”"
+                : (() => {
+                    throw new Error();
+                  })()}.
           </div>
         `);
         response.redirect!(
@@ -2345,13 +2281,14 @@ export default async (application: Application): Promise<void> => {
         return;
       }
       request.state.userSession.needsTwoFactorAuthentication = Number(false);
-      application.database.run(
-        sql`
-          update "userSessions"
-          set "needsTwoFactorAuthentication" = ${request.state.userSession.needsTwoFactorAuthentication}
-          where "id" = ${request.state.userSession.id};
-        `,
-      );
+      application.database.run(sql`
+        update "userSessions"
+        set
+          "needsTwoFactorAuthentication" = ${request.state.userSession
+            .needsTwoFactorAuthentication}
+        where
+          "id" = ${request.state.userSession.id};
+      `);
       if (
         typeof request.body.twoFactorAuthenticationRecoveryCode === "string"
       ) {
@@ -2359,24 +2296,24 @@ export default async (application: Application): Promise<void> => {
         request.state.user.twoFactorAuthenticationSecretEncrypted = null;
         request.state.user.twoFactorAuthenticationRecoveryCodesPasswordHashes =
           null;
-        application.database.run(
-          sql`
-            update "users"
-            set
-              "twoFactorAuthenticationEnabled" = ${request.state.user.twoFactorAuthenticationEnabled},
-              "twoFactorAuthenticationSecretEncrypted" = ${request.state.user.twoFactorAuthenticationSecretEncrypted},
-              "twoFactorAuthenticationRecoveryCodesPasswordHashes" = ${request.state.user.twoFactorAuthenticationRecoveryCodesPasswordHashes}
-            where "id" = ${request.state.user.id};
-          `,
-        );
-        application.database.run(
-          sql`
-            delete from "userSessions"
-            where
-              "id" != ${request.state.userSession.id} and
-              "user" = ${request.state.user.id};
-          `,
-        );
+        application.database.run(sql`
+          update "users"
+          set
+            "twoFactorAuthenticationEnabled" = ${request.state.user
+              .twoFactorAuthenticationEnabled},
+            "twoFactorAuthenticationSecretEncrypted" = ${request.state.user
+              .twoFactorAuthenticationSecretEncrypted},
+            "twoFactorAuthenticationRecoveryCodesPasswordHashes" = ${request
+              .state.user.twoFactorAuthenticationRecoveryCodesPasswordHashes}
+          where
+            "id" = ${request.state.user.id};
+        `);
+        application.database.run(sql`
+          delete from "userSessions"
+          where
+            "id" != ${request.state.userSession.id}
+            and "user" = ${request.state.user.id};
+        `);
         application.database.backgroundJob({
           type: "email",
           parameters: {
@@ -2392,19 +2329,16 @@ export default async (application: Application): Promise<void> => {
               <p>
                 If it was not you, please report the issue to
                 <a
-                  href="mailto:${
-                    application.userConfiguration.systemAdministratorEmail ??
-                    "system-administrator@courselore.org"
-                  }?${new URLSearchParams({
+                  href="mailto:${application.userConfiguration
+                    .systemAdministratorEmail ??
+                  "system-administrator@courselore.org"}?${new URLSearchParams({
                     subject: "Potential impersonation",
                     body: `Email: ${request.state.user.email}`,
                   })
                     .toString()
                     .replaceAll("+", "%20")}"
-                  >${
-                    application.userConfiguration.systemAdministratorEmail ??
-                    "system-administrator@courselore.org"
-                  }</a
+                  >${application.userConfiguration.systemAdministratorEmail ??
+                  "system-administrator@courselore.org"}</a
                 >
               </p>
             `,
@@ -2502,43 +2436,43 @@ export default async (application: Application): Promise<void> => {
         courseAIProviderAPIKeyEncrypted: string | null;
         courseAIProviderBaseURL: string | null;
         courseAIProviderModel: string | null;
-      }>(
-        sql`
-          select
-            "id",
-            "publicId",
-            "name",
-            "email",
-            "emailVerificationEmail",
-            "emailVerificationNonceTokenHash",
-            "emailVerificationNonceCreatedAt",
-            "passwordPasswordHash",
-            "passwordResetNonceTokenHash",
-            "passwordResetNonceCreatedAt",
-            "twoFactorAuthenticationEnabled",
-            "twoFactorAuthenticationSecretEncrypted",
-            "twoFactorAuthenticationRecoveryCodesPasswordHashes",
-            "avatarColor",
-            "avatarImage",
-            "userRole",
-            "darkMode",
-            "sidebarWidth",
-            "emailNotificationsForCourseForumForAllMessages",
-            "emailNotificationsForCourseForumForMessagesIncludingAMention",
-            "emailNotificationsForCourseForumForMessagesInConversationsInWhichYouParticipated",
-            "emailNotificationsForCourseForumForMessagesInConversationsThatYouStarted",
-            "userAnonymityPreferred",
-            "mostRecentlyVisitedCourseParticipation",
-            "deleteMyAccountNonceTokenHash",
-            "deleteMyAccountNonceCreatedAt",
-            "courseAIProviderType",
-            "courseAIProviderAPIKeyEncrypted",
-            "courseAIProviderBaseURL",
-            "courseAIProviderModel"
-          from "users"
-          where "email" = ${request.body.email};
-        `,
-      );
+      }>(sql`
+        select
+          "id",
+          "publicId",
+          "name",
+          "email",
+          "emailVerificationEmail",
+          "emailVerificationNonceTokenHash",
+          "emailVerificationNonceCreatedAt",
+          "passwordPasswordHash",
+          "passwordResetNonceTokenHash",
+          "passwordResetNonceCreatedAt",
+          "twoFactorAuthenticationEnabled",
+          "twoFactorAuthenticationSecretEncrypted",
+          "twoFactorAuthenticationRecoveryCodesPasswordHashes",
+          "avatarColor",
+          "avatarImage",
+          "userRole",
+          "darkMode",
+          "sidebarWidth",
+          "emailNotificationsForCourseForumForAllMessages",
+          "emailNotificationsForCourseForumForMessagesIncludingAMention",
+          "emailNotificationsForCourseForumForMessagesInConversationsInWhichYouParticipated",
+          "emailNotificationsForCourseForumForMessagesInConversationsThatYouStarted",
+          "userAnonymityPreferred",
+          "mostRecentlyVisitedCourseParticipation",
+          "deleteMyAccountNonceTokenHash",
+          "deleteMyAccountNonceCreatedAt",
+          "courseAIProviderType",
+          "courseAIProviderAPIKeyEncrypted",
+          "courseAIProviderBaseURL",
+          "courseAIProviderModel"
+        from
+          "users"
+        where
+          "email" = ${request.body.email};
+      `);
       if (
         request.state.user !== undefined &&
         (request.state.user.passwordResetNonceCreatedAt === null ||
@@ -2549,15 +2483,16 @@ export default async (application: Application): Promise<void> => {
           passwordResetNonceTokenHash;
         request.state.user.passwordResetNonceCreatedAt =
           Temporal.Now.instant().toString();
-        application.database.run(
-          sql`
-            update "users"
-            set
-              "passwordResetNonceTokenHash" = ${request.state.user.passwordResetNonceTokenHash},
-              "passwordResetNonceCreatedAt" = ${request.state.user.passwordResetNonceCreatedAt}
-            where "id" = ${request.state.user.id};
-          `,
-        );
+        application.database.run(sql`
+          update "users"
+          set
+            "passwordResetNonceTokenHash" = ${request.state.user
+              .passwordResetNonceTokenHash},
+            "passwordResetNonceCreatedAt" = ${request.state.user
+              .passwordResetNonceCreatedAt}
+          where
+            "id" = ${request.state.user.id};
+        `);
         application.database.backgroundJob({
           type: "email",
           parameters: {
@@ -2573,30 +2508,27 @@ export default async (application: Application): Promise<void> => {
               <p>
                 If it was you, please reset your password:
                 <a
-                  href="https://${
-                    application.userConfiguration.hostname
-                  }/authentication/reset-password/${passwordResetNonce}${request.URL.search}"
-                  >https://${
-                    application.userConfiguration.hostname
-                  }/authentication/reset-password/${passwordResetNonce}${request.URL.search}</a
+                  href="https://${application.userConfiguration
+                    .hostname}/authentication/reset-password/${passwordResetNonce}${request
+                    .URL.search}"
+                  >https://${application.userConfiguration
+                    .hostname}/authentication/reset-password/${passwordResetNonce}${request
+                    .URL.search}</a
                 >
               </p>
               <p>
                 If it was not you, please report the issue to
                 <a
-                  href="mailto:${
-                    application.userConfiguration.systemAdministratorEmail ??
-                    "system-administrator@courselore.org"
-                  }?${new URLSearchParams({
+                  href="mailto:${application.userConfiguration
+                    .systemAdministratorEmail ??
+                  "system-administrator@courselore.org"}?${new URLSearchParams({
                     subject: "Potential impersonation",
                     body: `Email: ${request.state.user.emailVerificationEmail}`,
                   })
                     .toString()
                     .replaceAll("+", "%20")}"
-                  >${
-                    application.userConfiguration.systemAdministratorEmail ??
-                    "system-administrator@courselore.org"
-                  }</a
+                  >${application.userConfiguration.systemAdministratorEmail ??
+                  "system-administrator@courselore.org"}</a
                 >
               </p>
             `,
@@ -2639,15 +2571,16 @@ export default async (application: Application): Promise<void> => {
         duration: Temporal.Duration.from({ minutes: 1 }).total("milliseconds"),
       },
       () => {
-        application.database.run(
-          sql`
-            update "users"
-            set
-              "passwordResetNonceTokenHash" = null,
-              "passwordResetNonceCreatedAt" = null
-            where "passwordResetNonceCreatedAt" < ${Temporal.Now.instant().subtract({ minutes: 15 }).toString()};
-          `,
-        );
+        application.database.run(sql`
+          update "users"
+          set
+            "passwordResetNonceTokenHash" = null,
+            "passwordResetNonceCreatedAt" = null
+          where
+            "passwordResetNonceCreatedAt" < ${Temporal.Now.instant()
+              .subtract({ minutes: 15 })
+              .toString()};
+        `);
       },
     );
 
@@ -2708,7 +2641,8 @@ export default async (application: Application): Promise<void> => {
               <div
                 type="form"
                 method="POST"
-                action="/authentication/reset-password/${request.pathname.passwordResetNonce}${request.URL.search}"
+                action="/authentication/reset-password/${request.pathname
+                  .passwordResetNonce}${request.URL.search}"
                 css="${css`
                   display: flex;
                   flex-direction: column;
@@ -2719,7 +2653,8 @@ export default async (application: Application): Promise<void> => {
                   type="hidden"
                   name="timeZone"
                   javascript="${javascript`
-                    this.value = Intl.DateTimeFormat().resolvedOptions().timeZone;
+                    this.value =
+                      Intl.DateTimeFormat().resolvedOptions().timeZone;
                   `}"
                 />
                 <label>
@@ -2736,11 +2671,7 @@ export default async (application: Application): Promise<void> => {
                   >
                     Password
                   </div>
-                  <div
-                    css="${css`
-                      display: flex;
-                    `}"
-                  >
+                  <div css="${css` display: flex; `}">
                     <input
                       type="password"
                       name="password"
@@ -2748,9 +2679,7 @@ export default async (application: Application): Promise<void> => {
                       minlength="8"
                       maxlength="2000"
                       class="input--text"
-                      css="${css`
-                        flex: 1;
-                      `}"
+                      css="${css` flex: 1; `}"
                     />
                   </div>
                 </label>
@@ -2768,24 +2697,25 @@ export default async (application: Application): Promise<void> => {
                   >
                     Password confirmation
                   </div>
-                  <div
-                    css="${css`
-                      display: flex;
-                    `}"
-                  >
+                  <div css="${css` display: flex; `}">
                     <input
                       type="password"
                       required
                       minlength="8"
                       maxlength="2000"
                       class="input--text"
-                      css="${css`
-                        flex: 1;
-                      `}"
+                      css="${css` flex: 1; `}"
                       javascript="${javascript`
                         this.onvalidate = () => {
-                          if (this.value !== this.closest('[type~="form"]').querySelector('[name="password"]').value)
-                            throw new radicallyStraightforward.ValidationError("“Password” and “Password confirmation” don’t match.");
+                          if (
+                            this.value !==
+                            this.closest('[type~="form"]').querySelector(
+                              '[name="password"]',
+                            ).value
+                          )
+                            throw new radicallyStraightforward.ValidationError(
+                              "“Password” and “Password confirmation” don’t match.",
+                            );
                         };
                       `}"
                     />
@@ -2904,45 +2834,45 @@ export default async (application: Application): Promise<void> => {
         courseAIProviderAPIKeyEncrypted: string | null;
         courseAIProviderBaseURL: string | null;
         courseAIProviderModel: string | null;
-      }>(
-        sql`
-          select
-            "id",
-            "publicId",
-            "name",
-            "email",
-            "emailVerificationEmail",
-            "emailVerificationNonceTokenHash",
-            "emailVerificationNonceCreatedAt",
-            "passwordPasswordHash",
-            "passwordResetNonceTokenHash",
-            "passwordResetNonceCreatedAt",
-            "twoFactorAuthenticationEnabled",
-            "twoFactorAuthenticationSecretEncrypted",
-            "twoFactorAuthenticationRecoveryCodesPasswordHashes",
-            "avatarColor",
-            "avatarImage",
-            "userRole",
-            "darkMode",
-            "sidebarWidth",
-            "emailNotificationsForCourseForumForAllMessages",
-            "emailNotificationsForCourseForumForMessagesIncludingAMention",
-            "emailNotificationsForCourseForumForMessagesInConversationsInWhichYouParticipated",
-            "emailNotificationsForCourseForumForMessagesInConversationsThatYouStarted",
-            "userAnonymityPreferred",
-            "mostRecentlyVisitedCourseParticipation",
-            "deleteMyAccountNonceTokenHash",
-            "deleteMyAccountNonceCreatedAt",
-            "courseAIProviderType",
-            "courseAIProviderAPIKeyEncrypted",
-            "courseAIProviderBaseURL",
-            "courseAIProviderModel"
-          from "users"
-          where "passwordResetNonceTokenHash" = ${cryptography.TokenHash.hash(
+      }>(sql`
+        select
+          "id",
+          "publicId",
+          "name",
+          "email",
+          "emailVerificationEmail",
+          "emailVerificationNonceTokenHash",
+          "emailVerificationNonceCreatedAt",
+          "passwordPasswordHash",
+          "passwordResetNonceTokenHash",
+          "passwordResetNonceCreatedAt",
+          "twoFactorAuthenticationEnabled",
+          "twoFactorAuthenticationSecretEncrypted",
+          "twoFactorAuthenticationRecoveryCodesPasswordHashes",
+          "avatarColor",
+          "avatarImage",
+          "userRole",
+          "darkMode",
+          "sidebarWidth",
+          "emailNotificationsForCourseForumForAllMessages",
+          "emailNotificationsForCourseForumForMessagesIncludingAMention",
+          "emailNotificationsForCourseForumForMessagesInConversationsInWhichYouParticipated",
+          "emailNotificationsForCourseForumForMessagesInConversationsThatYouStarted",
+          "userAnonymityPreferred",
+          "mostRecentlyVisitedCourseParticipation",
+          "deleteMyAccountNonceTokenHash",
+          "deleteMyAccountNonceCreatedAt",
+          "courseAIProviderType",
+          "courseAIProviderAPIKeyEncrypted",
+          "courseAIProviderBaseURL",
+          "courseAIProviderModel"
+        from
+          "users"
+        where
+          "passwordResetNonceTokenHash" = ${cryptography.TokenHash.hash(
             request.pathname.passwordResetNonce,
           )};
-        `,
-      );
+      `);
       if (request.state.user === undefined) {
         response.setFlash!(html`
           <div class="flash--red">
@@ -2956,21 +2886,22 @@ export default async (application: Application): Promise<void> => {
       request.state.user.passwordPasswordHash = passwordPasswordHash;
       request.state.user.passwordResetNonceTokenHash = null;
       request.state.user.passwordResetNonceCreatedAt = null;
-      application.database.run(
-        sql`
-          update "users"
-          set
-            "passwordPasswordHash" = ${request.state.user.passwordPasswordHash},
-            "passwordResetNonceTokenHash" = ${request.state.user.passwordResetNonceTokenHash},
-            "passwordResetNonceCreatedAt" = ${request.state.user.passwordResetNonceCreatedAt}
-          where "id" = ${request.state.user.id};
-        `,
-      );
-      application.database.run(
-        sql`
-          delete from "userSessions" where "user" = ${request.state.user.id};
-        `,
-      );
+      application.database.run(sql`
+        update "users"
+        set
+          "passwordPasswordHash" = ${request.state.user.passwordPasswordHash},
+          "passwordResetNonceTokenHash" = ${request.state.user
+            .passwordResetNonceTokenHash},
+          "passwordResetNonceCreatedAt" = ${request.state.user
+            .passwordResetNonceCreatedAt}
+        where
+          "id" = ${request.state.user.id};
+      `);
+      application.database.run(sql`
+        delete from "userSessions"
+        where
+          "user" = ${request.state.user.id};
+      `);
       const userSessionToken = cryptoRandomString({
         length: 100,
         type: "alphanumeric",
@@ -2982,30 +2913,31 @@ export default async (application: Application): Promise<void> => {
         lastUsedAt: string;
         needsTwoFactorAuthentication: number;
         timeZone: string;
-      }>(
-        sql`
-          select * from "userSessions" where "id" = ${
-            application.database.run(
-              sql`
-                insert into "userSessions" (
-                  "tokenTokenHash",
-                  "user",
-                  "lastUsedAt",
-                  "needsTwoFactorAuthentication",
-                  "timeZone"
-                )
-                values (
-                  ${cryptography.TokenHash.hash(userSessionToken)},
-                  ${request.state.user.id},
-                  ${Temporal.Now.instant().toString()},
-                  ${request.state.user.twoFactorAuthenticationEnabled},
-                  ${request.body.timeZone}
-                );
-              `,
-            ).lastInsertRowid
-          };
-        `,
-      )!;
+      }>(sql`
+        select
+          *
+        from
+          "userSessions"
+        where
+          "id" = ${application.database.run(sql`
+            insert into
+              "userSessions" (
+                "tokenTokenHash",
+                "user",
+                "lastUsedAt",
+                "needsTwoFactorAuthentication",
+                "timeZone"
+              )
+            values
+              (
+                ${cryptography.TokenHash.hash(userSessionToken)},
+                ${request.state.user.id},
+                ${Temporal.Now.instant().toString()},
+                ${request.state.user.twoFactorAuthenticationEnabled},
+                ${request.body.timeZone}
+              );
+          `).lastInsertRowid};
+      `)!;
       response.setCookie!("session", userSessionToken);
       application.database.backgroundJob({
         type: "email",
@@ -3022,19 +2954,16 @@ export default async (application: Application): Promise<void> => {
             <p>
               If it was not you, please report the issue to
               <a
-                href="mailto:${
-                  application.userConfiguration.systemAdministratorEmail ??
-                  "system-administrator@courselore.org"
-                }?${new URLSearchParams({
+                href="mailto:${application.userConfiguration
+                  .systemAdministratorEmail ??
+                "system-administrator@courselore.org"}?${new URLSearchParams({
                   subject: "Potential impersonation",
                   body: `Email: ${request.state.user.emailVerificationEmail}`,
                 })
                   .toString()
                   .replaceAll("+", "%20")}"
-                >${
-                  application.userConfiguration.systemAdministratorEmail ??
-                  "system-administrator@courselore.org"
-                }</a
+                >${application.userConfiguration.systemAdministratorEmail ??
+                "system-administrator@courselore.org"}</a
               >
             </p>
           `,
@@ -3339,43 +3268,43 @@ export default async (application: Application): Promise<void> => {
               courseAIProviderAPIKeyEncrypted: string | null;
               courseAIProviderBaseURL: string | null;
               courseAIProviderModel: string | null;
-            }>(
-              sql`
-                select
-                  "id",
-                  "publicId",
-                  "name",
-                  "email",
-                  "emailVerificationEmail",
-                  "emailVerificationNonceTokenHash",
-                  "emailVerificationNonceCreatedAt",
-                  "passwordPasswordHash",
-                  "passwordResetNonceTokenHash",
-                  "passwordResetNonceCreatedAt",
-                  "twoFactorAuthenticationEnabled",
-                  "twoFactorAuthenticationSecretEncrypted",
-                  "twoFactorAuthenticationRecoveryCodesPasswordHashes",
-                  "avatarColor",
-                  "avatarImage",
-                  "userRole",
-                  "darkMode",
-                  "sidebarWidth",
-                  "emailNotificationsForCourseForumForAllMessages",
-                  "emailNotificationsForCourseForumForMessagesIncludingAMention",
-                  "emailNotificationsForCourseForumForMessagesInConversationsInWhichYouParticipated",
-                  "emailNotificationsForCourseForumForMessagesInConversationsThatYouStarted",
-                  "userAnonymityPreferred",
-                  "mostRecentlyVisitedCourseParticipation",
-                  "deleteMyAccountNonceTokenHash",
-                  "deleteMyAccountNonceCreatedAt",
-                  "courseAIProviderType",
-                  "courseAIProviderAPIKeyEncrypted",
-                  "courseAIProviderBaseURL",
-                  "courseAIProviderModel"
-                from "users"
-                where "email" = ${idToken.email as string};
-              `,
-            ) ??
+            }>(sql`
+              select
+                "id",
+                "publicId",
+                "name",
+                "email",
+                "emailVerificationEmail",
+                "emailVerificationNonceTokenHash",
+                "emailVerificationNonceCreatedAt",
+                "passwordPasswordHash",
+                "passwordResetNonceTokenHash",
+                "passwordResetNonceCreatedAt",
+                "twoFactorAuthenticationEnabled",
+                "twoFactorAuthenticationSecretEncrypted",
+                "twoFactorAuthenticationRecoveryCodesPasswordHashes",
+                "avatarColor",
+                "avatarImage",
+                "userRole",
+                "darkMode",
+                "sidebarWidth",
+                "emailNotificationsForCourseForumForAllMessages",
+                "emailNotificationsForCourseForumForMessagesIncludingAMention",
+                "emailNotificationsForCourseForumForMessagesInConversationsInWhichYouParticipated",
+                "emailNotificationsForCourseForumForMessagesInConversationsThatYouStarted",
+                "userAnonymityPreferred",
+                "mostRecentlyVisitedCourseParticipation",
+                "deleteMyAccountNonceTokenHash",
+                "deleteMyAccountNonceCreatedAt",
+                "courseAIProviderType",
+                "courseAIProviderAPIKeyEncrypted",
+                "courseAIProviderBaseURL",
+                "courseAIProviderModel"
+              from
+                "users"
+              where
+                "email" = ${idToken.email as string};
+            `) ??
             application.database.get<{
               id: number;
               publicId: string;
@@ -3432,98 +3361,96 @@ export default async (application: Application): Promise<void> => {
               courseAIProviderAPIKeyEncrypted: string | null;
               courseAIProviderBaseURL: string | null;
               courseAIProviderModel: string | null;
-            }>(
-              sql`
-                select * from "users" where "id" = ${
-                  application.database.run(
-                    sql`
-                      insert into "users" (
-                        "publicId",
-                        "name",
-                        "email",
-                        "emailVerificationEmail",
-                        "emailVerificationNonceTokenHash",
-                        "emailVerificationNonceCreatedAt",
-                        "passwordPasswordHash",
-                        "passwordResetNonceTokenHash",
-                        "passwordResetNonceCreatedAt",
-                        "twoFactorAuthenticationEnabled",
-                        "twoFactorAuthenticationSecretEncrypted",
-                        "twoFactorAuthenticationRecoveryCodesPasswordHashes",
-                        "avatarColor",
-                        "avatarImage",
-                        "userRole",
-                        "darkMode",
-                        "sidebarWidth",
-                        "emailNotificationsForCourseForumForAllMessages",
-                        "emailNotificationsForCourseForumForMessagesIncludingAMention",
-                        "emailNotificationsForCourseForumForMessagesInConversationsInWhichYouParticipated",
-                        "emailNotificationsForCourseForumForMessagesInConversationsThatYouStarted",
-                        "userAnonymityPreferred",
-                        "mostRecentlyVisitedCourseParticipation",
-                        "deleteMyAccountNonceTokenHash",
-                        "deleteMyAccountNonceCreatedAt"
-                      )
-                      values (
-                        ${cryptoRandomString({ length: 20, type: "numeric" })},
-                        ${idToken.name as string},
-                        ${idToken.email as string},
-                        ${null},
-                        ${null},
-                        ${null},
-                        ${null},
-                        ${null},
-                        ${null},
-                        ${Number(false)},
-                        ${null},
-                        ${null},
-                        ${
-                          [
-                            "red",
-                            "orange",
-                            "amber",
-                            "yellow",
-                            "lime",
-                            "green",
-                            "emerald",
-                            "teal",
-                            "cyan",
-                            "sky",
-                            "blue",
-                            "indigo",
-                            "violet",
-                            "purple",
-                            "fuchsia",
-                            "pink",
-                            "rose",
-                          ][Math.floor(Math.random() * 17)]
-                        },
-                        ${null},
-                        ${
-                          application.database.get<{ count: number }>(
-                            sql`
-                              select count(*) as "count" from "users";
-                            `,
-                          )!.count === 0
-                            ? "userRoleSystemAdministrator"
-                            : "userRoleUser"
-                        },
-                        ${"userDarkModeSystem"},
-                        ${80 * 4},
-                        ${Number(false)},
-                        ${Number(true)},
-                        ${Number(true)},
-                        ${Number(true)},
-                        ${"userAnonymityPreferredNone"},
-                        ${null},
-                        ${null},
-                        ${null}
-                      );
-                    `,
-                  ).lastInsertRowid
-                };
-              `,
-            )!;
+            }>(sql`
+              select
+                *
+              from
+                "users"
+              where
+                "id" = ${application.database.run(sql`
+                  insert into
+                    "users" (
+                      "publicId",
+                      "name",
+                      "email",
+                      "emailVerificationEmail",
+                      "emailVerificationNonceTokenHash",
+                      "emailVerificationNonceCreatedAt",
+                      "passwordPasswordHash",
+                      "passwordResetNonceTokenHash",
+                      "passwordResetNonceCreatedAt",
+                      "twoFactorAuthenticationEnabled",
+                      "twoFactorAuthenticationSecretEncrypted",
+                      "twoFactorAuthenticationRecoveryCodesPasswordHashes",
+                      "avatarColor",
+                      "avatarImage",
+                      "userRole",
+                      "darkMode",
+                      "sidebarWidth",
+                      "emailNotificationsForCourseForumForAllMessages",
+                      "emailNotificationsForCourseForumForMessagesIncludingAMention",
+                      "emailNotificationsForCourseForumForMessagesInConversationsInWhichYouParticipated",
+                      "emailNotificationsForCourseForumForMessagesInConversationsThatYouStarted",
+                      "userAnonymityPreferred",
+                      "mostRecentlyVisitedCourseParticipation",
+                      "deleteMyAccountNonceTokenHash",
+                      "deleteMyAccountNonceCreatedAt"
+                    )
+                  values
+                    (
+                      ${cryptoRandomString({ length: 20, type: "numeric" })},
+                      ${idToken.name as string},
+                      ${idToken.email as string},
+                      ${null},
+                      ${null},
+                      ${null},
+                      ${null},
+                      ${null},
+                      ${null},
+                      ${Number(false)},
+                      ${null},
+                      ${null},
+                      ${[
+                        "red",
+                        "orange",
+                        "amber",
+                        "yellow",
+                        "lime",
+                        "green",
+                        "emerald",
+                        "teal",
+                        "cyan",
+                        "sky",
+                        "blue",
+                        "indigo",
+                        "violet",
+                        "purple",
+                        "fuchsia",
+                        "pink",
+                        "rose",
+                      ][Math.floor(Math.random() * 17)]},
+                      ${null},
+                      ${application.database.get<{ count: number }>(sql`
+                        select
+                          count(*) as "count"
+                        from
+                          "users";
+                      `)!.count === 0
+                        ? "userRoleSystemAdministrator"
+                        : "userRoleUser"},
+                      ${"userDarkModeSystem"},
+                      ${80 * 4},
+                      ${Number(false)},
+                      ${Number(true)},
+                      ${Number(true)},
+                      ${Number(true)},
+                      ${"userAnonymityPreferredNone"},
+                      ${null},
+                      ${null},
+                      ${null}
+                    );
+                `).lastInsertRowid};
+            `)!;
         });
         const userSessionToken = cryptoRandomString({
           length: 100,
@@ -3536,30 +3463,31 @@ export default async (application: Application): Promise<void> => {
           lastUsedAt: string;
           needsTwoFactorAuthentication: number;
           timeZone: string;
-        }>(
-          sql`
-            select * from "userSessions" where "id" = ${
-              application.database.run(
-                sql`
-                  insert into "userSessions" (
-                    "tokenTokenHash",
-                    "user",
-                    "lastUsedAt",
-                    "needsTwoFactorAuthentication",
-                    "timeZone"
-                  )
-                  values (
-                    ${cryptography.TokenHash.hash(userSessionToken)},
-                    ${request.state.user!.id},
-                    ${Temporal.Now.instant().toString()},
-                    ${Number(false)},
-                    ${"UTC"}
-                  );
-                `,
-              ).lastInsertRowid
-            };
-          `,
-        )!;
+        }>(sql`
+          select
+            *
+          from
+            "userSessions"
+          where
+            "id" = ${application.database.run(sql`
+              insert into
+                "userSessions" (
+                  "tokenTokenHash",
+                  "user",
+                  "lastUsedAt",
+                  "needsTwoFactorAuthentication",
+                  "timeZone"
+                )
+              values
+                (
+                  ${cryptography.TokenHash.hash(userSessionToken)},
+                  ${request.state.user!.id},
+                  ${Temporal.Now.instant().toString()},
+                  ${Number(false)},
+                  ${"UTC"}
+                );
+            `).lastInsertRowid};
+        `)!;
         response.setCookie!("session", userSessionToken);
         application.database.backgroundJob({
           type: "email",
@@ -3576,19 +3504,16 @@ export default async (application: Application): Promise<void> => {
               <p>
                 If it was not you, please report the issue to
                 <a
-                  href="mailto:${
-                    application.userConfiguration.systemAdministratorEmail ??
-                    "system-administrator@courselore.org"
-                  }?${new URLSearchParams({
+                  href="mailto:${application.userConfiguration
+                    .systemAdministratorEmail ??
+                  "system-administrator@courselore.org"}?${new URLSearchParams({
                     subject: "Potential impersonation",
                     body: `Email: ${request.state.user!.email}`,
                   })
                     .toString()
                     .replaceAll("+", "%20")}"
-                  >${
-                    application.userConfiguration.systemAdministratorEmail ??
-                    "system-administrator@courselore.org"
-                  }</a
+                  >${application.userConfiguration.systemAdministratorEmail ??
+                  "system-administrator@courselore.org"}</a
                 >
               </p>
             `,
@@ -3628,39 +3553,34 @@ export default async (application: Application): Promise<void> => {
         ltiClientId: string | null;
         ltiContextId: string | null;
         ltiNamesAndRoleProvisioningServicesURL: string | null;
-      }>(
-        sql`
-          select
-            "id",
-            "publicId",
-            "name",
-            "information",
-            "invitationLinkCourseParticipationRoleInstructorsEnabled",
-            "invitationLinkCourseParticipationRoleInstructorsTokenEncrypted",
-            "invitationLinkCourseParticipationRoleStudentsEnabled",
-            "invitationLinkCourseParticipationRoleStudentsTokenEncrypted",
-            "courseForumConversationRequiresTagging",
-            "courseParticipationRoleStudentsAnonymityAllowed",
-            "courseParticipationRoleStudentsMayAttachFileOrImagesToTheirMessages",
-            "courseState",
-            "courseForumConversationsNextPublicId",
-            "ltiPlatformId",
-            "ltiClientId",
-            "ltiContextId",
-            "ltiNamesAndRoleProvisioningServicesURL"
-          from "courses"
-          where
-            "ltiPlatformId" = ${launch.platform.platformId} and
-            "ltiClientId" = ${launch.platform.clientId} and
-            "ltiContextId" = ${
-              (
-                idToken[
-                  "https://purl.imsglobal.org/spec/lti/claim/context"
-                ] as any
-              ).id
-            };
-        `,
-      );
+      }>(sql`
+        select
+          "id",
+          "publicId",
+          "name",
+          "information",
+          "invitationLinkCourseParticipationRoleInstructorsEnabled",
+          "invitationLinkCourseParticipationRoleInstructorsTokenEncrypted",
+          "invitationLinkCourseParticipationRoleStudentsEnabled",
+          "invitationLinkCourseParticipationRoleStudentsTokenEncrypted",
+          "courseForumConversationRequiresTagging",
+          "courseParticipationRoleStudentsAnonymityAllowed",
+          "courseParticipationRoleStudentsMayAttachFileOrImagesToTheirMessages",
+          "courseState",
+          "courseForumConversationsNextPublicId",
+          "ltiPlatformId",
+          "ltiClientId",
+          "ltiContextId",
+          "ltiNamesAndRoleProvisioningServicesURL"
+        from
+          "courses"
+        where
+          "ltiPlatformId" = ${launch.platform.platformId}
+          and "ltiClientId" = ${launch.platform.clientId}
+          and "ltiContextId" = ${(
+            idToken["https://purl.imsglobal.org/spec/lti/claim/context"] as any
+          ).id};
+      `);
       if (course === undefined) {
         if (courseParticipationRole === "courseParticipationRoleInstructor")
           response.send(
@@ -3697,24 +3617,24 @@ export default async (application: Application): Promise<void> => {
                       publicId: string;
                       name: string;
                       information: string | null;
-                    }>(
-                      sql`
-                        select
-                          "courses"."id" as "id",
-                          "courses"."publicId" as "publicId",
-                          "courses"."name" as "name",
-                          "courses"."information" as "information"
-                        from "courses"
-                        join "courseParticipations" on
-                          "courses"."id" = "courseParticipations"."course" and
-                          "courseParticipations"."user" = ${request.state.user!.id} and
-                          "courseParticipations"."courseParticipationRole" = 'courseParticipationRoleInstructor'
-                        where
-                          "courses"."courseState" = 'courseStateActive' and
-                          "courses"."ltiPlatformId" is null
-                        order by "courseParticipations"."id" desc;
-                      `,
-                    );
+                    }>(sql`
+                      select
+                        "courses"."id" as "id",
+                        "courses"."publicId" as "publicId",
+                        "courses"."name" as "name",
+                        "courses"."information" as "information"
+                      from
+                        "courses"
+                        join "courseParticipations" on "courses"."id" = "courseParticipations"."course"
+                        and "courseParticipations"."user" = ${request.state
+                          .user!.id}
+                        and "courseParticipations"."courseParticipationRole" = 'courseParticipationRoleInstructor'
+                      where
+                        "courses"."courseState" = 'courseStateActive'
+                        and "courses"."ltiPlatformId" is null
+                      order by
+                        "courseParticipations"."id" desc;
+                    `);
                     const mayCreateANewCourse =
                       request.state.systemSettings !== undefined &&
                       ((request.state.systemSettings
@@ -3739,105 +3659,15 @@ export default async (application: Application): Promise<void> => {
                         ] as any
                       )?.title === "string";
                     return html`
-                      $${
-                        0 < courses.length
-                          ? courses.map(
-                              (course) => html`
-                                <div
-                                  key="course-selector ${course.publicId}"
-                                  type="form"
-                                  method="PATCH"
-                                  action="/courses/${course.publicId}/settings/participations/lti"
-                                >
-                                  <input
-                                    type="hidden"
-                                    name="ltiPlatformId"
-                                    value="${launch.platform.platformId}"
-                                  />
-                                  <input
-                                    type="hidden"
-                                    name="ltiClientId"
-                                    value="${launch.platform.clientId}"
-                                  />
-                                  <input
-                                    type="hidden"
-                                    name="ltiContextId"
-                                    value="${
-                                      (
-                                        idToken[
-                                          "https://purl.imsglobal.org/spec/lti/claim/context"
-                                        ] as any
-                                      ).id
-                                    }"
-                                  />
-                                  <input
-                                    type="hidden"
-                                    name="ltiNamesAndRoleProvisioningServicesURL"
-                                    value="${
-                                      (
-                                        idToken[
-                                          "https://purl.imsglobal.org/spec/lti-nrps/claim/namesroleservice"
-                                        ] as any
-                                      ).context_memberships_url
-                                    }"
-                                  />
-                                  <button
-                                    type="submit"
-                                    class="button button--rectangle button--transparent"
-                                  >
-                                    <div
-                                      css="${css`
-                                        font-weight: var(--font-weight--500);
-                                      `}"
-                                    >
-                                      ${course.name}
-                                    </div>
-                                    $${
-                                      typeof course.information === "string"
-                                        ? html`
-                                            <div
-                                              css="${css`
-                                                font-size: var(--font-size--0-75rem);
-                                                line-height: var(
-                                                  --font-size--0-75rem--line-height
-                                                );
-                                                color: light-dark(
-                                                  var(--color--slate--4),
-                                                  var(--color--slate--6)
-                                                );
-                                              `}"
-                                            >
-                                              ${course.information}
-                                            </div>
-                                          `
-                                        : html``
-                                    }
-                                  </button>
-                                </div>
-                              `,
-                            )
-                          : html``
-                      }
-                      $${
-                        0 < courses.length && mayCreateANewCourse
-                          ? html`<hr class="separator" />`
-                          : html``
-                      }
-                      $${
-                        mayCreateANewCourse
-                          ? html`
-                              <div type="form" method="POST" action="/courses">
-                                <input
-                                  type="hidden"
-                                  name="name"
-                                  value="${
-                                    (
-                                      idToken[
-                                        "https://purl.imsglobal.org/spec/lti/claim/context"
-                                      ] as any
-                                    ).title
-                                  }"
-                                />
+                      $${0 < courses.length
+                        ? courses.map(
+                            (course) => html`
+                              <div
+                                key="course-selector ${course.publicId}"
+                                type="form"
+                                method="PATCH"
+                                action="/courses/${course.publicId}/settings/participations/lti"
+                              >
                                 <input
                                   type="hidden"
                                   name="ltiPlatformId"
@@ -3851,54 +3681,124 @@ export default async (application: Application): Promise<void> => {
                                 <input
                                   type="hidden"
                                   name="ltiContextId"
-                                  value="${
-                                    (
-                                      idToken[
-                                        "https://purl.imsglobal.org/spec/lti/claim/context"
-                                      ] as any
-                                    ).id
-                                  }"
+                                  value="${(
+                                    idToken[
+                                      "https://purl.imsglobal.org/spec/lti/claim/context"
+                                    ] as any
+                                  ).id}"
                                 />
                                 <input
                                   type="hidden"
                                   name="ltiNamesAndRoleProvisioningServicesURL"
-                                  value="${
-                                    (
-                                      idToken[
-                                        "https://purl.imsglobal.org/spec/lti-nrps/claim/namesroleservice"
-                                      ] as any
-                                    ).context_memberships_url
-                                  }"
+                                  value="${(
+                                    idToken[
+                                      "https://purl.imsglobal.org/spec/lti-nrps/claim/namesroleservice"
+                                    ] as any
+                                  ).context_memberships_url}"
                                 />
                                 <button
                                   type="submit"
-                                  class="button button--rectangle button--blue"
+                                  class="button button--rectangle button--transparent"
                                 >
-                                  Create a new course:
-                                  “${
-                                    (
-                                      idToken[
-                                        "https://purl.imsglobal.org/spec/lti/claim/context"
-                                      ] as any
-                                    ).title
-                                  }”
+                                  <div
+                                    css="${css`
+                                      font-weight: var(--font-weight--500);
+                                    `}"
+                                  >
+                                    ${course.name}
+                                  </div>
+                                  $${typeof course.information === "string"
+                                    ? html`
+                                        <div
+                                          css="${css`
+                                            font-size: var(
+                                              --font-size--0-75rem
+                                            );
+                                            line-height: var(
+                                              --font-size--0-75rem--line-height
+                                            );
+                                            color: light-dark(
+                                              var(--color--slate--4),
+                                              var(--color--slate--6)
+                                            );
+                                          `}"
+                                        >
+                                          ${course.information}
+                                        </div>
+                                      `
+                                    : html``}
                                 </button>
                               </div>
-                            `
-                          : html``
-                      }
-                      $${
-                        courses.length === 0 && !mayCreateANewCourse
-                          ? html`
-                              <div>
-                                You need to have a course in Courselore before
-                                you can connect a Learning Management System
-                                (LMS) course a with it. Please contact the
-                                system administrator.
-                              </div>
-                            `
-                          : html``
-                      }
+                            `,
+                          )
+                        : html``}
+                      $${0 < courses.length && mayCreateANewCourse
+                        ? html`<hr class="separator" />`
+                        : html``}
+                      $${mayCreateANewCourse
+                        ? html`
+                            <div type="form" method="POST" action="/courses">
+                              <input
+                                type="hidden"
+                                name="name"
+                                value="${(
+                                  idToken[
+                                    "https://purl.imsglobal.org/spec/lti/claim/context"
+                                  ] as any
+                                ).title}"
+                              />
+                              <input
+                                type="hidden"
+                                name="ltiPlatformId"
+                                value="${launch.platform.platformId}"
+                              />
+                              <input
+                                type="hidden"
+                                name="ltiClientId"
+                                value="${launch.platform.clientId}"
+                              />
+                              <input
+                                type="hidden"
+                                name="ltiContextId"
+                                value="${(
+                                  idToken[
+                                    "https://purl.imsglobal.org/spec/lti/claim/context"
+                                  ] as any
+                                ).id}"
+                              />
+                              <input
+                                type="hidden"
+                                name="ltiNamesAndRoleProvisioningServicesURL"
+                                value="${(
+                                  idToken[
+                                    "https://purl.imsglobal.org/spec/lti-nrps/claim/namesroleservice"
+                                  ] as any
+                                ).context_memberships_url}"
+                              />
+                              <button
+                                type="submit"
+                                class="button button--rectangle button--blue"
+                              >
+                                Create a new course:
+                                “${(
+                                  idToken[
+                                    "https://purl.imsglobal.org/spec/lti/claim/context"
+                                  ] as any
+                                ).title}”
+                              </button>
+                            </div>
+                          `
+                        : html``}
+                      $${courses.length === 0 && !mayCreateANewCourse
+                        ? html`
+                            <div>
+                              You need to have a course in Courselore before you
+                              can connect a Learning Management System (LMS)
+                              course a with it. Please contact the system
+                              administrator.
+                            </div>
+                          `
+                        : html``}
                     `;
                   })()}
                 </div>
@@ -3947,27 +3847,27 @@ export default async (application: Application): Promise<void> => {
             "https://purl.imsglobal.org/spec/lti-nrps/claim/namesroleservice"
           ] as any
         ).context_memberships_url;
-        application.database.run(
-          sql`
-            update "courses"
-            set "ltiNamesAndRoleProvisioningServicesURL" = ${course.ltiNamesAndRoleProvisioningServicesURL}
-            where "id" = ${course.id};
-          `,
-        );
+        application.database.run(sql`
+          update "courses"
+          set
+            "ltiNamesAndRoleProvisioningServicesURL" = ${course.ltiNamesAndRoleProvisioningServicesURL}
+          where
+            "id" = ${course.id};
+        `);
         if (
-          application.database.get(
-            sql`
-              select true
-              from "courseParticipations"
-              where
-                "user" = ${request.state.user!.id} and
-                "course" = ${course.id};
-            `,
-          ) === undefined
+          application.database.get(sql`
+            select
+              true
+            from
+              "courseParticipations"
+            where
+              "user" = ${request.state.user!.id}
+              and "course" = ${course.id};
+          `) === undefined
         )
-          application.database.run(
-            sql`
-              insert into "courseParticipations" (
+          application.database.run(sql`
+            insert into
+              "courseParticipations" (
                 "publicId",
                 "user",
                 "course",
@@ -3976,42 +3876,41 @@ export default async (application: Application): Promise<void> => {
                 "mostRecentlyVisitedMode",
                 "mostRecentlyVisitedCourseForumConversation"
               )
-              values (
+            values
+              (
                 ${cryptoRandomString({ length: 20, type: "numeric" })},
                 ${request.state.user!.id},
                 ${course.id},
                 ${courseParticipationRole},
-                ${
-                  [
-                    "red",
-                    "orange",
-                    "amber",
-                    "yellow",
-                    "lime",
-                    "green",
-                    "emerald",
-                    "teal",
-                    "cyan",
-                    "violet",
-                    "purple",
-                    "fuchsia",
-                    "pink",
-                    "rose",
-                  ][
-                    application.database.get<{ count: number }>(
-                      sql`
-                        select count(*) as "count"
-                        from "courseParticipations"
-                        where "user" = ${request.state.user!.id};
-                      `,
-                    )!.count % 14
-                  ]
-                },
+                ${[
+                  "red",
+                  "orange",
+                  "amber",
+                  "yellow",
+                  "lime",
+                  "green",
+                  "emerald",
+                  "teal",
+                  "cyan",
+                  "violet",
+                  "purple",
+                  "fuchsia",
+                  "pink",
+                  "rose",
+                ][
+                  application.database.get<{ count: number }>(sql`
+                    select
+                      count(*) as "count"
+                    from
+                      "courseParticipations"
+                    where
+                      "user" = ${request.state.user!.id};
+                  `)!.count % 14
+                ]},
                 ${"courseForum"},
                 ${null}
               );
-            `,
-          );
+          `);
       });
       response.redirect!(`/courses/${course.publicId}`);
     },
@@ -4252,43 +4151,43 @@ export default async (application: Application): Promise<void> => {
             courseAIProviderAPIKeyEncrypted: string | null;
             courseAIProviderBaseURL: string | null;
             courseAIProviderModel: string | null;
-          }>(
-            sql`
-              select
-                "id",
-                "publicId",
-                "name",
-                "email",
-                "emailVerificationEmail",
-                "emailVerificationNonceTokenHash",
-                "emailVerificationNonceCreatedAt",
-                "passwordPasswordHash",
-                "passwordResetNonceTokenHash",
-                "passwordResetNonceCreatedAt",
-                "twoFactorAuthenticationEnabled",
-                "twoFactorAuthenticationSecretEncrypted",
-                "twoFactorAuthenticationRecoveryCodesPasswordHashes",
-                "avatarColor",
-                "avatarImage",
-                "userRole",
-                "darkMode",
-                "sidebarWidth",
-                "emailNotificationsForCourseForumForAllMessages",
-                "emailNotificationsForCourseForumForMessagesIncludingAMention",
-                "emailNotificationsForCourseForumForMessagesInConversationsInWhichYouParticipated",
-                "emailNotificationsForCourseForumForMessagesInConversationsThatYouStarted",
-                "userAnonymityPreferred",
-                "mostRecentlyVisitedCourseParticipation",
-                "deleteMyAccountNonceTokenHash",
-                "deleteMyAccountNonceCreatedAt",
-                "courseAIProviderType",
-                "courseAIProviderAPIKeyEncrypted",
-                "courseAIProviderBaseURL",
-                "courseAIProviderModel"
-              from "users"
-              where "email" = ${userData.email};
-            `,
-          ) ??
+          }>(sql`
+            select
+              "id",
+              "publicId",
+              "name",
+              "email",
+              "emailVerificationEmail",
+              "emailVerificationNonceTokenHash",
+              "emailVerificationNonceCreatedAt",
+              "passwordPasswordHash",
+              "passwordResetNonceTokenHash",
+              "passwordResetNonceCreatedAt",
+              "twoFactorAuthenticationEnabled",
+              "twoFactorAuthenticationSecretEncrypted",
+              "twoFactorAuthenticationRecoveryCodesPasswordHashes",
+              "avatarColor",
+              "avatarImage",
+              "userRole",
+              "darkMode",
+              "sidebarWidth",
+              "emailNotificationsForCourseForumForAllMessages",
+              "emailNotificationsForCourseForumForMessagesIncludingAMention",
+              "emailNotificationsForCourseForumForMessagesInConversationsInWhichYouParticipated",
+              "emailNotificationsForCourseForumForMessagesInConversationsThatYouStarted",
+              "userAnonymityPreferred",
+              "mostRecentlyVisitedCourseParticipation",
+              "deleteMyAccountNonceTokenHash",
+              "deleteMyAccountNonceCreatedAt",
+              "courseAIProviderType",
+              "courseAIProviderAPIKeyEncrypted",
+              "courseAIProviderBaseURL",
+              "courseAIProviderModel"
+            from
+              "users"
+            where
+              "email" = ${userData.email};
+          `) ??
           application.database.get<{
             id: number;
             publicId: string;
@@ -4343,98 +4242,96 @@ export default async (application: Application): Promise<void> => {
             courseAIProviderAPIKeyEncrypted: string | null;
             courseAIProviderBaseURL: string | null;
             courseAIProviderModel: string | null;
-          }>(
-            sql`
-              select * from "users" where "id" = ${
-                application.database.run(
-                  sql`
-                    insert into "users" (
-                      "publicId",
-                      "name",
-                      "email",
-                      "emailVerificationEmail",
-                      "emailVerificationNonceTokenHash",
-                      "emailVerificationNonceCreatedAt",
-                      "passwordPasswordHash",
-                      "passwordResetNonceTokenHash",
-                      "passwordResetNonceCreatedAt",
-                      "twoFactorAuthenticationEnabled",
-                      "twoFactorAuthenticationSecretEncrypted",
-                      "twoFactorAuthenticationRecoveryCodesPasswordHashes",
-                      "avatarColor",
-                      "avatarImage",
-                      "userRole",
-                      "darkMode",
-                      "sidebarWidth",
-                      "emailNotificationsForCourseForumForAllMessages",
-                      "emailNotificationsForCourseForumForMessagesIncludingAMention",
-                      "emailNotificationsForCourseForumForMessagesInConversationsInWhichYouParticipated",
-                      "emailNotificationsForCourseForumForMessagesInConversationsThatYouStarted",
-                      "userAnonymityPreferred",
-                      "mostRecentlyVisitedCourseParticipation",
-                      "deleteMyAccountNonceTokenHash",
-                      "deleteMyAccountNonceCreatedAt"
-                    )
-                    values (
-                      ${cryptoRandomString({ length: 20, type: "numeric" })},
-                      ${userData.name},
-                      ${userData.email},
-                      ${null},
-                      ${null},
-                      ${null},
-                      ${null},
-                      ${null},
-                      ${null},
-                      ${Number(false)},
-                      ${null},
-                      ${null},
-                      ${
-                        [
-                          "red",
-                          "orange",
-                          "amber",
-                          "yellow",
-                          "lime",
-                          "green",
-                          "emerald",
-                          "teal",
-                          "cyan",
-                          "sky",
-                          "blue",
-                          "indigo",
-                          "violet",
-                          "purple",
-                          "fuchsia",
-                          "pink",
-                          "rose",
-                        ][Math.floor(Math.random() * 17)]
-                      },
-                      ${null},
-                      ${
-                        application.database.get<{ count: number }>(
-                          sql`
-                            select count(*) as "count" from "users";
-                          `,
-                        )!.count === 0
-                          ? "userRoleSystemAdministrator"
-                          : "userRoleUser"
-                      },
-                      ${"userDarkModeSystem"},
-                      ${80 * 4},
-                      ${Number(false)},
-                      ${Number(true)},
-                      ${Number(true)},
-                      ${Number(true)},
-                      ${"userAnonymityPreferredNone"},
-                      ${null},
-                      ${null},
-                      ${null}
-                    );
-                  `,
-                ).lastInsertRowid
-              };
-            `,
-          )!;
+          }>(sql`
+            select
+              *
+            from
+              "users"
+            where
+              "id" = ${application.database.run(sql`
+                insert into
+                  "users" (
+                    "publicId",
+                    "name",
+                    "email",
+                    "emailVerificationEmail",
+                    "emailVerificationNonceTokenHash",
+                    "emailVerificationNonceCreatedAt",
+                    "passwordPasswordHash",
+                    "passwordResetNonceTokenHash",
+                    "passwordResetNonceCreatedAt",
+                    "twoFactorAuthenticationEnabled",
+                    "twoFactorAuthenticationSecretEncrypted",
+                    "twoFactorAuthenticationRecoveryCodesPasswordHashes",
+                    "avatarColor",
+                    "avatarImage",
+                    "userRole",
+                    "darkMode",
+                    "sidebarWidth",
+                    "emailNotificationsForCourseForumForAllMessages",
+                    "emailNotificationsForCourseForumForMessagesIncludingAMention",
+                    "emailNotificationsForCourseForumForMessagesInConversationsInWhichYouParticipated",
+                    "emailNotificationsForCourseForumForMessagesInConversationsThatYouStarted",
+                    "userAnonymityPreferred",
+                    "mostRecentlyVisitedCourseParticipation",
+                    "deleteMyAccountNonceTokenHash",
+                    "deleteMyAccountNonceCreatedAt"
+                  )
+                values
+                  (
+                    ${cryptoRandomString({ length: 20, type: "numeric" })},
+                    ${userData.name},
+                    ${userData.email},
+                    ${null},
+                    ${null},
+                    ${null},
+                    ${null},
+                    ${null},
+                    ${null},
+                    ${Number(false)},
+                    ${null},
+                    ${null},
+                    ${[
+                      "red",
+                      "orange",
+                      "amber",
+                      "yellow",
+                      "lime",
+                      "green",
+                      "emerald",
+                      "teal",
+                      "cyan",
+                      "sky",
+                      "blue",
+                      "indigo",
+                      "violet",
+                      "purple",
+                      "fuchsia",
+                      "pink",
+                      "rose",
+                    ][Math.floor(Math.random() * 17)]},
+                    ${null},
+                    ${application.database.get<{ count: number }>(sql`
+                      select
+                        count(*) as "count"
+                      from
+                        "users";
+                    `)!.count === 0
+                      ? "userRoleSystemAdministrator"
+                      : "userRoleUser"},
+                    ${"userDarkModeSystem"},
+                    ${80 * 4},
+                    ${Number(false)},
+                    ${Number(true)},
+                    ${Number(true)},
+                    ${Number(true)},
+                    ${"userAnonymityPreferredNone"},
+                    ${null},
+                    ${null},
+                    ${null}
+                  );
+              `).lastInsertRowid};
+          `)!;
       });
       const userSessionToken = cryptoRandomString({
         length: 100,
@@ -4447,30 +4344,31 @@ export default async (application: Application): Promise<void> => {
         lastUsedAt: string;
         needsTwoFactorAuthentication: number;
         timeZone: string;
-      }>(
-        sql`
-          select * from "userSessions" where "id" = ${
-            application.database.run(
-              sql`
-                insert into "userSessions" (
-                  "tokenTokenHash",
-                  "user",
-                  "lastUsedAt",
-                  "needsTwoFactorAuthentication",
-                  "timeZone"
-                )
-                values (
-                  ${cryptography.TokenHash.hash(userSessionToken)},
-                  ${request.state.user!.id},
-                  ${Temporal.Now.instant().toString()},
-                  ${Number(false)},
-                  ${"UTC"}
-                );
-              `,
-            ).lastInsertRowid
-          };
-        `,
-      )!;
+      }>(sql`
+        select
+          *
+        from
+          "userSessions"
+        where
+          "id" = ${application.database.run(sql`
+            insert into
+              "userSessions" (
+                "tokenTokenHash",
+                "user",
+                "lastUsedAt",
+                "needsTwoFactorAuthentication",
+                "timeZone"
+              )
+            values
+              (
+                ${cryptography.TokenHash.hash(userSessionToken)},
+                ${request.state.user!.id},
+                ${Temporal.Now.instant().toString()},
+                ${Number(false)},
+                ${"UTC"}
+              );
+          `).lastInsertRowid};
+      `)!;
       response.setCookie!("session", userSessionToken);
       application.database.backgroundJob({
         type: "email",
@@ -4486,19 +4384,16 @@ export default async (application: Application): Promise<void> => {
             <p>
               If it was not you, please report the issue to
               <a
-                href="mailto:${
-                  application.userConfiguration.systemAdministratorEmail ??
-                  "system-administrator@courselore.org"
-                }?${new URLSearchParams({
+                href="mailto:${application.userConfiguration
+                  .systemAdministratorEmail ??
+                "system-administrator@courselore.org"}?${new URLSearchParams({
                   subject: "Potential impersonation",
                   body: `Email: ${request.state.user!.email}`,
                 })
                   .toString()
                   .replaceAll("+", "%20")}"
-                >${
-                  application.userConfiguration.systemAdministratorEmail ??
-                  "system-administrator@courselore.org"
-                }</a
+                >${application.userConfiguration.systemAdministratorEmail ??
+                "system-administrator@courselore.org"}</a
               >
             </p>
           `,
@@ -4522,11 +4417,11 @@ export default async (application: Application): Promise<void> => {
       response,
     ) => {
       if (request.state.userSession === undefined) return;
-      application.database.run(
-        sql`
-          delete from "userSessions" where "id" = ${request.state.userSession.id};
-        `,
-      );
+      application.database.run(sql`
+        delete from "userSessions"
+        where
+          "id" = ${request.state.userSession.id};
+      `);
       response.deleteCookie!("session");
       response.redirect!("/", "live-navigation");
     },

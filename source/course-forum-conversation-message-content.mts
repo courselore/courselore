@@ -180,18 +180,31 @@ export default async (application: Application): Promise<void> => {
             javascript="${javascript`
               radicallyStraightforward.popover({ element: this });
               this.onclick = () => {
-                const element = this.closest('[key~="courseForumConversationMessageContentEditor"]').querySelector('[key~="courseForumConversationMessageContentEditor--textarea"]');
+                const element = this.closest(
+                  '[key~="courseForumConversationMessageContentEditor"]',
+                ).querySelector(
+                  '[key~="courseForumConversationMessageContentEditor--textarea"]',
+                );
                 element.focus();
                 const previousSelectionStart = element.selectionStart;
                 if (element.selectionStart === element.selectionEnd) {
                   document.execCommand("insertText", false, "**BOLD**");
                   element.selectionStart = previousSelectionStart + "**".length;
-                  element.selectionEnd = previousSelectionStart + "**BOLD".length;
+                  element.selectionEnd =
+                    previousSelectionStart + "**BOLD".length;
                 } else {
-                  const selection = element.value.substring(element.selectionStart, element.selectionEnd);
-                  document.execCommand("insertText", false, \`**\${selection}**\`);
+                  const selection = element.value.substring(
+                    element.selectionStart,
+                    element.selectionEnd,
+                  );
+                  document.execCommand(
+                    "insertText",
+                    false,
+                    \`**\${selection}**\`,
+                  );
                   element.selectionStart = previousSelectionStart + "**".length;
-                  element.selectionEnd = previousSelectionStart + \`**\${selection}\`.length;
+                  element.selectionEnd =
+                    previousSelectionStart + \`**\${selection}\`.length;
                 }
               };
             `}"
@@ -205,15 +218,27 @@ export default async (application: Application): Promise<void> => {
             javascript="${javascript`
               radicallyStraightforward.popover({ element: this });
               this.onclick = () => {
-                const element = this.closest('[key~="courseForumConversationMessageContentEditor"]').querySelector('[key~="courseForumConversationMessageContentEditor--textarea"]');
+                const element = this.closest(
+                  '[key~="courseForumConversationMessageContentEditor"]',
+                ).querySelector(
+                  '[key~="courseForumConversationMessageContentEditor--textarea"]',
+                );
                 element.focus();
                 const previousSelectionStart = element.selectionStart;
                 if (element.selectionStart === element.selectionEnd) {
-                  document.execCommand("insertText", false, "[LINK DESCRIPTION](https://example.com)");
+                  document.execCommand(
+                    "insertText",
+                    false,
+                    "[LINK DESCRIPTION](https://example.com)",
+                  );
                   element.selectionStart = previousSelectionStart + "[".length;
-                  element.selectionEnd = previousSelectionStart + "[LINK DESCRIPTION".length;
+                  element.selectionEnd =
+                    previousSelectionStart + "[LINK DESCRIPTION".length;
                 } else {
-                  const selection = element.value.substring(element.selectionStart, element.selectionEnd);
+                  const selection = element.value.substring(
+                    element.selectionStart,
+                    element.selectionEnd,
+                  );
                   if (
                     (() => {
                       try {
@@ -224,13 +249,26 @@ export default async (application: Application): Promise<void> => {
                       }
                     })()
                   ) {
-                    document.execCommand("insertText", false, \`[LINK DESCRIPTION](\${selection})\`);
-                    element.selectionStart = previousSelectionStart + "[".length;
-                    element.selectionEnd = previousSelectionStart + "[LINK DESCRIPTION".length;
+                    document.execCommand(
+                      "insertText",
+                      false,
+                      \`[LINK DESCRIPTION](\${selection})\`,
+                    );
+                    element.selectionStart =
+                      previousSelectionStart + "[".length;
+                    element.selectionEnd =
+                      previousSelectionStart + "[LINK DESCRIPTION".length;
                   } else {
-                    document.execCommand("insertText", false, \`[\${selection}](https://example.com)\`);
-                    element.selectionStart = previousSelectionStart + \`[\${selection}](\`.length;
-                    element.selectionEnd = previousSelectionStart + \`[\${selection}](https://example.com\`.length;
+                    document.execCommand(
+                      "insertText",
+                      false,
+                      \`[\${selection}](https://example.com)\`,
+                    );
+                    element.selectionStart =
+                      previousSelectionStart + \`[\${selection}](\`.length;
+                    element.selectionEnd =
+                      previousSelectionStart +
+                      \`[\${selection}](https://example.com\`.length;
                   }
                 }
               };
@@ -239,88 +277,108 @@ export default async (application: Application): Promise<void> => {
             <i class="bi bi-link"></i>
           </button>
           <div type="popover">Link</div>
-          $${
-            !(
-              Boolean(
-                course.courseParticipationRoleStudentsMayAttachFileOrImagesToTheirMessages,
-              ) === false &&
-              courseParticipation.courseParticipationRole ===
-                "courseParticipationRoleStudent"
-            )
-              ? html`
-                  <div
-                    type="form"
-                    method="POST"
-                    action="/courses/${course.publicId}/messages/attachments"
-                    enctype="multipart/form-data"
-                    css="${css`
-                      display: flex;
-                    `}"
-                    javascript="${javascript`
+          $${!(
+            Boolean(
+              course.courseParticipationRoleStudentsMayAttachFileOrImagesToTheirMessages,
+            ) === false &&
+            courseParticipation.courseParticipationRole ===
+              "courseParticipationRoleStudent"
+          )
+            ? html`
+                <div
+                  type="form"
+                  method="POST"
+                  action="/courses/${course.publicId}/messages/attachments"
+                  enctype="multipart/form-data"
+                  css="${css` display: flex; `}"
+                  javascript="${javascript`
                     const popover = radicallyStraightforward.popover({
                       element: this.querySelector("label"),
-                      target: this.querySelector("label").nextElementSibling.nextElementSibling,
+                      target:
+                        this.querySelector("label").nextElementSibling
+                          .nextElementSibling,
                       trigger: "none",
                     });
                     this.oninput = utilities.throttle(async () => {
                       popover.showPopover();
                       const responseText = await (
-                        await fetch(
-                          this.getAttribute("action"), {
-                            method: this.getAttribute("method"),
-                            headers: { "CSRF-Protection": "true" },
-                            body: radicallyStraightforward.serialize(this),
-                          }
-                        )
+                        await fetch(this.getAttribute("action"), {
+                          method: this.getAttribute("method"),
+                          headers: { "CSRF-Protection": "true" },
+                          body: radicallyStraightforward.serialize(this),
+                        })
                       ).text();
-                      const element = this.closest('[key~="courseForumConversationMessageContentEditor"]').querySelector('[key~="courseForumConversationMessageContentEditor--textarea"]');
+                      const element = this.closest(
+                        '[key~="courseForumConversationMessageContentEditor"]',
+                      ).querySelector(
+                        '[key~="courseForumConversationMessageContentEditor--textarea"]',
+                      );
                       element.focus();
                       element.selectionStart = element.selectionEnd;
-                      document.execCommand("insertText", false, (0 < element.selectionStart && !element.value[element.selectionStart - 1].match(/\\s/) ? " " : "") + responseText + " ");
+                      document.execCommand(
+                        "insertText",
+                        false,
+                        (0 < element.selectionStart &&
+                        !element.value[element.selectionStart - 1].match(/\\s/)
+                          ? " "
+                          : "") +
+                          responseText +
+                          " ",
+                      );
                       popover.hidePopover();
                     });
                   `}"
-                  >
-                    <label
-                      class="button button--square button--icon button--transparent"
-                      javascript="${javascript`
+                >
+                  <label
+                    class="button button--square button--icon button--transparent"
+                    javascript="${javascript`
                       radicallyStraightforward.popover({ element: this });
                     `}"
+                  >
+                    <i class="bi bi-paperclip"></i>
+                    <input type="file" name="attachments[]" multiple hidden />
+                  </label>
+                  <div type="popover">Attachment</div>
+                  <div type="popover">
+                    <div
+                      css="${css`
+                        color: light-dark(
+                          var(--color--slate--4),
+                          var(--color--slate--6)
+                        );
+                        animation: var(--animation--pulse);
+                      `}"
                     >
-                      <i class="bi bi-paperclip"></i>
-                      <input type="file" name="attachments[]" multiple hidden />
-                    </label>
-                    <div type="popover">Attachment</div>
-                    <div type="popover">
-                      <div
-                        css="${css`
-                          color: light-dark(
-                            var(--color--slate--4),
-                            var(--color--slate--6)
-                          );
-                          animation: var(--animation--pulse);
-                        `}"
-                      >
-                        <i class="bi bi-three-dots"></i>
-                      </div>
+                      <i class="bi bi-three-dots"></i>
                     </div>
                   </div>
-                `
-              : html``
-          }
+                </div>
+              `
+            : html``}
           <button
             type="button"
             class="button button--square button--icon button--transparent"
             javascript="${javascript`
               radicallyStraightforward.popover({ element: this });
               this.onclick = () => {
-                const element = this.closest('[key~="courseForumConversationMessageContentEditor"]').querySelector('[key~="courseForumConversationMessageContentEditor--textarea"]');
+                const element = this.closest(
+                  '[key~="courseForumConversationMessageContentEditor"]',
+                ).querySelector(
+                  '[key~="courseForumConversationMessageContentEditor--textarea"]',
+                );
                 element.focus();
                 element.selectionEnd = element.selectionStart;
                 const previousSelectionStart = element.selectionStart;
-                document.execCommand("insertText", false, "\\n\\n<poll>\\n\\n- [ ] OPTION 1\\n- [ ] OPTION 2\\n- [ ] ...\\n\\n</poll>\\n\\n");
-                element.selectionStart = previousSelectionStart + "\\n\\n<poll>\\n\\n- [ ] ".length;
-                element.selectionEnd = previousSelectionStart + "\\n\\n<poll>\\n\\n- [ ] OPTION 1".length;
+                document.execCommand(
+                  "insertText",
+                  false,
+                  "\\n\\n<poll>\\n\\n- [ ] OPTION 1\\n- [ ] OPTION 2\\n- [ ] ...\\n\\n</poll>\\n\\n",
+                );
+                element.selectionStart =
+                  previousSelectionStart + "\\n\\n<poll>\\n\\n- [ ] ".length;
+                element.selectionEnd =
+                  previousSelectionStart +
+                  "\\n\\n<poll>\\n\\n- [ ] OPTION 1".length;
               };
             `}"
           >
@@ -333,18 +391,38 @@ export default async (application: Application): Promise<void> => {
             javascript="${javascript`
               radicallyStraightforward.popover({ element: this });
               this.onclick = () => {
-                const element = this.closest('[key~="courseForumConversationMessageContentEditor"]').querySelector('[key~="courseForumConversationMessageContentEditor--textarea"]');
+                const element = this.closest(
+                  '[key~="courseForumConversationMessageContentEditor"]',
+                ).querySelector(
+                  '[key~="courseForumConversationMessageContentEditor--textarea"]',
+                );
                 element.focus();
                 const previousSelectionStart = element.selectionStart;
                 if (element.selectionStart === element.selectionEnd) {
-                  document.execCommand("insertText", false, "\\n\\n$$\\nLATEX\\n$$\\n\\n");
-                  element.selectionStart = previousSelectionStart + "\\n\\n$$\\n".length;
-                  element.selectionEnd = previousSelectionStart + "\\n\\n$$\\nLATEX".length;
+                  document.execCommand(
+                    "insertText",
+                    false,
+                    "\\n\\n$$\\nLATEX\\n$$\\n\\n",
+                  );
+                  element.selectionStart =
+                    previousSelectionStart + "\\n\\n$$\\n".length;
+                  element.selectionEnd =
+                    previousSelectionStart + "\\n\\n$$\\nLATEX".length;
                 } else {
-                  const selection = element.value.substring(element.selectionStart, element.selectionEnd);
-                  document.execCommand("insertText", false, \`\\n\\n$$\\n\${selection}\\n$$\\n\\n\`);
-                  element.selectionStart = previousSelectionStart + \`\\n\\n$$\\n\`.length;
-                  element.selectionEnd = previousSelectionStart + \`\\n\\n$$\\n\${selection}\`.length;
+                  const selection = element.value.substring(
+                    element.selectionStart,
+                    element.selectionEnd,
+                  );
+                  document.execCommand(
+                    "insertText",
+                    false,
+                    \`\\n\\n$$\\n\${selection}\\n$$\\n\\n\`,
+                  );
+                  element.selectionStart =
+                    previousSelectionStart + \`\\n\\n$$\\n\`.length;
+                  element.selectionEnd =
+                    previousSelectionStart +
+                    \`\\n\\n$$\\n\${selection}\`.length;
                 }
               };
             `}"
@@ -358,18 +436,38 @@ export default async (application: Application): Promise<void> => {
             javascript="${javascript`
               radicallyStraightforward.popover({ element: this });
               this.onclick = () => {
-                const element = this.closest('[key~="courseForumConversationMessageContentEditor"]').querySelector('[key~="courseForumConversationMessageContentEditor--textarea"]');
+                const element = this.closest(
+                  '[key~="courseForumConversationMessageContentEditor"]',
+                ).querySelector(
+                  '[key~="courseForumConversationMessageContentEditor--textarea"]',
+                );
                 element.focus();
                 const previousSelectionStart = element.selectionStart;
                 if (element.selectionStart === element.selectionEnd) {
-                  document.execCommand("insertText", false, "\\n\\n\`\`\`LANGUAGE\\nCODE\\n\`\`\`\\n\\n");
-                  element.selectionStart = previousSelectionStart + "\\n\\n\`\`\`".length;
-                  element.selectionEnd = previousSelectionStart + "\\n\\n\`\`\`LANGUAGE".length;
+                  document.execCommand(
+                    "insertText",
+                    false,
+                    "\\n\\n\`\`\`LANGUAGE\\nCODE\\n\`\`\`\\n\\n",
+                  );
+                  element.selectionStart =
+                    previousSelectionStart + "\\n\\n\`\`\`".length;
+                  element.selectionEnd =
+                    previousSelectionStart + "\\n\\n\`\`\`LANGUAGE".length;
                 } else {
-                  const selection = element.value.substring(element.selectionStart, element.selectionEnd);
-                  document.execCommand("insertText", false, \`\\n\\n\\\`\\\`\\\`LANGUAGE\\n\${selection}\\n\\\`\\\`\\\`\\n\\n\`);
-                  element.selectionStart = previousSelectionStart + \`\\n\\n\\\`\\\`\\\`\`.length;
-                  element.selectionEnd = previousSelectionStart + \`\\n\\n\\\`\\\`\\\`LANGUAGE\`.length;
+                  const selection = element.value.substring(
+                    element.selectionStart,
+                    element.selectionEnd,
+                  );
+                  document.execCommand(
+                    "insertText",
+                    false,
+                    \`\\n\\n\\\`\\\`\\\`LANGUAGE\\n\${selection}\\n\\\`\\\`\\\`\\n\\n\`,
+                  );
+                  element.selectionStart =
+                    previousSelectionStart + \`\\n\\n\\\`\\\`\\\`\`.length;
+                  element.selectionEnd =
+                    previousSelectionStart +
+                    \`\\n\\n\\\`\\\`\\\`LANGUAGE\`.length;
                 }
               };
             `}"
@@ -389,8 +487,16 @@ export default async (application: Application): Promise<void> => {
                 remainOpenWhileFocused: true,
                 placement: "top-start",
                 onshow: () => {
-                  this.nextElementSibling.nextElementSibling.querySelector('[key~="courseForumConversationMessageContentEditor--mention--input"]').focus();
-                  this.nextElementSibling.nextElementSibling.querySelector('[key~="courseForumConversationMessageContentEditor--mention--input"]').select();
+                  this.nextElementSibling.nextElementSibling
+                    .querySelector(
+                      '[key~="courseForumConversationMessageContentEditor--mention--input"]',
+                    )
+                    .focus();
+                  this.nextElementSibling.nextElementSibling
+                    .querySelector(
+                      '[key~="courseForumConversationMessageContentEditor--mention--input"]',
+                    )
+                    .select();
                 },
               });
             `}"
@@ -412,11 +518,19 @@ export default async (application: Application): Promise<void> => {
               class="button button--rectangle button--transparent button--dropdown-menu"
               javascript="${javascript`
                 this.onclick = () => {
-                  const element = this.closest('[key~="courseForumConversationMessageContentEditor"]').querySelector('[key~="courseForumConversationMessageContentEditor--textarea"]');
+                  const element = this.closest(
+                    '[key~="courseForumConversationMessageContentEditor"]',
+                  ).querySelector(
+                    '[key~="courseForumConversationMessageContentEditor--textarea"]',
+                  );
                   element.click();
                   element.focus();
                   element.selectionEnd = element.selectionStart;
-                  document.execCommand("insertText", false, \`\${0 < element.selectionStart && !element.value[element.selectionStart - 1].match(/\\s/) ? " " : ""}@everyone \`);
+                  document.execCommand(
+                    "insertText",
+                    false,
+                    \`\${0 < element.selectionStart && !element.value[element.selectionStart - 1].match(/\\s/) ? " " : ""}@everyone \`,
+                  );
                 };
               `}"
             >
@@ -427,11 +541,19 @@ export default async (application: Application): Promise<void> => {
               class="button button--rectangle button--transparent button--dropdown-menu"
               javascript="${javascript`
                 this.onclick = () => {
-                  const element = this.closest('[key~="courseForumConversationMessageContentEditor"]').querySelector('[key~="courseForumConversationMessageContentEditor--textarea"]');
+                  const element = this.closest(
+                    '[key~="courseForumConversationMessageContentEditor"]',
+                  ).querySelector(
+                    '[key~="courseForumConversationMessageContentEditor--textarea"]',
+                  );
                   element.click();
                   element.focus();
                   element.selectionEnd = element.selectionStart;
-                  document.execCommand("insertText", false, \`\${0 < element.selectionStart && !element.value[element.selectionStart - 1].match(/\\s/) ? " " : ""}@instructors \`);
+                  document.execCommand(
+                    "insertText",
+                    false,
+                    \`\${0 < element.selectionStart && !element.value[element.selectionStart - 1].match(/\\s/) ? " " : ""}@instructors \`,
+                  );
                 };
               `}"
             >
@@ -442,11 +564,19 @@ export default async (application: Application): Promise<void> => {
               class="button button--rectangle button--transparent button--dropdown-menu"
               javascript="${javascript`
                 this.onclick = () => {
-                  const element = this.closest('[key~="courseForumConversationMessageContentEditor"]').querySelector('[key~="courseForumConversationMessageContentEditor--textarea"]');
+                  const element = this.closest(
+                    '[key~="courseForumConversationMessageContentEditor"]',
+                  ).querySelector(
+                    '[key~="courseForumConversationMessageContentEditor--textarea"]',
+                  );
                   element.click();
                   element.focus();
                   element.selectionEnd = element.selectionStart;
-                  document.execCommand("insertText", false, \`\${0 < element.selectionStart && !element.value[element.selectionStart - 1].match(/\\s/) ? " " : ""}@students \`);
+                  document.execCommand(
+                    "insertText",
+                    false,
+                    \`\${0 < element.selectionStart && !element.value[element.selectionStart - 1].match(/\\s/) ? " " : ""}@students \`,
+                  );
                 };
               `}"
             >
@@ -462,12 +592,29 @@ export default async (application: Application): Promise<void> => {
               javascript="${javascript`
                 this.isModified = false;
                 this.onkeyup = utilities.throttle(() => {
-                  const search = new Set(utilities.tokenize(this.value).map((tokenWithPosition) => tokenWithPosition.token));
-                  for (const element of this.closest('[key~="courseForumConversationMessageContentEditor--mention"]').querySelector('[key~="courseForumConversationMessageContentEditor--mention--courseParticipations"]').children) {
-                    const nameElement = element.querySelector('[key~="courseForumConversationMessageContentEditor--mention--courseParticipation--name"]');
-                    nameElement.innerHTML = utilities.highlight(html\`\${nameElement.name}\`, search, { prefix: true });
-                    nameElement.morph = nameElement.querySelector("span") === null;
-                    element.hidden = 0 < search.size && nameElement.querySelector("span") === null;
+                  const search = new Set(
+                    utilities
+                      .tokenize(this.value)
+                      .map((tokenWithPosition) => tokenWithPosition.token),
+                  );
+                  for (const element of this.closest(
+                    '[key~="courseForumConversationMessageContentEditor--mention"]',
+                  ).querySelector(
+                    '[key~="courseForumConversationMessageContentEditor--mention--courseParticipations"]',
+                  ).children) {
+                    const nameElement = element.querySelector(
+                      '[key~="courseForumConversationMessageContentEditor--mention--courseParticipation--name"]',
+                    );
+                    nameElement.innerHTML = utilities.highlight(
+                      html\`\${nameElement.name}\`,
+                      search,
+                      { prefix: true },
+                    );
+                    nameElement.morph =
+                      nameElement.querySelector("span") === null;
+                    element.hidden =
+                      0 < search.size &&
+                      nameElement.querySelector("span") === null;
                   }
                 });
               `}"
@@ -491,55 +638,58 @@ export default async (application: Application): Promise<void> => {
                   courseParticipationRole:
                     | "courseParticipationRoleInstructor"
                     | "courseParticipationRoleStudent";
-                }>(
-                  sql`
-                    select
-                      "courseParticipations"."publicId" as "publicId",
-                      "courseParticipations"."user" as "user",
-                      "courseParticipations"."courseParticipationRole" as "courseParticipationRole"
-                    from "courseParticipations"
+                }>(sql`
+                  select
+                    "courseParticipations"."publicId" as "publicId",
+                    "courseParticipations"."user" as "user",
+                    "courseParticipations"."courseParticipationRole" as "courseParticipationRole"
+                  from
+                    "courseParticipations"
                     join "users" on "courseParticipations"."user" = "users"."id"
-                    where
-                      "courseParticipations"."course" = ${course.id} and
-                      "courseParticipations"."id" != ${courseParticipation.id} ${
-                        courseForumConversation === undefined
-                          ? sql``
+                  where
+                    "courseParticipations"."course" = ${course.id}
+                    and "courseParticipations"."id" != ${courseParticipation.id} ${courseForumConversation ===
+                    undefined
+                      ? sql``
+                      : courseForumConversation.courseForumConversationVisibility ===
+                          "courseForumConversationVisibilityEveryone"
+                        ? sql``
+                        : courseForumConversation.courseForumConversationVisibility ===
+                            "courseForumConversationVisibilityCourseParticipationRoleInstructorsAndCourseForumConversationParticipations"
+                          ? sql`
+                              and (
+                                "courseParticipations"."courseParticipationRole" = 'courseParticipationRoleInstructor'
+                                or (
+                                  select
+                                    true
+                                  from
+                                    "courseForumConversationParticipations"
+                                  where
+                                    "courseForumConversationParticipations"."courseForumConversation" = ${courseForumConversation.id}
+                                    and "courseParticipations"."id" = "courseForumConversationParticipations"."courseParticipation"
+                                )
+                              )
+                            `
                           : courseForumConversation.courseForumConversationVisibility ===
-                              "courseForumConversationVisibilityEveryone"
-                            ? sql``
-                            : courseForumConversation.courseForumConversationVisibility ===
-                                "courseForumConversationVisibilityCourseParticipationRoleInstructorsAndCourseForumConversationParticipations"
-                              ? sql`
-                                  and (
-                                    "courseParticipations"."courseParticipationRole" = 'courseParticipationRoleInstructor' or (
-                                      select true
-                                      from "courseForumConversationParticipations"
-                                      where
-                                        "courseForumConversationParticipations"."courseForumConversation" = ${courseForumConversation.id} and
-                                        "courseParticipations"."id" = "courseForumConversationParticipations"."courseParticipation"
-                                    )
-                                  )
-                                `
-                              : courseForumConversation.courseForumConversationVisibility ===
-                                  "courseForumConversationVisibilityCourseForumConversationParticipations"
-                                ? sql`
-                                    and (
-                                      select true
-                                      from "courseForumConversationParticipations"
-                                      where
-                                        "courseForumConversationParticipations"."courseForumConversation" = ${courseForumConversation.id} and
-                                        "courseParticipations"."id" = "courseForumConversationParticipations"."courseParticipation"
-                                    )
-                                  `
-                                : (() => {
-                                    throw new Error();
-                                  })()
-                      }
-                    order by
-                      "courseParticipations"."courseParticipationRole" = 'courseParticipationRoleInstructor' desc,
-                      "users"."name" asc;
-                  `,
-                )
+                              "courseForumConversationVisibilityCourseForumConversationParticipations"
+                            ? sql`
+                                and (
+                                  select
+                                    true
+                                  from
+                                    "courseForumConversationParticipations"
+                                  where
+                                    "courseForumConversationParticipations"."courseForumConversation" = ${courseForumConversation.id}
+                                    and "courseParticipations"."id" = "courseForumConversationParticipations"."courseParticipation"
+                                )
+                              `
+                            : (() => {
+                                throw new Error();
+                              })()}
+                  order by
+                    "courseParticipations"."courseParticipationRole" = 'courseParticipationRoleInstructor' desc,
+                    "users"."name" asc;
+                `)
                 .map((courseParticipation) => {
                   const courseParticipationUser = application.database.get<{
                     id: number;
@@ -564,18 +714,18 @@ export default async (application: Application): Promise<void> => {
                       | "pink"
                       | "rose";
                     avatarImage: string | null;
-                  }>(
-                    sql`
-                      select
-                        "id",
-                        "publicId",
-                        "name",
-                        "avatarColor",
-                        "avatarImage"
-                      from "users"
-                      where "id" = ${courseParticipation.user};
-                    `,
-                  );
+                  }>(sql`
+                    select
+                      "id",
+                      "publicId",
+                      "name",
+                      "avatarColor",
+                      "avatarImage"
+                    from
+                      "users"
+                    where
+                      "id" = ${courseParticipation.user};
+                  `);
                   if (courseParticipationUser === undefined) throw new Error();
                   return html`
                     <button
@@ -587,45 +737,54 @@ export default async (application: Application): Promise<void> => {
                       `}"
                       javascript="${javascript`
                         this.onclick = () => {
-                          const element = this.closest('[key~="courseForumConversationMessageContentEditor"]').querySelector('[key~="courseForumConversationMessageContentEditor--textarea"]');
+                          const element = this.closest(
+                            '[key~="courseForumConversationMessageContentEditor"]',
+                          ).querySelector(
+                            '[key~="courseForumConversationMessageContentEditor--textarea"]',
+                          );
                           element.click();
                           element.focus();
                           element.selectionEnd = element.selectionStart;
-                          document.execCommand("insertText", false, \`\${0 < element.selectionStart && !element.value[element.selectionStart - 1].match(/\\s/) ? " " : ""}@\${${courseParticipationUser.name.toLowerCase().replaceAll(/[^a-z\-]/g, "-")}}--\${${courseParticipation.publicId}} \`);
+                          document.execCommand(
+                            "insertText",
+                            false,
+                            \`\${0 < element.selectionStart && !element.value[element.selectionStart - 1].match(/\\s/) ? " " : ""}@\${${courseParticipationUser.name
+                              .toLowerCase()
+                              .replaceAll(
+                                /[^a-z\-]/g,
+                                "-",
+                              )}}--\${${courseParticipation.publicId}} \`,
+                          );
                         };
                       `}"
                     >
                       $${application.partials.userAvatar({
                         user: courseParticipationUser,
                       })}
-                      <div
-                        css="${css`
-                          margin-top: var(--size--0-125rem);
-                        `}"
-                      >
+                      <div css="${css` margin-top: var(--size--0-125rem); `}">
                         <span
                           key="courseForumConversationMessageContentEditor--mention--courseParticipation--name"
                           javascript="${javascript`
                             this.name = ${courseParticipationUser.name};
                           `}"
                           >${courseParticipationUser.name}</span
-                        >$${
-                          courseParticipation.courseParticipationRole ===
-                          "courseParticipationRoleInstructor"
-                            ? html`<span
-                                css="${css`
-                                  font-size: var(--font-size--0-75rem);
-                                  line-height: var(--font-size--0-75rem--line-height);
-                                  color: light-dark(
-                                    var(--color--slate--4),
-                                    var(--color--slate--6)
-                                  );
-                                `}"
-                              >
-                                (instructor)</span
-                              >`
-                            : html``
-                        }
+                        >$${courseParticipation.courseParticipationRole ===
+                        "courseParticipationRoleInstructor"
+                          ? html`<span
+                              css="${css`
+                                font-size: var(--font-size--0-75rem);
+                                line-height: var(
+                                  --font-size--0-75rem--line-height
+                                );
+                                color: light-dark(
+                                  var(--color--slate--4),
+                                  var(--color--slate--6)
+                                );
+                              `}"
+                            >
+                              (instructor)</span
+                            >`
+                          : html``}
                       </div>
                     </button>
                   `;
@@ -644,8 +803,16 @@ export default async (application: Application): Promise<void> => {
                 remainOpenWhileFocused: true,
                 placement: "top-start",
                 onshow: () => {
-                  this.nextElementSibling.nextElementSibling.querySelector('[key~="courseForumConversationMessageContentEditor--reference--input"]').focus();
-                  this.nextElementSibling.nextElementSibling.querySelector('[key~="courseForumConversationMessageContentEditor--reference--input"]').select();
+                  this.nextElementSibling.nextElementSibling
+                    .querySelector(
+                      '[key~="courseForumConversationMessageContentEditor--reference--input"]',
+                    )
+                    .focus();
+                  this.nextElementSibling.nextElementSibling
+                    .querySelector(
+                      '[key~="courseForumConversationMessageContentEditor--reference--input"]',
+                    )
+                    .select();
                 },
               });
             `}"
@@ -671,12 +838,29 @@ export default async (application: Application): Promise<void> => {
               javascript="${javascript`
                 this.isModified = false;
                 this.onkeyup = utilities.throttle(() => {
-                  const search = new Set(utilities.tokenize(this.value).map((tokenWithPosition) => tokenWithPosition.token));
-                  for (const element of this.closest('[key~="courseForumConversationMessageContentEditor--reference"]').querySelector('[key~="courseForumConversationMessageContentEditor--reference--courseForumConversations"]').children) {
-                    const titleElement = element.querySelector('[key~="courseForumConversationMessageContentEditor--reference--courseForumConversation--title"]');
-                    titleElement.innerHTML = utilities.highlight(html\`\${titleElement.title}\`, search, { prefix: true });
-                    titleElement.morph = titleElement.querySelector("span") === null;
-                    element.hidden = 0 < search.size && titleElement.querySelector("span") === null;
+                  const search = new Set(
+                    utilities
+                      .tokenize(this.value)
+                      .map((tokenWithPosition) => tokenWithPosition.token),
+                  );
+                  for (const element of this.closest(
+                    '[key~="courseForumConversationMessageContentEditor--reference"]',
+                  ).querySelector(
+                    '[key~="courseForumConversationMessageContentEditor--reference--courseForumConversations"]',
+                  ).children) {
+                    const titleElement = element.querySelector(
+                      '[key~="courseForumConversationMessageContentEditor--reference--courseForumConversation--title"]',
+                    );
+                    titleElement.innerHTML = utilities.highlight(
+                      html\`\${titleElement.title}\`,
+                      search,
+                      { prefix: true },
+                    );
+                    titleElement.morph =
+                      titleElement.querySelector("span") === null;
+                    element.hidden =
+                      0 < search.size &&
+                      titleElement.querySelector("span") === null;
                   }
                 });
               `}"
@@ -697,35 +881,35 @@ export default async (application: Application): Promise<void> => {
                 .all<{
                   publicId: string;
                   title: string;
-                }>(
-                  sql`
-                    select
-                      "publicId",
-                      "title"
-                    from "courseForumConversations"
-                    where
-                      "course" = ${course.id} and (
-                        "courseForumConversationVisibility" = 'courseForumConversationVisibilityEveryone'
-                        ${
-                          courseParticipation.courseParticipationRole ===
-                          "courseParticipationRoleInstructor"
-                            ? sql`
-                                or
-                                "courseForumConversationVisibility" = 'courseForumConversationVisibilityCourseParticipationRoleInstructorsAndCourseForumConversationParticipations'
-                              `
-                            : sql``
-                        }
-                        or (
-                          select true
-                          from "courseForumConversationParticipations"
-                          where
-                            "courseForumConversations"."id" = "courseForumConversationParticipations"."courseForumConversation" and
-                            "courseForumConversationParticipations"."courseParticipation" = ${courseParticipation.id}
-                        )
+                }>(sql`
+                  select
+                    "publicId",
+                    "title"
+                  from
+                    "courseForumConversations"
+                  where
+                    "course" = ${course.id}
+                    and (
+                      "courseForumConversationVisibility" = 'courseForumConversationVisibilityEveryone'
+                      ${courseParticipation.courseParticipationRole ===
+                      "courseParticipationRoleInstructor"
+                        ? sql`
+                            or "courseForumConversationVisibility" = 'courseForumConversationVisibilityCourseParticipationRoleInstructorsAndCourseForumConversationParticipations'
+                          `
+                        : sql``}
+                      or (
+                        select
+                          true
+                        from
+                          "courseForumConversationParticipations"
+                        where
+                          "courseForumConversations"."id" = "courseForumConversationParticipations"."courseForumConversation"
+                          and "courseForumConversationParticipations"."courseParticipation" = ${courseParticipation.id}
                       )
-                    order by "id" desc;
-                  `,
-                )
+                    )
+                  order by
+                    "id" desc;
+                `)
                 .map(
                   (courseForumConversation) => html`
                     <button
@@ -733,11 +917,19 @@ export default async (application: Application): Promise<void> => {
                       class="button button--rectangle button--transparent button--dropdown-menu"
                       javascript="${javascript`
                         this.onclick = () => {
-                          const element = this.closest('[key~="courseForumConversationMessageContentEditor"]').querySelector('[key~="courseForumConversationMessageContentEditor--textarea"]');
+                          const element = this.closest(
+                            '[key~="courseForumConversationMessageContentEditor"]',
+                          ).querySelector(
+                            '[key~="courseForumConversationMessageContentEditor--textarea"]',
+                          );
                           element.click();
                           element.focus();
                           element.selectionEnd = element.selectionStart;
-                          document.execCommand("insertText", false, \`\${0 < element.selectionStart && !element.value[element.selectionStart - 1].match(/\\s/) ? " " : ""}#\${${courseForumConversation.publicId}} \`);
+                          document.execCommand(
+                            "insertText",
+                            false,
+                            \`\${0 < element.selectionStart && !element.value[element.selectionStart - 1].match(/\\s/) ? " " : ""}#\${${courseForumConversation.publicId}} \`,
+                          );
                         };
                       `}"
                     >
@@ -777,8 +969,7 @@ export default async (application: Application): Promise<void> => {
               this.oninput = () => {
                 if (this.querySelector("input").checked)
                   this.querySelector("div").classList.add("button--blue");
-                else
-                  this.querySelector("div").classList.remove("button--blue");
+                else this.querySelector("div").classList.remove("button--blue");
               };
               this.oninput();
             `}"
@@ -790,9 +981,7 @@ export default async (application: Application): Promise<void> => {
             />
             <div
               class="button button--square button--icon button--transparent"
-              css="${css`
-                border: none;
-              `}"
+              css="${css` border: none; `}"
               javascript="${javascript`
                 radicallyStraightforward.popover({ element: this });
               `}"
@@ -819,46 +1008,79 @@ export default async (application: Application): Promise<void> => {
             key="courseForumConversationMessageContentEditor--preview--button"
             type="button"
             class="button button--square button--icon button--transparent"
-            css="${css`
-              border: none;
-            `}"
+            css="${css` border: none; `}"
             javascript="${javascript`
               radicallyStraightforward.popover({ element: this });
               this.onclick = async () => {
-                if (this.closest('[key~="courseForumConversationMessageContentEditor"]').getAttribute("state") === null)
+                if (
+                  this.closest(
+                    '[key~="courseForumConversationMessageContentEditor"]',
+                  ).getAttribute("state") === null
+                )
                   try {
-                    if (!radicallyStraightforward.validate(this.closest('[key~="courseForumConversationMessageContentEditor"]').querySelector('[key~="courseForumConversationMessageContentEditor--textarea"]'))) return;
-                    this.closest('[key~="courseForumConversationMessageContentEditor"]').setAttribute("state", "loading");
+                    if (
+                      !radicallyStraightforward.validate(
+                        this.closest(
+                          '[key~="courseForumConversationMessageContentEditor"]',
+                        ).querySelector(
+                          '[key~="courseForumConversationMessageContentEditor--textarea"]',
+                        ),
+                      )
+                    )
+                      return;
+                    this.closest(
+                      '[key~="courseForumConversationMessageContentEditor"]',
+                    ).setAttribute("state", "loading");
                     this.updateClass();
                     this.abortController = new AbortController();
                     radicallyStraightforward.mount(
-                      this.closest('[key~="courseForumConversationMessageContentEditor"]').querySelector('[key~="courseForumConversationMessageContentEditor--preview"]').firstElementChild,
+                      this.closest(
+                        '[key~="courseForumConversationMessageContentEditor"]',
+                      ).querySelector(
+                        '[key~="courseForumConversationMessageContentEditor--preview"]',
+                      ).firstElementChild,
                       await (
                         await fetch(
-                          ${`/courses/${course.publicId}${courseForumConversation !== undefined ? `/forum/${courseForumConversation.publicId}` : ""}/messages${courseForumConversationMessage !== undefined ? `/${courseForumConversationMessage.publicId}` : ""}/preview`}, {
+                          ${`/courses/${course.publicId}${courseForumConversation !== undefined ? `/forum/${courseForumConversation.publicId}` : ""}/messages${courseForumConversationMessage !== undefined ? `/${courseForumConversationMessage.publicId}` : ""}/preview`},
+                          {
                             method: "POST",
                             headers: { "CSRF-Protection": "true" },
-                            body: new URLSearchParams(radicallyStraightforward.serialize(this.closest('[key~="courseForumConversationMessageContentEditor"]').querySelector('[key~="courseForumConversationMessageContentEditor--textarea"]'))),
+                            body: new URLSearchParams(
+                              radicallyStraightforward.serialize(
+                                this.closest(
+                                  '[key~="courseForumConversationMessageContentEditor"]',
+                                ).querySelector(
+                                  '[key~="courseForumConversationMessageContentEditor--textarea"]',
+                                ),
+                              ),
+                            ),
                             signal: this.abortController.signal,
-                          }
+                          },
                         )
-                      ).text()
+                      ).text(),
                     );
-                    this.closest('[key~="courseForumConversationMessageContentEditor"]').setAttribute("state", "preview");
+                    this.closest(
+                      '[key~="courseForumConversationMessageContentEditor"]',
+                    ).setAttribute("state", "preview");
                   } catch (error) {
                     if (error.name !== "AbortError") throw error;
                   }
                 else {
                   this.abortController.abort();
-                  this.closest('[key~="courseForumConversationMessageContentEditor"]').removeAttribute("state");
+                  this.closest(
+                    '[key~="courseForumConversationMessageContentEditor"]',
+                  ).removeAttribute("state");
                   this.updateClass();
                 }
               };
               this.updateClass = () => {
-                if (typeof this.closest('[key~="courseForumConversationMessageContentEditor"]').getAttribute("state") === "string")
+                if (
+                  typeof this.closest(
+                    '[key~="courseForumConversationMessageContentEditor"]',
+                  ).getAttribute("state") === "string"
+                )
                   this.classList.add("button--blue");
-                else
-                  this.classList.remove("button--blue");
+                else this.classList.remove("button--blue");
               };
               this.updateClass();
             `}"
@@ -916,22 +1138,37 @@ export default async (application: Application): Promise<void> => {
             }
           `}"
           javascript="${javascript`
-            const mayAttachFileOrImagesTocourseForumConversationMessageContent = ${!(
-              Boolean(
-                course.courseParticipationRoleStudentsMayAttachFileOrImagesToTheirMessages,
-              ) === false &&
-              courseParticipation.courseParticipationRole ===
-                "courseParticipationRoleStudent"
-            )};
+            const mayAttachFileOrImagesTocourseForumConversationMessageContent =
+              ${!(
+                Boolean(
+                  course.courseParticipationRoleStudentsMayAttachFileOrImagesToTheirMessages,
+                ) === false &&
+                courseParticipation.courseParticipationRole ===
+                  "courseParticipationRoleStudent"
+              )};
             this.onpaste = async (event) => {
-              if (mayAttachFileOrImagesTocourseForumConversationMessageContent && 0 < event.clipboardData.files.length) {
+              if (
+                mayAttachFileOrImagesTocourseForumConversationMessageContent &&
+                0 < event.clipboardData.files.length
+              ) {
                 event.preventDefault();
-                this.closest('[key~="courseForumConversationMessageContentEditor"]').querySelector('[name="attachments[]"]').files = event.clipboardData.files;
-                this.closest('[key~="courseForumConversationMessageContentEditor"]').querySelector('[name="attachments[]"]').dispatchEvent(new Event("input", { bubbles: true }));
+                this.closest(
+                  '[key~="courseForumConversationMessageContentEditor"]',
+                ).querySelector('[name="attachments[]"]').files =
+                  event.clipboardData.files;
+                this.closest(
+                  '[key~="courseForumConversationMessageContentEditor"]',
+                )
+                  .querySelector('[name="attachments[]"]')
+                  .dispatchEvent(new Event("input", { bubbles: true }));
                 return;
               }
               if (
-                this.closest('[key~="courseForumConversationMessageContentEditor"]').querySelector('[key~="courseForumConversationMessageContentEditor--richTextClipboard"]').checked &&
+                this.closest(
+                  '[key~="courseForumConversationMessageContentEditor"]',
+                ).querySelector(
+                  '[key~="courseForumConversationMessageContentEditor--richTextClipboard"]',
+                ).checked &&
                 event.clipboardData.types.includes("text/html")
               ) {
                 event.preventDefault();
@@ -946,7 +1183,7 @@ export default async (application: Application): Promise<void> => {
                       .use(remarkMath)
                       .use(remarkStringify)
                       .process(event.clipboardData.getData("text/html"))
-                  ).value
+                  ).value,
                 );
                 return;
               }
@@ -970,21 +1207,25 @@ export default async (application: Application): Promise<void> => {
                 if (event.dataTransfer.files.length === 0) return;
                 event.preventDefault();
                 radicallyStraightforward.stateRemove(this, "dragging");
-                this.closest('[key~="courseForumConversationMessageContentEditor"]').querySelector('[name="attachments[]"]').files = event.dataTransfer.files;
-                this.closest('[key~="courseForumConversationMessageContentEditor"]').querySelector('[name="attachments[]"]').dispatchEvent(new Event("input", { bubbles: true }));
+                this.closest(
+                  '[key~="courseForumConversationMessageContentEditor"]',
+                ).querySelector('[name="attachments[]"]').files =
+                  event.dataTransfer.files;
+                this.closest(
+                  '[key~="courseForumConversationMessageContentEditor"]',
+                )
+                  .querySelector('[name="attachments[]"]')
+                  .dispatchEvent(new Event("input", { bubbles: true }));
               };
             }
           `}"
         >
-${courseForumConversationMessageContent}</textarea>
+    ${courseForumConversationMessageContent}</textarea>
         <div
           key="courseForumConversationMessageContentEditor--loading"
           css="${css`
             font-size: var(--size--3rem);
-            color: light-dark(
-              var(--color--slate--4),
-              var(--color--slate--6)
-            );
+            color: light-dark(var(--color--slate--4), var(--color--slate--6));
             height: var(--size--11rem);
             display: flex;
             justify-content: center;
@@ -1229,9 +1470,7 @@ ${courseForumConversationMessageContent}</textarea>
                 flex-direction: column;
                 gap: var(--size--0-5rem);
               `}"
-              javascript="${javascript`
-                this.isModified = false;
-              `}"
+              javascript="${javascript` this.isModified = false; `}"
             >
               <div
                 css="${css`
@@ -1247,450 +1486,450 @@ ${courseForumConversationMessageContent}</textarea>
                   course: request.state.course,
                   courseParticipation: request.state.courseParticipation,
                   courseForumConversationMessageContent: markdown`
-<table>
-<thead>
-<tr>
-<th>You write…</th>
-<th>…and it shows up as</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>
+                    <table>
+                    <thead>
+                    <tr>
+                    <th>You write…</th>
+                    <th>…and it shows up as</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                    <td>
 
-~~~
-**Bold**
-~~~
+                    ~~~
+                    **Bold**
+                    ~~~
 
-</td>
-<td>
+                    </td>
+                    <td>
 
-**Bold**
+                    **Bold**
 
-</td>
-</tr>
-<tr>
-<td>
+                    </td>
+                    </tr>
+                    <tr>
+                    <td>
 
-~~~
-_Italics_
-~~~
+                    ~~~
+                    _Italics_
+                    ~~~
 
-</td>
-<td>
+                    </td>
+                    <td>
 
-_Italics_
+                    _Italics_
 
-</td>
-</tr>
-<tr>
-<td>
+                    </td>
+                    </tr>
+                    <tr>
+                    <td>
 
-~~~
-<u>Underline</u>
-~~~
+                    ~~~
+                    <u>Underline</u>
+                    ~~~
 
-</td>
-<td>
+                    </td>
+                    <td>
 
-<u>Underline</u>
+                    <u>Underline</u>
 
-</td>
-</tr>
-<tr>
-<td>
+                    </td>
+                    </tr>
+                    <tr>
+                    <td>
 
-~~~
-[Link](https://courselore.org)
-~~~
+                    ~~~
+                    [Link](https://courselore.org)
+                    ~~~
 
-</td>
-<td>
+                    </td>
+                    <td>
 
-[Link](https://courselore.org)
+                    [Link](https://courselore.org)
 
-</td>
-</tr>
-<tr>
-<td>
+                    </td>
+                    </tr>
+                    <tr>
+                    <td>
 
-~~~
-$E=mc^2$
-~~~
+                    ~~~
+                    $E=mc^2$
+                    ~~~
 
-</td>
-<td>
+                    </td>
+                    <td>
 
-$E=mc^2$ ([Mathematics support](https://docs.mathjax.org/en/latest/input/tex/macros/index.html))
+                    $E=mc^2$ ([Mathematics support](https://docs.mathjax.org/en/latest/input/tex/macros/index.html))
 
-</td>
-</tr>
-<tr>
-<td>
+                    </td>
+                    </tr>
+                    <tr>
+                    <td>
 
-~~~
-\`Code\`
-~~~
+                    ~~~
+                    \`Code\`
+                    ~~~
 
-</td>
-<td>
+                    </td>
+                    <td>
 
-\`Code\`
+                    \`Code\`
 
-</td>
-</tr>
-<tr>
-<td>
+                    </td>
+                    </tr>
+                    <tr>
+                    <td>
 
-~~~
-<ins>Insertion</ins>
-~~~
+                    ~~~
+                    <ins>Insertion</ins>
+                    ~~~
 
-</td>
-<td>
+                    </td>
+                    <td>
 
-<ins>Insertion</ins>
+                    <ins>Insertion</ins>
 
-</td>
-</tr>
-<tr>
-<td>
+                    </td>
+                    </tr>
+                    <tr>
+                    <td>
 
-~~~
-~~Deletion~~
-~~~
+                    ~~~
+                    ~~Deletion~~
+                    ~~~
 
-</td>
-<td>
+                    </td>
+                    <td>
 
-~~Deletion~~
+                    ~~Deletion~~
 
-</td>
-</tr>
-<tr>
-<td>
+                    </td>
+                    </tr>
+                    <tr>
+                    <td>
 
-~~~
-<sup>Superscript</sup>
-~~~
+                    ~~~
+                    <sup>Superscript</sup>
+                    ~~~
 
-</td>
-<td>
+                    </td>
+                    <td>
 
-<sup>Superscript</sup>
+                    <sup>Superscript</sup>
 
-</td>
-</tr>
-<tr>
-<td>
+                    </td>
+                    </tr>
+                    <tr>
+                    <td>
 
-~~~
-<sub>Subscript</sub>
-~~~
+                    ~~~
+                    <sub>Subscript</sub>
+                    ~~~
 
-</td>
-<td>
+                    </td>
+                    <td>
 
-<sub>Subscript</sub>
+                    <sub>Subscript</sub>
 
-</td>
-</tr>
-<tr>
-<td>
+                    </td>
+                    </tr>
+                    <tr>
+                    <td>
 
-~~~
-# Heading level 1
-~~~
+                    ~~~
+                    # Heading level 1
+                    ~~~
 
-</td>
-<td>
+                    </td>
+                    <td>
 
-# Heading level 1
+                    # Heading level 1
 
-</td>
-</tr>
-<tr>
-<td>
+                    </td>
+                    </tr>
+                    <tr>
+                    <td>
 
-~~~
-## Heading level 2
-~~~
+                    ~~~
+                    ## Heading level 2
+                    ~~~
 
-</td>
-<td>
+                    </td>
+                    <td>
 
-## Heading level 2
+                    ## Heading level 2
 
-</td>
-</tr>
-<tr>
-<td>
+                    </td>
+                    </tr>
+                    <tr>
+                    <td>
 
-~~~
-### Heading level 3
-~~~
+                    ~~~
+                    ### Heading level 3
+                    ~~~
 
-</td>
-<td>
+                    </td>
+                    <td>
 
-### Heading level 3
+                    ### Heading level 3
 
-</td>
-</tr>
-<tr>
-<td>
+                    </td>
+                    </tr>
+                    <tr>
+                    <td>
 
-~~~
-#### Heading level 4
-~~~
+                    ~~~
+                    #### Heading level 4
+                    ~~~
 
-</td>
-<td>
+                    </td>
+                    <td>
 
-#### Heading level 4
+                    #### Heading level 4
 
-</td>
-</tr>
-<tr>
-<td>
+                    </td>
+                    </tr>
+                    <tr>
+                    <td>
 
-~~~
-##### Heading level 5
-~~~
+                    ~~~
+                    ##### Heading level 5
+                    ~~~
 
-</td>
-<td>
+                    </td>
+                    <td>
 
-##### Heading level 5
+                    ##### Heading level 5
 
-</td>
-</tr>
-<tr>
-<td>
+                    </td>
+                    </tr>
+                    <tr>
+                    <td>
 
-~~~
-###### Heading level 6
-~~~
+                    ~~~
+                    ###### Heading level 6
+                    ~~~
 
-</td>
-<td>
+                    </td>
+                    <td>
 
-###### Heading level 6
+                    ###### Heading level 6
 
-</td>
-</tr>
-<tr>
-<td>
+                    </td>
+                    </tr>
+                    <tr>
+                    <td>
 
-~~~
-An example of a
+                    ~~~
+                    An example of a
 
----
+                    ---
 
-separator
-~~~
+                    separator
+                    ~~~
 
-</td>
-<td>
+                    </td>
+                    <td>
 
-An example of a
+                    An example of a
 
----
+                    ---
 
-separator
+                    separator
 
-</td>
-</tr>
-<tr>
-<td>
+                    </td>
+                    </tr>
+                    <tr>
+                    <td>
 
-~~~
-- An
-- example
-- of
-- an
-- unordered
-- list
-~~~
+                    ~~~
+                    - An
+                    - example
+                    - of
+                    - an
+                    - unordered
+                    - list
+                    ~~~
 
-</td>
-<td>
+                    </td>
+                    <td>
 
-- An
-- example
-- of
-- an
-- unordered
-- list
+                    - An
+                    - example
+                    - of
+                    - an
+                    - unordered
+                    - list
 
-</td>
-</tr>
-<tr>
-<td>
+                    </td>
+                    </tr>
+                    <tr>
+                    <td>
 
-~~~
-1. An
-2. example
-3. of
-4. an
-5. ordered
-6. list
-~~~
+                    ~~~
+                    1. An
+                    2. example
+                    3. of
+                    4. an
+                    5. ordered
+                    6. list
+                    ~~~
 
-</td>
-<td>
+                    </td>
+                    <td>
 
-1. An
-2. example
-3. of
-4. an
-5. ordered
-6. list
+                    1. An
+                    2. example
+                    3. of
+                    4. an
+                    5. ordered
+                    6. list
 
-</td>
-</tr>
-<tr>
-<td>
+                    </td>
+                    </tr>
+                    <tr>
+                    <td>
 
-~~~
-- [ ] An
-- [ ] example
-- [x] of
-- [ ] a
-- [x] tasklist
-~~~
+                    ~~~
+                    - [ ] An
+                    - [ ] example
+                    - [x] of
+                    - [ ] a
+                    - [x] tasklist
+                    ~~~
 
-</td>
-<td>
+                    </td>
+                    <td>
 
-- [ ] An
-- [ ] example
-- [x] of
-- [ ] a
-- [x] tasklist
+                    - [ ] An
+                    - [ ] example
+                    - [x] of
+                    - [ ] a
+                    - [x] tasklist
 
-</td>
-</tr>
-<tr>
-<td>
+                    </td>
+                    </tr>
+                    <tr>
+                    <td>
 
-~~~
-> An example of a blockquote.
-~~~
+                    ~~~
+                    > An example of a blockquote.
+                    ~~~
 
-</td>
-<td>
+                    </td>
+                    <td>
 
-> An example of a blockquote.
+                    > An example of a blockquote.
 
-</td>
-</tr>
-<tr>
-<td>
+                    </td>
+                    </tr>
+                    <tr>
+                    <td>
 
-~~~
-| An  | example | of  |
-| --- | ------- | --- |
-| a   | table   |     |
-~~~
+                    ~~~
+                    | An  | example | of  |
+                    | --- | ------- | --- |
+                    | a   | table   |     |
+                    ~~~
 
-</td>
-<td>
+                    </td>
+                    <td>
 
-| An  | example | of  |
-| --- | ------- | --- |
-| a   | table   |     |
+                    | An  | example | of  |
+                    | --- | ------- | --- |
+                    | a   | table   |     |
 
-</td>
-</tr>
-<tr>
-<td>
+                    </td>
+                    </tr>
+                    <tr>
+                    <td>
 
-~~~
-<details>
-<summary>
-An example of concealed content
-</summary>
+                    ~~~
+                    <details>
+                    <summary>
+                    An example of concealed content
+                    </summary>
 
-See more content here.
+                    See more content here.
 
-</details>
-~~~
+                    </details>
+                    ~~~
 
-</td>
-<td>
+                    </td>
+                    <td>
 
-<details>
-<summary>
-An example of concealed content
-</summary>
+                    <details>
+                    <summary>
+                    An example of concealed content
+                    </summary>
 
-See more content here.
+                    See more content here.
 
-</details>
+                    </details>
 
-</td>
-</tr>
-<tr>
-<td>
+                    </td>
+                    </tr>
+                    <tr>
+                    <td>
 
-~~~
-An example of a footnote[^1].
+                    ~~~
+                    An example of a footnote[^1].
 
-[^1]: This is the content of a footnote.
-~~~
+                    [^1]: This is the content of a footnote.
+                    ~~~
 
-</td>
-<td>
+                    </td>
+                    <td>
 
-An example of a footnote[^1].
+                    An example of a footnote[^1].
 
-[^1]: This is the content of a footnote.
+                    [^1]: This is the content of a footnote.
 
-</td>
-</tr>
-<tr>
-<td>
+                    </td>
+                    </tr>
+                    <tr>
+                    <td>
 
-~~~
-$$
-L = \\frac{1}{2} \\rho v^2 S C_L
-$$
-~~~
+                    ~~~
+                    $$
+                    L = \\frac{1}{2} \\rho v^2 S C_L
+                    $$
+                    ~~~
 
-</td>
-<td>
+                    </td>
+                    <td>
 
-$$
-L = \\frac{1}{2} \\rho v^2 S C_L
-$$
+                    $$
+                    L = \\frac{1}{2} \\rho v^2 S C_L
+                    $$
 
-([Mathematics support](https://docs.mathjax.org/en/latest/input/tex/macros/index.html))
+                    ([Mathematics support](https://docs.mathjax.org/en/latest/input/tex/macros/index.html))
 
-</td>
-</tr>
-<tr>
-<td>
+                    </td>
+                    </tr>
+                    <tr>
+                    <td>
 
-~~~
-\`\`\`javascript
-const hello = "world";
-\`\`\`
-~~~
+                    ~~~
+                    \`\`\`javascript
+                    const hello = "world";
+                    \`\`\`
+                    ~~~
 
-</td>
-<td>
+                    </td>
+                    <td>
 
-~~~javascript
-const hello = "world";
-~~~
+                    ~~~javascript
+                    const hello = "world";
+                    ~~~
 
-([Syntax highlighting support](https://shiki.style/languages))
+                    ([Syntax highlighting support](https://shiki.style/languages))
 
-</td>
-</tr>
-</tbody>
-</table>
+                    </td>
+                    </tr>
+                    </tbody>
+                    </table>
                   `,
                   mode: "preview",
                 },
@@ -1700,10 +1939,9 @@ const hello = "world";
                   course: request.state.course,
                   courseParticipation: request.state.courseParticipation,
                   courseForumConversationMessageContent: markdown`
----
+                    ***
 
-You may also use the buttons on the message content editor to ${
-                    !(
+                    You may also use the buttons on the message content editor to ${!(
                       Boolean(
                         request.state.course
                           .courseParticipationRoleStudentsMayAttachFileOrImagesToTheirMessages,
@@ -1713,10 +1951,9 @@ You may also use the buttons on the message content editor to ${
                         "courseParticipationRoleStudent"
                     )
                       ? "attach files/images/videos/audios, "
-                      : ""
-                  }create polls, \`@mention\` other course participants, \`#refer\` to other conversations and messages, and preview the message before sending it.
+                      : ""}create polls, \`@mention\` other course participants, \`#refer\` to other conversations and messages, and preview the message before sending it.
 
-**Try it**
+                    **Try it**
                   `,
                   mode: "preview",
                 },
@@ -1802,9 +2039,8 @@ You may also use the buttons on the message content editor to ${
             <html>
               <body>
                 <div
-                  key="courseForumConversationMessageContent ${
-                    courseForumConversationMessage?.publicId ?? ""
-                  }"
+                  key="courseForumConversationMessageContent ${courseForumConversationMessage?.publicId ??
+                  ""}"
                   css="${css`
                     h1,
                     h2,
@@ -1812,8 +2048,8 @@ You may also use the buttons on the message content editor to ${
                     h4,
                     h5,
                     h6 {
-                      margin: var(--size--1rem) var(--size--0rem) var(--size--0-5rem)
-                        var(--size--0rem);
+                      margin: var(--size--1rem) var(--size--0rem)
+                        var(--size--0-5rem) var(--size--0rem);
                     }
 
                     h1 {
@@ -1910,8 +2146,8 @@ You may also use the buttons on the message content editor to ${
 
                     ul,
                     ol {
-                      margin: var(--size--0-5rem) var(--size--0rem) var(--size--0-5rem)
-                        var(--size--1rem);
+                      margin: var(--size--0-5rem) var(--size--0rem)
+                        var(--size--0-5rem) var(--size--1rem);
                     }
 
                     li + li {
@@ -2240,11 +2476,9 @@ You may also use the buttons on the message content editor to ${
       for (const element of document.querySelectorAll("video"))
         if (mode === "emailNotification")
           element.outerHTML = html`<a
-            href="https://${
-              application.userConfiguration.hostname
-            }/courses/${course.publicId}/forum/${
-              courseForumConversation!.publicId
-            }?${new URLSearchParams({
+            href="https://${application.userConfiguration
+              .hostname}/courses/${course.publicId}/forum/${courseForumConversation!
+              .publicId}?${new URLSearchParams({
               message: courseForumConversationMessage!.publicId,
             }).toString()}"
             >[Video]</a
@@ -2263,11 +2497,9 @@ You may also use the buttons on the message content editor to ${
       for (const element of document.querySelectorAll("audio"))
         if (mode === "emailNotification")
           element.outerHTML = html`<a
-            href="https://${
-              application.userConfiguration.hostname
-            }/courses/${course.publicId}/forum/${
-              courseForumConversation!.publicId
-            }?${new URLSearchParams({
+            href="https://${application.userConfiguration
+              .hostname}/courses/${course.publicId}/forum/${courseForumConversation!
+              .publicId}?${new URLSearchParams({
               message: courseForumConversationMessage!.publicId,
             }).toString()}"
             >[Audio]</a
@@ -2286,11 +2518,9 @@ You may also use the buttons on the message content editor to ${
           element.outerHTML = html`
             <div>
               <a
-                href="https://${
-                  application.userConfiguration.hostname
-                }/courses/${course.publicId}/forum/${
-                  courseForumConversation!.publicId
-                }?${new URLSearchParams({
+                href="https://${application.userConfiguration
+                  .hostname}/courses/${course.publicId}/forum/${courseForumConversation!
+                  .publicId}?${new URLSearchParams({
                   message: courseForumConversationMessage!.publicId,
                 }).toString()}"
                 >[Poll]</a
@@ -2358,16 +2588,12 @@ You may also use the buttons on the message content editor to ${
               "beforeend",
               html`
                 <details
-                  css="${
-                    pollOption.votes.length === 0
-                      ? css`
-                          margin: var(--size--0rem);
-                        `
-                      : css`
-                          margin: var(--size--0-25rem) var(--size--0rem) var(--size--0rem)
-                            var(--size--0rem);
-                        `
-                  }"
+                  css="${pollOption.votes.length === 0
+                    ? css` margin: var(--size--0rem); `
+                    : css`
+                        margin: var(--size--0-25rem) var(--size--0rem)
+                          var(--size--0rem) var(--size--0rem);
+                      `}"
                 >
                   <summary
                     css="${css`
@@ -2376,29 +2602,27 @@ You may also use the buttons on the message content editor to ${
                       position: relative;
                     `}"
                   >
-                    $${
-                      0 < pollOption.votes.length
-                        ? html`
-                            <div
-                              style="width: ${String(
-                                Math.round(
-                                  (pollOption.votes.length / votesCount) * 100,
-                                ),
-                              )}%;"
-                              css="${css`
-                                background-color: light-dark(
-                                  var(--color--blue--5),
-                                  var(--color--blue--5)
-                                );
-                                height: var(--border-width--4px);
-                                border-radius: var(--border-radius--round);
-                                position: absolute;
-                                top: var(--size--0rem);
-                              `}"
-                            ></div>
-                          `
-                        : html``
-                    }
+                    $${0 < pollOption.votes.length
+                      ? html`
+                          <div
+                            style="width: ${String(
+                              Math.round(
+                                (pollOption.votes.length / votesCount) * 100,
+                              ),
+                            )}%;"
+                            css="${css`
+                              background-color: light-dark(
+                                var(--color--blue--5),
+                                var(--color--blue--5)
+                              );
+                              height: var(--border-width--4px);
+                              border-radius: var(--border-radius--round);
+                              position: absolute;
+                              top: var(--size--0rem);
+                            `}"
+                          ></div>
+                        `
+                      : html``}
                     ${String(pollOption.votes.length)}
                     vote${pollOption.votes.length !== 1 ? "s" : ""}
                   </summary>
@@ -2417,17 +2641,16 @@ You may also use the buttons on the message content editor to ${
                             courseParticipationRole:
                               | "courseParticipationRoleInstructor"
                               | "courseParticipationRoleStudent";
-                          }>(
-                            sql`
-                              select
-                                "user",
-                                "courseParticipationRole"
-                              from "courseParticipations"
-                              where
-                                "publicId" = ${voteCourseParticipationPublicId} and
-                                "course" = ${course.id};
-                            `,
-                          );
+                          }>(sql`
+                            select
+                              "user",
+                              "courseParticipationRole"
+                            from
+                              "courseParticipations"
+                            where
+                              "publicId" = ${voteCourseParticipationPublicId}
+                              and "course" = ${course.id};
+                          `);
                         const courseForumConversationMessageContentPollOptionVoteUser =
                           courseForumConversationMessageContentPollOptionVoteCourseParticipation !==
                           undefined
@@ -2454,18 +2677,18 @@ You may also use the buttons on the message content editor to ${
                                   | "pink"
                                   | "rose";
                                 avatarImage: string | null;
-                              }>(
-                                sql`
-                                  select
-                                    "id",
-                                    "publicId",
-                                    "name",
-                                    "avatarColor",
-                                    "avatarImage"
-                                  from "users"
-                                  where "id" = ${courseForumConversationMessageContentPollOptionVoteCourseParticipation.user};
-                                `,
-                              )
+                              }>(sql`
+                                select
+                                  "id",
+                                  "publicId",
+                                  "name",
+                                  "avatarColor",
+                                  "avatarImage"
+                                from
+                                  "users"
+                                where
+                                  "id" = ${courseForumConversationMessageContentPollOptionVoteCourseParticipation.user};
+                              `)
                             : undefined;
                         return html`
                           <div
@@ -2480,32 +2703,26 @@ You may also use the buttons on the message content editor to ${
                                 "courseParticipationDeleted",
                             })}
                             <div
-                              css="${css`
-                                margin-top: var(--size--0-125rem);
-                              `}"
+                              css="${css` margin-top: var(--size--0-125rem); `}"
                             >
-                              ${
-                                courseForumConversationMessageContentPollOptionVoteUser?.name ??
-                                "Deleted course participant"
-                              }$${
-                                courseForumConversationMessageContentPollOptionVoteCourseParticipation?.courseParticipationRole ===
-                                "courseParticipationRoleInstructor"
-                                  ? html`<span
-                                      css="${css`
-                                        font-size: var(--font-size--0-75rem);
-                                        line-height: var(
-                                          --font-size--0-75rem--line-height
-                                        );
-                                        color: light-dark(
-                                          var(--color--slate--4),
-                                          var(--color--slate--6)
-                                        );
-                                      `}"
-                                    >
-                                      (instructor)</span
-                                    >`
-                                  : html``
-                              }
+                              ${courseForumConversationMessageContentPollOptionVoteUser?.name ??
+                              "Deleted course participant"}$${courseForumConversationMessageContentPollOptionVoteCourseParticipation?.courseParticipationRole ===
+                              "courseParticipationRoleInstructor"
+                                ? html`<span
+                                    css="${css`
+                                      font-size: var(--font-size--0-75rem);
+                                      line-height: var(
+                                        --font-size--0-75rem--line-height
+                                      );
+                                      color: light-dark(
+                                        var(--color--slate--4),
+                                        var(--color--slate--6)
+                                      );
+                                    `}"
+                                  >
+                                    (instructor)</span
+                                  >`
+                                : html``}
                             </div>
                           </div>
                         `;
@@ -2535,11 +2752,9 @@ You may also use the buttons on the message content editor to ${
                   type="submit"
                   class="button button--rectangle button--transparent"
                 >
-                  ${
-                    element.querySelector("input:checked") === null
-                      ? "Vote"
-                      : "Update vote"
-                  }
+                  ${element.querySelector("input:checked") === null
+                    ? "Vote"
+                    : "Update vote"}
                 </button>
               </div>
             `,
@@ -2548,15 +2763,12 @@ You may also use the buttons on the message content editor to ${
           <div
             type="form poll"
             method="PATCH"
-            action="/courses/${course.publicId}${
-              courseForumConversation !== undefined
-                ? `/forum/${courseForumConversation.publicId}`
-                : ""
-            }${
-              courseForumConversationMessage !== undefined
-                ? `/messages/${courseForumConversationMessage.publicId}`
-                : ""
-            }/polls/${String(elementIndex)}"
+            action="/courses/${course.publicId}${courseForumConversation !==
+            undefined
+              ? `/forum/${courseForumConversation.publicId}`
+              : ""}${courseForumConversationMessage !== undefined
+              ? `/messages/${courseForumConversationMessage.publicId}`
+              : ""}/polls/${String(elementIndex)}"
           >
             $${element.innerHTML}
           </div>
@@ -2641,11 +2853,9 @@ You may also use the buttons on the message content editor to ${
             element.parentElement.outerHTML = html`
               <div>
                 <a
-                  href="https://${
-                    application.userConfiguration.hostname
-                  }/courses/${course.publicId}/forum/${
-                    courseForumConversation!.publicId
-                  }${new URLSearchParams({
+                  href="https://${application.userConfiguration
+                    .hostname}/courses/${course.publicId}/forum/${courseForumConversation!
+                    .publicId}${new URLSearchParams({
                     message: courseForumConversationMessage!.publicId,
                   }).toString()}"
                   >[Mathematics]</a
@@ -2654,11 +2864,9 @@ You may also use the buttons on the message content editor to ${
             `;
           else
             element.outerHTML = html`<a
-              href="https://${
-                application.userConfiguration.hostname
-              }/courses/${course.publicId}/forum/${
-                courseForumConversation!.publicId
-              }${new URLSearchParams({
+              href="https://${application.userConfiguration
+                .hostname}/courses/${course.publicId}/forum/${courseForumConversation!
+                .publicId}${new URLSearchParams({
                 message: courseForumConversationMessage!.publicId,
               }).toString()}"
               >[mathematics]</a
@@ -2805,43 +3013,39 @@ You may also use the buttons on the message content editor to ${
                     courseParticipationRole:
                       | "courseParticipationRoleInstructor"
                       | "courseParticipationRoleStudent";
-                  }>(
-                    sql`
-                      select
-                        "id",
-                        "user",
-                        "courseParticipationRole"
-                      from "courseParticipations"
-                      where
-                        "publicId" = ${courseParticipationPublicId} and
-                        "course" = ${course.id};
-                    `,
-                  );
+                  }>(sql`
+                    select
+                      "id",
+                      "user",
+                      "courseParticipationRole"
+                    from
+                      "courseParticipations"
+                    where
+                      "publicId" = ${courseParticipationPublicId}
+                      and "course" = ${course.id};
+                  `);
                   if (mentionCourseParticipation === undefined) return match;
                   const mentionUser = application.database.get<{
                     name: string;
-                  }>(
-                    sql`
-                      select "name"
-                      from "users"
-                      where "id" = ${mentionCourseParticipation.user};
-                    `,
-                  );
+                  }>(sql`
+                    select
+                      "name"
+                    from
+                      "users"
+                    where
+                      "id" = ${mentionCourseParticipation.user};
+                  `);
                   if (mentionUser === undefined) throw new Error();
                   mentions.add(courseParticipationPublicId);
                   return html`<strong
-                    $${
-                      courseParticipation !== undefined &&
-                      courseParticipation.id === mentionCourseParticipation.id
-                        ? html`class="highlight"`
-                        : html``
-                    }
-                    >@${mentionUser.name}${
-                      mentionCourseParticipation.courseParticipationRole ===
-                      "courseParticipationRoleInstructor"
-                        ? " (instructor)"
-                        : ""
-                    }</strong
+                    $${courseParticipation !== undefined &&
+                    courseParticipation.id === mentionCourseParticipation.id
+                      ? html`class="highlight"`
+                      : html``}
+                    >@${mentionUser.name}${mentionCourseParticipation.courseParticipationRole ===
+                    "courseParticipationRoleInstructor"
+                      ? " (instructor)"
+                      : ""}</strong
                   >`;
                 },
               )
@@ -2863,41 +3067,39 @@ You may also use the buttons on the message content editor to ${
                     application.database.get<{
                       id: number;
                       publicId: string;
-                    }>(
-                      sql`
-                      select "id", "publicId"
-                      from "courseForumConversations"
+                    }>(sql`
+                      select
+                        "id",
+                        "publicId"
+                      from
+                        "courseForumConversations"
                       where
-                        "publicId" = ${courseForumConversationPublicId} and
-                        "course" = ${course.id} and (
+                        "publicId" = ${courseForumConversationPublicId}
+                        and "course" = ${course.id}
+                        and (
                           "courseForumConversationVisibility" = 'courseForumConversationVisibilityEveryone'
-                          ${
-                            courseParticipation !== undefined &&
-                            courseParticipation.courseParticipationRole ===
-                              "courseParticipationRoleInstructor"
-                              ? sql`
-                                  or
-                                  "courseForumConversationVisibility" = 'courseForumConversationVisibilityCourseParticipationRoleInstructorsAndCourseForumConversationParticipations'
-                                `
-                              : sql``
-                          }
-                          ${
-                            courseParticipation !== undefined
-                              ? sql`
-                                  or (
-                                    select true
-                                    from "courseForumConversationParticipations"
-                                    where
-                                      "courseForumConversations"."id" = "courseForumConversationParticipations"."courseForumConversation" and
-                                      "courseForumConversationParticipations"."courseParticipation" = ${courseParticipation.id}
-                                  )
-                                `
-                              : sql``
-                          }
-                          
+                          ${courseParticipation !== undefined &&
+                          courseParticipation.courseParticipationRole ===
+                            "courseParticipationRoleInstructor"
+                            ? sql`
+                                or "courseForumConversationVisibility" = 'courseForumConversationVisibilityCourseParticipationRoleInstructorsAndCourseForumConversationParticipations'
+                              `
+                            : sql``}
+                          ${courseParticipation !== undefined
+                            ? sql`
+                                or (
+                                  select
+                                    true
+                                  from
+                                    "courseForumConversationParticipations"
+                                  where
+                                    "courseForumConversations"."id" = "courseForumConversationParticipations"."courseForumConversation"
+                                    and "courseForumConversationParticipations"."courseParticipation" = ${courseParticipation.id}
+                                )
+                              `
+                            : sql``}
                         );
-                    `,
-                    );
+                    `);
                   if (mentioncourseForumConversation === undefined)
                     return match;
                   if (courseForumConversationMessagePublicId === undefined)
@@ -2909,24 +3111,22 @@ You may also use the buttons on the message content editor to ${
                       >
                     `;
                   const mentioncourseForumConversationMessage =
-                    application.database.get<{ publicId: string }>(
-                      sql`
-                        select "publicId"
-                        from "courseForumConversationMessages"
-                        where
-                          "publicId" = ${courseForumConversationMessagePublicId} and
-                          "courseForumConversation" = ${mentioncourseForumConversation.id} ${
-                            courseParticipation === undefined ||
-                            courseParticipation.courseParticipationRole ===
-                              "courseParticipationRoleStudent"
-                              ? sql`
-                                  and
-                                  "courseForumConversationMessageVisibility" = 'courseForumConversationMessageVisibilityEveryone'
-                                `
-                              : sql``
-                          };
-                      `,
-                    );
+                    application.database.get<{ publicId: string }>(sql`
+                      select
+                        "publicId"
+                      from
+                        "courseForumConversationMessages"
+                      where
+                        "publicId" = ${courseForumConversationMessagePublicId}
+                        and "courseForumConversation" = ${mentioncourseForumConversation.id} ${courseParticipation ===
+                          undefined ||
+                        courseParticipation.courseParticipationRole ===
+                          "courseParticipationRoleStudent"
+                          ? sql`
+                              and "courseForumConversationMessageVisibility" = 'courseForumConversationMessageVisibilityEveryone'
+                            `
+                          : sql``};
+                    `);
                   if (mentioncourseForumConversationMessage === undefined)
                     return match;
                   return html`
@@ -2969,40 +3169,39 @@ You may also use the buttons on the message content editor to ${
         const mentioncourseForumConversation = application.database.get<{
           id: number;
           publicId: string;
-        }>(
-          sql`
-            select "id", "publicId"
-            from "courseForumConversations"
-            where
-              "publicId" = ${match.groups.courseForumConversationPublicId} and
-              "course" = ${course.id} and (
-                "courseForumConversationVisibility" = 'courseForumConversationVisibilityEveryone'
-                ${
-                  courseParticipation !== undefined &&
-                  courseParticipation.courseParticipationRole ===
-                    "courseParticipationRoleInstructor"
-                    ? sql`
-                        or
-                        "courseForumConversationVisibility" = 'courseForumConversationVisibilityCourseParticipationRoleInstructorsAndCourseForumConversationParticipations'
-                      `
-                    : sql``
-                }
-                ${
-                  courseParticipation !== undefined
-                    ? sql`
-                        or (
-                          select true
-                          from "courseForumConversationParticipations"
-                          where
-                            "courseForumConversations"."id" = "courseForumConversationParticipations"."courseForumConversation" and
-                            "courseForumConversationParticipations"."courseParticipation" = ${courseParticipation.id}
-                        )
-                      `
-                    : sql``
-                }
-              );
-          `,
-        );
+        }>(sql`
+          select
+            "id",
+            "publicId"
+          from
+            "courseForumConversations"
+          where
+            "publicId" = ${match.groups.courseForumConversationPublicId}
+            and "course" = ${course.id}
+            and (
+              "courseForumConversationVisibility" = 'courseForumConversationVisibilityEveryone'
+              ${courseParticipation !== undefined &&
+              courseParticipation.courseParticipationRole ===
+                "courseParticipationRoleInstructor"
+                ? sql`
+                    or "courseForumConversationVisibility" = 'courseForumConversationVisibilityCourseParticipationRoleInstructorsAndCourseForumConversationParticipations'
+                  `
+                : sql``}
+              ${courseParticipation !== undefined
+                ? sql`
+                    or (
+                      select
+                        true
+                      from
+                        "courseForumConversationParticipations"
+                      where
+                        "courseForumConversations"."id" = "courseForumConversationParticipations"."courseForumConversation"
+                        and "courseForumConversationParticipations"."courseParticipation" = ${courseParticipation.id}
+                    )
+                  `
+                : sql``}
+            );
+        `);
         if (mentioncourseForumConversation === undefined) continue;
         if (match.groups.courseForumConversationMessagePublicId === undefined) {
           element.textContent = `#${mentioncourseForumConversation.publicId}`;
@@ -3010,24 +3209,22 @@ You may also use the buttons on the message content editor to ${
         }
         const mentioncourseForumConversationMessage = application.database.get<{
           publicId: string;
-        }>(
-          sql`
-            select "publicId"
-            from "courseForumConversationMessages"
-            where
-              "publicId" = ${match.groups.courseForumConversationMessagePublicId} and
-              "courseForumConversation" = ${mentioncourseForumConversation.id} ${
-                courseParticipation === undefined ||
-                courseParticipation.courseParticipationRole ===
-                  "courseParticipationRoleStudent"
-                  ? sql`
-                      and
-                      "courseForumConversationMessageVisibility" = 'courseForumConversationMessageVisibilityEveryone'
-                    `
-                  : sql``
-              };
-          `,
-        );
+        }>(sql`
+          select
+            "publicId"
+          from
+            "courseForumConversationMessages"
+          where
+            "publicId" = ${match.groups.courseForumConversationMessagePublicId}
+            and "courseForumConversation" = ${mentioncourseForumConversation.id} ${courseParticipation ===
+              undefined ||
+            courseParticipation.courseParticipationRole ===
+              "courseParticipationRoleStudent"
+              ? sql`
+                  and "courseForumConversationMessageVisibility" = 'courseForumConversationMessageVisibilityEveryone'
+                `
+              : sql``};
+        `);
         if (mentioncourseForumConversationMessage === undefined) continue;
         element.textContent = `#${mentioncourseForumConversation.publicId}/${mentioncourseForumConversationMessage.publicId}`;
       }
@@ -3211,25 +3408,24 @@ You may also use the buttons on the message content editor to ${
         label: "positive" | "neutral" | "negative";
         score: number;
       };
-      application.database.run(
-        sql`
-          update "courseForumConversationMessages"
-          set
-            "updatedAt" = ${Temporal.Now.instant().toString()},
-            "content" = ${request.state.courseForumConversationMessage.content},
-            "contentLexicalSearch" = ${utilities
-              .tokenize(contentTextContent, {
-                stopWords: application.applicationConfiguration.stopWords,
-                stem: (token) => natural.PorterStemmer.stem(token),
-              })
-              .map((tokenWithPosition) => tokenWithPosition.token)
-              .join(" ")},
-            "contentSemanticSearch" = vec_f32(${contentSemanticSearch}),
-            "contentSentimentAnalysisType" = ${contentSentimentAnalysis.label},
-            "contentSentimentAnalysisIntensity" = ${contentSentimentAnalysis.score}
-          where "id" = ${request.state.courseForumConversationMessage.id};
-        `,
-      );
+      application.database.run(sql`
+        update "courseForumConversationMessages"
+        set
+          "updatedAt" = ${Temporal.Now.instant().toString()},
+          "content" = ${request.state.courseForumConversationMessage.content},
+          "contentLexicalSearch" = ${utilities
+            .tokenize(contentTextContent, {
+              stopWords: application.applicationConfiguration.stopWords,
+              stem: (token) => natural.PorterStemmer.stem(token),
+            })
+            .map((tokenWithPosition) => tokenWithPosition.token)
+            .join(" ")},
+          "contentSemanticSearch" = vec_f32 (${contentSemanticSearch}),
+          "contentSentimentAnalysisType" = ${contentSentimentAnalysis.label},
+          "contentSentimentAnalysisIntensity" = ${contentSentimentAnalysis.score}
+        where
+          "id" = ${request.state.courseForumConversationMessage.id};
+      `);
       response.redirect!(
         `/courses/${request.state.course.publicId}/forum/${request.state.courseForumConversation.publicId}`,
       );

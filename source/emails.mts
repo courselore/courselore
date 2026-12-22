@@ -140,18 +140,18 @@ export default async (application: Application): Promise<void> => {
               id: number;
               courseForumConversation: number;
               courseParticipation: number;
-            }>(
-              sql`
-                select 
-                  "id",
-                  "courseForumConversation",
-                  "courseParticipation"
-                from "courseForumConversationMessageEmailNotificationReplyTokens"
-                where "tokenTokenHash" = ${cryptography.TokenHash.hash(
+            }>(sql`
+              select
+                "id",
+                "courseForumConversation",
+                "courseParticipation"
+              from
+                "courseForumConversationMessageEmailNotificationReplyTokens"
+              where
+                "tokenTokenHash" = ${cryptography.TokenHash.hash(
                   courseForumConversationMessageEmailNotificationReplyTokenToken,
                 )};
-              `,
-            ) ??
+            `) ??
             (() => {
               throw new Error();
             })();
@@ -179,19 +179,19 @@ export default async (application: Application): Promise<void> => {
                 | "pink"
                 | "rose";
               mostRecentlyVisitedCourseForumConversation: number | null;
-            }>(
-              sql`
-                select
-                  "id",
-                  "publicId",
-                  "course",
-                  "courseParticipationRole",
-                  "decorationColor",
-                  "mostRecentlyVisitedCourseForumConversation"
-                from "courseParticipations"
-                where "id" = ${courseForumConversationMessageEmailNotificationReplyToken.courseParticipation};
-              `,
-            ) ??
+            }>(sql`
+              select
+                "id",
+                "publicId",
+                "course",
+                "courseParticipationRole",
+                "decorationColor",
+                "mostRecentlyVisitedCourseForumConversation"
+              from
+                "courseParticipations"
+              where
+                "id" = ${courseForumConversationMessageEmailNotificationReplyToken.courseParticipation};
+            `) ??
             (() => {
               throw new Error();
             })();
@@ -217,32 +217,31 @@ export default async (application: Application): Promise<void> => {
               ltiClientId: string | null;
               ltiContextId: string | null;
               ltiNamesAndRoleProvisioningServicesURL: string | null;
-            }>(
-              sql`
-                select
-                  "id",
-                  "publicId",
-                  "name",
-                  "information",
-                  "invitationLinkCourseParticipationRoleInstructorsEnabled",
-                  "invitationLinkCourseParticipationRoleInstructorsTokenEncrypted",
-                  "invitationLinkCourseParticipationRoleStudentsEnabled",
-                  "invitationLinkCourseParticipationRoleStudentsTokenEncrypted",
-                  "courseForumConversationRequiresTagging",
-                  "courseParticipationRoleStudentsAnonymityAllowed",
-                  "courseParticipationRoleStudentsMayAttachFileOrImagesToTheirMessages",
-                  "courseState",
-                  "courseForumConversationsNextPublicId",
-                  "ltiPlatformId",
-                  "ltiClientId",
-                  "ltiContextId",
-                  "ltiNamesAndRoleProvisioningServicesURL"
-                from "courses"
-                where
-                  "id" = ${courseParticipation.course} and
-                  "courseState" = 'courseStateActive';
-              `,
-            ) ??
+            }>(sql`
+              select
+                "id",
+                "publicId",
+                "name",
+                "information",
+                "invitationLinkCourseParticipationRoleInstructorsEnabled",
+                "invitationLinkCourseParticipationRoleInstructorsTokenEncrypted",
+                "invitationLinkCourseParticipationRoleStudentsEnabled",
+                "invitationLinkCourseParticipationRoleStudentsTokenEncrypted",
+                "courseForumConversationRequiresTagging",
+                "courseParticipationRoleStudentsAnonymityAllowed",
+                "courseParticipationRoleStudentsMayAttachFileOrImagesToTheirMessages",
+                "courseState",
+                "courseForumConversationsNextPublicId",
+                "ltiPlatformId",
+                "ltiClientId",
+                "ltiContextId",
+                "ltiNamesAndRoleProvisioningServicesURL"
+              from
+                "courses"
+              where
+                "id" = ${courseParticipation.course}
+                and "courseState" = 'courseStateActive';
+            `) ??
             (() => {
               throw new Error();
             })();
@@ -260,40 +259,39 @@ export default async (application: Application): Promise<void> => {
                 | "courseForumConversationVisibilityCourseForumConversationParticipations";
               pinned: number;
               title: string;
-            }>(
-              sql`
-                select 
-                  "id",
-                  "publicId",
-                  "courseForumConversationType",
-                  "courseForumConversationTypeQuestionResolved",
-                  "courseForumConversationVisibility",
-                  "pinned",
-                  "title"
-                from "courseForumConversations"
-                where
-                  "course" = ${course.id} and
-                  "id" = ${courseForumConversationMessageEmailNotificationReplyToken.courseForumConversation} and (
-                    "courseForumConversationVisibility" = 'courseForumConversationVisibilityEveryone'
-                    ${
-                      courseParticipation.courseParticipationRole ===
-                      "courseParticipationRoleInstructor"
-                        ? sql`
-                            or
-                            "courseForumConversationVisibility" = 'courseForumConversationVisibilityCourseParticipationRoleInstructorsAndCourseForumConversationParticipations'
-                          `
-                        : sql``
-                    }
-                    or (
-                      select true
-                      from "courseForumConversationParticipations"
-                      where
-                        "courseForumConversations"."id" = "courseForumConversationParticipations"."courseForumConversation" and
-                        "courseForumConversationParticipations"."courseParticipation" = ${courseParticipation.id}
-                    )
-                  );
-              `,
-            ) ??
+            }>(sql`
+              select
+                "id",
+                "publicId",
+                "courseForumConversationType",
+                "courseForumConversationTypeQuestionResolved",
+                "courseForumConversationVisibility",
+                "pinned",
+                "title"
+              from
+                "courseForumConversations"
+              where
+                "course" = ${course.id}
+                and "id" = ${courseForumConversationMessageEmailNotificationReplyToken.courseForumConversation}
+                and (
+                  "courseForumConversationVisibility" = 'courseForumConversationVisibilityEveryone'
+                  ${courseParticipation.courseParticipationRole ===
+                  "courseParticipationRoleInstructor"
+                    ? sql`
+                        or "courseForumConversationVisibility" = 'courseForumConversationVisibilityCourseParticipationRoleInstructorsAndCourseForumConversationParticipations'
+                      `
+                    : sql``}
+                  or (
+                    select
+                      true
+                    from
+                      "courseForumConversationParticipations"
+                    where
+                      "courseForumConversations"."id" = "courseForumConversationParticipations"."courseForumConversation"
+                      and "courseForumConversationParticipations"."courseParticipation" = ${courseParticipation.id}
+                  )
+                );
+            `) ??
             (() => {
               throw new Error();
             })();
@@ -390,10 +388,7 @@ export default async (application: Application): Promise<void> => {
                     .use(remarkGfm, { singleTilde: false })
                     .use(remarkMath)
                     .use(remarkStringify)
-                    .process(html`
-                      <!doctype html>
-                      $${emailBodyDOM.outerHTML}
-                    `)
+                    .process(html` <!doctype html> $${emailBodyDOM.outerHTML} `)
                 ).value,
               ) +
               (0 < attachments.length
@@ -438,22 +433,27 @@ export default async (application: Application): Promise<void> => {
                   state.courseParticipation.courseParticipationRole ===
                     "courseParticipationRoleInstructor"
                 )
-                  application.database.run(
-                    sql`
-                      update "courseForumConversations"
-                      set "courseForumConversationTypeQuestionResolved" = ${Number(true)}
-                      where "id" = ${state.courseForumConversation.id};
-                    `,
-                  );
+                  application.database.run(sql`
+                    update "courseForumConversations"
+                    set
+                      "courseForumConversationTypeQuestionResolved" = ${Number(
+                        true,
+                      )}
+                    where
+                      "id" = ${state.courseForumConversation.id};
+                  `);
                 state.courseForumConversationMessage =
                   application.database.get<{
                     id: number;
-                  }>(
-                    sql`
-                    select * from "courseForumConversationMessages" where "id" = ${
-                      application.database.run(
-                        sql`
-                          insert into "courseForumConversationMessages" (
+                  }>(sql`
+                    select
+                      *
+                    from
+                      "courseForumConversationMessages"
+                    where
+                      "id" = ${application.database.run(sql`
+                        insert into
+                          "courseForumConversationMessages" (
                             "publicId",
                             "courseForumConversation",
                             "createdByCourseParticipation",
@@ -469,22 +469,24 @@ export default async (application: Application): Promise<void> => {
                             "contentSentimentAnalysisType",
                             "contentSentimentAnalysisIntensity"
                           )
-                          values (
-                            ${cryptoRandomString({ length: 20, type: "numeric" })},
+                        values
+                          (
+                            ${cryptoRandomString({
+                              length: 20,
+                              type: "numeric",
+                            })},
                             ${state.courseForumConversation.id},
                             ${state.courseParticipation.id},
                             ${Temporal.Now.instant().toString()},
                             ${null},
-                            ${
-                              state.courseForumConversation
-                                .courseForumConversationType ===
-                                "courseForumConversationTypeQuestion" &&
-                              state.courseParticipation
-                                .courseParticipationRole ===
-                                "courseParticipationRoleInstructor"
-                                ? "courseForumConversationMessageTypeAnswer"
-                                : "courseForumConversationMessageTypeMessage"
-                            },
+                            ${state.courseForumConversation
+                              .courseForumConversationType ===
+                              "courseForumConversationTypeQuestion" &&
+                            state.courseParticipation
+                              .courseParticipationRole ===
+                              "courseParticipationRoleInstructor"
+                              ? "courseForumConversationMessageTypeAnswer"
+                              : "courseForumConversationMessageTypeMessage"},
                             ${"courseForumConversationMessageVisibilityEveryone"},
                             ${"courseForumConversationMessageAnonymityNone"},
                             ${Number(true)},
@@ -501,29 +503,26 @@ export default async (application: Application): Promise<void> => {
                                 (tokenWithPosition) => tokenWithPosition.token,
                               )
                               .join(" ")},
-                            vec_f32(${contentSemanticSearch}),
+                            vec_f32 (${contentSemanticSearch}),
                             ${contentSentimentAnalysis.label},
                             ${contentSentimentAnalysis.score}
                           );
-                        `,
-                      ).lastInsertRowid
-                    };
-                  `,
-                  )!;
-                application.database.run(
-                  sql`
-                    insert into "courseForumConversationMessageViews" (
+                      `).lastInsertRowid};
+                  `)!;
+                application.database.run(sql`
+                  insert into
+                    "courseForumConversationMessageViews" (
                       "courseForumConversationMessage",
                       "courseParticipation",
                       "createdAt"
                     )
-                    values (
+                  values
+                    (
                       ${state.courseForumConversationMessage.id},
                       ${state.courseParticipation.id},
                       ${Temporal.Now.instant().toString()}
                     );
-                  `,
-                );
+                `);
                 application.database.backgroundJob({
                   type: "courseForumConversationMessageEmailNotification",
                   startAt: Temporal.Now.instant()

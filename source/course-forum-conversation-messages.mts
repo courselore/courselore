@@ -125,15 +125,17 @@ export default async (application: Application): Promise<void> => {
       let sendLiveConnectionUpdates = false;
       application.database.transaction(() => {
         const previouscourseForumConversationMessageDraft =
-          application.database.get<{ content: string }>(
-            sql`
-              select "content"
-              from "courseForumConversationMessageDrafts"
-              where
-                "courseForumConversation" = ${request.state.courseForumConversation!.id} and
-                "createdByCourseParticipation" = ${request.state.courseParticipation!.id};
-            `,
-          );
+          application.database.get<{ content: string }>(sql`
+            select
+              "content"
+            from
+              "courseForumConversationMessageDrafts"
+            where
+              "courseForumConversation" = ${request.state
+                .courseForumConversation!.id}
+              and "createdByCourseParticipation" = ${request.state
+                .courseParticipation!.id};
+          `);
         sendLiveConnectionUpdates =
           ((previouscourseForumConversationMessageDraft === undefined ||
             previouscourseForumConversationMessageDraft.content.trim() ===
@@ -142,17 +144,17 @@ export default async (application: Application): Promise<void> => {
           (previouscourseForumConversationMessageDraft !== undefined &&
             previouscourseForumConversationMessageDraft.content.trim() !== "" &&
             request.body.content!.trim() === "");
-        application.database.run(
-          sql`
-            delete from "courseForumConversationMessageDrafts"
-            where
-              "courseForumConversation" = ${request.state.courseForumConversation!.id} and
-              "createdByCourseParticipation" = ${request.state.courseParticipation!.id};
-          `,
-        );
-        application.database.run(
-          sql`
-            insert into "courseForumConversationMessageDrafts" (
+        application.database.run(sql`
+          delete from "courseForumConversationMessageDrafts"
+          where
+            "courseForumConversation" = ${request.state.courseForumConversation!
+              .id}
+            and "createdByCourseParticipation" = ${request.state
+              .courseParticipation!.id};
+        `);
+        application.database.run(sql`
+          insert into
+            "courseForumConversationMessageDrafts" (
               "courseForumConversation",
               "createdByCourseParticipation",
               "createdAt",
@@ -161,17 +163,20 @@ export default async (application: Application): Promise<void> => {
               "courseForumConversationMessageAnonymity",
               "content"
             )
-            values (
+          values
+            (
               ${request.state.courseForumConversation!.id},
               ${request.state.courseParticipation!.id},
               ${Temporal.Now.instant().toString()},
-              ${request.body.courseForumConversationMessageType ?? "courseForumConversationMessageTypeMessage"},
-              ${request.body.courseForumConversationMessageVisibility ?? "courseForumConversationMessageVisibilityEveryone"},
-              ${request.body.courseForumConversationMessageAnonymity ?? "courseForumConversationMessageAnonymityNone"},
+              ${request.body.courseForumConversationMessageType ??
+              "courseForumConversationMessageTypeMessage"},
+              ${request.body.courseForumConversationMessageVisibility ??
+              "courseForumConversationMessageVisibilityEveryone"},
+              ${request.body.courseForumConversationMessageAnonymity ??
+              "courseForumConversationMessageAnonymityNone"},
               ${request.body.content!}
             );
-          `,
-        );
+        `);
       });
       response.send();
       if (sendLiveConnectionUpdates)
@@ -298,14 +303,14 @@ export default async (application: Application): Promise<void> => {
         score: number;
       };
       application.database.transaction(() => {
-        application.database.run(
-          sql`
-            delete from "courseForumConversationMessageDrafts"
-            where
-              "courseForumConversation" = ${request.state.courseForumConversation!.id} and
-              "createdByCourseParticipation" = ${request.state.courseParticipation!.id};
-          `,
-        );
+        application.database.run(sql`
+          delete from "courseForumConversationMessageDrafts"
+          where
+            "courseForumConversation" = ${request.state.courseForumConversation!
+              .id}
+            and "createdByCourseParticipation" = ${request.state
+              .courseParticipation!.id};
+        `);
         if (
           request.body.courseForumConversationMessageVisibility !==
           "courseForumConversationMessageVisibilityCourseParticipationRoleInstructors"
@@ -314,90 +319,93 @@ export default async (application: Application): Promise<void> => {
             request.body.courseForumConversationMessageType ===
             "courseForumConversationMessageTypeAnswer"
           )
-            application.database.run(
-              sql`
+            application.database.run(sql`
               update "courseForumConversations"
-              set "courseForumConversationTypeQuestionResolved" = ${Number(true)}
-              where "id" = ${request.state.courseForumConversation!.id};
-            `,
-            );
+              set
+                "courseForumConversationTypeQuestionResolved" = ${Number(true)}
+              where
+                "id" = ${request.state.courseForumConversation!.id};
+            `);
           else if (
             request.body.courseForumConversationMessageType ===
             "courseForumConversationMessageTypeFollowUpQuestion"
           )
-            application.database.run(
-              sql`
+            application.database.run(sql`
               update "courseForumConversations"
-              set "courseForumConversationTypeQuestionResolved" = ${Number(false)}
-              where "id" = ${request.state.courseForumConversation!.id};
-            `,
-            );
+              set
+                "courseForumConversationTypeQuestionResolved" = ${Number(false)}
+              where
+                "id" = ${request.state.courseForumConversation!.id};
+            `);
         }
         const courseForumConversationMessage = application.database.get<{
           id: number;
-        }>(
-          sql`
-            select * from "courseForumConversationMessages" where "id" = ${
-              application.database.run(
-                sql`
-                  insert into "courseForumConversationMessages" (
-                    "publicId",
-                    "courseForumConversation",
-                    "createdByCourseParticipation",
-                    "createdAt",
-                    "updatedAt",
-                    "courseForumConversationMessageType",
-                    "courseForumConversationMessageVisibility",
-                    "courseForumConversationMessageAnonymity",
-                    "sentViaEmail",
-                    "content",
-                    "contentLexicalSearch",
-                    "contentSemanticSearch",
-                    "contentSentimentAnalysisType",
-                    "contentSentimentAnalysisIntensity"
-                  )
-                  values (
-                    ${cryptoRandomString({ length: 20, type: "numeric" })},
-                    ${request.state.courseForumConversation!.id},
-                    ${request.state.courseParticipation!.id},
-                    ${Temporal.Now.instant().toString()},
-                    ${null},
-                    ${request.body.courseForumConversationMessageType ?? "courseForumConversationMessageTypeMessage"},
-                    ${request.body.courseForumConversationMessageVisibility ?? "courseForumConversationMessageVisibilityEveryone"},
-                    ${request.body.courseForumConversationMessageAnonymity ?? "courseForumConversationMessageAnonymityNone"},
-                    ${Number(false)},
-                    ${request.body.content!},
-                    ${utilities
-                      .tokenize(contentTextContent, {
-                        stopWords:
-                          application.applicationConfiguration.stopWords,
-                        stem: (token) => natural.PorterStemmer.stem(token),
-                      })
-                      .map((tokenWithPosition) => tokenWithPosition.token)
-                      .join(" ")},
-                    vec_f32(${contentSemanticSearch}),
-                    ${contentSentimentAnalysis.label},
-                    ${contentSentimentAnalysis.score}
-                  );
-                `,
-              ).lastInsertRowid
-            };
-          `,
-        )!;
-        application.database.run(
-          sql`
-            insert into "courseForumConversationMessageViews" (
+        }>(sql`
+          select
+            *
+          from
+            "courseForumConversationMessages"
+          where
+            "id" = ${application.database.run(sql`
+              insert into
+                "courseForumConversationMessages" (
+                  "publicId",
+                  "courseForumConversation",
+                  "createdByCourseParticipation",
+                  "createdAt",
+                  "updatedAt",
+                  "courseForumConversationMessageType",
+                  "courseForumConversationMessageVisibility",
+                  "courseForumConversationMessageAnonymity",
+                  "sentViaEmail",
+                  "content",
+                  "contentLexicalSearch",
+                  "contentSemanticSearch",
+                  "contentSentimentAnalysisType",
+                  "contentSentimentAnalysisIntensity"
+                )
+              values
+                (
+                  ${cryptoRandomString({ length: 20, type: "numeric" })},
+                  ${request.state.courseForumConversation!.id},
+                  ${request.state.courseParticipation!.id},
+                  ${Temporal.Now.instant().toString()},
+                  ${null},
+                  ${request.body.courseForumConversationMessageType ??
+                  "courseForumConversationMessageTypeMessage"},
+                  ${request.body.courseForumConversationMessageVisibility ??
+                  "courseForumConversationMessageVisibilityEveryone"},
+                  ${request.body.courseForumConversationMessageAnonymity ??
+                  "courseForumConversationMessageAnonymityNone"},
+                  ${Number(false)},
+                  ${request.body.content!},
+                  ${utilities
+                    .tokenize(contentTextContent, {
+                      stopWords: application.applicationConfiguration.stopWords,
+                      stem: (token) => natural.PorterStemmer.stem(token),
+                    })
+                    .map((tokenWithPosition) => tokenWithPosition.token)
+                    .join(" ")},
+                  vec_f32 (${contentSemanticSearch}),
+                  ${contentSentimentAnalysis.label},
+                  ${contentSentimentAnalysis.score}
+                );
+            `).lastInsertRowid};
+        `)!;
+        application.database.run(sql`
+          insert into
+            "courseForumConversationMessageViews" (
               "courseForumConversationMessage",
               "courseParticipation",
               "createdAt"
             )
-            values (
+          values
+            (
               ${courseForumConversationMessage.id},
               ${request.state.courseParticipation!.id},
               ${Temporal.Now.instant().toString()}
             );
-          `,
-        );
+        `);
         application.database.backgroundJob({
           type: "courseForumConversationMessageEmailNotification",
           startAt: Temporal.Now.instant().add({ minutes: 5 }).toString(),
@@ -441,21 +449,21 @@ export default async (application: Application): Promise<void> => {
             | "courseForumConversationMessageAnonymityCourseParticipationRoleStudents"
             | "courseForumConversationMessageAnonymityEveryone";
           content: string;
-        }>(
-          sql`
-            select
-              "id",
-              "publicId",
-              "courseForumConversation",
-              "createdByCourseParticipation",
-              "updatedAt",
-              "courseForumConversationMessageVisibility",
-              "courseForumConversationMessageAnonymity",
-              "content"
-            from "courseForumConversationMessages"
-            where "id" = ${parameters.courseForumConversationMessageId};
-          `,
-        );
+        }>(sql`
+          select
+            "id",
+            "publicId",
+            "courseForumConversation",
+            "createdByCourseParticipation",
+            "updatedAt",
+            "courseForumConversationMessageVisibility",
+            "courseForumConversationMessageAnonymity",
+            "content"
+          from
+            "courseForumConversationMessages"
+          where
+            "id" = ${parameters.courseForumConversationMessageId};
+        `);
         if (courseForumConversationMessage === undefined) return;
         const courseForumConversation = application.database.get<{
           id: number;
@@ -466,30 +474,33 @@ export default async (application: Application): Promise<void> => {
             | "courseForumConversationVisibilityCourseParticipationRoleInstructorsAndCourseForumConversationParticipations"
             | "courseForumConversationParticipations";
           title: string;
-        }>(
-          sql`
-            select
-              "id",
-              "publicId",
-              "course",
-              "courseForumConversationVisibility",
-              "title"
-            from "courseForumConversations"
-            where "id" = ${courseForumConversationMessage.courseForumConversation};
-          `,
-        );
+        }>(sql`
+          select
+            "id",
+            "publicId",
+            "course",
+            "courseForumConversationVisibility",
+            "title"
+          from
+            "courseForumConversations"
+          where
+            "id" = ${courseForumConversationMessage.courseForumConversation};
+        `);
         if (courseForumConversation === undefined) throw new Error();
         const firstcourseForumConversationMessage = application.database.get<{
           createdByCourseParticipation: number | null;
-        }>(
-          sql`
-            select "createdByCourseParticipation"
-            from "courseForumConversationMessages"
-            where "courseForumConversation" = ${courseForumConversation.id}
-            order by "id" asc
-            limit 1;
-          `,
-        );
+        }>(sql`
+          select
+            "createdByCourseParticipation"
+          from
+            "courseForumConversationMessages"
+          where
+            "courseForumConversation" = ${courseForumConversation.id}
+          order by
+            "id" asc
+          limit
+            1;
+        `);
         if (firstcourseForumConversationMessage === undefined)
           throw new Error();
         const course = application.database.get<{
@@ -497,17 +508,17 @@ export default async (application: Application): Promise<void> => {
           publicId: string;
           name: string;
           courseState: "courseStateActive" | "courseStateArchived";
-        }>(
-          sql`
-            select
-              "id",
-              "publicId",
-              "name",
-              "courseState"
-            from "courses"
-            where "id" = ${courseForumConversation.course};
-          `,
-        );
+        }>(sql`
+          select
+            "id",
+            "publicId",
+            "name",
+            "courseState"
+          from
+            "courses"
+          where
+            "id" = ${courseForumConversation.course};
+        `);
         if (course === undefined) throw new Error();
         const courseForumConversationMessageCreatedByCourseParticipation =
           typeof courseForumConversationMessage.createdByCourseParticipation ===
@@ -517,26 +528,27 @@ export default async (application: Application): Promise<void> => {
                 courseParticipationRole:
                   | "courseParticipationRoleInstructor"
                   | "courseParticipationRoleStudent";
-              }>(
-                sql`
-                  select
-                    "user",
-                    "courseParticipationRole"
-                  from "courseParticipations"
-                  where "id" = ${courseForumConversationMessage.createdByCourseParticipation};
-                `,
-              )
+              }>(sql`
+                select
+                  "user",
+                  "courseParticipationRole"
+                from
+                  "courseParticipations"
+                where
+                  "id" = ${courseForumConversationMessage.createdByCourseParticipation};
+              `)
             : undefined;
         const courseForumConversationMessageCreatedByUser =
           typeof courseForumConversationMessageCreatedByCourseParticipation ===
           "object"
-            ? application.database.get<{ name: string }>(
-                sql`
-                  select "name"
-                  from "users"
-                  where "id" = ${courseForumConversationMessageCreatedByCourseParticipation.user};
-                `,
-              )
+            ? application.database.get<{ name: string }>(sql`
+                select
+                  "name"
+                from
+                  "users"
+                where
+                  "id" = ${courseForumConversationMessageCreatedByCourseParticipation.user};
+              `)
             : undefined;
         const courseForumConversationMessageMentions =
           await application.partials.courseForumConversationMessageContentProcessor(
@@ -556,18 +568,19 @@ export default async (application: Application): Promise<void> => {
           courseParticipationRole:
             | "courseParticipationRoleInstructor"
             | "courseParticipationRoleStudent";
-        }>(
-          sql`
-            select
-              "id",
-              "publicId",
-              "user",
-              "courseParticipationRole"
-            from "courseParticipations"
-            where "course" = ${course.id}
-            order by "id" asc;
-          `,
-        )) {
+        }>(sql`
+          select
+            "id",
+            "publicId",
+            "user",
+            "courseParticipationRole"
+          from
+            "courseParticipations"
+          where
+            "course" = ${course.id}
+          order by
+            "id" asc;
+        `)) {
           const courseForumConversationMessageEmailNotificationUser =
             application.database.get<{
               email: string;
@@ -575,18 +588,18 @@ export default async (application: Application): Promise<void> => {
               emailNotificationsForCourseForumForMessagesIncludingAMention: number;
               emailNotificationsForCourseForumForMessagesInConversationsInWhichYouParticipated: number;
               emailNotificationsForCourseForumForMessagesInConversationsThatYouStarted: number;
-            }>(
-              sql`
-                select
-                  "email",
-                  "emailNotificationsForCourseForumForAllMessages",
-                  "emailNotificationsForCourseForumForMessagesIncludingAMention",
-                  "emailNotificationsForCourseForumForMessagesInConversationsInWhichYouParticipated",
-                  "emailNotificationsForCourseForumForMessagesInConversationsThatYouStarted"
-                from "users"
-                where "id" = ${courseForumConversationMessageEmailNotificationCourseParticipation.user};
-              `,
-            );
+            }>(sql`
+              select
+                "email",
+                "emailNotificationsForCourseForumForAllMessages",
+                "emailNotificationsForCourseForumForMessagesIncludingAMention",
+                "emailNotificationsForCourseForumForMessagesInConversationsInWhichYouParticipated",
+                "emailNotificationsForCourseForumForMessagesInConversationsThatYouStarted"
+              from
+                "users"
+              where
+                "id" = ${courseForumConversationMessageEmailNotificationCourseParticipation.user};
+            `);
           if (courseForumConversationMessageEmailNotificationUser === undefined)
             throw new Error();
           const courseForumConversationMessageAnonymous =
@@ -607,15 +620,15 @@ export default async (application: Application): Promise<void> => {
                 "courseForumConversationVisibilityCourseParticipationRoleInstructorsAndCourseForumConversationParticipations" &&
                 courseForumConversationMessageEmailNotificationCourseParticipation.courseParticipationRole ===
                   "courseParticipationRoleInstructor") ||
-              application.database.get(
-                sql`
-                  select true
-                  from "courseForumConversationParticipations"
-                  where
-                    "courseForumConversation" = ${courseForumConversation.id} and
-                    "courseParticipation" = ${courseForumConversationMessageEmailNotificationCourseParticipation.id};
-                `,
-              ) !== undefined) &&
+              application.database.get(sql`
+                select
+                  true
+                from
+                  "courseForumConversationParticipations"
+                where
+                  "courseForumConversation" = ${courseForumConversation.id}
+                  and "courseParticipation" = ${courseForumConversationMessageEmailNotificationCourseParticipation.id};
+              `) !== undefined) &&
             (courseForumConversationMessage.courseForumConversationMessageVisibility ===
               "courseForumConversationMessageVisibilityEveryone" ||
               (courseForumConversationMessage.courseForumConversationMessageVisibility ===
@@ -642,49 +655,53 @@ export default async (application: Application): Promise<void> => {
               (Boolean(
                 courseForumConversationMessageEmailNotificationUser.emailNotificationsForCourseForumForMessagesInConversationsInWhichYouParticipated,
               ) &&
-                application.database.get(
-                  sql`
-                    select true
-                    from "courseForumConversationMessages"
-                    where
-                      "courseForumConversation" = ${courseForumConversation.id} and
-                      "createdByCourseParticipation" = ${courseForumConversationMessageEmailNotificationCourseParticipation.id}
-                    limit 1;
-                  `,
-                ) !== undefined) ||
+                application.database.get(sql`
+                  select
+                    true
+                  from
+                    "courseForumConversationMessages"
+                  where
+                    "courseForumConversation" = ${courseForumConversation.id}
+                    and "createdByCourseParticipation" = ${courseForumConversationMessageEmailNotificationCourseParticipation.id}
+                  limit
+                    1;
+                `) !== undefined) ||
               (Boolean(
                 courseForumConversationMessageEmailNotificationUser.emailNotificationsForCourseForumForMessagesInConversationsThatYouStarted,
               ) &&
                 firstcourseForumConversationMessage.createdByCourseParticipation ===
                   courseForumConversationMessageEmailNotificationCourseParticipation.id)) &&
-            application.database.get(
-              sql`
-                select true
-                from "courseForumConversationMessageViews"
-                where
-                  "courseForumConversationMessage" = ${courseForumConversationMessage.id} and
-                  "courseParticipation" = ${courseForumConversationMessageEmailNotificationCourseParticipation.id};
-              `,
-            ) === undefined
+            application.database.get(sql`
+              select
+                true
+              from
+                "courseForumConversationMessageViews"
+              where
+                "courseForumConversationMessage" = ${courseForumConversationMessage.id}
+                and "courseParticipation" = ${courseForumConversationMessageEmailNotificationCourseParticipation.id};
+            `) === undefined
           ) {
             const courseForumConversationMessageEmailNotificationReplyToken =
               cryptoRandomString({
                 length: 40,
                 characters: "abcdefghijklmnopqrstuvwxyz0123456789",
               });
-            application.database.run(
-              sql`
-                insert into "courseForumConversationMessageEmailNotificationReplyTokens" (
+            application.database.run(sql`
+              insert into
+                "courseForumConversationMessageEmailNotificationReplyTokens" (
                   "tokenTokenHash",
                   "courseForumConversation",
                   "courseParticipation"
-                ) values (
-                  ${cryptography.TokenHash.hash(courseForumConversationMessageEmailNotificationReplyToken)},
+                )
+              values
+                (
+                  ${cryptography.TokenHash.hash(
+                    courseForumConversationMessageEmailNotificationReplyToken,
+                  )},
                   ${courseForumConversation.id},
                   ${courseForumConversationMessageEmailNotificationCourseParticipation.id}
                 );
-              `,
-            );
+            `);
             courseForumConversationMessageEmailNotifications.push({
               from: {
                 name: `${
@@ -715,9 +732,8 @@ export default async (application: Application): Promise<void> => {
                 <p>
                   <small>
                     <a
-                      href="https://${
-                        application.userConfiguration.hostname
-                      }/courses/${course.publicId}/forum/${courseForumConversation.publicId}?${new URLSearchParams(
+                      href="https://${application.userConfiguration
+                        .hostname}/courses/${course.publicId}/forum/${courseForumConversation.publicId}?${new URLSearchParams(
                         {
                           message: courseForumConversationMessage.publicId,
                         },
@@ -725,9 +741,8 @@ export default async (application: Application): Promise<void> => {
                       >See message in Courselore</a
                     > ·
                     <a
-                      href="https://${
-                        application.userConfiguration.hostname
-                      }/settings"
+                      href="https://${application.userConfiguration
+                        .hostname}/settings"
                       >Change email notification preferences</a
                     > · You may answer to this message by replying to this email
                   </small>
@@ -785,35 +800,34 @@ export default async (application: Application): Promise<void> => {
           | "courseForumConversationMessageAnonymityCourseParticipationRoleStudents"
           | "courseForumConversationMessageAnonymityEveryone";
         content: string;
-      }>(
-        sql`
-            select 
-              "id",
-              "publicId",
-              "createdByCourseParticipation",
-              "createdAt",
-              "updatedAt",
-              "courseForumConversationMessageType",
-              "courseForumConversationMessageVisibility",
-              "courseForumConversationMessageAnonymity",
-              "content"
-            from "courseForumConversationMessages"
-            where
-              "courseForumConversation" = ${request.state.courseForumConversation.id} and
-              "publicId" = ${request.pathname.courseForumConversationMessagePublicId} and (
-                "courseForumConversationMessageVisibility" = 'courseForumConversationMessageVisibilityEveryone'
-                ${
-                  request.state.courseParticipation.courseParticipationRole ===
-                  "courseParticipationRoleInstructor"
-                    ? sql`
-                        or
-                        "courseForumConversationMessageVisibility" = 'courseForumConversationMessageVisibilityCourseParticipationRoleInstructors'
-                      `
-                    : sql``
-                }
-              );
-          `,
-      );
+      }>(sql`
+        select
+          "id",
+          "publicId",
+          "createdByCourseParticipation",
+          "createdAt",
+          "updatedAt",
+          "courseForumConversationMessageType",
+          "courseForumConversationMessageVisibility",
+          "courseForumConversationMessageAnonymity",
+          "content"
+        from
+          "courseForumConversationMessages"
+        where
+          "courseForumConversation" = ${request.state.courseForumConversation
+            .id}
+          and "publicId" = ${request.pathname
+            .courseForumConversationMessagePublicId}
+          and (
+            "courseForumConversationMessageVisibility" = 'courseForumConversationMessageVisibilityEveryone'
+            ${request.state.courseParticipation.courseParticipationRole ===
+            "courseParticipationRoleInstructor"
+              ? sql`
+                  or "courseForumConversationMessageVisibility" = 'courseForumConversationMessageVisibilityCourseParticipationRoleInstructors'
+                `
+              : sql``}
+          );
+      `);
       if (request.state.courseForumConversationMessage === undefined) return;
     },
   });
@@ -852,9 +866,9 @@ export default async (application: Application): Promise<void> => {
         <div
           type="form"
           method="PATCH"
-          action="/courses/${request.state.course.publicId}/forum/${
-            request.state.courseForumConversation.publicId
-          }/messages/${request.state.courseForumConversationMessage.publicId}"
+          action="/courses/${request.state.course.publicId}/forum/${request
+            .state.courseForumConversation.publicId}/messages/${request.state
+            .courseForumConversationMessage.publicId}"
           css="${css`
             display: flex;
             flex-direction: column;
@@ -862,8 +876,12 @@ export default async (application: Application): Promise<void> => {
           `}"
           javascript="${javascript`
             this.onsubmit = () => {
-              this.closest('[key~="courseForumConversationMessage--main--content--body"]').removeAttribute("state");
-              this.closest('[key~="courseForumConversationMessage--main--content--edit"]').firstElementChild.innerHTML = "";
+              this.closest(
+                '[key~="courseForumConversationMessage--main--content--body"]',
+              ).removeAttribute("state");
+              this.closest(
+                '[key~="courseForumConversationMessage--main--content--edit"]',
+              ).firstElementChild.innerHTML = "";
             };
           `}"
         >
@@ -879,10 +897,7 @@ export default async (application: Application): Promise<void> => {
               font-size: var(--font-size--0-75rem);
               line-height: var(--font-size--0-75rem--line-height);
               font-weight: var(--font-weight--600);
-              color: light-dark(
-                var(--color--slate--4),
-                var(--color--slate--6)
-              );
+              color: light-dark(var(--color--slate--4), var(--color--slate--6));
               display: flex;
               justify-content: space-between;
               gap: var(--size--1rem);
@@ -908,15 +923,19 @@ export default async (application: Application): Promise<void> => {
                 const firstcourseForumConversationMessage =
                   application.database.get<{
                     id: number;
-                  }>(
-                    sql`
-                      select "id"
-                      from "courseForumConversationMessages"
-                      where "courseForumConversation" = ${request.state.courseForumConversation.id}
-                      order by "id" asc
-                      limit 1;
-                    `,
-                  );
+                  }>(sql`
+                    select
+                      "id"
+                    from
+                      "courseForumConversationMessages"
+                    where
+                      "courseForumConversation" = ${request.state
+                        .courseForumConversation.id}
+                    order by
+                      "id" asc
+                    limit
+                      1;
+                  `);
                 if (firstcourseForumConversationMessage === undefined)
                   throw new Error();
                 if (
@@ -931,7 +950,10 @@ export default async (application: Application): Promise<void> => {
                       type="button"
                       class="button button--rectangle button--transparent"
                       javascript="${javascript`
-                        radicallyStraightforward.popover({ element: this, trigger: "click" });
+                        radicallyStraightforward.popover({
+                          element: this,
+                          trigger: "click",
+                        });
                       `}"
                     >
                       <form>
@@ -948,13 +970,11 @@ export default async (application: Application): Promise<void> => {
                           name="courseForumConversationMessageType"
                           value="courseForumConversationMessageTypeMessage"
                           required
-                          $${
-                            request.state.courseForumConversationMessage
-                              .courseForumConversationMessageType ===
-                            "courseForumConversationMessageTypeMessage"
-                              ? html`checked`
-                              : html``
-                          }
+                          $${request.state.courseForumConversationMessage
+                            .courseForumConversationMessageType ===
+                          "courseForumConversationMessageTypeMessage"
+                            ? html`checked`
+                            : html``}
                           hidden
                         /><span
                           css="${css`
@@ -968,13 +988,11 @@ export default async (application: Application): Promise<void> => {
                           name="courseForumConversationMessageType"
                           value="courseForumConversationMessageTypeAnswer"
                           required
-                          $${
-                            request.state.courseForumConversationMessage
-                              .courseForumConversationMessageType ===
-                            "courseForumConversationMessageTypeAnswer"
-                              ? html`checked`
-                              : html``
-                          }
+                          $${request.state.courseForumConversationMessage
+                            .courseForumConversationMessageType ===
+                          "courseForumConversationMessageTypeAnswer"
+                            ? html`checked`
+                            : html``}
                           hidden
                         /><span
                           css="${css`
@@ -992,13 +1010,11 @@ export default async (application: Application): Promise<void> => {
                           name="courseForumConversationMessageType"
                           value="courseForumConversationMessageTypeFollowUpQuestion"
                           required
-                          $${
-                            request.state.courseForumConversationMessage
-                              .courseForumConversationMessageType ===
-                            "courseForumConversationMessageTypeFollowUpQuestion"
-                              ? html`checked`
-                              : html``
-                          }
+                          $${request.state.courseForumConversationMessage
+                            .courseForumConversationMessageType ===
+                          "courseForumConversationMessageTypeFollowUpQuestion"
+                            ? html`checked`
+                            : html``}
                           hidden
                         /><span
                           css="${css`
@@ -1027,7 +1043,11 @@ export default async (application: Application): Promise<void> => {
                         class="button button--rectangle button--transparent button--dropdown-menu"
                         javascript="${javascript`
                           this.onclick = () => {
-                            this.closest('[type~="form"]').querySelector('[name="courseForumConversationMessageType"][value="courseForumConversationMessageTypeMessage"]').click();
+                            this.closest('[type~="form"]')
+                              .querySelector(
+                                '[name="courseForumConversationMessageType"][value="courseForumConversationMessageTypeMessage"]',
+                              )
+                              .click();
                           };
                         `}"
                       >
@@ -1038,7 +1058,11 @@ export default async (application: Application): Promise<void> => {
                         class="button button--rectangle button--transparent button--dropdown-menu"
                         javascript="${javascript`
                           this.onclick = () => {
-                            this.closest('[type~="form"]').querySelector('[name="courseForumConversationMessageType"][value="courseForumConversationMessageTypeAnswer"]').click();
+                            this.closest('[type~="form"]')
+                              .querySelector(
+                                '[name="courseForumConversationMessageType"][value="courseForumConversationMessageTypeAnswer"]',
+                              )
+                              .click();
                           };
                         `}"
                       >
@@ -1049,7 +1073,11 @@ export default async (application: Application): Promise<void> => {
                         class="button button--rectangle button--transparent button--dropdown-menu"
                         javascript="${javascript`
                           this.onclick = () => {
-                            this.closest('[type~="form"]').querySelector('[name="courseForumConversationMessageType"][value="courseForumConversationMessageTypeFollowUpQuestion"]').click();
+                            this.closest('[type~="form"]')
+                              .querySelector(
+                                '[name="courseForumConversationMessageType"][value="courseForumConversationMessageTypeFollowUpQuestion"]',
+                              )
+                              .click();
                           };
                         `}"
                       >
@@ -1068,7 +1096,10 @@ export default async (application: Application): Promise<void> => {
                       type="button"
                       class="button button--rectangle button--transparent"
                       javascript="${javascript`
-                        radicallyStraightforward.popover({ element: this, trigger: "click" });
+                        radicallyStraightforward.popover({
+                          element: this,
+                          trigger: "click",
+                        });
                       `}"
                     >
                       <form>
@@ -1085,13 +1116,11 @@ export default async (application: Application): Promise<void> => {
                           name="courseForumConversationMessageVisibility"
                           value="courseForumConversationMessageVisibilityEveryone"
                           required
-                          $${
-                            request.state.courseForumConversationMessage
-                              .courseForumConversationMessageVisibility ===
-                            "courseForumConversationMessageVisibilityEveryone"
-                              ? html`checked`
-                              : html``
-                          }
+                          $${request.state.courseForumConversationMessage
+                            .courseForumConversationMessageVisibility ===
+                          "courseForumConversationMessageVisibilityEveryone"
+                            ? html`checked`
+                            : html``}
                           hidden
                         /><span
                           css="${css`
@@ -1105,13 +1134,11 @@ export default async (application: Application): Promise<void> => {
                           name="courseForumConversationMessageVisibility"
                           value="courseForumConversationMessageVisibilityCourseParticipationRoleInstructors"
                           required
-                          $${
-                            request.state.courseForumConversationMessage
-                              .courseForumConversationMessageVisibility ===
-                            "courseForumConversationMessageVisibilityCourseParticipationRoleInstructors"
-                              ? html`checked`
-                              : html``
-                          }
+                          $${request.state.courseForumConversationMessage
+                            .courseForumConversationMessageVisibility ===
+                          "courseForumConversationMessageVisibilityCourseParticipationRoleInstructors"
+                            ? html`checked`
+                            : html``}
                           hidden
                         /><span
                           css="${css`
@@ -1140,7 +1167,11 @@ export default async (application: Application): Promise<void> => {
                         class="button button--rectangle button--transparent button--dropdown-menu"
                         javascript="${javascript`
                           this.onclick = () => {
-                            this.closest('[type~="form"]').querySelector('[name="courseForumConversationMessageVisibility"][value="courseForumConversationMessageVisibilityEveryone"]').click();
+                            this.closest('[type~="form"]')
+                              .querySelector(
+                                '[name="courseForumConversationMessageVisibility"][value="courseForumConversationMessageVisibilityEveryone"]',
+                              )
+                              .click();
                           };
                         `}"
                       >
@@ -1151,7 +1182,11 @@ export default async (application: Application): Promise<void> => {
                         class="button button--rectangle button--transparent button--dropdown-menu"
                         javascript="${javascript`
                           this.onclick = () => {
-                            this.closest('[type~="form"]').querySelector('[name="courseForumConversationMessageVisibility"][value="courseForumConversationMessageVisibilityCourseParticipationRoleInstructors"]').click();
+                            this.closest('[type~="form"]')
+                              .querySelector(
+                                '[name="courseForumConversationMessageVisibility"][value="courseForumConversationMessageVisibilityCourseParticipationRoleInstructors"]',
+                              )
+                              .click();
                           };
                         `}"
                       >
@@ -1174,7 +1209,10 @@ export default async (application: Application): Promise<void> => {
                       type="button"
                       class="button button--rectangle button--transparent"
                       javascript="${javascript`
-                        radicallyStraightforward.popover({ element: this, trigger: "click" });
+                        radicallyStraightforward.popover({
+                          element: this,
+                          trigger: "click",
+                        });
                       `}"
                     >
                       <form>
@@ -1191,13 +1229,11 @@ export default async (application: Application): Promise<void> => {
                           name="courseForumConversationMessageAnonymity"
                           value="courseForumConversationMessageAnonymityNone"
                           required
-                          $${
-                            request.state.courseForumConversationMessage
-                              .courseForumConversationMessageAnonymity ===
-                            "courseForumConversationMessageAnonymityNone"
-                              ? html`checked`
-                              : html``
-                          }
+                          $${request.state.courseForumConversationMessage
+                            .courseForumConversationMessageAnonymity ===
+                          "courseForumConversationMessageAnonymityNone"
+                            ? html`checked`
+                            : html``}
                           hidden
                         /><span
                           css="${css`
@@ -1211,19 +1247,17 @@ export default async (application: Application): Promise<void> => {
                           name="courseForumConversationMessageAnonymity"
                           value="courseForumConversationMessageAnonymityCourseParticipationRoleStudents"
                           required
-                          $${
+                          $${request.state.courseForumConversationMessage
+                            .courseForumConversationMessageAnonymity ===
+                            "courseForumConversationMessageAnonymityCourseParticipationRoleStudents" ||
+                          (request.state.course
+                            .courseParticipationRoleStudentsAnonymityAllowed ===
+                            "courseParticipationRoleStudentsAnonymityAllowedCourseParticipationRoleStudents" &&
                             request.state.courseForumConversationMessage
                               .courseForumConversationMessageAnonymity ===
-                              "courseForumConversationMessageAnonymityCourseParticipationRoleStudents" ||
-                            (request.state.course
-                              .courseParticipationRoleStudentsAnonymityAllowed ===
-                              "courseParticipationRoleStudentsAnonymityAllowedCourseParticipationRoleStudents" &&
-                              request.state.courseForumConversationMessage
-                                .courseForumConversationMessageAnonymity ===
-                                "courseForumConversationMessageAnonymityEveryone")
-                              ? html`checked`
-                              : html``
-                          }
+                              "courseForumConversationMessageAnonymityEveryone")
+                            ? html`checked`
+                            : html``}
                           hidden
                         /><span
                           css="${css`
@@ -1232,33 +1266,29 @@ export default async (application: Application): Promise<void> => {
                             }
                           `}"
                           >Anonymous to students</span
-                        >$${
-                          request.state.course
-                            .courseParticipationRoleStudentsAnonymityAllowed ===
-                          "courseParticipationRoleStudentsAnonymityAllowedEveryone"
-                            ? html`<input
-                                  type="radio"
-                                  name="courseForumConversationMessageAnonymity"
-                                  value="courseForumConversationMessageAnonymityEveryone"
-                                  required
-                                  $${
-                                    request.state.courseForumConversationMessage
-                                      .courseForumConversationMessageAnonymity ===
-                                    "courseForumConversationMessageAnonymityEveryone"
-                                      ? html`checked`
-                                      : html``
-                                  }
-                                  hidden
-                                /><span
-                                  css="${css`
-                                    :not(:checked) + & {
-                                      display: none;
-                                    }
-                                  `}"
-                                  >Anonymous to everyone</span
-                                >`
-                            : html``
-                        } <i class="bi bi-chevron-down"></i>
+                        >$${request.state.course
+                          .courseParticipationRoleStudentsAnonymityAllowed ===
+                        "courseParticipationRoleStudentsAnonymityAllowedEveryone"
+                          ? html`<input
+                              type="radio"
+                              name="courseForumConversationMessageAnonymity"
+                              value="courseForumConversationMessageAnonymityEveryone"
+                              required
+                              $${request.state.courseForumConversationMessage
+                                .courseForumConversationMessageAnonymity ===
+                              "courseForumConversationMessageAnonymityEveryone"
+                                ? html`checked`
+                                : html``}
+                              hidden
+                            /><span
+                              css="${css`
+                                :not(:checked) + & {
+                                  display: none;
+                                }
+                              `}"
+                              >Anonymous to everyone</span
+                            >`
+                          : html``} <i class="bi bi-chevron-down"></i>
                       </form>
                     </button>
                     <div
@@ -1274,7 +1304,11 @@ export default async (application: Application): Promise<void> => {
                         class="button button--rectangle button--transparent button--dropdown-menu"
                         javascript="${javascript`
                           this.onclick = () => {
-                            this.closest('[type~="form"]').querySelector('[name="courseForumConversationMessageAnonymity"][value="courseForumConversationMessageAnonymityNone"]').click();
+                            this.closest('[type~="form"]')
+                              .querySelector(
+                                '[name="courseForumConversationMessageAnonymity"][value="courseForumConversationMessageAnonymityNone"]',
+                              )
+                              .click();
                           };
                         `}"
                       >
@@ -1285,31 +1319,37 @@ export default async (application: Application): Promise<void> => {
                         class="button button--rectangle button--transparent button--dropdown-menu"
                         javascript="${javascript`
                           this.onclick = () => {
-                            this.closest('[type~="form"]').querySelector('[name="courseForumConversationMessageAnonymity"][value="courseForumConversationMessageAnonymityCourseParticipationRoleStudents"]').click();
+                            this.closest('[type~="form"]')
+                              .querySelector(
+                                '[name="courseForumConversationMessageAnonymity"][value="courseForumConversationMessageAnonymityCourseParticipationRoleStudents"]',
+                              )
+                              .click();
                           };
                         `}"
                       >
                         Anonymous to students
                       </button>
-                      $${
-                        request.state.course
-                          .courseParticipationRoleStudentsAnonymityAllowed ===
-                        "courseParticipationRoleStudentsAnonymityAllowedEveryone"
-                          ? html`
-                              <button
-                                type="button"
-                                class="button button--rectangle button--transparent button--dropdown-menu"
-                                javascript="${javascript`
+                      $${request.state.course
+                        .courseParticipationRoleStudentsAnonymityAllowed ===
+                      "courseParticipationRoleStudentsAnonymityAllowedEveryone"
+                        ? html`
+                            <button
+                              type="button"
+                              class="button button--rectangle button--transparent button--dropdown-menu"
+                              javascript="${javascript`
                                 this.onclick = () => {
-                                  this.closest('[type~="form"]').querySelector('[name="courseForumConversationMessageAnonymity"][value="courseForumConversationMessageAnonymityEveryone"]').click();
+                                  this.closest('[type~="form"]')
+                                    .querySelector(
+                                      '[name="courseForumConversationMessageAnonymity"][value="courseForumConversationMessageAnonymityEveryone"]',
+                                    )
+                                    .click();
                                 };
                               `}"
-                              >
-                                Anonymous to everyone
-                              </button>
-                            `
-                          : html``
-                      }
+                            >
+                              Anonymous to everyone
+                            </button>
+                          `
+                        : html``}
                     </div>
                   `;
                 return courseForumConversationMessageEditOptionsHTML !== html``
@@ -1337,8 +1377,12 @@ export default async (application: Application): Promise<void> => {
                   class="button button--rectangle button--transparent"
                   javascript="${javascript`
                     this.onclick = () => {
-                      this.closest('[key~="courseForumConversationMessage--main--content--body"]').removeAttribute("state");
-                      this.closest('[key~="courseForumConversationMessage--main--content--edit"]').firstElementChild.innerHTML = "";
+                      this.closest(
+                        '[key~="courseForumConversationMessage--main--content--body"]',
+                      ).removeAttribute("state");
+                      this.closest(
+                        '[key~="courseForumConversationMessage--main--content--edit"]',
+                      ).firstElementChild.innerHTML = "";
                     };
                   `}"
                 >
@@ -1398,15 +1442,19 @@ export default async (application: Application): Promise<void> => {
         return;
       const firstcourseForumConversationMessage = application.database.get<{
         id: number;
-      }>(
-        sql`
-          select "id"
-          from "courseForumConversationMessages"
-          where "courseForumConversation" = ${request.state.courseForumConversation.id}
-          order by "id" asc
-          limit 1;
-        `,
-      );
+      }>(sql`
+        select
+          "id"
+        from
+          "courseForumConversationMessages"
+        where
+          "courseForumConversation" = ${request.state.courseForumConversation
+            .id}
+        order by
+          "id" asc
+        limit
+          1;
+      `);
       if (firstcourseForumConversationMessage === undefined) throw new Error();
       if (
         typeof request.body.content !== "string" ||
@@ -1487,28 +1535,43 @@ export default async (application: Application): Promise<void> => {
         label: "positive" | "neutral" | "negative";
         score: number;
       };
-      application.database.run(
-        sql`
-          update "courseForumConversationMessages"
-          set
-            "updatedAt" = ${Temporal.Now.instant().toString()},
-            ${typeof request.body.courseForumConversationMessageType === "string" ? sql`"courseForumConversationMessageType" = ${request.body.courseForumConversationMessageType},` : sql``}
-            ${typeof request.body.courseForumConversationMessageVisibility === "string" ? sql`"courseForumConversationMessageVisibility" = ${request.body.courseForumConversationMessageVisibility},` : sql``}
-            ${typeof request.body.courseForumConversationMessageAnonymity === "string" ? sql`"courseForumConversationMessageAnonymity" = ${request.body.courseForumConversationMessageAnonymity},` : sql``}
-            "content" = ${request.body.content},
-            "contentLexicalSearch" = ${utilities
-              .tokenize(contentTextContent, {
-                stopWords: application.applicationConfiguration.stopWords,
-                stem: (token) => natural.PorterStemmer.stem(token),
-              })
-              .map((tokenWithPosition) => tokenWithPosition.token)
-              .join(" ")},
-            "contentSemanticSearch" = vec_f32(${contentSemanticSearch}),
-            "contentSentimentAnalysisType" = ${contentSentimentAnalysis.label},
-            "contentSentimentAnalysisIntensity" = ${contentSentimentAnalysis.score}
-          where "id" = ${request.state.courseForumConversationMessage.id};
-        `,
-      );
+      application.database.run(sql`
+        update "courseForumConversationMessages"
+        set
+          "updatedAt" = ${Temporal.Now.instant().toString()},
+          ${typeof request.body.courseForumConversationMessageType === "string"
+            ? sql`
+                "courseForumConversationMessageType" = ${request.body
+                  .courseForumConversationMessageType},
+              `
+            : sql``}
+          ${typeof request.body.courseForumConversationMessageVisibility ===
+          "string"
+            ? sql`
+                "courseForumConversationMessageVisibility" = ${request.body
+                  .courseForumConversationMessageVisibility},
+              `
+            : sql``}
+          ${typeof request.body.courseForumConversationMessageAnonymity ===
+          "string"
+            ? sql`
+                "courseForumConversationMessageAnonymity" = ${request.body
+                  .courseForumConversationMessageAnonymity},
+              `
+            : sql``} "content" = ${request.body.content},
+          "contentLexicalSearch" = ${utilities
+            .tokenize(contentTextContent, {
+              stopWords: application.applicationConfiguration.stopWords,
+              stem: (token) => natural.PorterStemmer.stem(token),
+            })
+            .map((tokenWithPosition) => tokenWithPosition.token)
+            .join(" ")},
+          "contentSemanticSearch" = vec_f32 (${contentSemanticSearch}),
+          "contentSentimentAnalysisType" = ${contentSentimentAnalysis.label},
+          "contentSentimentAnalysisIntensity" = ${contentSentimentAnalysis.score}
+        where
+          "id" = ${request.state.courseForumConversationMessage.id};
+      `);
       response.redirect!(
         `/courses/${request.state.course.publicId}/forum/${request.state.courseForumConversation.publicId}`,
       );
@@ -1548,15 +1611,19 @@ export default async (application: Application): Promise<void> => {
         request.state.courseForumConversationMessage === undefined ||
         request.state.courseForumConversationMessage.id ===
           (
-            application.database.get<{ id: number }>(
-              sql`
-                select "id"
-                from "courseForumConversationMessages"
-                where "courseForumConversation" = ${request.state.courseForumConversation.id}
-                order by "id" asc
-                limit 1;
-              `,
-            ) ??
+            application.database.get<{ id: number }>(sql`
+              select
+                "id"
+              from
+                "courseForumConversationMessages"
+              where
+                "courseForumConversation" = ${request.state
+                  .courseForumConversation.id}
+              order by
+                "id" asc
+              limit
+                1;
+            `) ??
             (() => {
               throw new Error();
             })()
@@ -1564,24 +1631,23 @@ export default async (application: Application): Promise<void> => {
       )
         return;
       application.database.transaction(() => {
-        application.database.run(
-          sql`
-            delete from "courseForumConversationMessageViews"
-            where "courseForumConversationMessage" = ${request.state.courseForumConversationMessage!.id};
-          `,
-        );
-        application.database.run(
-          sql`
-            delete from "courseForumConversationMessageLikes"
-            where "courseForumConversationMessage" = ${request.state.courseForumConversationMessage!.id};
-          `,
-        );
-        application.database.run(
-          sql`
-            delete from "courseForumConversationMessages"
-            where "id" = ${request.state.courseForumConversationMessage!.id};
-          `,
-        );
+        application.database.run(sql`
+          delete from "courseForumConversationMessageViews"
+          where
+            "courseForumConversationMessage" = ${request.state
+              .courseForumConversationMessage!.id};
+        `);
+        application.database.run(sql`
+          delete from "courseForumConversationMessageLikes"
+          where
+            "courseForumConversationMessage" = ${request.state
+              .courseForumConversationMessage!.id};
+        `);
+        application.database.run(sql`
+          delete from "courseForumConversationMessages"
+          where
+            "id" = ${request.state.courseForumConversationMessage!.id};
+        `);
       });
       response.redirect!(
         `/courses/${request.state.course.publicId}/forum/${request.state.courseForumConversation.publicId}`,
@@ -1619,30 +1685,32 @@ export default async (application: Application): Promise<void> => {
         return;
       application.database.transaction(() => {
         if (
-          application.database.get(
-            sql`
-              select true
-              from "courseForumConversationMessageViews"
-              where
-                "courseForumConversationMessage" = ${request.state.courseForumConversationMessage!.id} and
-                "courseParticipation" = ${request.state.courseParticipation!.id};
-            `,
-          ) === undefined
+          application.database.get(sql`
+            select
+              true
+            from
+              "courseForumConversationMessageViews"
+            where
+              "courseForumConversationMessage" = ${request.state
+                .courseForumConversationMessage!.id}
+              and "courseParticipation" = ${request.state.courseParticipation!
+                .id};
+          `) === undefined
         )
-          application.database.run(
-            sql`
-              insert into "courseForumConversationMessageViews" (
+          application.database.run(sql`
+            insert into
+              "courseForumConversationMessageViews" (
                 "courseForumConversationMessage",
                 "courseParticipation",
                 "createdAt"
               )
-              values (
+            values
+              (
                 ${request.state.courseForumConversationMessage!.id},
                 ${request.state.courseParticipation!.id},
                 ${Temporal.Now.instant().toString()}
               );
-            `,
-          );
+          `);
       });
       response.send();
     },
@@ -1673,28 +1741,30 @@ export default async (application: Application): Promise<void> => {
         return;
       application.database.transaction(() => {
         if (
-          application.database.get(
-            sql`
-              select true
-              from "courseForumConversationMessageLikes"
-              where
-                "courseForumConversationMessage" = ${request.state.courseForumConversationMessage!.id} and
-                "courseParticipation" = ${request.state.courseParticipation!.id};
-            `,
-          ) === undefined
+          application.database.get(sql`
+            select
+              true
+            from
+              "courseForumConversationMessageLikes"
+            where
+              "courseForumConversationMessage" = ${request.state
+                .courseForumConversationMessage!.id}
+              and "courseParticipation" = ${request.state.courseParticipation!
+                .id};
+          `) === undefined
         )
-          application.database.run(
-            sql`
-              insert into "courseForumConversationMessageLikes" (
+          application.database.run(sql`
+            insert into
+              "courseForumConversationMessageLikes" (
                 "courseForumConversationMessage",
                 "courseParticipation"
               )
-              values (
+            values
+              (
                 ${request.state.courseForumConversationMessage!.id},
                 ${request.state.courseParticipation!.id}
               );
-            `,
-          );
+          `);
       });
       response.redirect!(
         `/courses/${request.state.course.publicId}/forum/${request.state.courseForumConversation.publicId}`,
@@ -1736,21 +1806,23 @@ export default async (application: Application): Promise<void> => {
       application.database.transaction(() => {
         const courseForumConversationMessageLike = application.database.get<{
           id: number;
-        }>(
-          sql`
-            select "id"
-            from "courseForumConversationMessageLikes"
-            where
-              "courseForumConversationMessage" = ${request.state.courseForumConversationMessage!.id} and
-              "courseParticipation" = ${request.state.courseParticipation!.id};
-          `,
-        );
+        }>(sql`
+          select
+            "id"
+          from
+            "courseForumConversationMessageLikes"
+          where
+            "courseForumConversationMessage" = ${request.state
+              .courseForumConversationMessage!.id}
+            and "courseParticipation" = ${request.state.courseParticipation!
+              .id};
+        `);
         if (courseForumConversationMessageLike !== undefined)
-          application.database.run(
-            sql`
-              delete from "courseForumConversationMessageLikes" where "id" = ${courseForumConversationMessageLike.id};
-            `,
-          );
+          application.database.run(sql`
+            delete from "courseForumConversationMessageLikes"
+            where
+              "id" = ${courseForumConversationMessageLike.id};
+          `);
       });
       response.redirect!(
         `/courses/${request.state.course.publicId}/forum/${request.state.courseForumConversation.publicId}`,

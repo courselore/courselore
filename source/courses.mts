@@ -164,20 +164,14 @@ export default async (application: Application): Promise<void> => {
                   >
                     Name
                   </div>
-                  <div
-                    css="${css`
-                      display: flex;
-                    `}"
-                  >
+                  <div css="${css` display: flex; `}">
                     <input
                       type="text"
                       name="name"
                       required
                       maxlength="2000"
                       class="input--text"
-                      css="${css`
-                        flex: 1;
-                      `}"
+                      css="${css` flex: 1; `}"
                     />
                   </div>
                 </label>
@@ -300,12 +294,15 @@ export default async (application: Application): Promise<void> => {
         courseAIProviderAPIKeyEncrypted: string | null;
         courseAIProviderBaseURL: string | null;
         courseAIProviderModel: string | null;
-      }>(
-        sql`
-          select * from "courses" where "id" = ${
-            application.database.run(
-              sql`
-              insert into "courses" (
+      }>(sql`
+        select
+          *
+        from
+          "courses"
+        where
+          "id" = ${application.database.run(sql`
+            insert into
+              "courses" (
                 "publicId",
                 "name",
                 "information",
@@ -324,14 +321,21 @@ export default async (application: Application): Promise<void> => {
                 "ltiNamesAndRoleProvisioningServicesURL",
                 "courseAIEnabled"
               )
-              values (
+            values
+              (
                 ${cryptoRandomString({ length: 10, type: "numeric" })},
                 ${request.body.name},
                 ${null},
                 ${Number(true)},
-                ${cryptography.SymmetricEncryption.encrypt(application.applicationConfiguration.secretKey, cryptoRandomString({ length: 20, type: "numeric" }))},
+                ${cryptography.SymmetricEncryption.encrypt(
+                  application.applicationConfiguration.secretKey,
+                  cryptoRandomString({ length: 20, type: "numeric" }),
+                )},
                 ${Number(true)},
-                ${cryptography.SymmetricEncryption.encrypt(application.applicationConfiguration.secretKey, cryptoRandomString({ length: 20, type: "numeric" }))},
+                ${cryptography.SymmetricEncryption.encrypt(
+                  application.applicationConfiguration.secretKey,
+                  cryptoRandomString({ length: 20, type: "numeric" }),
+                )},
                 ${Number(true)},
                 ${"courseParticipationRoleStudentsAnonymityAllowedCourseParticipationRoleStudents"},
                 ${Number(true)},
@@ -343,11 +347,8 @@ export default async (application: Application): Promise<void> => {
                 ${request.body.ltiNamesAndRoleProvisioningServicesURL ?? null},
                 ${Number(false)}
               );
-            `,
-            ).lastInsertRowid
-          };
-        `,
-      )!;
+          `).lastInsertRowid};
+      `)!;
       request.state.courseParticipation = application.database.get<{
         id: number;
         publicId: string;
@@ -371,59 +372,59 @@ export default async (application: Application): Promise<void> => {
           | "rose";
         mostRecentlyVisitedMode: "courseForum" | "courseAI" | "courseSettings";
         mostRecentlyVisitedCourseForumConversation: number | null;
-      }>(
-        sql`
-          select * from "courseParticipations" where "id" = ${
-            application.database.run(
-              sql`
-                insert into "courseParticipations" (
-                  "publicId",
-                  "user",
-                  "course",
-                  "courseParticipationRole",
-                  "decorationColor",
-                  "mostRecentlyVisitedMode",
-                  "mostRecentlyVisitedCourseForumConversation"
-                )
-                values (
-                  ${cryptoRandomString({ length: 20, type: "numeric" })},
-                  ${request.state.user.id},
-                  ${request.state.course.id},
-                  ${"courseParticipationRoleInstructor"},
-                  ${
-                    [
-                      "red",
-                      "orange",
-                      "amber",
-                      "yellow",
-                      "lime",
-                      "green",
-                      "emerald",
-                      "teal",
-                      "cyan",
-                      "violet",
-                      "purple",
-                      "fuchsia",
-                      "pink",
-                      "rose",
-                    ][
-                      application.database.get<{ count: number }>(
-                        sql`
-                          select count(*) as "count"
-                          from "courseParticipations"
-                          where "user" = ${request.state.user.id};
-                        `,
-                      )!.count % 14
-                    ]
-                  },
-                  ${"courseSettings"},
-                  ${null}
-                );
-              `,
-            ).lastInsertRowid
-          };
-        `,
-      )!;
+      }>(sql`
+        select
+          *
+        from
+          "courseParticipations"
+        where
+          "id" = ${application.database.run(sql`
+            insert into
+              "courseParticipations" (
+                "publicId",
+                "user",
+                "course",
+                "courseParticipationRole",
+                "decorationColor",
+                "mostRecentlyVisitedMode",
+                "mostRecentlyVisitedCourseForumConversation"
+              )
+            values
+              (
+                ${cryptoRandomString({ length: 20, type: "numeric" })},
+                ${request.state.user.id},
+                ${request.state.course.id},
+                ${"courseParticipationRoleInstructor"},
+                ${[
+                  "red",
+                  "orange",
+                  "amber",
+                  "yellow",
+                  "lime",
+                  "green",
+                  "emerald",
+                  "teal",
+                  "cyan",
+                  "violet",
+                  "purple",
+                  "fuchsia",
+                  "pink",
+                  "rose",
+                ][
+                  application.database.get<{ count: number }>(sql`
+                    select
+                      count(*) as "count"
+                    from
+                      "courseParticipations"
+                    where
+                      "user" = ${request.state.user.id};
+                  `)!.count % 14
+                ]},
+                ${"courseSettings"},
+                ${null}
+              );
+          `).lastInsertRowid};
+      `)!;
       response.redirect!(`/courses/${request.state.course.publicId}`);
     },
   });
@@ -472,35 +473,35 @@ export default async (application: Application): Promise<void> => {
         courseAIProviderAPIKeyEncrypted: string | null;
         courseAIProviderBaseURL: string | null;
         courseAIProviderModel: string | null;
-      }>(
-        sql`
-          select
-            "id",
-            "publicId",
-            "name",
-            "information",
-            "invitationLinkCourseParticipationRoleInstructorsEnabled",
-            "invitationLinkCourseParticipationRoleInstructorsTokenEncrypted",
-            "invitationLinkCourseParticipationRoleStudentsEnabled",
-            "invitationLinkCourseParticipationRoleStudentsTokenEncrypted",
-            "courseForumConversationRequiresTagging",
-            "courseParticipationRoleStudentsAnonymityAllowed",
-            "courseParticipationRoleStudentsMayAttachFileOrImagesToTheirMessages",
-            "courseState",
-            "courseForumConversationsNextPublicId",
-            "ltiPlatformId",
-            "ltiClientId",
-            "ltiContextId",
-            "ltiNamesAndRoleProvisioningServicesURL",
-            "courseAIEnabled",
-            "courseAIProviderType",
-            "courseAIProviderAPIKeyEncrypted",
-            "courseAIProviderBaseURL",
-            "courseAIProviderModel"
-          from "courses"
-          where "publicId" = ${request.pathname.coursePublicId};
-        `,
-      );
+      }>(sql`
+        select
+          "id",
+          "publicId",
+          "name",
+          "information",
+          "invitationLinkCourseParticipationRoleInstructorsEnabled",
+          "invitationLinkCourseParticipationRoleInstructorsTokenEncrypted",
+          "invitationLinkCourseParticipationRoleStudentsEnabled",
+          "invitationLinkCourseParticipationRoleStudentsTokenEncrypted",
+          "courseForumConversationRequiresTagging",
+          "courseParticipationRoleStudentsAnonymityAllowed",
+          "courseParticipationRoleStudentsMayAttachFileOrImagesToTheirMessages",
+          "courseState",
+          "courseForumConversationsNextPublicId",
+          "ltiPlatformId",
+          "ltiClientId",
+          "ltiContextId",
+          "ltiNamesAndRoleProvisioningServicesURL",
+          "courseAIEnabled",
+          "courseAIProviderType",
+          "courseAIProviderAPIKeyEncrypted",
+          "courseAIProviderBaseURL",
+          "courseAIProviderModel"
+        from
+          "courses"
+        where
+          "publicId" = ${request.pathname.coursePublicId};
+      `);
       if (request.state.course === undefined) return;
       request.state.courseParticipation = application.database.get<{
         id: number;
@@ -525,58 +526,58 @@ export default async (application: Application): Promise<void> => {
           | "rose";
         mostRecentlyVisitedMode: "courseForum" | "courseAI" | "courseSettings";
         mostRecentlyVisitedCourseForumConversation: number | null;
-      }>(
-        sql`
-          select
-            "id",
-            "publicId",
-            "courseParticipationRole",
-            "decorationColor",
-            "mostRecentlyVisitedMode",
-            "mostRecentlyVisitedCourseForumConversation"
-          from "courseParticipations"
-          where
-            "user" = ${request.state.user.id} and
-            "course" = ${request.state.course.id};
-        `,
-      );
+      }>(sql`
+        select
+          "id",
+          "publicId",
+          "courseParticipationRole",
+          "decorationColor",
+          "mostRecentlyVisitedMode",
+          "mostRecentlyVisitedCourseForumConversation"
+        from
+          "courseParticipations"
+        where
+          "user" = ${request.state.user.id}
+          and "course" = ${request.state.course.id};
+      `);
       if (request.state.courseParticipation === undefined) {
         delete request.state.course;
         return;
       }
-      application.database.run(
-        sql`
-          update "users"
-          set "mostRecentlyVisitedCourseParticipation" = ${request.state.courseParticipation.id}
-          where "id" = ${request.state.user.id};
-        `,
-      );
+      application.database.run(sql`
+        update "users"
+        set
+          "mostRecentlyVisitedCourseParticipation" = ${request.state
+            .courseParticipation.id}
+        where
+          "id" = ${request.state.user.id};
+      `);
       request.state.courseForumConversationsTags = application.database.all<{
         id: number;
         publicId: string;
         name: string;
         privateToCourseParticipationRoleInstructors: number;
-      }>(
-        sql`
-          select
-            "id",
-            "publicId",
-            "name",
-            "privateToCourseParticipationRoleInstructors"
-          from "courseForumConversationsTags"
-          where
-            "course" = ${request.state.course.id} ${
-              request.state.courseParticipation.courseParticipationRole !==
-              "courseParticipationRoleInstructor"
-                ? sql`
-                    and
-                    "privateToCourseParticipationRoleInstructors" = ${Number(false)}
-                  `
-                : sql``
-            }
-          order by "order" asc;
-        `,
-      );
+      }>(sql`
+        select
+          "id",
+          "publicId",
+          "name",
+          "privateToCourseParticipationRoleInstructors"
+        from
+          "courseForumConversationsTags"
+        where
+          "course" = ${request.state.course.id} ${request.state
+            .courseParticipation.courseParticipationRole !==
+          "courseParticipationRoleInstructor"
+            ? sql`
+                and "privateToCourseParticipationRoleInstructors" = ${Number(
+                  false,
+                )}
+              `
+            : sql``}
+        order by
+          "order" asc;
+      `);
     },
   });
 
@@ -640,13 +641,13 @@ export default async (application: Application): Promise<void> => {
         request.state.courseForumConversationsTags === undefined
       )
         return;
-      application.database.run(
-        sql`
-          update "courseParticipations"
-          set "mostRecentlyVisitedMode" = ${"courseSettings"}
-          where "id" = ${request.state.courseParticipation.id};
-        `,
-      );
+      application.database.run(sql`
+        update "courseParticipations"
+        set
+          "mostRecentlyVisitedMode" = ${"courseSettings"}
+        where
+          "id" = ${request.state.courseParticipation.id};
+      `);
       response.send(
         application.layouts.main({
           request,
@@ -673,1224 +674,295 @@ export default async (application: Application): Promise<void> => {
               >
                 Course settings
               </div>
-              $${
-                request.state.courseParticipation.courseParticipationRole ===
-                "courseParticipationRoleInstructor"
-                  ? html`
-                      <details>
-                        <summary
-                          class="button button--rectangle button--transparent"
+              $${request.state.courseParticipation.courseParticipationRole ===
+              "courseParticipationRoleInstructor"
+                ? html`
+                    <details>
+                      <summary
+                        class="button button--rectangle button--transparent"
+                        css="${css` font-weight: var(--font-weight--500); `}"
+                      >
+                        <span
                           css="${css`
-                            font-weight: var(--font-weight--500);
+                            display: inline-block;
+                            transition-property: var(
+                              --transition-property--transform
+                            );
+                            transition-duration: var(
+                              --transition-duration--150ms
+                            );
+                            transition-timing-function: var(
+                              --transition-timing-function--ease-in-out
+                            );
+                            details[open] > summary > & {
+                              rotate: var(--rotate--90deg);
+                            }
                           `}"
                         >
-                          <span
-                            css="${css`
-                              display: inline-block;
-                              transition-property: var(
-                                --transition-property--transform
-                              );
-                              transition-duration: var(
-                                --transition-duration--150ms
-                              );
-                              transition-timing-function: var(
-                                --transition-timing-function--ease-in-out
-                              );
-                              details[open] > summary > & {
-                                rotate: var(--rotate--90deg);
-                              }
-                            `}"
-                          >
-                            <i class="bi bi-chevron-right"></i>
-                          </span>
-                          General settings
-                        </summary>
-                        <div
-                          type="form"
-                          method="PATCH"
-                          action="/courses/${
-                            request.state.course.publicId
-                          }/settings/general-settings"
-                          css="${css`
-                            padding: var(--size--0-5rem) var(--size--0rem);
-                            border-bottom: var(--border-width--1px) solid
-                              light-dark(
-                                var(--color--slate--8),
-                                var(--color--slate--2)
-                              );
-                            display: flex;
-                            flex-direction: column;
-                            gap: var(--size--1rem);
-                          `}"
-                        >
-                          <label>
-                            <div
-                              css="${css`
-                                font-size: var(--font-size--0-75rem);
-                                line-height: var(--font-size--0-75rem--line-height);
-                                font-weight: var(--font-weight--600);
-                                color: light-dark(
-                                  var(--color--slate--5),
-                                  var(--color--slate--5)
-                                );
-                              `}"
-                            >
-                              Name
-                            </div>
-                            <div
-                              css="${css`
-                                display: flex;
-                              `}"
-                            >
-                              <input
-                                type="text"
-                                name="name"
-                                value="${request.state.course.name}"
-                                required
-                                maxlength="2000"
-                                class="input--text"
-                                css="${css`
-                                  flex: 1;
-                                `}"
-                              />
-                            </div>
-                          </label>
-                          <label>
-                            <div
-                              css="${css`
-                                font-size: var(--font-size--0-75rem);
-                                line-height: var(--font-size--0-75rem--line-height);
-                                font-weight: var(--font-weight--600);
-                                color: light-dark(
-                                  var(--color--slate--5),
-                                  var(--color--slate--5)
-                                );
-                              `}"
-                            >
-                              Information
-                            </div>
-                            <div
-                              css="${css`
-                                display: flex;
-                              `}"
-                            >
-                              <input
-                                type="text"
-                                name="information"
-                                placeholder="Year / Term / Institution / Code / …"
-                                value="${request.state.course.information ?? ""}"
-                                maxlength="2000"
-                                class="input--text"
-                                css="${css`
-                                  flex: 1;
-                                `}"
-                              />
-                            </div>
-                          </label>
+                          <i class="bi bi-chevron-right"></i>
+                        </span>
+                        General settings
+                      </summary>
+                      <div
+                        type="form"
+                        method="PATCH"
+                        action="/courses/${request.state.course
+                          .publicId}/settings/general-settings"
+                        css="${css`
+                          padding: var(--size--0-5rem) var(--size--0rem);
+                          border-bottom: var(--border-width--1px) solid
+                            light-dark(
+                              var(--color--slate--8),
+                              var(--color--slate--2)
+                            );
+                          display: flex;
+                          flex-direction: column;
+                          gap: var(--size--1rem);
+                        `}"
+                      >
+                        <label>
                           <div
                             css="${css`
                               font-size: var(--font-size--0-75rem);
-                              line-height: var(--font-size--0-75rem--line-height);
+                              line-height: var(
+                                --font-size--0-75rem--line-height
+                              );
+                              font-weight: var(--font-weight--600);
+                              color: light-dark(
+                                var(--color--slate--5),
+                                var(--color--slate--5)
+                              );
                             `}"
                           >
-                            <button
-                              type="submit"
-                              class="button button--rectangle button--blue"
-                            >
-                              Update general settings
-                            </button>
+                            Name
                           </div>
-                        </div>
-                      </details>
-                      <details key="courseParticipations">
-                        <summary
-                          class="button button--rectangle button--transparent"
-                          css="${css`
-                            font-weight: var(--font-weight--500);
-                          `}"
-                        >
-                          <span
+                          <div css="${css` display: flex; `}">
+                            <input
+                              type="text"
+                              name="name"
+                              value="${request.state.course.name}"
+                              required
+                              maxlength="2000"
+                              class="input--text"
+                              css="${css` flex: 1; `}"
+                            />
+                          </div>
+                        </label>
+                        <label>
+                          <div
                             css="${css`
-                              display: inline-block;
-                              transition-property: var(
-                                --transition-property--transform
+                              font-size: var(--font-size--0-75rem);
+                              line-height: var(
+                                --font-size--0-75rem--line-height
                               );
-                              transition-duration: var(
-                                --transition-duration--150ms
+                              font-weight: var(--font-weight--600);
+                              color: light-dark(
+                                var(--color--slate--5),
+                                var(--color--slate--5)
                               );
-                              transition-timing-function: var(
-                                --transition-timing-function--ease-in-out
-                              );
-                              details[open] > summary > & {
-                                rotate: var(--rotate--90deg);
-                              }
                             `}"
                           >
-                            <i class="bi bi-chevron-right"></i>
-                          </span>
-                          Course participants
-                        </summary>
+                            Information
+                          </div>
+                          <div css="${css` display: flex; `}">
+                            <input
+                              type="text"
+                              name="information"
+                              placeholder="Year / Term / Institution / Code / …"
+                              value="${request.state.course.information ?? ""}"
+                              maxlength="2000"
+                              class="input--text"
+                              css="${css` flex: 1; `}"
+                            />
+                          </div>
+                        </label>
                         <div
                           css="${css`
-                            padding: var(--size--0-5rem) var(--size--0rem);
-                            display: flex;
-                            flex-direction: column;
-                            gap: var(--size--0-5rem);
+                            font-size: var(--font-size--0-75rem);
+                            line-height: var(--font-size--0-75rem--line-height);
                           `}"
                         >
-                          <details>
-                            <summary
-                              class="button button--rectangle button--transparent"
-                              css="${css`
-                                font-size: var(--font-size--0-75rem);
-                                line-height: var(--font-size--0-75rem--line-height);
-                                font-weight: var(--font-weight--600);
-                                color: light-dark(
-                                  var(--color--slate--4),
-                                  var(--color--slate--6)
-                                );
-                              `}"
-                            >
-                              <span
-                                css="${css`
-                                  display: inline-block;
-                                  transition-property: var(
-                                    --transition-property--transform
-                                  );
-                                  transition-duration: var(
-                                    --transition-duration--150ms
-                                  );
-                                  transition-timing-function: var(
-                                    --transition-timing-function--ease-in-out
-                                  );
-                                  details[open] > summary > & {
-                                    rotate: var(--rotate--90deg);
-                                  }
-                                `}"
-                              >
-                                <i class="bi bi-chevron-right"></i>
-                              </span>
-                              Invitation links
-                            </summary>
-                            <div
-                              type="form"
-                              method="PATCH"
-                              action="/courses/${
-                                request.state.course.publicId
-                              }/settings/invitation-links"
-                              css="${css`
-                                padding: var(--size--0-5rem) var(--size--0rem);
-                                border-bottom: var(--border-width--1px) solid
-                                  light-dark(
-                                    var(--color--slate--8),
-                                    var(--color--slate--2)
-                                  );
-                                display: flex;
-                                flex-direction: column;
-                                gap: var(--size--1rem);
-                              `}"
-                            >
-                              $${await (async () => {
-                                const invitationLinkCourseParticipationRoleInstructorsToken =
-                                  cryptography.SymmetricEncryption.decrypt(
-                                    application.applicationConfiguration
-                                      .secretKey,
-                                    request.state.course!
-                                      .invitationLinkCourseParticipationRoleInstructorsTokenEncrypted,
-                                  );
-                                return html`
-                                  <div
-                                    key="invitationLink"
-                                    css="${css`
-                                      display: flex;
-                                      flex-direction: column;
-                                      gap: var(--size--0-5rem);
-                                    `}"
-                                  >
-                                    <label
-                                      class="button button--rectangle button--transparent"
-                                    >
-                                      <input
-                                        type="checkbox"
-                                        name="invitationLinkCourseParticipationRoleInstructorsEnabled"
-                                        $${
-                                          Boolean(
-                                            request.state.course!
-                                              .invitationLinkCourseParticipationRoleInstructorsEnabled,
-                                          )
-                                            ? html`checked`
-                                            : html``
-                                        }
-                                        class="input--checkbox"
-                                      />  Invitation link for instructors
-                                    </label>
-                                    <input
-                                      key="invitationLinkToken--hide--input"
-                                      type="text"
-                                      value="https://${
-                                        application.userConfiguration.hostname
-                                      }/courses/${
-                                        request.state.course!.publicId
-                                      }/invitations/${"*".repeat(
-                                        invitationLinkCourseParticipationRoleInstructorsToken.length,
-                                      )}"
-                                      readonly
-                                      class="input--text"
-                                      css="${css`
-                                        font-family:
-                                          "Roboto Mono Variable",
-                                          var(--font-family--monospace);
-                                      `}"
-                                      javascript="${javascript`
-                                        this.onclick = () => {
-                                          this.select();
-                                        };
-                                      `}"
-                                    />
-                                    <input
-                                      key="invitationLinkToken--show--input"
-                                      type="text"
-                                      value="https://${
-                                        application.userConfiguration.hostname
-                                      }/courses/${
-                                        request.state.course!.publicId
-                                      }/invitations/${
-                                        invitationLinkCourseParticipationRoleInstructorsToken
-                                      }"
-                                      readonly
-                                      hidden
-                                      class="input--text"
-                                      css="${css`
-                                        font-family:
-                                          "Roboto Mono Variable",
-                                          var(--font-family--monospace);
-                                      `}"
-                                      javascript="${javascript`
-                                        this.onclick = () => {
-                                          this.select();
-                                        };
-                                      `}"
-                                    />
-                                    <div
-                                      css="${css`
-                                        font-size: var(--font-size--0-75rem);
-                                        line-height: var(
-                                          --font-size--0-75rem--line-height
-                                        );
-                                        font-weight: var(--font-weight--600);
-                                        color: light-dark(
-                                          var(--color--slate--4),
-                                          var(--color--slate--6)
-                                        );
-                                        display: flex;
-                                        align-items: baseline;
-                                        flex-wrap: wrap;
-                                        column-gap: var(--size--1rem);
-                                        row-gap: var(--size--0-5rem);
-                                      `}"
-                                    >
-                                      <button
-                                        type="button"
-                                        class="button button--rectangle button--transparent"
-                                        javascript="${javascript`
-                                          const popover = radicallyStraightforward.popover({ element: this, trigger: "none" });
-                                          this.onclick = async () => {
-                                            await navigator.clipboard.writeText(${`https://${
-                                              application.userConfiguration
-                                                .hostname
-                                            }/courses/${
-                                              request.state.course!.publicId
-                                            }/invitations/${
-                                              invitationLinkCourseParticipationRoleInstructorsToken
-                                            }`});
-                                            popover.showPopover();
-                                            await utilities.sleep(1000);
-                                            popover.hidePopover();
-                                          };
-                                        `}"
-                                      >
-                                        Copy
-                                      </button>
-                                      <div type="popover">Copied</div>
-                                      <button
-                                        key="invitationLinkToken--show--button"
-                                        type="button"
-                                        class="button button--rectangle button--transparent"
-                                        javascript="${javascript`
-                                          this.onclick = () => {
-                                            this.closest('[key~="invitationLink"]').querySelector('[key~="invitationLinkToken--hide--input"]').hidden = true;
-                                            this.closest('[key~="invitationLink"]').querySelector('[key~="invitationLinkToken--show--input"]').hidden = false;
-                                            this.closest('[key~="invitationLink"]').querySelector('[key~="invitationLinkToken--show--button"]').hidden = true;
-                                            this.closest('[key~="invitationLink"]').querySelector('[key~="invitationLinkToken--hide--button"]').hidden = false;
-                                          };
-                                        `}"
-                                      >
-                                        Show
-                                      </button>
-                                      <button
-                                        key="invitationLinkToken--hide--button"
-                                        type="button"
-                                        hidden
-                                        class="button button--rectangle button--transparent"
-                                        javascript="${javascript`
-                                          this.onclick = () => {
-                                            this.closest('[key~="invitationLink"]').querySelector('[key~="invitationLinkToken--hide--input"]').hidden = false;
-                                            this.closest('[key~="invitationLink"]').querySelector('[key~="invitationLinkToken--show--input"]').hidden = true;
-                                            this.closest('[key~="invitationLink"]').querySelector('[key~="invitationLinkToken--show--button"]').hidden = false;
-                                            this.closest('[key~="invitationLink"]').querySelector('[key~="invitationLinkToken--hide--button"]').hidden = true;
-                                          };
-                                        `}"
-                                      >
-                                        Hide
-                                      </button>
-                                      <button
-                                        key="invitationLinkToken--QRCode--show--button"
-                                        type="button"
-                                        class="button button--rectangle button--transparent"
-                                        javascript="${javascript`
-                                          this.onclick = () => {
-                                            this.closest('[key~="invitationLink"]').querySelector('[key~="invitationLinkToken--QRCode--show--input"]').hidden = false;
-                                            this.closest('[key~="invitationLink"]').querySelector('[key~="invitationLinkToken--QRCode--show--button"]').hidden = true;
-                                            this.closest('[key~="invitationLink"]').querySelector('[key~="invitationLinkToken--QRCode--hide--button"]').hidden = false;
-                                          };
-                                        `}"
-                                      >
-                                        Show QR code
-                                      </button>
-                                      <button
-                                        key="invitationLinkToken--QRCode--hide--button"
-                                        type="button"
-                                        hidden
-                                        class="button button--rectangle button--transparent"
-                                        javascript="${javascript`
-                                          this.onclick = () => {
-                                            this.closest('[key~="invitationLink"]').querySelector('[key~="invitationLinkToken--QRCode--show--input"]').hidden = true;
-                                            this.closest('[key~="invitationLink"]').querySelector('[key~="invitationLinkToken--QRCode--show--button"]').hidden = false;
-                                            this.closest('[key~="invitationLink"]').querySelector('[key~="invitationLinkToken--QRCode--hide--button"]').hidden = true;
-                                          };
-                                        `}"
-                                      >
-                                        Hide QR code
-                                      </button>
-                                      <div>
-                                        <button
-                                          type="button"
-                                          class="button button--rectangle button--transparent"
-                                          javascript="${javascript`
-                                            radicallyStraightforward.popover({ element: this, trigger: "click" });
-                                          `}"
-                                        >
-                                          Renew
-                                        </button>
-                                        <div
-                                          type="form popover"
-                                          method="POST"
-                                          action="/courses/${
-                                            request.state.course!.publicId
-                                          }/settings/invitation-links/renew"
-                                          css="${css`
-                                            display: flex;
-                                            flex-direction: column;
-                                            gap: var(--size--0-5rem);
-                                          `}"
-                                        >
-                                          <input
-                                            type="hidden"
-                                            name="renewInvitationLinkCourseParticipationRoleInstructorsToken"
-                                            value="true"
-                                          />
-                                          <div
-                                            css="${css`
-                                              font-size: var(--font-size--0-75rem);
-                                              line-height: var(
-                                                --font-size--0-75rem--line-height
-                                              );
-                                              font-weight: var(--font-weight--600);
-                                              color: light-dark(
-                                                var(--color--red--5),
-                                                var(--color--red--5)
-                                              );
-                                            `}"
-                                          >
-                                            <i
-                                              class="bi bi-exclamation-triangle-fill"
-                                            ></i
-                                            > The existing invitation link will
-                                            become invalid and a new invitation
-                                            link will be created. Only renew the
-                                            invitation link if it has been
-                                            distributed to people who shouldn’t
-                                            have access to it.
-                                          </div>
-                                          <div>
-                                            <button
-                                              type="submit"
-                                              class="button button--rectangle button--red"
-                                              css="${css`
-                                                font-size: var(--font-size--0-75rem);
-                                                line-height: var(
-                                                  --font-size--0-75rem--line-height
-                                                );
-                                              `}"
-                                            >
-                                              Renew invitation link
-                                            </button>
-                                          </div>
-                                        </div>
-                                      </div>
-                                    </div>
-                                    <div
-                                      key="invitationLinkToken--QRCode--show--input"
-                                      hidden
-                                      css="${css`
-                                        display: flex;
-                                        justify-content: center;
-                                      `}"
-                                    >
-                                      <div
-                                        css="${css`
-                                          max-width: var(--size--12rem);
-                                          width: 100%;
-                                        `}"
-                                      >
-                                        $${(
-                                          await QRCode.toString(
-                                            `https://${
-                                              application.userConfiguration
-                                                .hostname
-                                            }/courses/${
-                                              request.state.course!.publicId
-                                            }/invitations/${
-                                              invitationLinkCourseParticipationRoleInstructorsToken
-                                            }`,
-                                            { type: "svg", margin: 0 },
-                                          )
-                                        )
-                                          .replace("#000000", "currentColor")
-                                          .replace("#ffffff", "transparent")}
-                                      </div>
-                                    </div>
-                                  </div>
-                                `;
-                              })()}
-                              $${await (async () => {
-                                const invitationLinkCourseParticipationRoleStudentsToken =
-                                  cryptography.SymmetricEncryption.decrypt(
-                                    application.applicationConfiguration
-                                      .secretKey,
-                                    request.state.course!
-                                      .invitationLinkCourseParticipationRoleStudentsTokenEncrypted,
-                                  );
-                                return html`
-                                  <div
-                                    key="invitationLink"
-                                    css="${css`
-                                      display: flex;
-                                      flex-direction: column;
-                                      gap: var(--size--0-5rem);
-                                    `}"
-                                  >
-                                    <label
-                                      class="button button--rectangle button--transparent"
-                                    >
-                                      <input
-                                        type="checkbox"
-                                        name="invitationLinkCourseParticipationRoleStudentsEnabled"
-                                        $${
-                                          Boolean(
-                                            request.state.course!
-                                              .invitationLinkCourseParticipationRoleStudentsEnabled,
-                                          )
-                                            ? html`checked`
-                                            : html``
-                                        }
-                                        class="input--checkbox"
-                                      />  Invitation link for students
-                                    </label>
-                                    <input
-                                      key="invitationLinkToken--hide--input"
-                                      type="text"
-                                      value="https://${
-                                        application.userConfiguration.hostname
-                                      }/courses/${
-                                        request.state.course!.publicId
-                                      }/invitations/${"*".repeat(
-                                        invitationLinkCourseParticipationRoleStudentsToken.length,
-                                      )}"
-                                      readonly
-                                      class="input--text"
-                                      css="${css`
-                                        font-family:
-                                          "Roboto Mono Variable",
-                                          var(--font-family--monospace);
-                                      `}"
-                                      javascript="${javascript`
-                                        this.onclick = () => {
-                                          this.select();
-                                        };
-                                      `}"
-                                    />
-                                    <input
-                                      key="invitationLinkToken--show--input"
-                                      type="text"
-                                      value="https://${
-                                        application.userConfiguration.hostname
-                                      }/courses/${
-                                        request.state.course!.publicId
-                                      }/invitations/${
-                                        invitationLinkCourseParticipationRoleStudentsToken
-                                      }"
-                                      readonly
-                                      hidden
-                                      class="input--text"
-                                      css="${css`
-                                        font-family:
-                                          "Roboto Mono Variable",
-                                          var(--font-family--monospace);
-                                      `}"
-                                      javascript="${javascript`
-                                        this.onclick = () => {
-                                          this.select();
-                                        };
-                                      `}"
-                                    />
-                                    <div
-                                      css="${css`
-                                        font-size: var(--font-size--0-75rem);
-                                        line-height: var(
-                                          --font-size--0-75rem--line-height
-                                        );
-                                        font-weight: var(--font-weight--600);
-                                        color: light-dark(
-                                          var(--color--slate--4),
-                                          var(--color--slate--6)
-                                        );
-                                        display: flex;
-                                        align-items: baseline;
-                                        flex-wrap: wrap;
-                                        column-gap: var(--size--1rem);
-                                        row-gap: var(--size--0-5rem);
-                                      `}"
-                                    >
-                                      <button
-                                        type="button"
-                                        class="button button--rectangle button--transparent"
-                                        javascript="${javascript`
-                                          const popover = radicallyStraightforward.popover({ element: this, trigger: "none" });
-                                          this.onclick = async () => {
-                                            await navigator.clipboard.writeText(${`https://${
-                                              application.userConfiguration
-                                                .hostname
-                                            }/courses/${
-                                              request.state.course!.publicId
-                                            }/invitations/${
-                                              invitationLinkCourseParticipationRoleStudentsToken
-                                            }`});
-                                            popover.showPopover();
-                                            await utilities.sleep(1000);
-                                            popover.hidePopover();
-                                          };
-                                        `}"
-                                      >
-                                        Copy
-                                      </button>
-                                      <div type="popover">Copied</div>
-                                      <button
-                                        key="invitationLinkToken--show--button"
-                                        type="button"
-                                        class="button button--rectangle button--transparent"
-                                        javascript="${javascript`
-                                          this.onclick = () => {
-                                            this.closest('[key~="invitationLink"]').querySelector('[key~="invitationLinkToken--hide--input"]').hidden = true;
-                                            this.closest('[key~="invitationLink"]').querySelector('[key~="invitationLinkToken--show--input"]').hidden = false;
-                                            this.closest('[key~="invitationLink"]').querySelector('[key~="invitationLinkToken--show--button"]').hidden = true;
-                                            this.closest('[key~="invitationLink"]').querySelector('[key~="invitationLinkToken--hide--button"]').hidden = false;
-                                          };
-                                        `}"
-                                      >
-                                        Show
-                                      </button>
-                                      <button
-                                        key="invitationLinkToken--hide--button"
-                                        type="button"
-                                        hidden
-                                        class="button button--rectangle button--transparent"
-                                        javascript="${javascript`
-                                          this.onclick = () => {
-                                            this.closest('[key~="invitationLink"]').querySelector('[key~="invitationLinkToken--hide--input"]').hidden = false;
-                                            this.closest('[key~="invitationLink"]').querySelector('[key~="invitationLinkToken--show--input"]').hidden = true;
-                                            this.closest('[key~="invitationLink"]').querySelector('[key~="invitationLinkToken--show--button"]').hidden = false;
-                                            this.closest('[key~="invitationLink"]').querySelector('[key~="invitationLinkToken--hide--button"]').hidden = true;
-                                          };
-                                        `}"
-                                      >
-                                        Hide
-                                      </button>
-                                      <button
-                                        key="invitationLinkToken--QRCode--show--button"
-                                        type="button"
-                                        class="button button--rectangle button--transparent"
-                                        javascript="${javascript`
-                                          this.onclick = () => {
-                                            this.closest('[key~="invitationLink"]').querySelector('[key~="invitationLinkToken--QRCode--show--input"]').hidden = false;
-                                            this.closest('[key~="invitationLink"]').querySelector('[key~="invitationLinkToken--QRCode--show--button"]').hidden = true;
-                                            this.closest('[key~="invitationLink"]').querySelector('[key~="invitationLinkToken--QRCode--hide--button"]').hidden = false;
-                                          };
-                                        `}"
-                                      >
-                                        Show QR code
-                                      </button>
-                                      <button
-                                        key="invitationLinkToken--QRCode--hide--button"
-                                        type="button"
-                                        hidden
-                                        class="button button--rectangle button--transparent"
-                                        javascript="${javascript`
-                                          this.onclick = () => {
-                                            this.closest('[key~="invitationLink"]').querySelector('[key~="invitationLinkToken--QRCode--show--input"]').hidden = true;
-                                            this.closest('[key~="invitationLink"]').querySelector('[key~="invitationLinkToken--QRCode--show--button"]').hidden = false;
-                                            this.closest('[key~="invitationLink"]').querySelector('[key~="invitationLinkToken--QRCode--hide--button"]').hidden = true;
-                                          };
-                                        `}"
-                                      >
-                                        Hide QR code
-                                      </button>
-                                      <div>
-                                        <button
-                                          type="button"
-                                          class="button button--rectangle button--transparent"
-                                          javascript="${javascript`
-                                            radicallyStraightforward.popover({ element: this, trigger: "click" });
-                                          `}"
-                                        >
-                                          Renew
-                                        </button>
-                                        <div
-                                          type="form popover"
-                                          method="POST"
-                                          action="/courses/${
-                                            request.state.course!.publicId
-                                          }/settings/invitation-links/renew"
-                                          css="${css`
-                                            display: flex;
-                                            flex-direction: column;
-                                            gap: var(--size--0-5rem);
-                                          `}"
-                                        >
-                                          <input
-                                            type="hidden"
-                                            name="renewInvitationLinkCourseParticipationRoleStudentsToken"
-                                            value="true"
-                                          />
-                                          <div
-                                            css="${css`
-                                              font-size: var(--font-size--0-75rem);
-                                              line-height: var(
-                                                --font-size--0-75rem--line-height
-                                              );
-                                              font-weight: var(--font-weight--600);
-                                              color: light-dark(
-                                                var(--color--red--5),
-                                                var(--color--red--5)
-                                              );
-                                            `}"
-                                          >
-                                            <i
-                                              class="bi bi-exclamation-triangle-fill"
-                                            ></i
-                                            > The existing invitation link will
-                                            become invalid and a new invitation
-                                            link will be created. Only renew the
-                                            invitation link if it has been
-                                            distributed to people who shouldn’t
-                                            have access to it.
-                                          </div>
-                                          <div>
-                                            <button
-                                              type="submit"
-                                              class="button button--rectangle button--red"
-                                              css="${css`
-                                                font-size: var(--font-size--0-75rem);
-                                                line-height: var(
-                                                  --font-size--0-75rem--line-height
-                                                );
-                                              `}"
-                                            >
-                                              Renew invitation link
-                                            </button>
-                                          </div>
-                                        </div>
-                                      </div>
-                                    </div>
-                                    <div
-                                      key="invitationLinkToken--QRCode--show--input"
-                                      hidden
-                                      css="${css`
-                                        display: flex;
-                                        justify-content: center;
-                                      `}"
-                                    >
-                                      <div
-                                        css="${css`
-                                          max-width: var(--size--12rem);
-                                          width: 100%;
-                                        `}"
-                                      >
-                                        $${(
-                                          await QRCode.toString(
-                                            `https://${
-                                              application.userConfiguration
-                                                .hostname
-                                            }/courses/${
-                                              request.state.course!.publicId
-                                            }/invitations/${
-                                              invitationLinkCourseParticipationRoleStudentsToken
-                                            }`,
-                                            { type: "svg", margin: 0 },
-                                          )
-                                        )
-                                          .replace("#000000", "currentColor")
-                                          .replace("#ffffff", "transparent")}
-                                      </div>
-                                    </div>
-                                  </div>
-                                `;
-                              })()}
-                              <div
-                                css="${css`
-                                  font-size: var(--font-size--0-75rem);
-                                  line-height: var(--font-size--0-75rem--line-height);
-                                `}"
-                              >
-                                <button
-                                  type="submit"
-                                  class="button button--rectangle button--blue"
-                                >
-                                  Update invitation links
-                                </button>
-                              </div>
-                            </div>
-                          </details>
-                          <details>
-                            <summary
-                              class="button button--rectangle button--transparent"
-                              css="${css`
-                                font-size: var(--font-size--0-75rem);
-                                line-height: var(--font-size--0-75rem--line-height);
-                                font-weight: var(--font-weight--600);
-                                color: light-dark(
-                                  var(--color--slate--4),
-                                  var(--color--slate--6)
-                                );
-                              `}"
-                            >
-                              <span
-                                css="${css`
-                                  display: inline-block;
-                                  transition-property: var(
-                                    --transition-property--transform
-                                  );
-                                  transition-duration: var(
-                                    --transition-duration--150ms
-                                  );
-                                  transition-timing-function: var(
-                                    --transition-timing-function--ease-in-out
-                                  );
-                                  details[open] > summary > & {
-                                    rotate: var(--rotate--90deg);
-                                  }
-                                `}"
-                              >
-                                <i class="bi bi-chevron-right"></i>
-                              </span>
-                              Send invitation emails
-                            </summary>
-                            <div
-                              type="form"
-                              method="POST"
-                              action="/courses/${
-                                request.state.course.publicId
-                              }/settings/invitation-emails"
-                              css="${css`
-                                padding: var(--size--0-5rem) var(--size--0rem);
-                                border-bottom: var(--border-width--1px) solid
-                                  light-dark(
-                                    var(--color--slate--8),
-                                    var(--color--slate--2)
-                                  );
-                                display: flex;
-                                flex-direction: column;
-                                gap: var(--size--1rem);
-                              `}"
-                              javascript="${javascript`
-                              this.onsubmit = () => {
-                                radicallyStraightforward.reset(this);
-                              };
-                            `}"
-                            >
-                              <form
-                                css="${css`
-                                  display: flex;
-                                  flex-direction: column;
-                                  gap: var(--size--0-5rem);
-                                `}"
-                              >
-                                <label
-                                  class="button button--rectangle button--transparent"
-                                >
-                                  <input
-                                    type="radio"
-                                    name="courseParticipationRole"
-                                    value="courseParticipationRoleInstructor"
-                                    class="input--radio"
-                                  />  Instructors
-                                </label>
-                                <label
-                                  class="button button--rectangle button--transparent"
-                                >
-                                  <input
-                                    type="radio"
-                                    name="courseParticipationRole"
-                                    value="courseParticipationRoleStudent"
-                                    checked
-                                    class="input--radio"
-                                  />  Students
-                                </label>
-                              </form>
-                              <textarea
-                                name="coursePendingInvitationEmails"
-                                placeholder="${`"Scott Smith" <scott@courselore.org>, Leandro Facchinetti <leandro@courselore.org>, ali@courselore.org, ...`}"
-                                required
-                                maxlength="50000"
-                                class="input--text"
-                                css="${css`
-                                  font-family:
-                                    "Roboto Mono Variable",
-                                    var(--font-family--monospace);
-                                  height: var(--size--12rem);
-                                `}"
-                                javascript="${javascript`
-                                this.onvalidate = () => {
-                                  const addresses = emailAddresses.parseAddressList(this.value.replaceAll(/\\n+/g, " , "));
-                                  if (
-                                    addresses === null ||
-                                    addresses.length === 0 ||
-                                    addresses.some(
-                                      (address) =>
-                                        address.type !== "mailbox" ||
-                                        address.address.match(utilities.emailRegExp) === null
-                                    )
-                                  )
-                                    throw new radicallyStraightforward.ValidationError("Invalid email list");
-                                };
-                              `}"
-                              ></textarea>
-                              <div
-                                css="${css`
-                                  font-size: var(--font-size--0-75rem);
-                                  line-height: var(--font-size--0-75rem--line-height);
-                                `}"
-                              >
-                                <button
-                                  type="submit"
-                                  class="button button--rectangle button--blue"
-                                >
-                                  Send invitation emails
-                                </button>
-                              </div>
-                            </div>
-                          </details>
-                          $${(() => {
-                            const coursePendingInvitationEmails =
-                              application.database.all<{
-                                publicId: string;
-                                tokenTokenHash: string;
-                                email: string;
-                                courseParticipationRole:
-                                  | "courseParticipationRoleInstructor"
-                                  | "courseParticipationRoleStudent";
-                              }>(
-                                sql`
-                                select
-                                  "publicId",
-                                  "tokenTokenHash",
-                                  "email",
-                                  "courseParticipationRole"
-                                from "coursePendingInvitationEmails"
-                                where "course" = ${request.state.course.id}
-                                order by "id" desc;
-                              `,
+                          <button
+                            type="submit"
+                            class="button button--rectangle button--blue"
+                          >
+                            Update general settings
+                          </button>
+                        </div>
+                      </div>
+                    </details>
+                    <details key="courseParticipations">
+                      <summary
+                        class="button button--rectangle button--transparent"
+                        css="${css` font-weight: var(--font-weight--500); `}"
+                      >
+                        <span
+                          css="${css`
+                            display: inline-block;
+                            transition-property: var(
+                              --transition-property--transform
+                            );
+                            transition-duration: var(
+                              --transition-duration--150ms
+                            );
+                            transition-timing-function: var(
+                              --transition-timing-function--ease-in-out
+                            );
+                            details[open] > summary > & {
+                              rotate: var(--rotate--90deg);
+                            }
+                          `}"
+                        >
+                          <i class="bi bi-chevron-right"></i>
+                        </span>
+                        Course participants
+                      </summary>
+                      <div
+                        css="${css`
+                          padding: var(--size--0-5rem) var(--size--0rem);
+                          display: flex;
+                          flex-direction: column;
+                          gap: var(--size--0-5rem);
+                        `}"
+                      >
+                        <details>
+                          <summary
+                            class="button button--rectangle button--transparent"
+                            css="${css`
+                              font-size: var(--font-size--0-75rem);
+                              line-height: var(
+                                --font-size--0-75rem--line-height
                               );
-                            return 0 < coursePendingInvitationEmails.length
-                              ? html`
-                                  <details>
-                                    <summary
-                                      class="button button--rectangle button--transparent"
-                                      css="${css`
-                                        font-size: var(--font-size--0-75rem);
-                                        line-height: var(
-                                          --font-size--0-75rem--line-height
-                                        );
-                                        font-weight: var(--font-weight--600);
-                                        color: light-dark(
-                                          var(--color--slate--4),
-                                          var(--color--slate--6)
-                                        );
-                                      `}"
-                                    >
-                                      <span
-                                        css="${css`
-                                          display: inline-block;
-                                          transition-property: var(
-                                            --transition-property--transform
-                                          );
-                                          transition-duration: var(
-                                            --transition-duration--150ms
-                                          );
-                                          transition-timing-function: var(
-                                            --transition-timing-function--ease-in-out
-                                          );
-                                          details[open] > summary > & {
-                                            rotate: var(--rotate--90deg);
-                                          }
-                                        `}"
-                                      >
-                                        <i class="bi bi-chevron-right"></i>
-                                      </span>
-                                      Pending invitation emails
-                                    </summary>
-                                    <div
-                                      type="form"
-                                      method="PATCH"
-                                      action="/courses/${
-                                        request.state.course.publicId
-                                      }/settings/invitation-emails"
-                                      css="${css`
-                                        padding: var(--size--0-5rem) var(--size--0rem);
-                                        border-bottom: var(--border-width--1px)
-                                          solid
-                                          light-dark(
-                                            var(--color--slate--8),
-                                            var(--color--slate--2)
-                                          );
-                                        display: flex;
-                                        flex-direction: column;
-                                        gap: var(--size--1rem);
-                                      `}"
-                                      javascript="${javascript`
-                                      this.morph = false;
-                                      this.onsubmit = () => {
-                                        delete this.morph;
+                              font-weight: var(--font-weight--600);
+                              color: light-dark(
+                                var(--color--slate--4),
+                                var(--color--slate--6)
+                              );
+                            `}"
+                          >
+                            <span
+                              css="${css`
+                                display: inline-block;
+                                transition-property: var(
+                                  --transition-property--transform
+                                );
+                                transition-duration: var(
+                                  --transition-duration--150ms
+                                );
+                                transition-timing-function: var(
+                                  --transition-timing-function--ease-in-out
+                                );
+                                details[open] > summary > & {
+                                  rotate: var(--rotate--90deg);
+                                }
+                              `}"
+                            >
+                              <i class="bi bi-chevron-right"></i>
+                            </span>
+                            Invitation links
+                          </summary>
+                          <div
+                            type="form"
+                            method="PATCH"
+                            action="/courses/${request.state.course
+                              .publicId}/settings/invitation-links"
+                            css="${css`
+                              padding: var(--size--0-5rem) var(--size--0rem);
+                              border-bottom: var(--border-width--1px) solid
+                                light-dark(
+                                  var(--color--slate--8),
+                                  var(--color--slate--2)
+                                );
+                              display: flex;
+                              flex-direction: column;
+                              gap: var(--size--1rem);
+                            `}"
+                          >
+                            $${await (async () => {
+                              const invitationLinkCourseParticipationRoleInstructorsToken =
+                                cryptography.SymmetricEncryption.decrypt(
+                                  application.applicationConfiguration
+                                    .secretKey,
+                                  request.state.course!
+                                    .invitationLinkCourseParticipationRoleInstructorsTokenEncrypted,
+                                );
+                              return html`
+                                <div
+                                  key="invitationLink"
+                                  css="${css`
+                                    display: flex;
+                                    flex-direction: column;
+                                    gap: var(--size--0-5rem);
+                                  `}"
+                                >
+                                  <label
+                                    class="button button--rectangle button--transparent"
+                                  >
+                                    <input
+                                      type="checkbox"
+                                      name="invitationLinkCourseParticipationRoleInstructorsEnabled"
+                                      $${Boolean(
+                                        request.state.course!
+                                          .invitationLinkCourseParticipationRoleInstructorsEnabled,
+                                      )
+                                        ? html`checked`
+                                        : html``}
+                                      class="input--checkbox"
+                                    />  Invitation link for instructors
+                                  </label>
+                                  <input
+                                    key="invitationLinkToken--hide--input"
+                                    type="text"
+                                    value="https://${application
+                                      .userConfiguration
+                                      .hostname}/courses/${request.state.course!
+                                      .publicId}/invitations/${"*".repeat(
+                                      invitationLinkCourseParticipationRoleInstructorsToken.length,
+                                    )}"
+                                    readonly
+                                    class="input--text"
+                                    css="${css`
+                                      font-family:
+                                        "Roboto Mono Variable",
+                                        var(--font-family--monospace);
+                                    `}"
+                                    javascript="${javascript`
+                                      this.onclick = () => {
+                                        this.select();
                                       };
                                     `}"
-                                    >
-                                      $${coursePendingInvitationEmails.map(
-                                        (coursePendingInvitationEmail) => html`
-                                          <div
-                                            key="coursePendingInvitationEmail ${coursePendingInvitationEmail.publicId}"
-                                            css="${css`
-                                              display: flex;
-                                              flex-direction: column;
-                                              gap: var(--size--0-25rem);
-                                            `}"
-                                          >
-                                            <input
-                                              type="hidden"
-                                              name="coursePendingInvitationEmailsPublicIds[]"
-                                              value="${coursePendingInvitationEmail.publicId}"
-                                            />
-                                            <div
-                                              css="${css`
-                                                font-family:
-                                                  "Roboto Mono Variable",
-                                                  var(--font-family--monospace);
-                                              `}"
-                                            >
-                                              ${coursePendingInvitationEmail.email}
-                                            </div>
-                                            <div
-                                              css="${css`
-                                                font-size: var(--font-size--0-75rem);
-                                                line-height: var(
-                                                  --font-size--0-75rem--line-height
-                                                );
-                                                font-weight: var(--font-weight--600);
-                                                color: light-dark(
-                                                  var(--color--slate--4),
-                                                  var(--color--slate--6)
-                                                );
-                                                display: flex;
-                                                align-items: baseline;
-                                                flex-wrap: wrap;
-                                                column-gap: var(--size--1rem);
-                                                row-gap: var(--size--0-5rem);
-                                              `}"
-                                            >
-                                              <button
-                                                type="button"
-                                                class="button button--rectangle button--transparent"
-                                                javascript="${javascript`
-                                                radicallyStraightforward.popover({ element: this, trigger: "click" });
-                                              `}"
-                                              >
-                                                <form>
-                                                  <span
-                                                    css="${css`
-                                                      color: light-dark(
-                                                        var(
-                                                          --color--slate--5
-                                                        ),
-                                                        var(--color--slate--5)
-                                                      );
-                                                    `}"
-                                                    >Role:</span
-                                                  >  <input
-                                                    type="radio"
-                                                    name="coursePendingInvitationEmails[${coursePendingInvitationEmail.publicId}].courseParticipationRole"
-                                                    value="courseParticipationRoleInstructor"
-                                                    required
-                                                    $${
-                                                      coursePendingInvitationEmail.courseParticipationRole ===
-                                                      "courseParticipationRoleInstructor"
-                                                        ? html`checked`
-                                                        : html``
-                                                    }
-                                                    hidden
-                                                  /><span
-                                                    css="${css`
-                                                      :not(:checked) + & {
-                                                        display: none;
-                                                      }
-                                                    `}"
-                                                    >Instructor</span
-                                                  ><input
-                                                    type="radio"
-                                                    name="coursePendingInvitationEmails[${coursePendingInvitationEmail.publicId}].courseParticipationRole"
-                                                    value="courseParticipationRoleStudent"
-                                                    required
-                                                    $${
-                                                      coursePendingInvitationEmail.courseParticipationRole ===
-                                                      "courseParticipationRoleStudent"
-                                                        ? html`checked`
-                                                        : html``
-                                                    }
-                                                    hidden
-                                                  /><span
-                                                    css="${css`
-                                                      :not(:checked) + & {
-                                                        display: none;
-                                                      }
-                                                    `}"
-                                                    >Student</span
-                                                  > <i
-                                                    class="bi bi-chevron-down"
-                                                  ></i>
-                                                </form>
-                                              </button>
-                                              <div
-                                                type="popover"
-                                                css="${css`
-                                                  display: flex;
-                                                  flex-direction: column;
-                                                  gap: var(--size--0-5rem);
-                                                `}"
-                                              >
-                                                <button
-                                                  type="button"
-                                                  class="button button--rectangle button--transparent button--dropdown-menu"
-                                                  javascript="${javascript`
-                                                  this.onclick = () => {
-                                                    this.closest('[key~="coursePendingInvitationEmail"]').querySelector(${`[name="coursePendingInvitationEmails[${coursePendingInvitationEmail.publicId}].courseParticipationRole"][value="courseParticipationRoleInstructor"]`}).click();
-                                                  };
-                                                `}"
-                                                >
-                                                  Instructor
-                                                </button>
-                                                <button
-                                                  type="button"
-                                                  class="button button--rectangle button--transparent button--dropdown-menu"
-                                                  javascript="${javascript`
-                                                  this.onclick = () => {
-                                                    this.closest('[key~="coursePendingInvitationEmail"]').querySelector(${`[name="coursePendingInvitationEmails[${coursePendingInvitationEmail.publicId}].courseParticipationRole"][value="courseParticipationRoleStudent"]`}).click();
-                                                  };
-                                                `}"
-                                                >
-                                                  Student
-                                                </button>
-                                              </div>
-                                              <button
-                                                type="button"
-                                                class="button button--rectangle button--transparent"
-                                                javascript="${javascript`
-                                                this.onclick = () => {
-                                                  radicallyStraightforward.execute(
-                                                    this.closest('[type~="form"]')
-                                                      .insertAdjacentElement(
-                                                        "beforeend",
-                                                        radicallyStraightforward.stringToElement(${html`
-                                                          <input
-                                                            type="hidden"
-                                                            name="coursePendingInvitationEmailsPublicIdsToRemove[]"
-                                                            value="${coursePendingInvitationEmail.publicId}"
-                                                            javascript="${javascript`
-                                                              this.isModified = true;
-                                                            `}"
-                                                          />
-                                                        `})
-                                                      )
-                                                  );
-                                                  this.closest('[key~="coursePendingInvitationEmail"]').remove();
-                                                };
-                                              `}"
-                                              >
-                                                Remove
-                                              </button>
-                                            </div>
-                                          </div>
-                                        `,
-                                      )}
-                                      <div
-                                        css="${css`
-                                          font-size: var(--font-size--0-75rem);
-                                          line-height: var(
-                                            --font-size--0-75rem--line-height
-                                          );
-                                        `}"
-                                      >
-                                        <button
-                                          type="submit"
-                                          class="button button--rectangle button--blue"
-                                        >
-                                          Update pending invitation emails
-                                        </button>
-                                      </div>
-                                    </div>
-                                  </details>
-                                `
-                              : html``;
-                          })()}
-                        </div>
-                        <div
-                          css="${css`
-                            padding: var(--size--0-5rem) var(--size--0rem);
-                            border-bottom: var(--border-width--1px) solid
-                              light-dark(
-                                var(--color--slate--8),
-                                var(--color--slate--2)
-                              );
-                            display: flex;
-                            flex-direction: column;
-                            gap: var(--size--1rem);
-                          `}"
-                        >
-                          $${
-                            request.state.course.ltiPlatformId !== null
-                              ? html`
+                                  />
+                                  <input
+                                    key="invitationLinkToken--show--input"
+                                    type="text"
+                                    value="https://${application
+                                      .userConfiguration
+                                      .hostname}/courses/${request.state.course!
+                                      .publicId}/invitations/${invitationLinkCourseParticipationRoleInstructorsToken}"
+                                    readonly
+                                    hidden
+                                    class="input--text"
+                                    css="${css`
+                                      font-family:
+                                        "Roboto Mono Variable",
+                                        var(--font-family--monospace);
+                                    `}"
+                                    javascript="${javascript`
+                                      this.onclick = () => {
+                                        this.select();
+                                      };
+                                    `}"
+                                  />
                                   <div
                                     css="${css`
                                       font-size: var(--font-size--0-75rem);
                                       line-height: var(
                                         --font-size--0-75rem--line-height
+                                      );
+                                      font-weight: var(--font-weight--600);
+                                      color: light-dark(
+                                        var(--color--slate--4),
+                                        var(--color--slate--6)
                                       );
                                       display: flex;
                                       align-items: baseline;
@@ -1899,627 +971,883 @@ export default async (application: Application): Promise<void> => {
                                       row-gap: var(--size--0-5rem);
                                     `}"
                                   >
-                                    <div
-                                      type="form"
-                                      method="POST"
-                                      action="/courses/${
-                                        request.state.course.publicId
-                                      }/settings/participations/lti/sync"
+                                    <button
+                                      type="button"
+                                      class="button button--rectangle button--transparent"
                                       javascript="${javascript`
-                                        this.onsubmit = () => {
-                                          delete this.closest('[key~="courseParticipations"]').querySelector('[key~="courseParticipations--update"]').morph;
-                                          delete this.closest('[key~="courseParticipations"]').querySelector('[key~="courseParticipations--update"]').isModified;
+                                        const popover =
+                                          radicallyStraightforward.popover({
+                                            element: this,
+                                            trigger: "none",
+                                          });
+                                        this.onclick = async () => {
+                                          await navigator.clipboard.writeText(
+                                            ${`https://${
+                                              application.userConfiguration
+                                                .hostname
+                                            }/courses/${
+                                              request.state.course!.publicId
+                                            }/invitations/${
+                                              invitationLinkCourseParticipationRoleInstructorsToken
+                                            }`},
+                                          );
+                                          popover.showPopover();
+                                          await utilities.sleep(1000);
+                                          popover.hidePopover();
                                         };
                                       `}"
                                     >
-                                      <button
-                                        type="submit"
-                                        class="button button--rectangle button--blue"
-                                      >
-                                        Sync with Learning Management System
-                                        (LMS)
-                                      </button>
-                                    </div>
-                                    <button
-                                      type="button"
-                                      class="button button--rectangle button--red"
-                                      javascript="${javascript`
-                                        radicallyStraightforward.popover({ element: this, trigger: "click", remainOpenWhileFocused: true });
-                                      `}"
-                                    >
-                                      Disconnect from LMS
+                                      Copy
                                     </button>
-                                    <div
-                                      type="form popover"
-                                      method="DELETE"
-                                      action="/courses/${
-                                        request.state.course.publicId
-                                      }/settings/participations/lti"
-                                      css="${css`
-                                        display: flex;
-                                        flex-direction: column;
-                                        gap: var(--size--0-5rem);
+                                    <div type="popover">Copied</div>
+                                    <button
+                                      key="invitationLinkToken--show--button"
+                                      type="button"
+                                      class="button button--rectangle button--transparent"
+                                      javascript="${javascript`
+                                        this.onclick = () => {
+                                          this.closest(
+                                            '[key~="invitationLink"]',
+                                          ).querySelector(
+                                            '[key~="invitationLinkToken--hide--input"]',
+                                          ).hidden = true;
+                                          this.closest(
+                                            '[key~="invitationLink"]',
+                                          ).querySelector(
+                                            '[key~="invitationLinkToken--show--input"]',
+                                          ).hidden = false;
+                                          this.closest(
+                                            '[key~="invitationLink"]',
+                                          ).querySelector(
+                                            '[key~="invitationLinkToken--show--button"]',
+                                          ).hidden = true;
+                                          this.closest(
+                                            '[key~="invitationLink"]',
+                                          ).querySelector(
+                                            '[key~="invitationLinkToken--hide--button"]',
+                                          ).hidden = false;
+                                        };
                                       `}"
                                     >
-                                      <div
-                                        css="${css`
-                                          font-size: var(--font-size--0-75rem);
-                                          line-height: var(
-                                            --font-size--0-75rem--line-height
-                                          );
-                                          font-weight: var(--font-weight--600);
-                                          color: light-dark(
-                                            var(--color--red--5),
-                                            var(--color--red--5)
-                                          );
+                                      Show
+                                    </button>
+                                    <button
+                                      key="invitationLinkToken--hide--button"
+                                      type="button"
+                                      hidden
+                                      class="button button--rectangle button--transparent"
+                                      javascript="${javascript`
+                                        this.onclick = () => {
+                                          this.closest(
+                                            '[key~="invitationLink"]',
+                                          ).querySelector(
+                                            '[key~="invitationLinkToken--hide--input"]',
+                                          ).hidden = false;
+                                          this.closest(
+                                            '[key~="invitationLink"]',
+                                          ).querySelector(
+                                            '[key~="invitationLinkToken--show--input"]',
+                                          ).hidden = true;
+                                          this.closest(
+                                            '[key~="invitationLink"]',
+                                          ).querySelector(
+                                            '[key~="invitationLinkToken--show--button"]',
+                                          ).hidden = false;
+                                          this.closest(
+                                            '[key~="invitationLink"]',
+                                          ).querySelector(
+                                            '[key~="invitationLinkToken--hide--button"]',
+                                          ).hidden = true;
+                                        };
+                                      `}"
+                                    >
+                                      Hide
+                                    </button>
+                                    <button
+                                      key="invitationLinkToken--QRCode--show--button"
+                                      type="button"
+                                      class="button button--rectangle button--transparent"
+                                      javascript="${javascript`
+                                        this.onclick = () => {
+                                          this.closest(
+                                            '[key~="invitationLink"]',
+                                          ).querySelector(
+                                            '[key~="invitationLinkToken--QRCode--show--input"]',
+                                          ).hidden = false;
+                                          this.closest(
+                                            '[key~="invitationLink"]',
+                                          ).querySelector(
+                                            '[key~="invitationLinkToken--QRCode--show--button"]',
+                                          ).hidden = true;
+                                          this.closest(
+                                            '[key~="invitationLink"]',
+                                          ).querySelector(
+                                            '[key~="invitationLinkToken--QRCode--hide--button"]',
+                                          ).hidden = false;
+                                        };
+                                      `}"
+                                    >
+                                      Show QR code
+                                    </button>
+                                    <button
+                                      key="invitationLinkToken--QRCode--hide--button"
+                                      type="button"
+                                      hidden
+                                      class="button button--rectangle button--transparent"
+                                      javascript="${javascript`
+                                        this.onclick = () => {
+                                          this.closest(
+                                            '[key~="invitationLink"]',
+                                          ).querySelector(
+                                            '[key~="invitationLinkToken--QRCode--show--input"]',
+                                          ).hidden = true;
+                                          this.closest(
+                                            '[key~="invitationLink"]',
+                                          ).querySelector(
+                                            '[key~="invitationLinkToken--QRCode--show--button"]',
+                                          ).hidden = false;
+                                          this.closest(
+                                            '[key~="invitationLink"]',
+                                          ).querySelector(
+                                            '[key~="invitationLinkToken--QRCode--hide--button"]',
+                                          ).hidden = true;
+                                        };
+                                      `}"
+                                    >
+                                      Hide QR code
+                                    </button>
+                                    <div>
+                                      <button
+                                        type="button"
+                                        class="button button--rectangle button--transparent"
+                                        javascript="${javascript`
+                                          radicallyStraightforward.popover({
+                                            element: this,
+                                            trigger: "click",
+                                          });
                                         `}"
                                       >
-                                        <i
-                                          class="bi bi-exclamation-triangle-fill"
-                                        ></i
-                                        > Once you disconnect the Courselore
-                                        course from the LMS course, students
-                                        following the resource link from the LMS
-                                        to Courselore will see an error message.
-                                      </div>
-                                      <div>
-                                        <button
-                                          type="submit"
-                                          class="button button--rectangle button--red"
+                                        Renew
+                                      </button>
+                                      <div
+                                        type="form popover"
+                                        method="POST"
+                                        action="/courses/${request.state.course!
+                                          .publicId}/settings/invitation-links/renew"
+                                        css="${css`
+                                          display: flex;
+                                          flex-direction: column;
+                                          gap: var(--size--0-5rem);
+                                        `}"
+                                      >
+                                        <input
+                                          type="hidden"
+                                          name="renewInvitationLinkCourseParticipationRoleInstructorsToken"
+                                          value="true"
+                                        />
+                                        <div
                                           css="${css`
-                                            font-size: var(--font-size--0-75rem);
+                                            font-size: var(
+                                              --font-size--0-75rem
+                                            );
                                             line-height: var(
                                               --font-size--0-75rem--line-height
                                             );
+                                            font-weight: var(
+                                              --font-weight--600
+                                            );
+                                            color: light-dark(
+                                              var(--color--red--5),
+                                              var(--color--red--5)
+                                            );
                                           `}"
                                         >
-                                          Disconnect from LMS
-                                        </button>
-                                      </div>
-                                    </div>
-                                  </div>
-                                  $${(() => {
-                                    const courseParticipations =
-                                      application.database.all<{
-                                        id: number;
-                                        publicId: string;
-                                        user: number;
-                                        courseParticipationRole:
-                                          | "courseParticipationRoleInstructor"
-                                          | "courseParticipationRoleStudent";
-                                      }>(
-                                        sql`
-                                          select
-                                            "courseParticipations"."id" as "id",
-                                            "courseParticipations"."publicId" as "publicId",
-                                            "courseParticipations"."user" as "user",
-                                            "courseParticipations"."courseParticipationRole" as "courseParticipationRole"
-                                          from "courseParticipations"
-                                          join "users" on "courseParticipations"."user" = "users"."id"
-                                          where
-                                            "courseParticipations"."course" = ${request.state.course.id} and
-                                            "courseParticipations"."ltiState" = 'ltiStateMissingInLMS'
-                                          order by
-                                            "courseParticipations"."courseParticipationRole" = 'courseParticipationRoleInstructor' desc,
-                                            "users"."name" asc;
-                                        `,
-                                      );
-                                    return 0 < courseParticipations.length
-                                      ? html`
-                                          <div
+                                          <i
+                                            class="bi bi-exclamation-triangle-fill"
+                                          ></i
+                                          > The existing invitation link will
+                                          become invalid and a new invitation
+                                          link will be created. Only renew the
+                                          invitation link if it has been
+                                          distributed to people who shouldn’t
+                                          have access to it.
+                                        </div>
+                                        <div>
+                                          <button
+                                            type="submit"
+                                            class="button button--rectangle button--red"
                                             css="${css`
-                                              font-size: var(--font-size--0-75rem);
+                                              font-size: var(
+                                                --font-size--0-75rem
+                                              );
                                               line-height: var(
                                                 --font-size--0-75rem--line-height
                                               );
-                                              font-weight: var(--font-weight--600);
-                                              color: light-dark(
-                                                var(--color--red--5),
-                                                var(--color--red--5)
+                                            `}"
+                                          >
+                                            Renew invitation link
+                                          </button>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                  <div
+                                    key="invitationLinkToken--QRCode--show--input"
+                                    hidden
+                                    css="${css`
+                                      display: flex;
+                                      justify-content: center;
+                                    `}"
+                                  >
+                                    <div
+                                      css="${css`
+                                        max-width: var(--size--12rem);
+                                        width: 100%;
+                                      `}"
+                                    >
+                                      $${(
+                                        await QRCode.toString(
+                                          `https://${
+                                            application.userConfiguration
+                                              .hostname
+                                          }/courses/${
+                                            request.state.course!.publicId
+                                          }/invitations/${
+                                            invitationLinkCourseParticipationRoleInstructorsToken
+                                          }`,
+                                          { type: "svg", margin: 0 },
+                                        )
+                                      )
+                                        .replace("#000000", "currentColor")
+                                        .replace("#ffffff", "transparent")}
+                                    </div>
+                                  </div>
+                                </div>
+                              `;
+                            })()}
+                            $${await (async () => {
+                              const invitationLinkCourseParticipationRoleStudentsToken =
+                                cryptography.SymmetricEncryption.decrypt(
+                                  application.applicationConfiguration
+                                    .secretKey,
+                                  request.state.course!
+                                    .invitationLinkCourseParticipationRoleStudentsTokenEncrypted,
+                                );
+                              return html`
+                                <div
+                                  key="invitationLink"
+                                  css="${css`
+                                    display: flex;
+                                    flex-direction: column;
+                                    gap: var(--size--0-5rem);
+                                  `}"
+                                >
+                                  <label
+                                    class="button button--rectangle button--transparent"
+                                  >
+                                    <input
+                                      type="checkbox"
+                                      name="invitationLinkCourseParticipationRoleStudentsEnabled"
+                                      $${Boolean(
+                                        request.state.course!
+                                          .invitationLinkCourseParticipationRoleStudentsEnabled,
+                                      )
+                                        ? html`checked`
+                                        : html``}
+                                      class="input--checkbox"
+                                    />  Invitation link for students
+                                  </label>
+                                  <input
+                                    key="invitationLinkToken--hide--input"
+                                    type="text"
+                                    value="https://${application
+                                      .userConfiguration
+                                      .hostname}/courses/${request.state.course!
+                                      .publicId}/invitations/${"*".repeat(
+                                      invitationLinkCourseParticipationRoleStudentsToken.length,
+                                    )}"
+                                    readonly
+                                    class="input--text"
+                                    css="${css`
+                                      font-family:
+                                        "Roboto Mono Variable",
+                                        var(--font-family--monospace);
+                                    `}"
+                                    javascript="${javascript`
+                                      this.onclick = () => {
+                                        this.select();
+                                      };
+                                    `}"
+                                  />
+                                  <input
+                                    key="invitationLinkToken--show--input"
+                                    type="text"
+                                    value="https://${application
+                                      .userConfiguration
+                                      .hostname}/courses/${request.state.course!
+                                      .publicId}/invitations/${invitationLinkCourseParticipationRoleStudentsToken}"
+                                    readonly
+                                    hidden
+                                    class="input--text"
+                                    css="${css`
+                                      font-family:
+                                        "Roboto Mono Variable",
+                                        var(--font-family--monospace);
+                                    `}"
+                                    javascript="${javascript`
+                                      this.onclick = () => {
+                                        this.select();
+                                      };
+                                    `}"
+                                  />
+                                  <div
+                                    css="${css`
+                                      font-size: var(--font-size--0-75rem);
+                                      line-height: var(
+                                        --font-size--0-75rem--line-height
+                                      );
+                                      font-weight: var(--font-weight--600);
+                                      color: light-dark(
+                                        var(--color--slate--4),
+                                        var(--color--slate--6)
+                                      );
+                                      display: flex;
+                                      align-items: baseline;
+                                      flex-wrap: wrap;
+                                      column-gap: var(--size--1rem);
+                                      row-gap: var(--size--0-5rem);
+                                    `}"
+                                  >
+                                    <button
+                                      type="button"
+                                      class="button button--rectangle button--transparent"
+                                      javascript="${javascript`
+                                        const popover =
+                                          radicallyStraightforward.popover({
+                                            element: this,
+                                            trigger: "none",
+                                          });
+                                        this.onclick = async () => {
+                                          await navigator.clipboard.writeText(
+                                            ${`https://${
+                                              application.userConfiguration
+                                                .hostname
+                                            }/courses/${
+                                              request.state.course!.publicId
+                                            }/invitations/${
+                                              invitationLinkCourseParticipationRoleStudentsToken
+                                            }`},
+                                          );
+                                          popover.showPopover();
+                                          await utilities.sleep(1000);
+                                          popover.hidePopover();
+                                        };
+                                      `}"
+                                    >
+                                      Copy
+                                    </button>
+                                    <div type="popover">Copied</div>
+                                    <button
+                                      key="invitationLinkToken--show--button"
+                                      type="button"
+                                      class="button button--rectangle button--transparent"
+                                      javascript="${javascript`
+                                        this.onclick = () => {
+                                          this.closest(
+                                            '[key~="invitationLink"]',
+                                          ).querySelector(
+                                            '[key~="invitationLinkToken--hide--input"]',
+                                          ).hidden = true;
+                                          this.closest(
+                                            '[key~="invitationLink"]',
+                                          ).querySelector(
+                                            '[key~="invitationLinkToken--show--input"]',
+                                          ).hidden = false;
+                                          this.closest(
+                                            '[key~="invitationLink"]',
+                                          ).querySelector(
+                                            '[key~="invitationLinkToken--show--button"]',
+                                          ).hidden = true;
+                                          this.closest(
+                                            '[key~="invitationLink"]',
+                                          ).querySelector(
+                                            '[key~="invitationLinkToken--hide--button"]',
+                                          ).hidden = false;
+                                        };
+                                      `}"
+                                    >
+                                      Show
+                                    </button>
+                                    <button
+                                      key="invitationLinkToken--hide--button"
+                                      type="button"
+                                      hidden
+                                      class="button button--rectangle button--transparent"
+                                      javascript="${javascript`
+                                        this.onclick = () => {
+                                          this.closest(
+                                            '[key~="invitationLink"]',
+                                          ).querySelector(
+                                            '[key~="invitationLinkToken--hide--input"]',
+                                          ).hidden = false;
+                                          this.closest(
+                                            '[key~="invitationLink"]',
+                                          ).querySelector(
+                                            '[key~="invitationLinkToken--show--input"]',
+                                          ).hidden = true;
+                                          this.closest(
+                                            '[key~="invitationLink"]',
+                                          ).querySelector(
+                                            '[key~="invitationLinkToken--show--button"]',
+                                          ).hidden = false;
+                                          this.closest(
+                                            '[key~="invitationLink"]',
+                                          ).querySelector(
+                                            '[key~="invitationLinkToken--hide--button"]',
+                                          ).hidden = true;
+                                        };
+                                      `}"
+                                    >
+                                      Hide
+                                    </button>
+                                    <button
+                                      key="invitationLinkToken--QRCode--show--button"
+                                      type="button"
+                                      class="button button--rectangle button--transparent"
+                                      javascript="${javascript`
+                                        this.onclick = () => {
+                                          this.closest(
+                                            '[key~="invitationLink"]',
+                                          ).querySelector(
+                                            '[key~="invitationLinkToken--QRCode--show--input"]',
+                                          ).hidden = false;
+                                          this.closest(
+                                            '[key~="invitationLink"]',
+                                          ).querySelector(
+                                            '[key~="invitationLinkToken--QRCode--show--button"]',
+                                          ).hidden = true;
+                                          this.closest(
+                                            '[key~="invitationLink"]',
+                                          ).querySelector(
+                                            '[key~="invitationLinkToken--QRCode--hide--button"]',
+                                          ).hidden = false;
+                                        };
+                                      `}"
+                                    >
+                                      Show QR code
+                                    </button>
+                                    <button
+                                      key="invitationLinkToken--QRCode--hide--button"
+                                      type="button"
+                                      hidden
+                                      class="button button--rectangle button--transparent"
+                                      javascript="${javascript`
+                                        this.onclick = () => {
+                                          this.closest(
+                                            '[key~="invitationLink"]',
+                                          ).querySelector(
+                                            '[key~="invitationLinkToken--QRCode--show--input"]',
+                                          ).hidden = true;
+                                          this.closest(
+                                            '[key~="invitationLink"]',
+                                          ).querySelector(
+                                            '[key~="invitationLinkToken--QRCode--show--button"]',
+                                          ).hidden = false;
+                                          this.closest(
+                                            '[key~="invitationLink"]',
+                                          ).querySelector(
+                                            '[key~="invitationLinkToken--QRCode--hide--button"]',
+                                          ).hidden = true;
+                                        };
+                                      `}"
+                                    >
+                                      Hide QR code
+                                    </button>
+                                    <div>
+                                      <button
+                                        type="button"
+                                        class="button button--rectangle button--transparent"
+                                        javascript="${javascript`
+                                          radicallyStraightforward.popover({
+                                            element: this,
+                                            trigger: "click",
+                                          });
+                                        `}"
+                                      >
+                                        Renew
+                                      </button>
+                                      <div
+                                        type="form popover"
+                                        method="POST"
+                                        action="/courses/${request.state.course!
+                                          .publicId}/settings/invitation-links/renew"
+                                        css="${css`
+                                          display: flex;
+                                          flex-direction: column;
+                                          gap: var(--size--0-5rem);
+                                        `}"
+                                      >
+                                        <input
+                                          type="hidden"
+                                          name="renewInvitationLinkCourseParticipationRoleStudentsToken"
+                                          value="true"
+                                        />
+                                        <div
+                                          css="${css`
+                                            font-size: var(
+                                              --font-size--0-75rem
+                                            );
+                                            line-height: var(
+                                              --font-size--0-75rem--line-height
+                                            );
+                                            font-weight: var(
+                                              --font-weight--600
+                                            );
+                                            color: light-dark(
+                                              var(--color--red--5),
+                                              var(--color--red--5)
+                                            );
+                                          `}"
+                                        >
+                                          <i
+                                            class="bi bi-exclamation-triangle-fill"
+                                          ></i
+                                          > The existing invitation link will
+                                          become invalid and a new invitation
+                                          link will be created. Only renew the
+                                          invitation link if it has been
+                                          distributed to people who shouldn’t
+                                          have access to it.
+                                        </div>
+                                        <div>
+                                          <button
+                                            type="submit"
+                                            class="button button--rectangle button--red"
+                                            css="${css`
+                                              font-size: var(
+                                                --font-size--0-75rem
+                                              );
+                                              line-height: var(
+                                                --font-size--0-75rem--line-height
                                               );
                                             `}"
                                           >
-                                            <i
-                                              class="bi bi-exclamation-triangle-fill"
-                                            ></i
-                                            > The following course participants
-                                            are missing in the LMS
-                                          </div>
-                                          <div
-                                            type="form"
-                                            method="PATCH"
-                                            action="/courses/${
-                                              request.state.course.publicId
-                                            }/settings/participations/lti/sync/missing"
-                                            css="${css`
-                                              display: flex;
-                                              flex-direction: column;
-                                              gap: var(--size--1rem);
-                                            `}"
-                                            javascript="${javascript`
-                                              this.onsubmit = () => {
-                                                delete this.closest('[key~="courseParticipations"]').querySelector('[key~="courseParticipations--update"]').morph;
-                                                delete this.closest('[key~="courseParticipations"]').querySelector('[key~="courseParticipations--update"]').isModified;
-                                              };
-                                            `}"
-                                          >
-                                            $${courseParticipations.map(
-                                              (courseParticipation) => {
-                                                const user =
-                                                  application.database.get<{
-                                                    id: number;
-                                                    publicId: string;
-                                                    name: string;
-                                                    email: string;
-                                                    avatarColor:
-                                                      | "red"
-                                                      | "orange"
-                                                      | "amber"
-                                                      | "yellow"
-                                                      | "lime"
-                                                      | "green"
-                                                      | "emerald"
-                                                      | "teal"
-                                                      | "cyan"
-                                                      | "sky"
-                                                      | "blue"
-                                                      | "indigo"
-                                                      | "violet"
-                                                      | "purple"
-                                                      | "fuchsia"
-                                                      | "pink"
-                                                      | "rose";
-                                                    avatarImage: string | null;
-                                                  }>(
-                                                    sql`
-                                                      select
-                                                        "id",
-                                                        "publicId",
-                                                        "name",
-                                                        "email",
-                                                        "avatarColor",
-                                                        "avatarImage"
-                                                      from "users"
-                                                      where "id" = ${courseParticipation.user};
-                                                    `,
-                                                  );
-                                                if (user === undefined)
-                                                  throw new Error();
-                                                return html`
-                                                  <div
-                                                    key="courseParticipation ${courseParticipation.publicId}"
-                                                    css="${css`
-                                                      display: flex;
-                                                      align-items: center;
-                                                      gap: var(--size--0-75rem);
-                                                    `}"
-                                                  >
-                                                    <input
-                                                      type="hidden"
-                                                      name="courseParticipationsPublicIds[]"
-                                                      value="${courseParticipation.publicId}"
-                                                    />
-                                                    <div>
-                                                      $${application.partials.userAvatar(
-                                                        {
-                                                          user,
-                                                          size: 9,
-                                                        },
-                                                      )}
-                                                    </div>
-                                                    <div
-                                                      css="${css`
-                                                        display: flex;
-                                                        flex-direction: column;
-                                                        gap: var(--size--0-25rem);
-                                                      `}"
-                                                    >
-                                                      <div>
-                                                        <span
-                                                          css="${css`
-                                                            font-weight: var(--font-weight--500);
-                                                          `}"
-                                                          >${user.name}</span
-                                                        >  <span
-                                                          css="${css`
-                                                            font-family:
-                                                              "Roboto Mono Variable",
-                                                              var(
-                                                                --font-family--monospace
-                                                              );
-                                                            font-size: var(
-                                                              --font-size--0-75rem
-                                                            );
-                                                            line-height: var(
-                                                              --font-size--0-75rem--line-height
-                                                            );
-                                                            color: light-dark(
-                                                              var(
-                                                                --color--slate--4
-                                                              ),
-                                                              var(
-                                                                --color--slate--6
-                                                              )
-                                                            );
-                                                          `}"
-                                                          >${`<${user.email}>`}</span
-                                                        >
-                                                      </div>
-                                                      <div
-                                                        css="${css`
-                                                          font-size: var(
-                                                            --font-size--0-75rem
-                                                          );
-                                                          line-height: var(
-                                                            --font-size--0-75rem--line-height
-                                                          );
-                                                          font-weight: var(--font-weight--600);
-                                                          color: light-dark(
-                                                            var(
-                                                              --color--slate--4
-                                                            ),
-                                                            var(
-                                                              --color--slate--6
-                                                            )
-                                                          );
-                                                          display: flex;
-                                                          align-items: baseline;
-                                                          flex-wrap: wrap;
-                                                          column-gap: var(
-                                                            --size--1rem
-                                                          );
-                                                          row-gap: var(
-                                                            --size--0-5rem
-                                                          );
-                                                        `}"
-                                                      >
-                                                        <span>
-                                                          <span
-                                                            css="${css`
-                                                              color: light-dark(
-                                                                var(
-                                                                  --color--slate--5
-                                                                ),
-                                                                var(
-                                                                  --color--slate--5
-                                                                )
-                                                              );
-                                                            `}"
-                                                            >Role:</span
-                                                          >  $${
-                                                            courseParticipation.courseParticipationRole ===
-                                                            "courseParticipationRoleInstructor"
-                                                              ? html`Instructor`
-                                                              : html`Student`
-                                                          }
-                                                        </span>
-                                                        <label
-                                                          class="button button--rectangle button--transparent"
-                                                          css="${css`
-                                                            color: light-dark(
-                                                              var(
-                                                                --color--green--5
-                                                              ),
-                                                              var(
-                                                                --color--green--5
-                                                              )
-                                                            );
-                                                          `}"
-                                                        >
-                                                          <input
-                                                            type="radio"
-                                                            name="courseParticipations[${courseParticipation.publicId}].action"
-                                                            value="keep"
-                                                            required
-                                                            class="input--radio"
-                                                          />  Keep
-                                                        </label>
-                                                        <label
-                                                          class="button button--rectangle button--transparent"
-                                                          css="${css`
-                                                            color: light-dark(
-                                                              var(
-                                                                --color--red--5
-                                                              ),
-                                                              var(
-                                                                --color--red--5
-                                                              )
-                                                            );
-                                                          `}"
-                                                        >
-                                                          <input
-                                                            type="radio"
-                                                            name="courseParticipations[${courseParticipation.publicId}].action"
-                                                            value="remove"
-                                                            required
-                                                            class="input--radio"
-                                                          />  Remove
-                                                        </label>
-                                                      </div>
-                                                    </div>
-                                                  </div>
-                                                `;
-                                              },
-                                            )}
-                                            <div
-                                              css="${css`
-                                                font-size: var(--font-size--0-75rem);
-                                                line-height: var(
-                                                  --font-size--0-75rem--line-height
-                                                );
-                                              `}"
-                                            >
-                                              <button
-                                                type="button"
-                                                class="button button--rectangle button--blue"
-                                                javascript="${javascript`
-                                                  radicallyStraightforward.popover({ element: this, trigger: "click" });
-                                                `}"
-                                              >
-                                                Update course participants
-                                                missing in LMS
-                                              </button>
-                                              <div
-                                                type="popover"
-                                                css="${css`
-                                                  display: flex;
-                                                  flex-direction: column;
-                                                  gap: var(--size--0-5rem);
-                                                `}"
-                                              >
-                                                <div
-                                                  css="${css`
-                                                    font-size: var(
-                                                      --font-size--0-75rem
-                                                    );
-                                                    line-height: var(
-                                                      --font-size--0-75rem--line-height
-                                                    );
-                                                    font-weight: var(--font-weight--600);
-                                                    color: light-dark(
-                                                      var(--color--red--5),
-                                                      var(--color--red--5)
-                                                    );
-                                                  `}"
-                                                >
-                                                  <i
-                                                    class="bi bi-exclamation-triangle-fill"
-                                                  ></i
-                                                  > The participants that you
-                                                  remove from the course may
-                                                  only participate again with an
-                                                  invitation.
-                                                </div>
-                                                <div>
-                                                  <button
-                                                    type="submit"
-                                                    class="button button--rectangle button--red"
-                                                    css="${css`
-                                                      font-size: var(
-                                                        --font-size--0-75rem
-                                                      );
-                                                      line-height: var(
-                                                        --font-size--0-75rem--line-height
-                                                      );
-                                                    `}"
-                                                  >
-                                                    Update course participants
-                                                    missing in LMS
-                                                  </button>
-                                                </div>
-                                              </div>
-                                            </div>
-                                          </div>
-                                          <hr class="separator" />
-                                        `
-                                      : html``;
-                                  })()}
-                                `
-                              : html``
-                          }
-                          <div
-                            key="courseParticipations--update"
-                            type="form"
-                            method="PATCH"
-                            action="/courses/${
-                              request.state.course.publicId
-                            }/settings/participations"
+                                            Renew invitation link
+                                          </button>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                  <div
+                                    key="invitationLinkToken--QRCode--show--input"
+                                    hidden
+                                    css="${css`
+                                      display: flex;
+                                      justify-content: center;
+                                    `}"
+                                  >
+                                    <div
+                                      css="${css`
+                                        max-width: var(--size--12rem);
+                                        width: 100%;
+                                      `}"
+                                    >
+                                      $${(
+                                        await QRCode.toString(
+                                          `https://${
+                                            application.userConfiguration
+                                              .hostname
+                                          }/courses/${
+                                            request.state.course!.publicId
+                                          }/invitations/${
+                                            invitationLinkCourseParticipationRoleStudentsToken
+                                          }`,
+                                          { type: "svg", margin: 0 },
+                                        )
+                                      )
+                                        .replace("#000000", "currentColor")
+                                        .replace("#ffffff", "transparent")}
+                                    </div>
+                                  </div>
+                                </div>
+                              `;
+                            })()}
+                            <div
+                              css="${css`
+                                font-size: var(--font-size--0-75rem);
+                                line-height: var(
+                                  --font-size--0-75rem--line-height
+                                );
+                              `}"
+                            >
+                              <button
+                                type="submit"
+                                class="button button--rectangle button--blue"
+                              >
+                                Update invitation links
+                              </button>
+                            </div>
+                          </div>
+                        </details>
+                        <details>
+                          <summary
+                            class="button button--rectangle button--transparent"
                             css="${css`
+                              font-size: var(--font-size--0-75rem);
+                              line-height: var(
+                                --font-size--0-75rem--line-height
+                              );
+                              font-weight: var(--font-weight--600);
+                              color: light-dark(
+                                var(--color--slate--4),
+                                var(--color--slate--6)
+                              );
+                            `}"
+                          >
+                            <span
+                              css="${css`
+                                display: inline-block;
+                                transition-property: var(
+                                  --transition-property--transform
+                                );
+                                transition-duration: var(
+                                  --transition-duration--150ms
+                                );
+                                transition-timing-function: var(
+                                  --transition-timing-function--ease-in-out
+                                );
+                                details[open] > summary > & {
+                                  rotate: var(--rotate--90deg);
+                                }
+                              `}"
+                            >
+                              <i class="bi bi-chevron-right"></i>
+                            </span>
+                            Send invitation emails
+                          </summary>
+                          <div
+                            type="form"
+                            method="POST"
+                            action="/courses/${request.state.course
+                              .publicId}/settings/invitation-emails"
+                            css="${css`
+                              padding: var(--size--0-5rem) var(--size--0rem);
+                              border-bottom: var(--border-width--1px) solid
+                                light-dark(
+                                  var(--color--slate--8),
+                                  var(--color--slate--2)
+                                );
                               display: flex;
                               flex-direction: column;
                               gap: var(--size--1rem);
                             `}"
                             javascript="${javascript`
-                              this.morph = false;
                               this.onsubmit = () => {
-                                delete this.morph;
+                                radicallyStraightforward.reset(this);
                               };
                             `}"
                           >
-                            $${(() => {
-                              const courseParticipations =
-                                application.database.all<{
-                                  id: number;
-                                  publicId: string;
-                                  user: number;
-                                  courseParticipationRole:
-                                    | "courseParticipationRoleInstructor"
-                                    | "courseParticipationRoleStudent";
-                                }>(
-                                  sql`
-                                    select
-                                      "courseParticipations"."id" as "id",
-                                      "courseParticipations"."publicId" as "publicId",
-                                      "courseParticipations"."user" as "user",
-                                      "courseParticipations"."courseParticipationRole" as "courseParticipationRole"
-                                    from "courseParticipations"
-                                    join "users" on "courseParticipations"."user" = "users"."id"
-                                    where "courseParticipations"."course" = ${request.state.course.id}
-                                    order by
-                                      "courseParticipations"."courseParticipationRole" = 'courseParticipationRoleInstructor' desc,
-                                      "users"."name" asc;
-                                  `,
-                                );
-                              const courseParticipationsCourseParticipationRoleInstructors =
-                                courseParticipations.filter(
-                                  (courseParticipation) =>
-                                    courseParticipation.courseParticipationRole ===
-                                    "courseParticipationRoleInstructor",
-                                );
-                              const courseParticipationsCourseParticipationRoleStudents =
-                                courseParticipations.filter(
-                                  (courseParticipation) =>
-                                    courseParticipation.courseParticipationRole ===
-                                    "courseParticipationRoleStudent",
-                                );
-                              return html`
-                                <div
-                                  css="${css`
-                                    font-size: var(--font-size--0-75rem);
-                                    line-height: var(
-                                      --font-size--0-75rem--line-height
+                            <form
+                              css="${css`
+                                display: flex;
+                                flex-direction: column;
+                                gap: var(--size--0-5rem);
+                              `}"
+                            >
+                              <label
+                                class="button button--rectangle button--transparent"
+                              >
+                                <input
+                                  type="radio"
+                                  name="courseParticipationRole"
+                                  value="courseParticipationRoleInstructor"
+                                  class="input--radio"
+                                />  Instructors
+                              </label>
+                              <label
+                                class="button button--rectangle button--transparent"
+                              >
+                                <input
+                                  type="radio"
+                                  name="courseParticipationRole"
+                                  value="courseParticipationRoleStudent"
+                                  checked
+                                  class="input--radio"
+                                />  Students
+                              </label>
+                            </form>
+                            <textarea
+                              name="coursePendingInvitationEmails"
+                              placeholder="${`"Scott Smith" <scott@courselore.org>, Leandro Facchinetti <leandro@courselore.org>, ali@courselore.org, ...`}"
+                              required
+                              maxlength="50000"
+                              class="input--text"
+                              css="${css`
+                                font-family:
+                                  "Roboto Mono Variable",
+                                  var(--font-family--monospace);
+                                height: var(--size--12rem);
+                              `}"
+                              javascript="${javascript`
+                                this.onvalidate = () => {
+                                  const addresses =
+                                    emailAddresses.parseAddressList(
+                                      this.value.replaceAll(/\\n+/g, " , "),
                                     );
-                                    color: light-dark(
-                                      var(--color--slate--4),
-                                      var(--color--slate--6)
+                                  if (
+                                    addresses === null ||
+                                    addresses.length === 0 ||
+                                    addresses.some(
+                                      (address) =>
+                                        address.type !== "mailbox" ||
+                                        address.address.match(
+                                          utilities.emailRegExp,
+                                        ) === null,
+                                    )
+                                  )
+                                    throw new radicallyStraightforward.ValidationError(
+                                      "Invalid email list",
                                     );
-                                  `}"
-                                >
-                                  ${String(courseParticipations.length)} course
-                                  participant${
-                                    courseParticipations.length === 1 ? "" : "s"
-                                  } /
-                                  ${String(
-                                    courseParticipationsCourseParticipationRoleInstructors.length,
-                                  )}
-                                  instructor${
-                                    courseParticipationsCourseParticipationRoleInstructors.length ===
-                                    1
-                                      ? ""
-                                      : "s"
-                                  } ·
-                                  ${String(
-                                    courseParticipationsCourseParticipationRoleStudents.length,
-                                  )}
-                                  student${
-                                    courseParticipationsCourseParticipationRoleStudents.length ===
-                                    1
-                                      ? ""
-                                      : "s"
-                                  } /
-                                  ${String(
-                                    courseParticipations.filter(
-                                      (courseParticipation) =>
-                                        application.database.get(
-                                          sql`
-                                            select true
-                                            from "userSessions"
-                                            where
-                                              "user" = ${courseParticipation.user} and
-                                              ${Temporal.Now.instant().subtract({ minutes: 6 }).toString()} < "lastUsedAt";
-                                          `,
-                                        ) !== undefined,
-                                    ).length,
-                                  )}
-                                  online
-                                </div>
-                                $${courseParticipations.map(
-                                  (courseParticipation) => {
-                                    const user = application.database.get<{
-                                      id: number;
-                                      publicId: string;
-                                      name: string;
-                                      email: string;
-                                      avatarColor:
-                                        | "red"
-                                        | "orange"
-                                        | "amber"
-                                        | "yellow"
-                                        | "lime"
-                                        | "green"
-                                        | "emerald"
-                                        | "teal"
-                                        | "cyan"
-                                        | "sky"
-                                        | "blue"
-                                        | "indigo"
-                                        | "violet"
-                                        | "purple"
-                                        | "fuchsia"
-                                        | "pink"
-                                        | "rose";
-                                      avatarImage: string | null;
-                                    }>(
-                                      sql`
-                                      select
-                                        "id",
-                                        "publicId",
-                                        "name",
-                                        "email",
-                                        "avatarColor",
-                                        "avatarImage"
-                                      from "users"
-                                      where "id" = ${courseParticipation.user};
-                                    `,
-                                    );
-                                    if (user === undefined) throw new Error();
-                                    return html`
-                                      <div
-                                        key="courseParticipation ${courseParticipation.publicId}"
-                                        css="${css`
-                                          display: flex;
-                                          align-items: center;
-                                          gap: var(--size--0-75rem);
-                                        `}"
-                                      >
-                                        <input
-                                          type="hidden"
-                                          name="courseParticipationsPublicIds[]"
-                                          value="${courseParticipation.publicId}"
-                                        />
-                                        <div>
-                                          $${application.partials.userAvatar({
-                                            user,
-                                            size: 9,
-                                          })}
-                                        </div>
+                                };
+                              `}"
+                            ></textarea>
+                            <div
+                              css="${css`
+                                font-size: var(--font-size--0-75rem);
+                                line-height: var(
+                                  --font-size--0-75rem--line-height
+                                );
+                              `}"
+                            >
+                              <button
+                                type="submit"
+                                class="button button--rectangle button--blue"
+                              >
+                                Send invitation emails
+                              </button>
+                            </div>
+                          </div>
+                        </details>
+                        $${(() => {
+                          const coursePendingInvitationEmails =
+                            application.database.all<{
+                              publicId: string;
+                              tokenTokenHash: string;
+                              email: string;
+                              courseParticipationRole:
+                                | "courseParticipationRoleInstructor"
+                                | "courseParticipationRoleStudent";
+                            }>(sql`
+                              select
+                                "publicId",
+                                "tokenTokenHash",
+                                "email",
+                                "courseParticipationRole"
+                              from
+                                "coursePendingInvitationEmails"
+                              where
+                                "course" = ${request.state.course.id}
+                              order by
+                                "id" desc;
+                            `);
+                          return 0 < coursePendingInvitationEmails.length
+                            ? html`
+                                <details>
+                                  <summary
+                                    class="button button--rectangle button--transparent"
+                                    css="${css`
+                                      font-size: var(--font-size--0-75rem);
+                                      line-height: var(
+                                        --font-size--0-75rem--line-height
+                                      );
+                                      font-weight: var(--font-weight--600);
+                                      color: light-dark(
+                                        var(--color--slate--4),
+                                        var(--color--slate--6)
+                                      );
+                                    `}"
+                                  >
+                                    <span
+                                      css="${css`
+                                        display: inline-block;
+                                        transition-property: var(
+                                          --transition-property--transform
+                                        );
+                                        transition-duration: var(
+                                          --transition-duration--150ms
+                                        );
+                                        transition-timing-function: var(
+                                          --transition-timing-function--ease-in-out
+                                        );
+                                        details[open] > summary > & {
+                                          rotate: var(--rotate--90deg);
+                                        }
+                                      `}"
+                                    >
+                                      <i class="bi bi-chevron-right"></i>
+                                    </span>
+                                    Pending invitation emails
+                                  </summary>
+                                  <div
+                                    type="form"
+                                    method="PATCH"
+                                    action="/courses/${request.state.course
+                                      .publicId}/settings/invitation-emails"
+                                    css="${css`
+                                      padding: var(--size--0-5rem)
+                                        var(--size--0rem);
+                                      border-bottom: var(--border-width--1px)
+                                        solid
+                                        light-dark(
+                                          var(--color--slate--8),
+                                          var(--color--slate--2)
+                                        );
+                                      display: flex;
+                                      flex-direction: column;
+                                      gap: var(--size--1rem);
+                                    `}"
+                                    javascript="${javascript`
+                                      this.morph = false;
+                                      this.onsubmit = () => {
+                                        delete this.morph;
+                                      };
+                                    `}"
+                                  >
+                                    $${coursePendingInvitationEmails.map(
+                                      (coursePendingInvitationEmail) => html`
                                         <div
+                                          key="coursePendingInvitationEmail ${coursePendingInvitationEmail.publicId}"
                                           css="${css`
                                             display: flex;
                                             flex-direction: column;
                                             gap: var(--size--0-25rem);
                                           `}"
                                         >
-                                          <div>
-                                            <span
-                                              css="${css`
-                                                font-weight: var(--font-weight--500);
-                                              `}"
-                                              >${user.name}</span
-                                            >  <span
-                                              css="${css`
-                                                font-family:
-                                                  "Roboto Mono Variable",
-                                                  var(--font-family--monospace);
-                                                font-size: var(--font-size--0-75rem);
-                                                line-height: var(
-                                                  --font-size--0-75rem--line-height
-                                                );
-                                                color: light-dark(
-                                                  var(--color--slate--4),
-                                                  var(--color--slate--6)
-                                                );
-                                              `}"
-                                              >${`<${user.email}>`}</span
-                                            >
+                                          <input
+                                            type="hidden"
+                                            name="coursePendingInvitationEmailsPublicIds[]"
+                                            value="${coursePendingInvitationEmail.publicId}"
+                                          />
+                                          <div
+                                            css="${css`
+                                              font-family:
+                                                "Roboto Mono Variable",
+                                                var(--font-family--monospace);
+                                            `}"
+                                          >
+                                            ${coursePendingInvitationEmail.email}
                                           </div>
                                           <div
                                             css="${css`
-                                              font-size: var(--font-size--0-75rem);
+                                              font-size: var(
+                                                --font-size--0-75rem
+                                              );
                                               line-height: var(
                                                 --font-size--0-75rem--line-height
                                               );
-                                              font-weight: var(--font-weight--600);
+                                              font-weight: var(
+                                                --font-weight--600
+                                              );
                                               color: light-dark(
                                                 var(--color--slate--4),
                                                 var(--color--slate--6)
@@ -2535,8 +1863,13 @@ export default async (application: Application): Promise<void> => {
                                               type="button"
                                               class="button button--rectangle button--transparent"
                                               javascript="${javascript`
-                                              radicallyStraightforward.popover({ element: this, trigger: "click" });
-                                            `}"
+                                                radicallyStraightforward.popover(
+                                                  {
+                                                    element: this,
+                                                    trigger: "click",
+                                                  },
+                                                );
+                                              `}"
                                             >
                                               <form>
                                                 <span
@@ -2549,15 +1882,13 @@ export default async (application: Application): Promise<void> => {
                                                   >Role:</span
                                                 >  <input
                                                   type="radio"
-                                                  name="courseParticipations[${courseParticipation.publicId}].courseParticipationRole"
+                                                  name="coursePendingInvitationEmails[${coursePendingInvitationEmail.publicId}].courseParticipationRole"
                                                   value="courseParticipationRoleInstructor"
                                                   required
-                                                  $${
-                                                    courseParticipation.courseParticipationRole ===
-                                                    "courseParticipationRoleInstructor"
-                                                      ? html`checked`
-                                                      : html``
-                                                  }
+                                                  $${coursePendingInvitationEmail.courseParticipationRole ===
+                                                  "courseParticipationRoleInstructor"
+                                                    ? html`checked`
+                                                    : html``}
                                                   hidden
                                                 /><span
                                                   css="${css`
@@ -2568,15 +1899,13 @@ export default async (application: Application): Promise<void> => {
                                                   >Instructor</span
                                                 ><input
                                                   type="radio"
-                                                  name="courseParticipations[${courseParticipation.publicId}].courseParticipationRole"
+                                                  name="coursePendingInvitationEmails[${coursePendingInvitationEmail.publicId}].courseParticipationRole"
                                                   value="courseParticipationRoleStudent"
                                                   required
-                                                  $${
-                                                    courseParticipation.courseParticipationRole ===
-                                                    "courseParticipationRoleStudent"
-                                                      ? html`checked`
-                                                      : html``
-                                                  }
+                                                  $${coursePendingInvitationEmail.courseParticipationRole ===
+                                                  "courseParticipationRoleStudent"
+                                                    ? html`checked`
+                                                    : html``}
                                                   hidden
                                                 /><span
                                                   css="${css`
@@ -2602,10 +1931,16 @@ export default async (application: Application): Promise<void> => {
                                                 type="button"
                                                 class="button button--rectangle button--transparent button--dropdown-menu"
                                                 javascript="${javascript`
-                                                this.onclick = () => {
-                                                  this.closest('[key~="courseParticipation"]').querySelector(${`[name="courseParticipations[${courseParticipation.publicId}].courseParticipationRole"][value="courseParticipationRoleInstructor"]`}).click();
-                                                };
-                                              `}"
+                                                  this.onclick = () => {
+                                                    this.closest(
+                                                      '[key~="coursePendingInvitationEmail"]',
+                                                    )
+                                                      .querySelector(
+                                                        ${`[name="coursePendingInvitationEmails[${coursePendingInvitationEmail.publicId}].courseParticipationRole"][value="courseParticipationRoleInstructor"]`},
+                                                      )
+                                                      .click();
+                                                  };
+                                                `}"
                                               >
                                                 Instructor
                                               </button>
@@ -2613,10 +1948,16 @@ export default async (application: Application): Promise<void> => {
                                                 type="button"
                                                 class="button button--rectangle button--transparent button--dropdown-menu"
                                                 javascript="${javascript`
-                                                this.onclick = () => {
-                                                  this.closest('[key~="courseParticipation"]').querySelector(${`[name="courseParticipations[${courseParticipation.publicId}].courseParticipationRole"][value="courseParticipationRoleStudent"]`}).click();
-                                                };
-                                              `}"
+                                                  this.onclick = () => {
+                                                    this.closest(
+                                                      '[key~="coursePendingInvitationEmail"]',
+                                                    )
+                                                      .querySelector(
+                                                        ${`[name="coursePendingInvitationEmails[${coursePendingInvitationEmail.publicId}].courseParticipationRole"][value="courseParticipationRoleStudent"]`},
+                                                      )
+                                                      .click();
+                                                  };
+                                                `}"
                                               >
                                                 Student
                                               </button>
@@ -2625,306 +1966,138 @@ export default async (application: Application): Promise<void> => {
                                               type="button"
                                               class="button button--rectangle button--transparent"
                                               javascript="${javascript`
-                                              radicallyStraightforward.popover({ element: this, trigger: "click" });
-                                            `}"
+                                                this.onclick = () => {
+                                                  radicallyStraightforward.execute(
+                                                    this.closest(
+                                                      '[type~="form"]',
+                                                    ).insertAdjacentElement(
+                                                      "beforeend",
+                                                      radicallyStraightforward.stringToElement(
+                                                        ${html`
+                                                          <input
+                                                            type="hidden"
+                                                            name="coursePendingInvitationEmailsPublicIdsToRemove[]"
+                                                            value="${coursePendingInvitationEmail.publicId}"
+                                                            javascript="${javascript`
+                                                              this.isModified = true;
+                                                            `}"
+                                                          />
+                                                        `},
+                                                      ),
+                                                    ),
+                                                  );
+                                                  this.closest(
+                                                    '[key~="coursePendingInvitationEmail"]',
+                                                  ).remove();
+                                                };
+                                              `}"
                                             >
                                               Remove
                                             </button>
-                                            <div
-                                              type="popover"
-                                              css="${css`
-                                                display: flex;
-                                                flex-direction: column;
-                                                gap: var(--size--0-5rem);
-                                              `}"
-                                            >
-                                              <div
-                                                css="${css`
-                                                  font-size: var(
-                                                    --font-size--0-75rem
-                                                  );
-                                                  line-height: var(
-                                                    --font-size--0-75rem--line-height
-                                                  );
-                                                  font-weight: var(--font-weight--600);
-                                                  color: light-dark(
-                                                    var(--color--red--5),
-                                                    var(--color--red--5)
-                                                  );
-                                                `}"
-                                              >
-                                                <i
-                                                  class="bi bi-exclamation-triangle-fill"
-                                                ></i
-                                                > Once you remove this course
-                                                participant from the course,
-                                                they may only participate again
-                                                with an invitation.
-                                              </div>
-                                              <div>
-                                                <button
-                                                  type="button"
-                                                  class="button button--rectangle button--red"
-                                                  css="${css`
-                                                    font-size: var(
-                                                      --font-size--0-75rem
-                                                    );
-                                                    line-height: var(
-                                                      --font-size--0-75rem--line-height
-                                                    );
-                                                  `}"
-                                                  javascript="${javascript`
-                                                  this.onclick = () => {
-                                                    radicallyStraightforward.execute(
-                                                      this.closest('[type~="form"]')
-                                                        .insertAdjacentElement(
-                                                          "beforeend",
-                                                          radicallyStraightforward.stringToElement(${html`
-                                                            <input
-                                                              type="hidden"
-                                                              name="courseParticipationsPublicIdsToRemove[]"
-                                                              value="${courseParticipation.publicId}"
-                                                              javascript="${javascript`
-                                                                this.isModified = true;
-                                                              `}"
-                                                            />
-                                                          `})
-                                                        )
-                                                    );
-                                                    this.closest('[key~="courseParticipation"]').remove();
-                                                  };
-                                                `}"
-                                                >
-                                                  Remove course participant
-                                                </button>
-                                              </div>
-                                            </div>
                                           </div>
                                         </div>
-                                      </div>
-                                    `;
-                                  },
-                                )}
-                              `;
-                            })()}
-                            <div
-                              css="${css`
-                                font-size: var(--font-size--0-75rem);
-                                line-height: var(--font-size--0-75rem--line-height);
-                              `}"
-                            >
-                              <button
-                                type="submit"
-                                class="button button--rectangle button--blue"
-                              >
-                                Update course participants
-                              </button>
-                            </div>
-                          </div>
-                        </div>
-                      </details>
-                      <details>
-                        <summary
-                          class="button button--rectangle button--transparent"
-                          css="${css`
-                            font-weight: var(--font-weight--500);
-                          `}"
-                        >
-                          <span
-                            css="${css`
-                              display: inline-block;
-                              transition-property: var(
-                                --transition-property--transform
-                              );
-                              transition-duration: var(
-                                --transition-duration--150ms
-                              );
-                              transition-timing-function: var(
-                                --transition-timing-function--ease-in-out
-                              );
-                              details[open] > summary > & {
-                                rotate: var(--rotate--90deg);
-                              }
-                            `}"
-                          >
-                            <i class="bi bi-chevron-right"></i>
-                          </span>
-                          Forum
-                        </summary>
-                        <div
-                          type="form"
-                          method="PATCH"
-                          action="/courses/${
-                            request.state.course.publicId
-                          }/settings/conversation-tags"
-                          css="${css`
-                            padding: var(--size--0-5rem) var(--size--0rem);
-                            border-bottom: var(--border-width--1px) solid
-                              light-dark(
-                                var(--color--slate--8),
-                                var(--color--slate--2)
-                              );
-                            display: flex;
-                            flex-direction: column;
-                            gap: var(--size--1rem);
-                          `}"
-                          javascript="${javascript`
-                            this.morph = false;
-                            this.onsubmit = () => {
-                              delete this.morph;
-                              for (const element of radicallyStraightforward.children(this)) delete element.isModified;
-                            };
-                          `}"
-                        >
-                          <div
-                            css="${css`
-                              display: flex;
-                              flex-direction: column;
-                              gap: var(--size--0-25rem);
-                            `}"
-                          >
-                            <div
-                              css="${css`
-                                font-size: var(--font-size--0-75rem);
-                                line-height: var(--font-size--0-75rem--line-height);
-                                font-weight: var(--font-weight--600);
-                                color: light-dark(
-                                  var(--color--slate--5),
-                                  var(--color--slate--5)
-                                );
-                              `}"
-                            >
-                              Conversation tags
-                            </div>
-                            <label
-                              class="button button--rectangle button--transparent"
-                            >
-                              <input
-                                type="checkbox"
-                                name="courseForumConversationRequiresTagging"
-                                $${
-                                  Boolean(
-                                    request.state.course
-                                      .courseForumConversationRequiresTagging,
-                                  )
-                                    ? html`checked`
-                                    : html``
-                                }
-                                class="input--checkbox"
-                              />  Tags are required when creating a conversation
-                            </label>
-                          </div>
-                          $${(() => {
-                            const courseForumConversationsTagPartial = (
-                              courseForumConversationsTag?: (typeof request.state.courseForumConversationsTags)[number],
-                            ): HTML =>
-                              html`<div
-                                key="courseForumConversationsTag ${
-                                  courseForumConversationsTag?.publicId ?? ""
-                                }"
-                                css="${css`
-                                  display: flex;
-                                  align-items: center;
-                                  gap: var(--size--0-75rem);
-                                `}"
-                                javascript="${javascript`
-                                if (${courseForumConversationsTag === undefined}) this.isModified = true;
-                              `}"
-                              >
-                                <input
-                                  type="hidden"
-                                  name="courseForumConversationsTagsPublicIds[]"
-                                  $${
-                                    courseForumConversationsTag !== undefined
-                                      ? html`
-                                          value="${courseForumConversationsTag.publicId}"
-                                        `
-                                      : html`
-                                          javascript="${javascript`
-                                        this.setAttribute("value", utilities.randomString());
+                                      `,
+                                    )}
+                                    <div
+                                      css="${css`
+                                        font-size: var(--font-size--0-75rem);
+                                        line-height: var(
+                                          --font-size--0-75rem--line-height
+                                        );
                                       `}"
-                                        `
-                                  }
-                                />
+                                    >
+                                      <button
+                                        type="submit"
+                                        class="button button--rectangle button--blue"
+                                      >
+                                        Update pending invitation emails
+                                      </button>
+                                    </div>
+                                  </div>
+                                </details>
+                              `
+                            : html``;
+                        })()}
+                      </div>
+                      <div
+                        css="${css`
+                          padding: var(--size--0-5rem) var(--size--0rem);
+                          border-bottom: var(--border-width--1px) solid
+                            light-dark(
+                              var(--color--slate--8),
+                              var(--color--slate--2)
+                            );
+                          display: flex;
+                          flex-direction: column;
+                          gap: var(--size--1rem);
+                        `}"
+                      >
+                        $${request.state.course.ltiPlatformId !== null
+                          ? html`
+                              <div
+                                css="${css`
+                                  font-size: var(--font-size--0-75rem);
+                                  line-height: var(
+                                    --font-size--0-75rem--line-height
+                                  );
+                                  display: flex;
+                                  align-items: baseline;
+                                  flex-wrap: wrap;
+                                  column-gap: var(--size--1rem);
+                                  row-gap: var(--size--0-5rem);
+                                `}"
+                              >
                                 <div
-                                  css="${css`
-                                    color: light-dark(
-                                      var(--color--slate--4),
-                                      var(--color--slate--6)
-                                    );
-                                    display: flex;
-                                    flex-direction: column;
-                                    gap: var(--size--0-25rem);
+                                  type="form"
+                                  method="POST"
+                                  action="/courses/${request.state.course
+                                    .publicId}/settings/participations/lti/sync"
+                                  javascript="${javascript`
+                                    this.onsubmit = () => {
+                                      delete this.closest(
+                                        '[key~="courseParticipations"]',
+                                      ).querySelector(
+                                        '[key~="courseParticipations--update"]',
+                                      ).morph;
+                                      delete this.closest(
+                                        '[key~="courseParticipations"]',
+                                      ).querySelector(
+                                        '[key~="courseParticipations--update"]',
+                                      ).isModified;
+                                    };
                                   `}"
                                 >
-                                  <div>
-                                    <button
-                                      type="button"
-                                      class="button button--square button--icon button--transparent"
-                                      javascript="${javascript`
-                                      this.onclick = () => {
-                                        const element = this.closest('[key~="courseForumConversationsTag"]');
-                                        const previousElement = element.previousElementSibling;
-                                        if (previousElement !== null) {
-                                          this.isModified = true;
-                                          previousElement.insertAdjacentElement("beforebegin", element);
-                                        }
-                                      };
-                                    `}"
-                                    >
-                                      <i class="bi bi-caret-up-fill"></i>
-                                    </button>
-                                  </div>
-                                  <div>
-                                    <button
-                                      type="button"
-                                      class="button button--square button--icon button--transparent"
-                                      javascript="${javascript`
-                                      this.onclick = () => {
-                                        const element = this.closest('[key~="courseForumConversationsTag"]');
-                                        const nextElement = element.nextElementSibling;
-                                        if (nextElement !== null) {
-                                          this.isModified = true;
-                                          nextElement.insertAdjacentElement("afterend", element);
-                                        }
-                                      };
-                                    `}"
-                                    >
-                                      <i class="bi bi-caret-down-fill"></i>
-                                    </button>
-                                  </div>
+                                  <button
+                                    type="submit"
+                                    class="button button--rectangle button--blue"
+                                  >
+                                    Sync with Learning Management System (LMS)
+                                  </button>
                                 </div>
+                                <button
+                                  type="button"
+                                  class="button button--rectangle button--red"
+                                  javascript="${javascript`
+                                    radicallyStraightforward.popover({
+                                      element: this,
+                                      trigger: "click",
+                                      remainOpenWhileFocused: true,
+                                    });
+                                  `}"
+                                >
+                                  Disconnect from LMS
+                                </button>
                                 <div
+                                  type="form popover"
+                                  method="DELETE"
+                                  action="/courses/${request.state.course
+                                    .publicId}/settings/participations/lti"
                                   css="${css`
-                                    flex: 1;
                                     display: flex;
                                     flex-direction: column;
                                     gap: var(--size--0-5rem);
                                   `}"
                                 >
-                                  <input
-                                    type="text"
-                                    name="courseForumConversationsTags[${
-                                      courseForumConversationsTag?.publicId ??
-                                      "{tag}"
-                                    }].name"
-                                    value="${courseForumConversationsTag?.name ?? ""}"
-                                    required
-                                    maxlength="2000"
-                                    class="input--text"
-                                    css="${css`
-                                      flex: 1;
-                                    `}"
-                                    $${
-                                      courseForumConversationsTag === undefined
-                                        ? html`
-                                            javascript="${javascript`
-                                          this.setAttribute("name", this.getAttribute("name").replace("{tag}", this.closest('[key~="courseForumConversationsTag"]').querySelector('[name="courseForumConversationsTagsPublicIds[]"]').getAttribute("value")));
-                                        `}"
-                                          `
-                                        : html``
-                                    }
-                                  />
                                   <div
                                     css="${css`
                                       font-size: var(--font-size--0-75rem);
@@ -2933,81 +2106,63 @@ export default async (application: Application): Promise<void> => {
                                       );
                                       font-weight: var(--font-weight--600);
                                       color: light-dark(
-                                        var(--color--slate--4),
-                                        var(--color--slate--6)
+                                        var(--color--red--5),
+                                        var(--color--red--5)
                                       );
-                                      display: flex;
-                                      align-items: baseline;
-                                      flex-wrap: wrap;
-                                      column-gap: var(--size--1rem);
-                                      row-gap: var(--size--0-5rem);
                                     `}"
                                   >
-                                    <label
-                                      class="button button--rectangle button--transparent"
-                                    >
-                                      <input
-                                        type="checkbox"
-                                        name="courseForumConversationsTags[${
-                                          courseForumConversationsTag?.publicId ??
-                                          "{tag}"
-                                        }].privateToCourseParticipationRoleInstructors"
-                                        $${
-                                          Boolean(
-                                            courseForumConversationsTag?.privateToCourseParticipationRoleInstructors ??
-                                            false,
-                                          )
-                                            ? html`checked`
-                                            : html``
-                                        }
-                                        class="input--checkbox"
-                                        $${
-                                          courseForumConversationsTag ===
-                                          undefined
-                                            ? html`
-                                                javascript="${javascript`
-                                              this.setAttribute("name", this.getAttribute("name").replace("{tag}", this.closest('[key~="courseForumConversationsTag"]').querySelector('[name="courseForumConversationsTagsPublicIds[]"]').getAttribute("value")));
-                                            `}"
-                                              `
-                                            : html``
-                                        }
-                                      />  Private to instructors
-                                    </label>
+                                    <i
+                                      class="bi bi-exclamation-triangle-fill"
+                                    ></i
+                                    > Once you disconnect the Courselore course
+                                    from the LMS course, students following the
+                                    resource link from the LMS to Courselore
+                                    will see an error message.
+                                  </div>
+                                  <div>
                                     <button
-                                      type="button"
-                                      class="button button--rectangle button--transparent"
-                                      javascript="${javascript`
-                                      if (${
-                                        courseForumConversationsTag !==
-                                          undefined &&
-                                        application.database.get(
-                                          sql`
-                                            select true
-                                            from "courseForumConversationTaggings"
-                                            join "courseForumConversations" on
-                                              "courseForumConversationTaggings"."courseForumConversation" = "courseForumConversations"."id" and
-                                              "courseForumConversations"."course" = ${request.state.course!.id}
-                                            where "courseForumConversationTaggings"."courseForumConversationsTag" = ${courseForumConversationsTag.id};
-                                          `,
-                                        ) !== undefined
-                                      })
-                                        radicallyStraightforward.popover({ element: this, trigger: "click" });
-                                      else 
-                                        this.onclick = () => {
-                                          this.nextElementSibling.querySelector("button").click();
-                                        };
-                                    `}"
-                                    >
-                                      Remove
-                                    </button>
-                                    <div
-                                      type="popover"
+                                      type="submit"
+                                      class="button button--rectangle button--red"
                                       css="${css`
-                                        display: flex;
-                                        flex-direction: column;
-                                        gap: var(--size--0-5rem);
+                                        font-size: var(--font-size--0-75rem);
+                                        line-height: var(
+                                          --font-size--0-75rem--line-height
+                                        );
                                       `}"
                                     >
+                                      Disconnect from LMS
+                                    </button>
+                                  </div>
+                                </div>
+                              </div>
+                              $${(() => {
+                                const courseParticipations =
+                                  application.database.all<{
+                                    id: number;
+                                    publicId: string;
+                                    user: number;
+                                    courseParticipationRole:
+                                      | "courseParticipationRoleInstructor"
+                                      | "courseParticipationRoleStudent";
+                                  }>(sql`
+                                    select
+                                      "courseParticipations"."id" as "id",
+                                      "courseParticipations"."publicId" as "publicId",
+                                      "courseParticipations"."user" as "user",
+                                      "courseParticipations"."courseParticipationRole" as "courseParticipationRole"
+                                    from
+                                      "courseParticipations"
+                                      join "users" on "courseParticipations"."user" = "users"."id"
+                                    where
+                                      "courseParticipations"."course" = ${request
+                                        .state.course.id}
+                                      and "courseParticipations"."ltiState" = 'ltiStateMissingInLMS'
+                                    order by
+                                      "courseParticipations"."courseParticipationRole" = 'courseParticipationRoleInstructor' desc,
+                                      "users"."name" asc;
+                                  `);
+                                return 0 < courseParticipations.length
+                                  ? html`
                                       <div
                                         css="${css`
                                           font-size: var(--font-size--0-75rem);
@@ -3024,757 +2179,534 @@ export default async (application: Application): Promise<void> => {
                                         <i
                                           class="bi bi-exclamation-triangle-fill"
                                         ></i
-                                        > The tag will be removed from the
-                                        conversations that use it, but the
-                                        conversations themselves will be
-                                        preserved.
+                                        > The following course participants are
+                                        missing in the LMS
                                       </div>
-                                      <div>
-                                        <button
-                                          type="button"
-                                          class="button button--rectangle button--red"
+                                      <div
+                                        type="form"
+                                        method="PATCH"
+                                        action="/courses/${request.state.course
+                                          .publicId}/settings/participations/lti/sync/missing"
+                                        css="${css`
+                                          display: flex;
+                                          flex-direction: column;
+                                          gap: var(--size--1rem);
+                                        `}"
+                                        javascript="${javascript`
+                                          this.onsubmit = () => {
+                                            delete this.closest(
+                                              '[key~="courseParticipations"]',
+                                            ).querySelector(
+                                              '[key~="courseParticipations--update"]',
+                                            ).morph;
+                                            delete this.closest(
+                                              '[key~="courseParticipations"]',
+                                            ).querySelector(
+                                              '[key~="courseParticipations--update"]',
+                                            ).isModified;
+                                          };
+                                        `}"
+                                      >
+                                        $${courseParticipations.map(
+                                          (courseParticipation) => {
+                                            const user =
+                                              application.database.get<{
+                                                id: number;
+                                                publicId: string;
+                                                name: string;
+                                                email: string;
+                                                avatarColor:
+                                                  | "red"
+                                                  | "orange"
+                                                  | "amber"
+                                                  | "yellow"
+                                                  | "lime"
+                                                  | "green"
+                                                  | "emerald"
+                                                  | "teal"
+                                                  | "cyan"
+                                                  | "sky"
+                                                  | "blue"
+                                                  | "indigo"
+                                                  | "violet"
+                                                  | "purple"
+                                                  | "fuchsia"
+                                                  | "pink"
+                                                  | "rose";
+                                                avatarImage: string | null;
+                                              }>(sql`
+                                                select
+                                                  "id",
+                                                  "publicId",
+                                                  "name",
+                                                  "email",
+                                                  "avatarColor",
+                                                  "avatarImage"
+                                                from
+                                                  "users"
+                                                where
+                                                  "id" = ${courseParticipation.user};
+                                              `);
+                                            if (user === undefined)
+                                              throw new Error();
+                                            return html`
+                                              <div
+                                                key="courseParticipation ${courseParticipation.publicId}"
+                                                css="${css`
+                                                  display: flex;
+                                                  align-items: center;
+                                                  gap: var(--size--0-75rem);
+                                                `}"
+                                              >
+                                                <input
+                                                  type="hidden"
+                                                  name="courseParticipationsPublicIds[]"
+                                                  value="${courseParticipation.publicId}"
+                                                />
+                                                <div>
+                                                  $${application.partials.userAvatar(
+                                                    {
+                                                      user,
+                                                      size: 9,
+                                                    },
+                                                  )}
+                                                </div>
+                                                <div
+                                                  css="${css`
+                                                    display: flex;
+                                                    flex-direction: column;
+                                                    gap: var(--size--0-25rem);
+                                                  `}"
+                                                >
+                                                  <div>
+                                                    <span
+                                                      css="${css`
+                                                        font-weight: var(
+                                                          --font-weight--500
+                                                        );
+                                                      `}"
+                                                      >${user.name}</span
+                                                    >  <span
+                                                      css="${css`
+                                                        font-family:
+                                                          "Roboto Mono Variable",
+                                                          var(
+                                                            --font-family--monospace
+                                                          );
+                                                        font-size: var(
+                                                          --font-size--0-75rem
+                                                        );
+                                                        line-height: var(
+                                                          --font-size--0-75rem--line-height
+                                                        );
+                                                        color: light-dark(
+                                                          var(
+                                                            --color--slate--4
+                                                          ),
+                                                          var(--color--slate--6)
+                                                        );
+                                                      `}"
+                                                      >${`<${user.email}>`}</span
+                                                    >
+                                                  </div>
+                                                  <div
+                                                    css="${css`
+                                                      font-size: var(
+                                                        --font-size--0-75rem
+                                                      );
+                                                      line-height: var(
+                                                        --font-size--0-75rem--line-height
+                                                      );
+                                                      font-weight: var(
+                                                        --font-weight--600
+                                                      );
+                                                      color: light-dark(
+                                                        var(--color--slate--4),
+                                                        var(--color--slate--6)
+                                                      );
+                                                      display: flex;
+                                                      align-items: baseline;
+                                                      flex-wrap: wrap;
+                                                      column-gap: var(
+                                                        --size--1rem
+                                                      );
+                                                      row-gap: var(
+                                                        --size--0-5rem
+                                                      );
+                                                    `}"
+                                                  >
+                                                    <span>
+                                                      <span
+                                                        css="${css`
+                                                          color: light-dark(
+                                                            var(
+                                                              --color--slate--5
+                                                            ),
+                                                            var(
+                                                              --color--slate--5
+                                                            )
+                                                          );
+                                                        `}"
+                                                        >Role:</span
+                                                      >  $${courseParticipation.courseParticipationRole ===
+                                                      "courseParticipationRoleInstructor"
+                                                        ? html`Instructor`
+                                                        : html`Student`}
+                                                    </span>
+                                                    <label
+                                                      class="button button--rectangle button--transparent"
+                                                      css="${css`
+                                                        color: light-dark(
+                                                          var(
+                                                            --color--green--5
+                                                          ),
+                                                          var(--color--green--5)
+                                                        );
+                                                      `}"
+                                                    >
+                                                      <input
+                                                        type="radio"
+                                                        name="courseParticipations[${courseParticipation.publicId}].action"
+                                                        value="keep"
+                                                        required
+                                                        class="input--radio"
+                                                      />  Keep
+                                                    </label>
+                                                    <label
+                                                      class="button button--rectangle button--transparent"
+                                                      css="${css`
+                                                        color: light-dark(
+                                                          var(--color--red--5),
+                                                          var(--color--red--5)
+                                                        );
+                                                      `}"
+                                                    >
+                                                      <input
+                                                        type="radio"
+                                                        name="courseParticipations[${courseParticipation.publicId}].action"
+                                                        value="remove"
+                                                        required
+                                                        class="input--radio"
+                                                      />  Remove
+                                                    </label>
+                                                  </div>
+                                                </div>
+                                              </div>
+                                            `;
+                                          },
+                                        )}
+                                        <div
                                           css="${css`
-                                            font-size: var(--font-size--0-75rem);
+                                            font-size: var(
+                                              --font-size--0-75rem
+                                            );
                                             line-height: var(
                                               --font-size--0-75rem--line-height
                                             );
                                           `}"
-                                          javascript="${javascript`
-                                          this.onclick = () => {
-                                            if (${courseForumConversationsTag !== undefined})
-                                              radicallyStraightforward.execute(
-                                                this.closest('[type~="form"]')
-                                                  .insertAdjacentElement(
-                                                    "beforeend",
-                                                    radicallyStraightforward.stringToElement(html\`
-                                                      <input
-                                                        type="hidden"
-                                                        name="courseForumConversationsTagsPublicIdsToRemove[]"
-                                                        value="\${this.closest('[key~="courseForumConversationsTag"]').querySelector('[name="courseForumConversationsTagsPublicIds[]"]').getAttribute("value")}"
-                                                        javascript="\${${javascript`
-                                                          this.isModified = true;
-                                                        `}}"
-                                                      />
-                                                    \`)
-                                                  )
-                                              );
-                                            this.closest('[key~="courseForumConversationsTag"]').remove();
-                                          };
-                                        `}"
                                         >
-                                          Remove tag
-                                        </button>
+                                          <button
+                                            type="button"
+                                            class="button button--rectangle button--blue"
+                                            javascript="${javascript`
+                                              radicallyStraightforward.popover({
+                                                element: this,
+                                                trigger: "click",
+                                              });
+                                            `}"
+                                          >
+                                            Update course participants missing
+                                            in LMS
+                                          </button>
+                                          <div
+                                            type="popover"
+                                            css="${css`
+                                              display: flex;
+                                              flex-direction: column;
+                                              gap: var(--size--0-5rem);
+                                            `}"
+                                          >
+                                            <div
+                                              css="${css`
+                                                font-size: var(
+                                                  --font-size--0-75rem
+                                                );
+                                                line-height: var(
+                                                  --font-size--0-75rem--line-height
+                                                );
+                                                font-weight: var(
+                                                  --font-weight--600
+                                                );
+                                                color: light-dark(
+                                                  var(--color--red--5),
+                                                  var(--color--red--5)
+                                                );
+                                              `}"
+                                            >
+                                              <i
+                                                class="bi bi-exclamation-triangle-fill"
+                                              ></i
+                                              > The participants that you remove
+                                              from the course may only
+                                              participate again with an
+                                              invitation.
+                                            </div>
+                                            <div>
+                                              <button
+                                                type="submit"
+                                                class="button button--rectangle button--red"
+                                                css="${css`
+                                                  font-size: var(
+                                                    --font-size--0-75rem
+                                                  );
+                                                  line-height: var(
+                                                    --font-size--0-75rem--line-height
+                                                  );
+                                                `}"
+                                              >
+                                                Update course participants
+                                                missing in LMS
+                                              </button>
+                                            </div>
+                                          </div>
+                                        </div>
                                       </div>
-                                    </div>
-                                  </div>
-                                </div>
-                              </div>`;
+                                      <hr class="separator" />
+                                    `
+                                  : html``;
+                              })()}
+                            `
+                          : html``}
+                        <div
+                          key="courseParticipations--update"
+                          type="form"
+                          method="PATCH"
+                          action="/courses/${request.state.course
+                            .publicId}/settings/participations"
+                          css="${css`
+                            display: flex;
+                            flex-direction: column;
+                            gap: var(--size--1rem);
+                          `}"
+                          javascript="${javascript`
+                            this.morph = false;
+                            this.onsubmit = () => {
+                              delete this.morph;
+                            };
+                          `}"
+                        >
+                          $${(() => {
+                            const courseParticipations =
+                              application.database.all<{
+                                id: number;
+                                publicId: string;
+                                user: number;
+                                courseParticipationRole:
+                                  | "courseParticipationRoleInstructor"
+                                  | "courseParticipationRoleStudent";
+                              }>(sql`
+                                select
+                                  "courseParticipations"."id" as "id",
+                                  "courseParticipations"."publicId" as "publicId",
+                                  "courseParticipations"."user" as "user",
+                                  "courseParticipations"."courseParticipationRole" as "courseParticipationRole"
+                                from
+                                  "courseParticipations"
+                                  join "users" on "courseParticipations"."user" = "users"."id"
+                                where
+                                  "courseParticipations"."course" = ${request
+                                    .state.course.id}
+                                order by
+                                  "courseParticipations"."courseParticipationRole" = 'courseParticipationRoleInstructor' desc,
+                                  "users"."name" asc;
+                              `);
+                            const courseParticipationsCourseParticipationRoleInstructors =
+                              courseParticipations.filter(
+                                (courseParticipation) =>
+                                  courseParticipation.courseParticipationRole ===
+                                  "courseParticipationRoleInstructor",
+                              );
+                            const courseParticipationsCourseParticipationRoleStudents =
+                              courseParticipations.filter(
+                                (courseParticipation) =>
+                                  courseParticipation.courseParticipationRole ===
+                                  "courseParticipationRoleStudent",
+                              );
                             return html`
-                              <!-- prettier-ignore -->
-                              <div
-                                key="courseForumConversationsTags"
-                                css="${css`
-                                display: flex;
-                                flex-direction: column;
-                                gap: var(--size--1rem);
-
-                                &:empty {
-                                  display: none;
-                                }
-                              `}"
-                              >$${request.state.courseForumConversationsTags.map(
-                                (courseForumConversationsTag) =>
-                                  courseForumConversationsTagPartial(
-                                    courseForumConversationsTag,
-                                  ),
-                              )}</div>
                               <div
                                 css="${css`
                                   font-size: var(--font-size--0-75rem);
-                                  line-height: var(--font-size--0-75rem--line-height);
-                                  font-weight: var(--font-weight--600);
+                                  line-height: var(
+                                    --font-size--0-75rem--line-height
+                                  );
                                   color: light-dark(
                                     var(--color--slate--4),
                                     var(--color--slate--6)
                                   );
                                 `}"
                               >
-                                <button
-                                  type="button"
-                                  class="button button--rectangle button--transparent"
-                                  javascript="${javascript`
-                                  this.onclick = () => {
-                                    radicallyStraightforward.execute(
-                                      this.closest('[type~="form"]')
-                                        .querySelector('[key~="courseForumConversationsTags"]')
-                                        .insertAdjacentElement(
-                                          "beforeend",
-                                          radicallyStraightforward.stringToElement(${courseForumConversationsTagPartial()})
-                                        )
-                                    );
-                                  };
-                                `}"
-                                >
-                                  Add tag
-                                </button>
+                                ${String(courseParticipations.length)} course
+                                participant${courseParticipations.length === 1
+                                  ? ""
+                                  : "s"} /
+                                ${String(
+                                  courseParticipationsCourseParticipationRoleInstructors.length,
+                                )}
+                                instructor${courseParticipationsCourseParticipationRoleInstructors.length ===
+                                1
+                                  ? ""
+                                  : "s"} ·
+                                ${String(
+                                  courseParticipationsCourseParticipationRoleStudents.length,
+                                )}
+                                student${courseParticipationsCourseParticipationRoleStudents.length ===
+                                1
+                                  ? ""
+                                  : "s"} /
+                                ${String(
+                                  courseParticipations.filter(
+                                    (courseParticipation) =>
+                                      application.database.get(sql`
+                                        select
+                                          true
+                                        from
+                                          "userSessions"
+                                        where
+                                          "user" = ${courseParticipation.user}
+                                          and
+                                          ${Temporal.Now.instant()
+                                            .subtract({ minutes: 6 })
+                                            .toString()} < "lastUsedAt";
+                                      `) !== undefined,
+                                  ).length,
+                                )}
+                                online
                               </div>
-                            `;
-                          })()}
-                          <div
-                            css="${css`
-                              font-size: var(--font-size--0-75rem);
-                              line-height: var(--font-size--0-75rem--line-height);
-                            `}"
-                          >
-                            <button
-                              type="submit"
-                              class="button button--rectangle button--blue"
-                            >
-                              Update conversation tags
-                            </button>
-                          </div>
-                        </div>
-                      </details>
-                      <details
-                        $${
-                          request.search.section === "courseAISources"
-                            ? html`open`
-                            : html``
-                        }
-                      >
-                        <summary
-                          class="button button--rectangle button--transparent"
-                          css="${css`
-                            font-weight: var(--font-weight--500);
-                          `}"
-                        >
-                          <span
-                            css="${css`
-                              display: inline-block;
-                              transition-property: var(
-                                --transition-property--transform
-                              );
-                              transition-duration: var(
-                                --transition-duration--150ms
-                              );
-                              transition-timing-function: var(
-                                --transition-timing-function--ease-in-out
-                              );
-                              details[open] > summary > & {
-                                rotate: var(--rotate--90deg);
-                              }
-                            `}"
-                          >
-                            <i class="bi bi-chevron-right"></i>
-                          </span>
-                          Course AI
-                        </summary>
-                        <div
-                          css="${css`
-                            display: flex;
-                            flex-direction: column;
-                            gap: var(--size--0-5rem);
-                          `}"
-                        >
-                          <div
-                            css="${css`
-                              padding: var(--size--0-5rem) var(--size--0rem);
-                              border-bottom: var(--border-width--1px) solid
-                                light-dark(
-                                  var(--color--slate--8),
-                                  var(--color--slate--2)
-                                );
-                              display: flex;
-                              flex-direction: column;
-                              gap: var(--size--1rem);
-                            `}"
-                          >
-                            <div
-                              type="form"
-                              method="PATCH"
-                              action="/courses/${
-                                request.state.course.publicId
-                              }/settings/course-ai"
-                              css="${css`
-                                display: flex;
-                                flex-direction: column;
-                                gap: var(--size--1rem);
-                              `}"
-                            >
-                              <label
-                                class="button button--rectangle button--transparent"
-                              >
-                                <input
-                                  type="checkbox"
-                                  name="courseAIEnabled"
-                                  $${
-                                    Boolean(
-                                      request.state.course.courseAIEnabled,
-                                    )
-                                      ? html`checked`
-                                      : html``
-                                  }
-                                  class="input--checkbox"
-                                />  Enable Course AI
-                              </label>
-                              <div
-                                css="${css`
-                                  font-size: var(--font-size--0-75rem);
-                                  line-height: var(--font-size--0-75rem--line-height);
-                                `}"
-                              >
-                                <button
-                                  type="submit"
-                                  class="button button--rectangle button--blue"
-                                >
-                                  Update Course AI
-                                </button>
-                              </div>
-                            </div>
-                          </div>
-                          $${
-                            Boolean(request.state.course.courseAIEnabled)
-                              ? html`
-                                  <details>
-                                    <summary
-                                      class="button button--rectangle button--transparent"
-                                      css="${css`
-                                        font-size: var(--font-size--0-75rem);
-                                        line-height: var(
-                                          --font-size--0-75rem--line-height
-                                        );
-                                        font-weight: var(--font-weight--600);
-                                        color: light-dark(
-                                          var(--color--slate--4),
-                                          var(--color--slate--6)
-                                        );
-                                      `}"
-                                    >
-                                      <span
-                                        css="${css`
-                                          display: inline-block;
-                                          transition-property: var(
-                                            --transition-property--transform
-                                          );
-                                          transition-duration: var(
-                                            --transition-duration--150ms
-                                          );
-                                          transition-timing-function: var(
-                                            --transition-timing-function--ease-in-out
-                                          );
-                                          details[open] > summary > & {
-                                            rotate: var(--rotate--90deg);
-                                          }
-                                        `}"
-                                      >
-                                        <i class="bi bi-chevron-right"></i>
-                                      </span>
-                                      Course AI provider
-                                    </summary>
+                              $${courseParticipations.map(
+                                (courseParticipation) => {
+                                  const user = application.database.get<{
+                                    id: number;
+                                    publicId: string;
+                                    name: string;
+                                    email: string;
+                                    avatarColor:
+                                      | "red"
+                                      | "orange"
+                                      | "amber"
+                                      | "yellow"
+                                      | "lime"
+                                      | "green"
+                                      | "emerald"
+                                      | "teal"
+                                      | "cyan"
+                                      | "sky"
+                                      | "blue"
+                                      | "indigo"
+                                      | "violet"
+                                      | "purple"
+                                      | "fuchsia"
+                                      | "pink"
+                                      | "rose";
+                                    avatarImage: string | null;
+                                  }>(sql`
+                                    select
+                                      "id",
+                                      "publicId",
+                                      "name",
+                                      "email",
+                                      "avatarColor",
+                                      "avatarImage"
+                                    from
+                                      "users"
+                                    where
+                                      "id" = ${courseParticipation.user};
+                                  `);
+                                  if (user === undefined) throw new Error();
+                                  return html`
                                     <div
-                                      type="form"
-                                      method="PATCH"
-                                      action="/courses/${
-                                        request.state.course.publicId
-                                      }/settings/course-ai-provider"
+                                      key="courseParticipation ${courseParticipation.publicId}"
                                       css="${css`
-                                        padding: var(--size--0-5rem) var(--size--0rem);
-                                        border-bottom: var(--border-width--1px)
-                                          solid
-                                          light-dark(
-                                            var(--color--slate--8),
-                                            var(--color--slate--2)
-                                          );
                                         display: flex;
-                                        flex-direction: column;
-                                        gap: var(--size--1rem);
-                                      `}"
-                                      javascript="${javascript`
-                                        this.onsubmit = () => {
-                                          this.querySelector('[name="courseAIProviderAPIKey"]').value = "";
-                                        };
+                                        align-items: center;
+                                        gap: var(--size--0-75rem);
                                       `}"
                                     >
-                                      <div
-                                        css="${css`
-                                          font-size: var(--font-size--0-75rem);
-                                          line-height: var(
-                                            --font-size--0-75rem--line-height
-                                          );
-                                          color: light-dark(
-                                            var(--color--slate--4),
-                                            var(--color--slate--6)
-                                          );
-                                        `}"
-                                      >
-                                        Bring your own LLM API key for all
-                                        course participants.
+                                      <input
+                                        type="hidden"
+                                        name="courseParticipationsPublicIds[]"
+                                        value="${courseParticipation.publicId}"
+                                      />
+                                      <div>
+                                        $${application.partials.userAvatar({
+                                          user,
+                                          size: 9,
+                                        })}
                                       </div>
-                                      <label
-                                        class="button button--rectangle button--transparent"
-                                      >
-                                        <input
-                                          type="checkbox"
-                                          name="courseAIProviderEnabled"
-                                          $${
-                                            typeof request.state.course
-                                              .courseAIProviderType === "string"
-                                              ? html`checked`
-                                              : html``
-                                          }
-                                          class="input--checkbox"
-                                          javascript="${javascript`
-                                            this.oninput = () => {
-                                              if (this.checked) {
-                                                this.closest('[type="form"]').querySelector('[key~="courseAIProviderType"]').removeAttribute("disabled");
-                                                this.closest('[type="form"]').querySelector('[key~="courseAIProviderType"]').removeAttribute("hidden");
-                                                this.closest('[type="form"]').querySelector('[name="courseAIProviderAPIKey"]').closest("label").removeAttribute("disabled");
-                                                this.closest('[type="form"]').querySelector('[name="courseAIProviderAPIKey"]').closest("label").removeAttribute("hidden");
-                                                if (this.closest('[type="form"]').querySelector('[name="courseAIProviderType"]:checked').value === "openAICompatible") {
-                                                  this.closest('[type="form"]').querySelector('[name="courseAIProviderBaseURL"]').closest("label").removeAttribute("disabled");
-                                                  this.closest('[type="form"]').querySelector('[name="courseAIProviderBaseURL"]').closest("label").removeAttribute("hidden");
-                                                  this.closest('[type="form"]').querySelector('[name="courseAIProviderModel"]').closest("label").removeAttribute("disabled");
-                                                  this.closest('[type="form"]').querySelector('[name="courseAIProviderModel"]').closest("label").removeAttribute("hidden");
-                                                }
-                                              } else {
-                                                this.closest('[type="form"]').querySelector('[key~="courseAIProviderType"]').setAttribute("disabled", "");
-                                                this.closest('[type="form"]').querySelector('[key~="courseAIProviderType"]').setAttribute("hidden", "");
-                                                this.closest('[type="form"]').querySelector('[name="courseAIProviderAPIKey"]').closest("label").setAttribute("disabled", "");
-                                                this.closest('[type="form"]').querySelector('[name="courseAIProviderAPIKey"]').closest("label").setAttribute("hidden", "");
-                                                this.closest('[type="form"]').querySelector('[name="courseAIProviderBaseURL"]').closest("label").setAttribute("disabled", "");
-                                                this.closest('[type="form"]').querySelector('[name="courseAIProviderBaseURL"]').closest("label").setAttribute("hidden", "");
-                                                this.closest('[type="form"]').querySelector('[name="courseAIProviderModel"]').closest("label").setAttribute("disabled", "");
-                                                this.closest('[type="form"]').querySelector('[name="courseAIProviderModel"]').closest("label").setAttribute("hidden", "");
-                                              }
-                                            };
-                                          `}"
-                                        />
-                                        Enable
-                                      </label>
                                       <div
-                                        key="courseAIProviderType"
                                         css="${css`
                                           display: flex;
                                           flex-direction: column;
                                           gap: var(--size--0-25rem);
                                         `}"
-                                        $${typeof request.state.course.courseAIProviderType !== "string" ? html`disabled hidden` : html``}
                                       >
-                                        <div
-                                          css="${css`
-                                            font-size: var(--font-size--0-75rem);
-                                            line-height: var(
-                                              --font-size--0-75rem--line-height
-                                            );
-                                            font-weight: var(--font-weight--600);
-                                            color: light-dark(
-                                              var(--color--slate--5),
-                                              var(--color--slate--5)
-                                            );
-                                          `}"
-                                        >
-                                          Provider
-                                        </div>
-                                        <form
-                                          css="${css`
-                                            display: flex;
-                                            flex-direction: column;
-                                            gap: var(--size--0-5rem);
-                                          `}"
-                                        >
-                                          <label
-                                            class="button button--rectangle button--transparent"
-                                          >
-                                            <input
-                                              type="radio"
-                                              name="courseAIProviderType"
-                                              value="openAI"
-                                              $${
-                                                request.state.course
-                                                  .courseAIProviderType ===
-                                                  null ||
-                                                request.state.course
-                                                  .courseAIProviderType ===
-                                                  "openAI"
-                                                  ? html`checked`
-                                                  : html``
-                                              }
-                                              required
-                                              class="input--radio"
-                                              javascript="${javascript`
-                                                this.oninput = () => {
-                                                    this.closest('[type="form"]').querySelector('[name="courseAIProviderBaseURL"]').closest("label").setAttribute("disabled", "");
-                                                    this.closest('[type="form"]').querySelector('[name="courseAIProviderBaseURL"]').closest("label").setAttribute("hidden", "");
-                                                    this.closest('[type="form"]').querySelector('[name="courseAIProviderModel"]').closest("label").setAttribute("disabled", "");
-                                                    this.closest('[type="form"]').querySelector('[name="courseAIProviderModel"]').closest("label").setAttribute("hidden", "");
-                                                };
-                                              `}"
-                                            />  OpenAI
-                                          </label>
-                                          <label
-                                            class="button button--rectangle button--transparent"
-                                          >
-                                            <input
-                                              type="radio"
-                                              name="courseAIProviderType"
-                                              value="anthropic"
-                                              $${
-                                                request.state.course
-                                                  .courseAIProviderType ===
-                                                "anthropic"
-                                                  ? html`checked`
-                                                  : html``
-                                              }
-                                              required
-                                              class="input--radio"
-                                              javascript="${javascript`
-                                                this.oninput = () => {
-                                                    this.closest('[type="form"]').querySelector('[name="courseAIProviderBaseURL"]').closest("label").setAttribute("disabled", "");
-                                                    this.closest('[type="form"]').querySelector('[name="courseAIProviderBaseURL"]').closest("label").setAttribute("hidden", "");
-                                                    this.closest('[type="form"]').querySelector('[name="courseAIProviderModel"]').closest("label").setAttribute("disabled", "");
-                                                    this.closest('[type="form"]').querySelector('[name="courseAIProviderModel"]').closest("label").setAttribute("hidden", "");
-                                                };
-                                              `}"
-                                            />  Anthropic
-                                          </label>
-                                          <label
-                                            class="button button--rectangle button--transparent"
-                                          >
-                                            <input
-                                              type="radio"
-                                              name="courseAIProviderType"
-                                              value="google"
-                                              $${
-                                                request.state.course
-                                                  .courseAIProviderType ===
-                                                "google"
-                                                  ? html`checked`
-                                                  : html``
-                                              }
-                                              required
-                                              class="input--radio"
-                                              javascript="${javascript`
-                                                this.oninput = () => {
-                                                    this.closest('[type="form"]').querySelector('[name="courseAIProviderBaseURL"]').closest("label").setAttribute("disabled", "");
-                                                    this.closest('[type="form"]').querySelector('[name="courseAIProviderBaseURL"]').closest("label").setAttribute("hidden", "");
-                                                    this.closest('[type="form"]').querySelector('[name="courseAIProviderModel"]').closest("label").setAttribute("disabled", "");
-                                                    this.closest('[type="form"]').querySelector('[name="courseAIProviderModel"]').closest("label").setAttribute("hidden", "");
-                                                };
-                                              `}"
-                                            />  Google
-                                          </label>
-                                          <label
-                                            class="button button--rectangle button--transparent"
-                                          >
-                                            <input
-                                              type="radio"
-                                              name="courseAIProviderType"
-                                              value="openAICompatible"
-                                              $${
-                                                request.state.course
-                                                  .courseAIProviderType ===
-                                                "openAICompatible"
-                                                  ? html`checked`
-                                                  : html``
-                                              }
-                                              required
-                                              class="input--radio"
-                                              javascript="${javascript`
-                                                this.oninput = () => {
-                                                    this.closest('[type="form"]').querySelector('[name="courseAIProviderBaseURL"]').closest("label").removeAttribute("disabled");
-                                                    this.closest('[type="form"]').querySelector('[name="courseAIProviderBaseURL"]').closest("label").removeAttribute("hidden");
-                                                    this.closest('[type="form"]').querySelector('[name="courseAIProviderModel"]').closest("label").removeAttribute("disabled");
-                                                    this.closest('[type="form"]').querySelector('[name="courseAIProviderModel"]').closest("label").removeAttribute("hidden");
-                                                };
-                                              `}"
-                                            />  OpenAI Compatible
-                                          </label>
-                                        </form>
-                                      </div>
-                                      <label
-                                        $${typeof request.state.course.courseAIProviderType !== "string" ? html`disabled hidden` : html``}
-                                      >
-                                        <div
-                                          css="${css`
-                                            font-size: var(--font-size--0-75rem);
-                                            line-height: var(
-                                              --font-size--0-75rem--line-height
-                                            );
-                                            font-weight: var(--font-weight--600);
-                                            color: light-dark(
-                                              var(--color--slate--5),
-                                              var(--color--slate--5)
-                                            );
-                                          `}"
-                                        >
-                                          API key
-                                        </div>
-                                        <div
-                                          css="${css`
-                                            display: flex;
-                                          `}"
-                                        >
-                                          <input
-                                            type="password"
-                                            name="courseAIProviderAPIKey"
-                                            $${
-                                              typeof request.state.course
-                                                .courseAIProviderAPIKeyEncrypted !==
-                                              "string"
-                                                ? html`required`
-                                                : /* prettier-ignore */ html`
-                                                    placeholder="Leave blank to keep the current API key"
-                                                  `
-                                            }
-                                            maxlength="2000"
-                                            class="input--text"
+                                        <div>
+                                          <span
                                             css="${css`
-                                              flex: 1;
+                                              font-weight: var(
+                                                --font-weight--500
+                                              );
                                             `}"
-                                          />
-                                        </div>
-                                      </label>
-                                      <label
-                                        $${typeof request.state.course.courseAIProviderBaseURL !== "string" ? html`disabled hidden` : html``}
-                                      >
-                                        <div
-                                          css="${css`
-                                            font-size: var(--font-size--0-75rem);
-                                            line-height: var(
-                                              --font-size--0-75rem--line-height
-                                            );
-                                            font-weight: var(--font-weight--600);
-                                            color: light-dark(
-                                              var(--color--slate--5),
-                                              var(--color--slate--5)
-                                            );
-                                          `}"
-                                        >
-                                          Base URL
-                                        </div>
-                                        <div
-                                          css="${css`
-                                            display: flex;
-                                          `}"
-                                        >
-                                          <input
-                                            type="text"
-                                            inputmode="url"
-                                            autocapitalize="off"
-                                            autocorrect="off"
-                                            spellcheck="false"
-                                            name="courseAIProviderBaseURL"
-                                            placeholder="https://api.example.com/v1"
-                                            $${
-                                              typeof request.state.course
-                                                .courseAIProviderBaseURL ===
-                                              "string"
-                                                ? html`value="${request.state.course.courseAIProviderBaseURL}"`
-                                                : html``
-                                            }
-                                            maxlength="2000"
-                                            required
-                                            class="input--text"
+                                            >${user.name}</span
+                                          >  <span
                                             css="${css`
-                                              flex: 1;
+                                              font-family:
+                                                "Roboto Mono Variable",
+                                                var(--font-family--monospace);
+                                              font-size: var(
+                                                --font-size--0-75rem
+                                              );
+                                              line-height: var(
+                                                --font-size--0-75rem--line-height
+                                              );
+                                              color: light-dark(
+                                                var(--color--slate--4),
+                                                var(--color--slate--6)
+                                              );
                                             `}"
-                                            javascript="${javascript`
-                                              this.onvalidate = () => {
-                                                try {
-                                                  const url = new URL(this.value);
-                                                  if (url.protocol !== "https:" || url.hostname === "localhost" || url.hostname === "127.0.0.1")
-                                                    throw new Error();
-                                                } catch {
-                                                  throw new radicallyStraightforward.ValidationError("Invalid URL.");
-                                                }
-                                              };
-                                            `}"
-                                          />
+                                            >${`<${user.email}>`}</span
+                                          >
                                         </div>
-                                      </label>
-                                      <label
-                                        $${typeof request.state.course.courseAIProviderBaseURL !== "string" ? html`disabled hidden` : html``}
-                                      >
                                         <div
                                           css="${css`
-                                            font-size: var(--font-size--0-75rem);
+                                            font-size: var(
+                                              --font-size--0-75rem
+                                            );
                                             line-height: var(
                                               --font-size--0-75rem--line-height
                                             );
-                                            font-weight: var(--font-weight--600);
-                                            color: light-dark(
-                                              var(--color--slate--5),
-                                              var(--color--slate--5)
+                                            font-weight: var(
+                                              --font-weight--600
                                             );
-                                          `}"
-                                        >
-                                          Model
-                                        </div>
-                                        <div
-                                          css="${css`
-                                            display: flex;
-                                          `}"
-                                        >
-                                          <input
-                                            type="text"
-                                            name="courseAIProviderModel"
-                                            placeholder="meta-llama/Llama-3-70b-chat-hf"
-                                            $${
-                                              typeof request.state.course
-                                                .courseAIProviderModel ===
-                                              "string"
-                                                ? html`value="${request.state.course.courseAIProviderModel}"`
-                                                : html``
-                                            }
-                                            maxlength="2000"
-                                            required
-                                            class="input--text"
-                                            css="${css`
-                                              flex: 1;
-                                            `}"
-                                          />
-                                        </div>
-                                      </label>
-                                      <div
-                                        css="${css`
-                                          font-size: var(--font-size--0-75rem);
-                                          line-height: var(
-                                            --font-size--0-75rem--line-height
-                                          );
-                                        `}"
-                                      >
-                                        <button
-                                          type="submit"
-                                          class="button button--rectangle button--blue"
-                                        >
-                                          Update Course AI provider
-                                        </button>
-                                      </div>
-                                    </div>
-                                  </details>
-                                  <details
-                                    $${
-                                      request.search.section ===
-                                      "courseAISources"
-                                        ? html`open`
-                                        : html``
-                                    }
-                                  >
-                                    <summary
-                                      class="button button--rectangle button--transparent"
-                                      css="${css`
-                                        font-size: var(--font-size--0-75rem);
-                                        line-height: var(
-                                          --font-size--0-75rem--line-height
-                                        );
-                                        font-weight: var(--font-weight--600);
-                                        color: light-dark(
-                                          var(--color--slate--4),
-                                          var(--color--slate--6)
-                                        );
-                                      `}"
-                                    >
-                                      <span
-                                        css="${css`
-                                          display: inline-block;
-                                          transition-property: var(
-                                            --transition-property--transform
-                                          );
-                                          transition-duration: var(
-                                            --transition-duration--150ms
-                                          );
-                                          transition-timing-function: var(
-                                            --transition-timing-function--ease-in-out
-                                          );
-                                          details[open] > summary > & {
-                                            rotate: var(--rotate--90deg);
-                                          }
-                                        `}"
-                                      >
-                                        <i class="bi bi-chevron-right"></i>
-                                      </span>
-                                      Course AI sources
-                                    </summary>
-                                    <div
-                                      type="form"
-                                      method="PATCH"
-                                      action="/courses/${
-                                        request.state.course.publicId
-                                      }/settings/course-ai-sources"
-                                      enctype="multipart/form-data"
-                                      css="${css`
-                                        padding: var(--size--0-5rem) var(--size--0rem);
-                                        border-bottom: var(--border-width--1px)
-                                          solid
-                                          light-dark(
-                                            var(--color--slate--8),
-                                            var(--color--slate--2)
-                                          );
-                                        display: flex;
-                                        flex-direction: column;
-                                        gap: var(--size--1rem);
-                                      `}"
-                                      javascript="${javascript`
-                                        this.morph = false;
-                                        this.onsubmit = () => {
-                                          delete this.morph;
-                                          this.querySelector('[name="courseAISourcesToAdd[]"]').value = "";
-                                        };
-                                      `}"
-                                    >
-                                      <div
-                                        css="${css`
-                                          display: flex;
-                                          flex-direction: column;
-                                          gap: var(--size--0-5rem);
-                                        `}"
-                                      >
-                                        <div
-                                          key="courseAISources--toAdd"
-                                          css="${css`
-                                            &:empty {
-                                              display: none;
-                                            }
-                                          `}"
-                                        ></div>
-                                        <div
-                                          css="${css`
-                                            font-size: var(--font-size--0-75rem);
-                                            line-height: var(
-                                              --font-size--0-75rem--line-height
-                                            );
-                                            font-weight: var(--font-weight--600);
                                             color: light-dark(
                                               var(--color--slate--4),
                                               var(--color--slate--6)
                                             );
                                             display: flex;
                                             align-items: baseline;
-                                            gap: var(--size--1rem);
+                                            flex-wrap: wrap;
+                                            column-gap: var(--size--1rem);
+                                            row-gap: var(--size--0-5rem);
                                           `}"
                                         >
-                                          <label
-                                            class="button button--rectangle button--transparent"
-                                          >
-                                            <input
-                                              type="file"
-                                              name="courseAISourcesToAdd[]"
-                                              multiple
-                                              hidden
-                                              javascript="${javascript`
-                                                this.oninput = () => {
-                                                  this.closest('[type~="form"]').querySelector('[key~="courseAISources--toAdd"]').innerHTML = html\`$\${[...this.files].map((file) => html\`<div>\${file.name}</div>\`)}\`;
-                                                };
-                                              `}"
-                                            />
-                                            Add
-                                          </label>
                                           <button
                                             type="button"
                                             class="button button--rectangle button--transparent"
                                             javascript="${javascript`
-                                            radicallyStraightforward.popover({ element: this, trigger: "click" });
-                                          `}"
+                                              radicallyStraightforward.popover({
+                                                element: this,
+                                                trigger: "click",
+                                              });
+                                            `}"
                                           >
                                             <form>
                                               <span
@@ -3784,13 +2716,16 @@ export default async (application: Application): Promise<void> => {
                                                     var(--color--slate--5)
                                                   );
                                                 `}"
-                                                >Visibility:</span
+                                                >Role:</span
                                               >  <input
                                                 type="radio"
-                                                name="courseAISourceVisibility"
-                                                value="courseAISourceVisibilityVisibleByEveryone"
+                                                name="courseParticipations[${courseParticipation.publicId}].courseParticipationRole"
+                                                value="courseParticipationRoleInstructor"
                                                 required
-                                                checked
+                                                $${courseParticipation.courseParticipationRole ===
+                                                "courseParticipationRoleInstructor"
+                                                  ? html`checked`
+                                                  : html``}
                                                 hidden
                                               /><span
                                                 css="${css`
@@ -3798,12 +2733,16 @@ export default async (application: Application): Promise<void> => {
                                                     display: none;
                                                   }
                                                 `}"
-                                                >Visible by everyone</span
+                                                >Instructor</span
                                               ><input
                                                 type="radio"
-                                                name="courseAISourceVisibility"
-                                                value="courseAISourceVisibilityUsedByCourseAIButNotVisible"
+                                                name="courseParticipations[${courseParticipation.publicId}].courseParticipationRole"
+                                                value="courseParticipationRoleStudent"
                                                 required
+                                                $${courseParticipation.courseParticipationRole ===
+                                                "courseParticipationRoleStudent"
+                                                  ? html`checked`
+                                                  : html``}
                                                 hidden
                                               /><span
                                                 css="${css`
@@ -3811,10 +2750,10 @@ export default async (application: Application): Promise<void> => {
                                                     display: none;
                                                   }
                                                 `}"
-                                                >Used by Course AI, but not
-                                                visible</span
-                                              >
-                                              <i class="bi bi-chevron-down"></i>
+                                                >Student</span
+                                              > <i
+                                                class="bi bi-chevron-down"
+                                              ></i>
                                             </form>
                                           </button>
                                           <div
@@ -3829,83 +2768,86 @@ export default async (application: Application): Promise<void> => {
                                               type="button"
                                               class="button button--rectangle button--transparent button--dropdown-menu"
                                               javascript="${javascript`
-                                              this.onclick = () => {
-                                                this.closest('[type~="form"]').querySelector('[name="courseAISourceVisibility"][value="courseAISourceVisibilityVisibleByEveryone"]').click();
-                                              };
-                                            `}"
+                                                this.onclick = () => {
+                                                  this.closest(
+                                                    '[key~="courseParticipation"]',
+                                                  )
+                                                    .querySelector(
+                                                      ${`[name="courseParticipations[${courseParticipation.publicId}].courseParticipationRole"][value="courseParticipationRoleInstructor"]`},
+                                                    )
+                                                    .click();
+                                                };
+                                              `}"
                                             >
-                                              Visible by everyone
+                                              Instructor
                                             </button>
                                             <button
                                               type="button"
                                               class="button button--rectangle button--transparent button--dropdown-menu"
                                               javascript="${javascript`
-                                              this.onclick = () => {
-                                                this.closest('[type~="form"]').querySelector('[name="courseAISourceVisibility"][value="courseAISourceVisibilityUsedByCourseAIButNotVisible"]').click();
-                                              };
-                                            `}"
-                                            >
-                                              Used by Course AI, but not visible
-                                            </button>
-                                          </div>
-                                        </div>
-                                      </div>
-                                      <!-- prettier-ignore -->
-                                      <div
-                                        key="courseAISources"
-                                        css="${css`
-                                        display: flex;
-                                        flex-direction: column;
-                                        gap: var(--size--1rem);
-
-                                        &:empty {
-                                          display: none;
-                                        }
-                                      `}"
-                                      >$${application.database
-                                        .all<{
-                                          publicId: string;
-                                          file: string;
-                                          courseAISourceVisibility:
-                                            | "courseAISourceVisibilityVisibleByEveryone"
-                                            | "courseAISourceVisibilityUsedByCourseAIButNotVisible";
-                                        }>(
-                                          sql`
-                                            select
-                                              "publicId",
-                                              "file",
-                                              "courseAISourceVisibility"
-                                            from "courseAISources"
-                                            where "course" = ${request.state.course!.id}
-                                            order by "id" asc;
-                                          `,
-                                        )
-                                        .map(
-                                          (courseAISource) =>
-                                            html`<div
-                                              key="courseAISource ${courseAISource.publicId}"
-                                              css="${css`
-                                                display: flex;
-                                                flex-direction: column;
-                                                gap: var(--size--0-5rem);
+                                                this.onclick = () => {
+                                                  this.closest(
+                                                    '[key~="courseParticipation"]',
+                                                  )
+                                                    .querySelector(
+                                                      ${`[name="courseParticipations[${courseParticipation.publicId}].courseParticipationRole"][value="courseParticipationRoleStudent"]`},
+                                                    )
+                                                    .click();
+                                                };
                                               `}"
                                             >
-                                              <input
-                                                type="hidden"
-                                                name="courseAISourcesPublicIds[]"
-                                                value="${courseAISource.publicId}"
-                                              />
-                                              <div>
-                                                <a
-                                                  href="${courseAISource.file}"
-                                                  target="_blank"
-                                                  class="button button--rectangle button--transparent"
-                                                  >${path.basename(
-                                                    courseAISource.file,
-                                                  )}</a
-                                                >
-                                              </div>
-                                              <div
+                                              Student
+                                            </button>
+                                          </div>
+                                          <button
+                                            type="button"
+                                            class="button button--rectangle button--transparent"
+                                            javascript="${javascript`
+                                              radicallyStraightforward.popover({
+                                                element: this,
+                                                trigger: "click",
+                                              });
+                                            `}"
+                                          >
+                                            Remove
+                                          </button>
+                                          <div
+                                            type="popover"
+                                            css="${css`
+                                              display: flex;
+                                              flex-direction: column;
+                                              gap: var(--size--0-5rem);
+                                            `}"
+                                          >
+                                            <div
+                                              css="${css`
+                                                font-size: var(
+                                                  --font-size--0-75rem
+                                                );
+                                                line-height: var(
+                                                  --font-size--0-75rem--line-height
+                                                );
+                                                font-weight: var(
+                                                  --font-weight--600
+                                                );
+                                                color: light-dark(
+                                                  var(--color--red--5),
+                                                  var(--color--red--5)
+                                                );
+                                              `}"
+                                            >
+                                              <i
+                                                class="bi bi-exclamation-triangle-fill"
+                                              ></i
+                                              > Once you remove this course
+                                              participant from the course, they
+                                              may only participate again with an
+                                              invitation.
+                                            </div>
+                                            <div>
+                                              <button
+                                                type="button"
+                                                class="button button--rectangle button--red"
                                                 css="${css`
                                                   font-size: var(
                                                     --font-size--0-75rem
@@ -3913,252 +2855,563 @@ export default async (application: Application): Promise<void> => {
                                                   line-height: var(
                                                     --font-size--0-75rem--line-height
                                                   );
-                                                  font-weight: var(--font-weight--600);
-                                                  color: light-dark(
-                                                    var(--color--slate--4),
-                                                    var(--color--slate--6)
-                                                  );
-                                                  display: flex;
-                                                  align-items: baseline;
-                                                  flex-wrap: wrap;
-                                                  column-gap: var(--size--1rem);
-                                                  row-gap: var(--size--0-5rem);
+                                                `}"
+                                                javascript="${javascript`
+                                                  this.onclick = () => {
+                                                    radicallyStraightforward.execute(
+                                                      this.closest(
+                                                        '[type~="form"]',
+                                                      ).insertAdjacentElement(
+                                                        "beforeend",
+                                                        radicallyStraightforward.stringToElement(
+                                                          ${html`
+                                                            <input
+                                                              type="hidden"
+                                                              name="courseParticipationsPublicIdsToRemove[]"
+                                                              value="${courseParticipation.publicId}"
+                                                              javascript="${javascript`
+                                                                this.isModified = true;
+                                                              `}"
+                                                            />
+                                                          `},
+                                                        ),
+                                                      ),
+                                                    );
+                                                    this.closest(
+                                                      '[key~="courseParticipation"]',
+                                                    ).remove();
+                                                  };
                                                 `}"
                                               >
-                                                <button
-                                                  type="button"
-                                                  class="button button--rectangle button--transparent"
-                                                  javascript="${javascript`
-                                                    radicallyStraightforward.popover({ element: this, trigger: "click" });
-                                                  `}"
-                                                >
-                                                  <form>
-                                                    <span
-                                                      css="${css`
-                                                        color: light-dark(
-                                                          var(
-                                                            --color--slate--5
-                                                          ),
-                                                          var(
-                                                            --color--slate--5
-                                                          )
-                                                        );
-                                                      `}"
-                                                      >Visibility:</span
-                                                    >  <input
-                                                      type="radio"
-                                                      name="courseAISources[${courseAISource.publicId}].courseAISourceVisibility"
-                                                      value="courseAISourceVisibilityVisibleByEveryone"
-                                                      required
-                                                      $${
-                                                        courseAISource.courseAISourceVisibility ===
-                                                        "courseAISourceVisibilityVisibleByEveryone"
-                                                          ? html`checked`
-                                                          : html``
-                                                      }
-                                                      hidden
-                                                    /><span
-                                                      css="${css`
-                                                        :not(:checked) + & {
-                                                          display: none;
-                                                        }
-                                                      `}"
-                                                      >Visible by everyone</span
-                                                    ><input
-                                                      type="radio"
-                                                      name="courseAISources[${courseAISource.publicId}].courseAISourceVisibility"
-                                                      value="courseAISourceVisibilityUsedByCourseAIButNotVisible"
-                                                      required
-                                                      $${
-                                                        courseAISource.courseAISourceVisibility ===
-                                                        "courseAISourceVisibilityUsedByCourseAIButNotVisible"
-                                                          ? html`checked`
-                                                          : html``
-                                                      }
-                                                      hidden
-                                                    /><span
-                                                      css="${css`
-                                                        :not(:checked) + & {
-                                                          display: none;
-                                                        }
-                                                      `}"
-                                                      >Used by Course AI, but
-                                                      not visible</span
-                                                    >
-                                                    <i
-                                                      class="bi bi-chevron-down"
-                                                    ></i>
-                                                  </form>
-                                                </button>
-                                                <div
-                                                  type="popover"
-                                                  css="${css`
-                                                    display: flex;
-                                                    flex-direction: column;
-                                                    gap: var(--size--0-5rem);
-                                                  `}"
-                                                >
-                                                  <button
-                                                    type="button"
-                                                    class="button button--rectangle button--transparent button--dropdown-menu"
-                                                    javascript="${javascript`
-                                                      this.onclick = () => {
-                                                        this.closest('[key~="courseAISource"]').querySelector('[value="courseAISourceVisibilityVisibleByEveryone"]').click();
-                                                      };
-                                                    `}"
-                                                  >
-                                                    Visible by everyone
-                                                  </button>
-                                                  <button
-                                                    type="button"
-                                                    class="button button--rectangle button--transparent button--dropdown-menu"
-                                                    javascript="${javascript`
-                                                      this.onclick = () => {
-                                                        this.closest('[key~="courseAISource"]').querySelector('[value="courseAISourceVisibilityUsedByCourseAIButNotVisible"]').click();
-                                                      };
-                                                    `}"
-                                                  >
-                                                    Used by Course AI, but not
-                                                    visible
-                                                  </button>
-                                                </div>
-                                                <button
-                                                  type="button"
-                                                  class="button button--rectangle button--transparent"
-                                                  javascript="${javascript`
-                                                    radicallyStraightforward.popover({ element: this, trigger: "click" });
-                                                  `}"
-                                                >
-                                                  Remove
-                                                </button>
-                                                <div
-                                                  type="popover"
-                                                  css="${css`
-                                                    display: flex;
-                                                    flex-direction: column;
-                                                    gap: var(--size--0-5rem);
-                                                  `}"
-                                                >
-                                                  <div
-                                                    css="${css`
-                                                      font-size: var(
-                                                        --font-size--0-75rem
-                                                      );
-                                                      line-height: var(
-                                                        --font-size--0-75rem--line-height
-                                                      );
-                                                      font-weight: var(--font-weight--600);
-                                                      color: light-dark(
-                                                        var(--color--red--5),
-                                                        var(--color--red--5)
-                                                      );
-                                                    `}"
-                                                  >
-                                                    <i
-                                                      class="bi bi-exclamation-triangle-fill"
-                                                    ></i
-                                                    > The source will no longer
-                                                    be used by Course AI, but
-                                                    existing answers that
-                                                    mention it will continue to
-                                                    be able to access it.
-                                                  </div>
-                                                  <div>
-                                                    <button
-                                                      type="button"
-                                                      class="button button--rectangle button--red"
-                                                      css="${css`
-                                                        font-size: var(
-                                                          --font-size--0-75rem
-                                                        );
-                                                        line-height: var(
-                                                          --font-size--0-75rem--line-height
-                                                        );
-                                                      `}"
-                                                      javascript="${javascript`
-                                                        this.onclick = () => {
-                                                          radicallyStraightforward.execute(
-                                                            this.closest('[type~="form"]').insertAdjacentElement(
-                                                              "beforeend",
-                                                              radicallyStraightforward.stringToElement(html\`
-                                                                <input
-                                                                  type="hidden"
-                                                                  name="courseAISourcesToRemove[]"
-                                                                  value="\${${courseAISource.publicId}}"
-                                                                  javascript="\${${javascript`
-                                                                    this.isModified = true;
-                                                                  `}}"
-                                                                />
-                                                              \`)
-                                                            )
-                                                          );
-                                                          this.closest('[key~="courseAISource"]').remove();
-                                                        };
-                                                      `}"
-                                                    >
-                                                      Remove source
-                                                    </button>
-                                                  </div>
-                                                </div>
-                                              </div>
-                                            </div>`,
-                                        )}</div>
-                                      <div
-                                        css="${css`
-                                          font-size: var(--font-size--0-75rem);
-                                          line-height: var(
-                                            --font-size--0-75rem--line-height
-                                          );
-                                        `}"
-                                      >
-                                        <button
-                                          type="submit"
-                                          class="button button--rectangle button--blue"
-                                        >
-                                          Update Course AI sources
-                                        </button>
+                                                Remove course participant
+                                              </button>
+                                            </div>
+                                          </div>
+                                        </div>
                                       </div>
                                     </div>
-                                  </details>
-                                `
-                              : html``
-                          }
-                        </div>
-                      </details>
-                      <details>
-                        <summary
-                          class="button button--rectangle button--transparent"
-                          css="${css`
-                            font-weight: var(--font-weight--500);
-                          `}"
-                        >
-                          <span
+                                  `;
+                                },
+                              )}
+                            `;
+                          })()}
+                          <div
                             css="${css`
-                              display: inline-block;
-                              transition-property: var(
-                                --transition-property--transform
+                              font-size: var(--font-size--0-75rem);
+                              line-height: var(
+                                --font-size--0-75rem--line-height
                               );
-                              transition-duration: var(
-                                --transition-duration--150ms
-                              );
-                              transition-timing-function: var(
-                                --transition-timing-function--ease-in-out
-                              );
-                              details[open] > summary > & {
-                                rotate: var(--rotate--90deg);
-                              }
                             `}"
                           >
-                            <i class="bi bi-chevron-right"></i>
-                          </span>
-                          Permissions
-                        </summary>
+                            <button
+                              type="submit"
+                              class="button button--rectangle button--blue"
+                            >
+                              Update course participants
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </details>
+                    <details>
+                      <summary
+                        class="button button--rectangle button--transparent"
+                        css="${css` font-weight: var(--font-weight--500); `}"
+                      >
+                        <span
+                          css="${css`
+                            display: inline-block;
+                            transition-property: var(
+                              --transition-property--transform
+                            );
+                            transition-duration: var(
+                              --transition-duration--150ms
+                            );
+                            transition-timing-function: var(
+                              --transition-timing-function--ease-in-out
+                            );
+                            details[open] > summary > & {
+                              rotate: var(--rotate--90deg);
+                            }
+                          `}"
+                        >
+                          <i class="bi bi-chevron-right"></i>
+                        </span>
+                        Forum
+                      </summary>
+                      <div
+                        type="form"
+                        method="PATCH"
+                        action="/courses/${request.state.course
+                          .publicId}/settings/conversation-tags"
+                        css="${css`
+                          padding: var(--size--0-5rem) var(--size--0rem);
+                          border-bottom: var(--border-width--1px) solid
+                            light-dark(
+                              var(--color--slate--8),
+                              var(--color--slate--2)
+                            );
+                          display: flex;
+                          flex-direction: column;
+                          gap: var(--size--1rem);
+                        `}"
+                        javascript="${javascript`
+                          this.morph = false;
+                          this.onsubmit = () => {
+                            delete this.morph;
+                            for (const element of radicallyStraightforward.children(
+                              this,
+                            ))
+                              delete element.isModified;
+                          };
+                        `}"
+                      >
                         <div
-                          type="form"
-                          method="PATCH"
-                          action="/courses/${
-                            request.state.course.publicId
-                          }/settings/permissions"
+                          css="${css`
+                            display: flex;
+                            flex-direction: column;
+                            gap: var(--size--0-25rem);
+                          `}"
+                        >
+                          <div
+                            css="${css`
+                              font-size: var(--font-size--0-75rem);
+                              line-height: var(
+                                --font-size--0-75rem--line-height
+                              );
+                              font-weight: var(--font-weight--600);
+                              color: light-dark(
+                                var(--color--slate--5),
+                                var(--color--slate--5)
+                              );
+                            `}"
+                          >
+                            Conversation tags
+                          </div>
+                          <label
+                            class="button button--rectangle button--transparent"
+                          >
+                            <input
+                              type="checkbox"
+                              name="courseForumConversationRequiresTagging"
+                              $${Boolean(
+                                request.state.course
+                                  .courseForumConversationRequiresTagging,
+                              )
+                                ? html`checked`
+                                : html``}
+                              class="input--checkbox"
+                            />  Tags are required when creating a conversation
+                          </label>
+                        </div>
+                        $${(() => {
+                          const courseForumConversationsTagPartial = (
+                            courseForumConversationsTag?: (typeof request.state.courseForumConversationsTags)[number],
+                          ): HTML => html`<div
+                            key="courseForumConversationsTag ${courseForumConversationsTag?.publicId ??
+                            ""}"
+                            css="${css`
+                              display: flex;
+                              align-items: center;
+                              gap: var(--size--0-75rem);
+                            `}"
+                            javascript="${javascript`
+                              if (${courseForumConversationsTag === undefined})
+                                this.isModified = true;
+                            `}"
+                          >
+                            <input
+                              type="hidden"
+                              name="courseForumConversationsTagsPublicIds[]"
+                              $${courseForumConversationsTag !== undefined
+                                ? html`
+                                    value="${courseForumConversationsTag.publicId}"
+                                  `
+                                : html`
+                                    javascript="${javascript`
+                                      this.setAttribute(
+                                        "value",
+                                        utilities.randomString(),
+                                      );
+                                    `}"
+                                  `}
+                            />
+                            <div
+                              css="${css`
+                                color: light-dark(
+                                  var(--color--slate--4),
+                                  var(--color--slate--6)
+                                );
+                                display: flex;
+                                flex-direction: column;
+                                gap: var(--size--0-25rem);
+                              `}"
+                            >
+                              <div>
+                                <button
+                                  type="button"
+                                  class="button button--square button--icon button--transparent"
+                                  javascript="${javascript`
+                                    this.onclick = () => {
+                                      const element = this.closest(
+                                        '[key~="courseForumConversationsTag"]',
+                                      );
+                                      const previousElement =
+                                        element.previousElementSibling;
+                                      if (previousElement !== null) {
+                                        this.isModified = true;
+                                        previousElement.insertAdjacentElement(
+                                          "beforebegin",
+                                          element,
+                                        );
+                                      }
+                                    };
+                                  `}"
+                                >
+                                  <i class="bi bi-caret-up-fill"></i>
+                                </button>
+                              </div>
+                              <div>
+                                <button
+                                  type="button"
+                                  class="button button--square button--icon button--transparent"
+                                  javascript="${javascript`
+                                    this.onclick = () => {
+                                      const element = this.closest(
+                                        '[key~="courseForumConversationsTag"]',
+                                      );
+                                      const nextElement =
+                                        element.nextElementSibling;
+                                      if (nextElement !== null) {
+                                        this.isModified = true;
+                                        nextElement.insertAdjacentElement(
+                                          "afterend",
+                                          element,
+                                        );
+                                      }
+                                    };
+                                  `}"
+                                >
+                                  <i class="bi bi-caret-down-fill"></i>
+                                </button>
+                              </div>
+                            </div>
+                            <div
+                              css="${css`
+                                flex: 1;
+                                display: flex;
+                                flex-direction: column;
+                                gap: var(--size--0-5rem);
+                              `}"
+                            >
+                              <input
+                                type="text"
+                                name="courseForumConversationsTags[${courseForumConversationsTag?.publicId ??
+                                "{tag}"}].name"
+                                value="${courseForumConversationsTag?.name ??
+                                ""}"
+                                required
+                                maxlength="2000"
+                                class="input--text"
+                                css="${css` flex: 1; `}"
+                                $${courseForumConversationsTag === undefined
+                                  ? html`
+                                      javascript="${javascript`
+                                        this.setAttribute(
+                                          "name",
+                                          this.getAttribute("name").replace(
+                                            "{tag}",
+                                            this.closest(
+                                              '[key~="courseForumConversationsTag"]',
+                                            )
+                                              .querySelector(
+                                                '[name="courseForumConversationsTagsPublicIds[]"]',
+                                              )
+                                              .getAttribute("value"),
+                                          ),
+                                        );
+                                      `}"
+                                    `
+                                  : html``}
+                              />
+                              <div
+                                css="${css`
+                                  font-size: var(--font-size--0-75rem);
+                                  line-height: var(
+                                    --font-size--0-75rem--line-height
+                                  );
+                                  font-weight: var(--font-weight--600);
+                                  color: light-dark(
+                                    var(--color--slate--4),
+                                    var(--color--slate--6)
+                                  );
+                                  display: flex;
+                                  align-items: baseline;
+                                  flex-wrap: wrap;
+                                  column-gap: var(--size--1rem);
+                                  row-gap: var(--size--0-5rem);
+                                `}"
+                              >
+                                <label
+                                  class="button button--rectangle button--transparent"
+                                >
+                                  <input
+                                    type="checkbox"
+                                    name="courseForumConversationsTags[${courseForumConversationsTag?.publicId ??
+                                    "{tag}"}].privateToCourseParticipationRoleInstructors"
+                                    $${Boolean(
+                                      courseForumConversationsTag?.privateToCourseParticipationRoleInstructors ??
+                                      false,
+                                    )
+                                      ? html`checked`
+                                      : html``}
+                                    class="input--checkbox"
+                                    $${courseForumConversationsTag === undefined
+                                      ? html`
+                                          javascript="${javascript`
+                                            this.setAttribute(
+                                              "name",
+                                              this.getAttribute("name").replace(
+                                                "{tag}",
+                                                this.closest(
+                                                  '[key~="courseForumConversationsTag"]',
+                                                )
+                                                  .querySelector(
+                                                    '[name="courseForumConversationsTagsPublicIds[]"]',
+                                                  )
+                                                  .getAttribute("value"),
+                                              ),
+                                            );
+                                          `}"
+                                        `
+                                      : html``}
+                                  />  Private to instructors
+                                </label>
+                                <button
+                                  type="button"
+                                  class="button button--rectangle button--transparent"
+                                  javascript="${javascript`
+                                    if (
+                                      ${courseForumConversationsTag !==
+                                        undefined &&
+                                      application.database.get(sql`
+                                        select
+                                          true
+                                        from
+                                          "courseForumConversationTaggings"
+                                          join "courseForumConversations" on "courseForumConversationTaggings"."courseForumConversation" = "courseForumConversations"."id"
+                                          and "courseForumConversations"."course" = ${request
+                                            .state.course!.id}
+                                        where
+                                          "courseForumConversationTaggings"."courseForumConversationsTag" = ${courseForumConversationsTag.id};
+                                      `) !== undefined}
+                                    )
+                                      radicallyStraightforward.popover({
+                                        element: this,
+                                        trigger: "click",
+                                      });
+                                    else
+                                      this.onclick = () => {
+                                        this.nextElementSibling
+                                          .querySelector("button")
+                                          .click();
+                                      };
+                                  `}"
+                                >
+                                  Remove
+                                </button>
+                                <div
+                                  type="popover"
+                                  css="${css`
+                                    display: flex;
+                                    flex-direction: column;
+                                    gap: var(--size--0-5rem);
+                                  `}"
+                                >
+                                  <div
+                                    css="${css`
+                                      font-size: var(--font-size--0-75rem);
+                                      line-height: var(
+                                        --font-size--0-75rem--line-height
+                                      );
+                                      font-weight: var(--font-weight--600);
+                                      color: light-dark(
+                                        var(--color--red--5),
+                                        var(--color--red--5)
+                                      );
+                                    `}"
+                                  >
+                                    <i
+                                      class="bi bi-exclamation-triangle-fill"
+                                    ></i
+                                    > The tag will be removed from the
+                                    conversations that use it, but the
+                                    conversations themselves will be preserved.
+                                  </div>
+                                  <div>
+                                    <button
+                                      type="button"
+                                      class="button button--rectangle button--red"
+                                      css="${css`
+                                        font-size: var(--font-size--0-75rem);
+                                        line-height: var(
+                                          --font-size--0-75rem--line-height
+                                        );
+                                      `}"
+                                      javascript="${javascript`
+                                        this.onclick = () => {
+                                          if (
+                                            ${courseForumConversationsTag !==
+                                            undefined}
+                                          )
+                                            radicallyStraightforward.execute(
+                                              this.closest(
+                                                '[type~="form"]',
+                                              ).insertAdjacentElement(
+                                                "beforeend",
+                                                radicallyStraightforward.stringToElement(
+                                                  html\`
+                                                    <input
+                                                      type="hidden"
+                                                      name="courseForumConversationsTagsPublicIdsToRemove[]"
+                                                      value="\${this.closest(
+                                                        '[key~="courseForumConversationsTag"]',
+                                                      )
+                                                        .querySelector(
+                                                          '[name="courseForumConversationsTagsPublicIds[]"]',
+                                                        )
+                                                        .getAttribute("value")}"
+                                                      javascript="\${${javascript`
+                                                        this.isModified = true;
+                                                      `}}"
+                                                    />
+                                                  \`,
+                                                ),
+                                              ),
+                                            );
+                                          this.closest(
+                                            '[key~="courseForumConversationsTag"]',
+                                          ).remove();
+                                        };
+                                      `}"
+                                    >
+                                      Remove tag
+                                    </button>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>`;
+                          return html`
+                            <!-- prettier-ignore -->
+                            <div
+                              key="courseForumConversationsTags"
+                              css="${css`
+                                display: flex;
+                                flex-direction: column;
+                                gap: var(--size--1rem);
+
+                                &:empty {
+                                  display: none;
+                                }
+                              `}"
+                            >$${request.state.courseForumConversationsTags.map(
+                              (courseForumConversationsTag) =>
+                                courseForumConversationsTagPartial(
+                                  courseForumConversationsTag,
+                                ),
+                            )}</div>
+                            <div
+                              css="${css`
+                                font-size: var(--font-size--0-75rem);
+                                line-height: var(
+                                  --font-size--0-75rem--line-height
+                                );
+                                font-weight: var(--font-weight--600);
+                                color: light-dark(
+                                  var(--color--slate--4),
+                                  var(--color--slate--6)
+                                );
+                              `}"
+                            >
+                              <button
+                                type="button"
+                                class="button button--rectangle button--transparent"
+                                javascript="${javascript`
+                                  this.onclick = () => {
+                                    radicallyStraightforward.execute(
+                                      this.closest('[type~="form"]')
+                                        .querySelector(
+                                          '[key~="courseForumConversationsTags"]',
+                                        )
+                                        .insertAdjacentElement(
+                                          "beforeend",
+                                          radicallyStraightforward.stringToElement(
+                                            ${courseForumConversationsTagPartial()},
+                                          ),
+                                        ),
+                                    );
+                                  };
+                                `}"
+                              >
+                                Add tag
+                              </button>
+                            </div>
+                          `;
+                        })()}
+                        <div
+                          css="${css`
+                            font-size: var(--font-size--0-75rem);
+                            line-height: var(--font-size--0-75rem--line-height);
+                          `}"
+                        >
+                          <button
+                            type="submit"
+                            class="button button--rectangle button--blue"
+                          >
+                            Update conversation tags
+                          </button>
+                        </div>
+                      </div>
+                    </details>
+                    <details
+                      $${request.search.section === "courseAISources"
+                        ? html`open`
+                        : html``}
+                    >
+                      <summary
+                        class="button button--rectangle button--transparent"
+                        css="${css` font-weight: var(--font-weight--500); `}"
+                      >
+                        <span
+                          css="${css`
+                            display: inline-block;
+                            transition-property: var(
+                              --transition-property--transform
+                            );
+                            transition-duration: var(
+                              --transition-duration--150ms
+                            );
+                            transition-timing-function: var(
+                              --transition-timing-function--ease-in-out
+                            );
+                            details[open] > summary > & {
+                              rotate: var(--rotate--90deg);
+                            }
+                          `}"
+                        >
+                          <i class="bi bi-chevron-right"></i>
+                        </span>
+                        Course AI
+                      </summary>
+                      <div
+                        css="${css`
+                          display: flex;
+                          flex-direction: column;
+                          gap: var(--size--0-5rem);
+                        `}"
+                      >
+                        <div
                           css="${css`
                             padding: var(--size--0-5rem) var(--size--0rem);
                             border-bottom: var(--border-width--1px) solid
@@ -4172,159 +3425,1316 @@ export default async (application: Application): Promise<void> => {
                           `}"
                         >
                           <div
+                            type="form"
+                            method="PATCH"
+                            action="/courses/${request.state.course
+                              .publicId}/settings/course-ai"
                             css="${css`
                               display: flex;
                               flex-direction: column;
-                              gap: var(--size--0-25rem);
+                              gap: var(--size--1rem);
                             `}"
                           >
+                            <label
+                              class="button button--rectangle button--transparent"
+                            >
+                              <input
+                                type="checkbox"
+                                name="courseAIEnabled"
+                                $${Boolean(request.state.course.courseAIEnabled)
+                                  ? html`checked`
+                                  : html``}
+                                class="input--checkbox"
+                              />  Enable Course AI
+                            </label>
                             <div
                               css="${css`
                                 font-size: var(--font-size--0-75rem);
-                                line-height: var(--font-size--0-75rem--line-height);
-                                font-weight: var(--font-weight--600);
-                                color: light-dark(
-                                  var(--color--slate--5),
-                                  var(--color--slate--5)
+                                line-height: var(
+                                  --font-size--0-75rem--line-height
                                 );
                               `}"
                             >
-                              Anonymity
-                            </div>
-                            <form
-                              css="${css`
-                                display: flex;
-                                flex-direction: column;
-                                gap: var(--size--0-5rem);
-                              `}"
-                            >
-                              <label
-                                class="button button--rectangle button--transparent"
+                              <button
+                                type="submit"
+                                class="button button--rectangle button--blue"
                               >
-                                <input
-                                  type="radio"
-                                  name="courseParticipationRoleStudentsAnonymityAllowed"
-                                  value="courseParticipationRoleStudentsAnonymityAllowedNone"
-                                  $${
-                                    request.state.course
-                                      .courseParticipationRoleStudentsAnonymityAllowed ===
-                                    "courseParticipationRoleStudentsAnonymityAllowedNone"
-                                      ? html`checked`
-                                      : html``
-                                  }
-                                  class="input--radio"
-                                />  Students may not send anonymous messages
-                              </label>
-                              <label
-                                class="button button--rectangle button--transparent"
-                              >
-                                <input
-                                  type="radio"
-                                  name="courseParticipationRoleStudentsAnonymityAllowed"
-                                  value="courseParticipationRoleStudentsAnonymityAllowedCourseParticipationRoleStudents"
-                                  $${
-                                    request.state.course
-                                      .courseParticipationRoleStudentsAnonymityAllowed ===
-                                    "courseParticipationRoleStudentsAnonymityAllowedCourseParticipationRoleStudents"
-                                      ? html`checked`
-                                      : html``
-                                  }
-                                  class="input--radio"
-                                />  Students may send messages that are
-                                anonymous to other students, but not anonymous
-                                to instructors
-                              </label>
-                              <label
-                                class="button button--rectangle button--transparent"
-                              >
-                                <input
-                                  type="radio"
-                                  name="courseParticipationRoleStudentsAnonymityAllowed"
-                                  value="courseParticipationRoleStudentsAnonymityAllowedEveryone"
-                                  $${
-                                    request.state.course
-                                      .courseParticipationRoleStudentsAnonymityAllowed ===
-                                    "courseParticipationRoleStudentsAnonymityAllowedEveryone"
-                                      ? html`checked`
-                                      : html``
-                                  }
-                                  class="input--radio"
-                                />  Students may send messages that are
-                                anonymous to everyone, including instructors
-                              </label>
-                            </form>
-                          </div>
-                          <div
-                            css="${css`
-                              display: flex;
-                              flex-direction: column;
-                              gap: var(--size--0-25rem);
-                            `}"
-                          >
-                            <div
-                              css="${css`
-                                font-size: var(--font-size--0-75rem);
-                                line-height: var(--font-size--0-75rem--line-height);
-                                font-weight: var(--font-weight--600);
-                                color: light-dark(
-                                  var(--color--slate--5),
-                                  var(--color--slate--5)
-                                );
-                              `}"
-                            >
-                              Attachments
-                            </div>
-                            <div
-                              css="${css`
-                                display: flex;
-                                flex-direction: column;
-                                gap: var(--size--0-5rem);
-                              `}"
-                            >
-                              <label
-                                class="button button--rectangle button--transparent"
-                              >
-                                <input
-                                  type="checkbox"
-                                  name="courseParticipationRoleStudentsMayAttachFileOrImagesToTheirMessages"
-                                  $${
-                                    Boolean(
-                                      request.state.course
-                                        .courseParticipationRoleStudentsMayAttachFileOrImagesToTheirMessages,
-                                    )
-                                      ? html`checked`
-                                      : html``
-                                  }
-                                  class="input--checkbox"
-                                />  Students may attach files or images to their
-                                messages
-                              </label>
+                                Update Course AI
+                              </button>
                             </div>
                           </div>
+                        </div>
+                        $${Boolean(request.state.course.courseAIEnabled)
+                          ? html`
+                              <details>
+                                <summary
+                                  class="button button--rectangle button--transparent"
+                                  css="${css`
+                                    font-size: var(--font-size--0-75rem);
+                                    line-height: var(
+                                      --font-size--0-75rem--line-height
+                                    );
+                                    font-weight: var(--font-weight--600);
+                                    color: light-dark(
+                                      var(--color--slate--4),
+                                      var(--color--slate--6)
+                                    );
+                                  `}"
+                                >
+                                  <span
+                                    css="${css`
+                                      display: inline-block;
+                                      transition-property: var(
+                                        --transition-property--transform
+                                      );
+                                      transition-duration: var(
+                                        --transition-duration--150ms
+                                      );
+                                      transition-timing-function: var(
+                                        --transition-timing-function--ease-in-out
+                                      );
+                                      details[open] > summary > & {
+                                        rotate: var(--rotate--90deg);
+                                      }
+                                    `}"
+                                  >
+                                    <i class="bi bi-chevron-right"></i>
+                                  </span>
+                                  Course AI provider
+                                </summary>
+                                <div
+                                  type="form"
+                                  method="PATCH"
+                                  action="/courses/${request.state.course
+                                    .publicId}/settings/course-ai-provider"
+                                  css="${css`
+                                    padding: var(--size--0-5rem)
+                                      var(--size--0rem);
+                                    border-bottom: var(--border-width--1px)
+                                      solid
+                                      light-dark(
+                                        var(--color--slate--8),
+                                        var(--color--slate--2)
+                                      );
+                                    display: flex;
+                                    flex-direction: column;
+                                    gap: var(--size--1rem);
+                                  `}"
+                                  javascript="${javascript`
+                                    this.onsubmit = () => {
+                                      this.querySelector(
+                                        '[name="courseAIProviderAPIKey"]',
+                                      ).value = "";
+                                    };
+                                  `}"
+                                >
+                                  <div
+                                    css="${css`
+                                      font-size: var(--font-size--0-75rem);
+                                      line-height: var(
+                                        --font-size--0-75rem--line-height
+                                      );
+                                      color: light-dark(
+                                        var(--color--slate--4),
+                                        var(--color--slate--6)
+                                      );
+                                    `}"
+                                  >
+                                    Bring your own LLM API key for all course
+                                    participants.
+                                  </div>
+                                  <label
+                                    class="button button--rectangle button--transparent"
+                                  >
+                                    <input
+                                      type="checkbox"
+                                      name="courseAIProviderEnabled"
+                                      $${typeof request.state.course
+                                        .courseAIProviderType === "string"
+                                        ? html`checked`
+                                        : html``}
+                                      class="input--checkbox"
+                                      javascript="${javascript`
+                                        this.oninput = () => {
+                                          if (this.checked) {
+                                            this.closest('[type="form"]')
+                                              .querySelector(
+                                                '[key~="courseAIProviderType"]',
+                                              )
+                                              .removeAttribute("disabled");
+                                            this.closest('[type="form"]')
+                                              .querySelector(
+                                                '[key~="courseAIProviderType"]',
+                                              )
+                                              .removeAttribute("hidden");
+                                            this.closest('[type="form"]')
+                                              .querySelector(
+                                                '[name="courseAIProviderAPIKey"]',
+                                              )
+                                              .closest("label")
+                                              .removeAttribute("disabled");
+                                            this.closest('[type="form"]')
+                                              .querySelector(
+                                                '[name="courseAIProviderAPIKey"]',
+                                              )
+                                              .closest("label")
+                                              .removeAttribute("hidden");
+                                            if (
+                                              this.closest(
+                                                '[type="form"]',
+                                              ).querySelector(
+                                                '[name="courseAIProviderType"]:checked',
+                                              ).value === "openAICompatible"
+                                            ) {
+                                              this.closest('[type="form"]')
+                                                .querySelector(
+                                                  '[name="courseAIProviderBaseURL"]',
+                                                )
+                                                .closest("label")
+                                                .removeAttribute("disabled");
+                                              this.closest('[type="form"]')
+                                                .querySelector(
+                                                  '[name="courseAIProviderBaseURL"]',
+                                                )
+                                                .closest("label")
+                                                .removeAttribute("hidden");
+                                              this.closest('[type="form"]')
+                                                .querySelector(
+                                                  '[name="courseAIProviderModel"]',
+                                                )
+                                                .closest("label")
+                                                .removeAttribute("disabled");
+                                              this.closest('[type="form"]')
+                                                .querySelector(
+                                                  '[name="courseAIProviderModel"]',
+                                                )
+                                                .closest("label")
+                                                .removeAttribute("hidden");
+                                            }
+                                          } else {
+                                            this.closest('[type="form"]')
+                                              .querySelector(
+                                                '[key~="courseAIProviderType"]',
+                                              )
+                                              .setAttribute("disabled", "");
+                                            this.closest('[type="form"]')
+                                              .querySelector(
+                                                '[key~="courseAIProviderType"]',
+                                              )
+                                              .setAttribute("hidden", "");
+                                            this.closest('[type="form"]')
+                                              .querySelector(
+                                                '[name="courseAIProviderAPIKey"]',
+                                              )
+                                              .closest("label")
+                                              .setAttribute("disabled", "");
+                                            this.closest('[type="form"]')
+                                              .querySelector(
+                                                '[name="courseAIProviderAPIKey"]',
+                                              )
+                                              .closest("label")
+                                              .setAttribute("hidden", "");
+                                            this.closest('[type="form"]')
+                                              .querySelector(
+                                                '[name="courseAIProviderBaseURL"]',
+                                              )
+                                              .closest("label")
+                                              .setAttribute("disabled", "");
+                                            this.closest('[type="form"]')
+                                              .querySelector(
+                                                '[name="courseAIProviderBaseURL"]',
+                                              )
+                                              .closest("label")
+                                              .setAttribute("hidden", "");
+                                            this.closest('[type="form"]')
+                                              .querySelector(
+                                                '[name="courseAIProviderModel"]',
+                                              )
+                                              .closest("label")
+                                              .setAttribute("disabled", "");
+                                            this.closest('[type="form"]')
+                                              .querySelector(
+                                                '[name="courseAIProviderModel"]',
+                                              )
+                                              .closest("label")
+                                              .setAttribute("hidden", "");
+                                          }
+                                        };
+                                      `}"
+                                    />
+                                    Enable
+                                  </label>
+                                  <div
+                                    key="courseAIProviderType"
+                                    css="${css`
+                                      display: flex;
+                                      flex-direction: column;
+                                      gap: var(--size--0-25rem);
+                                    `}"
+                                    $${typeof request.state.course
+                                      .courseAIProviderType !== "string"
+                                      ? html`disabled hidden`
+                                      : html``}
+                                  >
+                                    <div
+                                      css="${css`
+                                        font-size: var(--font-size--0-75rem);
+                                        line-height: var(
+                                          --font-size--0-75rem--line-height
+                                        );
+                                        font-weight: var(--font-weight--600);
+                                        color: light-dark(
+                                          var(--color--slate--5),
+                                          var(--color--slate--5)
+                                        );
+                                      `}"
+                                    >
+                                      Provider
+                                    </div>
+                                    <form
+                                      css="${css`
+                                        display: flex;
+                                        flex-direction: column;
+                                        gap: var(--size--0-5rem);
+                                      `}"
+                                    >
+                                      <label
+                                        class="button button--rectangle button--transparent"
+                                      >
+                                        <input
+                                          type="radio"
+                                          name="courseAIProviderType"
+                                          value="openAI"
+                                          $${request.state.course
+                                            .courseAIProviderType === null ||
+                                          request.state.course
+                                            .courseAIProviderType === "openAI"
+                                            ? html`checked`
+                                            : html``}
+                                          required
+                                          class="input--radio"
+                                          javascript="${javascript`
+                                            this.oninput = () => {
+                                              this.closest('[type="form"]')
+                                                .querySelector(
+                                                  '[name="courseAIProviderBaseURL"]',
+                                                )
+                                                .closest("label")
+                                                .setAttribute("disabled", "");
+                                              this.closest('[type="form"]')
+                                                .querySelector(
+                                                  '[name="courseAIProviderBaseURL"]',
+                                                )
+                                                .closest("label")
+                                                .setAttribute("hidden", "");
+                                              this.closest('[type="form"]')
+                                                .querySelector(
+                                                  '[name="courseAIProviderModel"]',
+                                                )
+                                                .closest("label")
+                                                .setAttribute("disabled", "");
+                                              this.closest('[type="form"]')
+                                                .querySelector(
+                                                  '[name="courseAIProviderModel"]',
+                                                )
+                                                .closest("label")
+                                                .setAttribute("hidden", "");
+                                            };
+                                          `}"
+                                        />  OpenAI
+                                      </label>
+                                      <label
+                                        class="button button--rectangle button--transparent"
+                                      >
+                                        <input
+                                          type="radio"
+                                          name="courseAIProviderType"
+                                          value="anthropic"
+                                          $${request.state.course
+                                            .courseAIProviderType ===
+                                          "anthropic"
+                                            ? html`checked`
+                                            : html``}
+                                          required
+                                          class="input--radio"
+                                          javascript="${javascript`
+                                            this.oninput = () => {
+                                              this.closest('[type="form"]')
+                                                .querySelector(
+                                                  '[name="courseAIProviderBaseURL"]',
+                                                )
+                                                .closest("label")
+                                                .setAttribute("disabled", "");
+                                              this.closest('[type="form"]')
+                                                .querySelector(
+                                                  '[name="courseAIProviderBaseURL"]',
+                                                )
+                                                .closest("label")
+                                                .setAttribute("hidden", "");
+                                              this.closest('[type="form"]')
+                                                .querySelector(
+                                                  '[name="courseAIProviderModel"]',
+                                                )
+                                                .closest("label")
+                                                .setAttribute("disabled", "");
+                                              this.closest('[type="form"]')
+                                                .querySelector(
+                                                  '[name="courseAIProviderModel"]',
+                                                )
+                                                .closest("label")
+                                                .setAttribute("hidden", "");
+                                            };
+                                          `}"
+                                        />  Anthropic
+                                      </label>
+                                      <label
+                                        class="button button--rectangle button--transparent"
+                                      >
+                                        <input
+                                          type="radio"
+                                          name="courseAIProviderType"
+                                          value="google"
+                                          $${request.state.course
+                                            .courseAIProviderType === "google"
+                                            ? html`checked`
+                                            : html``}
+                                          required
+                                          class="input--radio"
+                                          javascript="${javascript`
+                                            this.oninput = () => {
+                                              this.closest('[type="form"]')
+                                                .querySelector(
+                                                  '[name="courseAIProviderBaseURL"]',
+                                                )
+                                                .closest("label")
+                                                .setAttribute("disabled", "");
+                                              this.closest('[type="form"]')
+                                                .querySelector(
+                                                  '[name="courseAIProviderBaseURL"]',
+                                                )
+                                                .closest("label")
+                                                .setAttribute("hidden", "");
+                                              this.closest('[type="form"]')
+                                                .querySelector(
+                                                  '[name="courseAIProviderModel"]',
+                                                )
+                                                .closest("label")
+                                                .setAttribute("disabled", "");
+                                              this.closest('[type="form"]')
+                                                .querySelector(
+                                                  '[name="courseAIProviderModel"]',
+                                                )
+                                                .closest("label")
+                                                .setAttribute("hidden", "");
+                                            };
+                                          `}"
+                                        />  Google
+                                      </label>
+                                      <label
+                                        class="button button--rectangle button--transparent"
+                                      >
+                                        <input
+                                          type="radio"
+                                          name="courseAIProviderType"
+                                          value="openAICompatible"
+                                          $${request.state.course
+                                            .courseAIProviderType ===
+                                          "openAICompatible"
+                                            ? html`checked`
+                                            : html``}
+                                          required
+                                          class="input--radio"
+                                          javascript="${javascript`
+                                            this.oninput = () => {
+                                              this.closest('[type="form"]')
+                                                .querySelector(
+                                                  '[name="courseAIProviderBaseURL"]',
+                                                )
+                                                .closest("label")
+                                                .removeAttribute("disabled");
+                                              this.closest('[type="form"]')
+                                                .querySelector(
+                                                  '[name="courseAIProviderBaseURL"]',
+                                                )
+                                                .closest("label")
+                                                .removeAttribute("hidden");
+                                              this.closest('[type="form"]')
+                                                .querySelector(
+                                                  '[name="courseAIProviderModel"]',
+                                                )
+                                                .closest("label")
+                                                .removeAttribute("disabled");
+                                              this.closest('[type="form"]')
+                                                .querySelector(
+                                                  '[name="courseAIProviderModel"]',
+                                                )
+                                                .closest("label")
+                                                .removeAttribute("hidden");
+                                            };
+                                          `}"
+                                        />  OpenAI Compatible
+                                      </label>
+                                    </form>
+                                  </div>
+                                  <label
+                                    $${typeof request.state.course
+                                      .courseAIProviderType !== "string"
+                                      ? html`disabled hidden`
+                                      : html``}
+                                  >
+                                    <div
+                                      css="${css`
+                                        font-size: var(--font-size--0-75rem);
+                                        line-height: var(
+                                          --font-size--0-75rem--line-height
+                                        );
+                                        font-weight: var(--font-weight--600);
+                                        color: light-dark(
+                                          var(--color--slate--5),
+                                          var(--color--slate--5)
+                                        );
+                                      `}"
+                                    >
+                                      API key
+                                    </div>
+                                    <div css="${css` display: flex; `}">
+                                      <input
+                                        type="password"
+                                        name="courseAIProviderAPIKey"
+                                        $${typeof request.state.course
+                                          .courseAIProviderAPIKeyEncrypted !==
+                                        "string"
+                                          ? html`required`
+                                          : /* prettier-ignore */ html`
+                                                    placeholder="Leave blank to keep the current API key"
+                                                  `}
+                                        maxlength="2000"
+                                        class="input--text"
+                                        css="${css` flex: 1; `}"
+                                      />
+                                    </div>
+                                  </label>
+                                  <label
+                                    $${typeof request.state.course
+                                      .courseAIProviderBaseURL !== "string"
+                                      ? html`disabled hidden`
+                                      : html``}
+                                  >
+                                    <div
+                                      css="${css`
+                                        font-size: var(--font-size--0-75rem);
+                                        line-height: var(
+                                          --font-size--0-75rem--line-height
+                                        );
+                                        font-weight: var(--font-weight--600);
+                                        color: light-dark(
+                                          var(--color--slate--5),
+                                          var(--color--slate--5)
+                                        );
+                                      `}"
+                                    >
+                                      Base URL
+                                    </div>
+                                    <div css="${css` display: flex; `}">
+                                      <input
+                                        type="text"
+                                        inputmode="url"
+                                        autocapitalize="off"
+                                        autocorrect="off"
+                                        spellcheck="false"
+                                        name="courseAIProviderBaseURL"
+                                        placeholder="https://api.example.com/v1"
+                                        $${typeof request.state.course
+                                          .courseAIProviderBaseURL === "string"
+                                          ? html`value="${request.state.course
+                                              .courseAIProviderBaseURL}"`
+                                          : html``}
+                                        maxlength="2000"
+                                        required
+                                        class="input--text"
+                                        css="${css` flex: 1; `}"
+                                        javascript="${javascript`
+                                          this.onvalidate = () => {
+                                            try {
+                                              const url = new URL(this.value);
+                                              if (
+                                                url.protocol !== "https:" ||
+                                                url.hostname === "localhost" ||
+                                                url.hostname === "127.0.0.1"
+                                              )
+                                                throw new Error();
+                                            } catch {
+                                              throw new radicallyStraightforward.ValidationError(
+                                                "Invalid URL.",
+                                              );
+                                            }
+                                          };
+                                        `}"
+                                      />
+                                    </div>
+                                  </label>
+                                  <label
+                                    $${typeof request.state.course
+                                      .courseAIProviderBaseURL !== "string"
+                                      ? html`disabled hidden`
+                                      : html``}
+                                  >
+                                    <div
+                                      css="${css`
+                                        font-size: var(--font-size--0-75rem);
+                                        line-height: var(
+                                          --font-size--0-75rem--line-height
+                                        );
+                                        font-weight: var(--font-weight--600);
+                                        color: light-dark(
+                                          var(--color--slate--5),
+                                          var(--color--slate--5)
+                                        );
+                                      `}"
+                                    >
+                                      Model
+                                    </div>
+                                    <div css="${css` display: flex; `}">
+                                      <input
+                                        type="text"
+                                        name="courseAIProviderModel"
+                                        placeholder="meta-llama/Llama-3-70b-chat-hf"
+                                        $${typeof request.state.course
+                                          .courseAIProviderModel === "string"
+                                          ? html`value="${request.state.course
+                                              .courseAIProviderModel}"`
+                                          : html``}
+                                        maxlength="2000"
+                                        required
+                                        class="input--text"
+                                        css="${css` flex: 1; `}"
+                                      />
+                                    </div>
+                                  </label>
+                                  <div
+                                    css="${css`
+                                      font-size: var(--font-size--0-75rem);
+                                      line-height: var(
+                                        --font-size--0-75rem--line-height
+                                      );
+                                    `}"
+                                  >
+                                    <button
+                                      type="submit"
+                                      class="button button--rectangle button--blue"
+                                    >
+                                      Update Course AI provider
+                                    </button>
+                                  </div>
+                                </div>
+                              </details>
+                              <details
+                                $${request.search.section === "courseAISources"
+                                  ? html`open`
+                                  : html``}
+                              >
+                                <summary
+                                  class="button button--rectangle button--transparent"
+                                  css="${css`
+                                    font-size: var(--font-size--0-75rem);
+                                    line-height: var(
+                                      --font-size--0-75rem--line-height
+                                    );
+                                    font-weight: var(--font-weight--600);
+                                    color: light-dark(
+                                      var(--color--slate--4),
+                                      var(--color--slate--6)
+                                    );
+                                  `}"
+                                >
+                                  <span
+                                    css="${css`
+                                      display: inline-block;
+                                      transition-property: var(
+                                        --transition-property--transform
+                                      );
+                                      transition-duration: var(
+                                        --transition-duration--150ms
+                                      );
+                                      transition-timing-function: var(
+                                        --transition-timing-function--ease-in-out
+                                      );
+                                      details[open] > summary > & {
+                                        rotate: var(--rotate--90deg);
+                                      }
+                                    `}"
+                                  >
+                                    <i class="bi bi-chevron-right"></i>
+                                  </span>
+                                  Course AI sources
+                                </summary>
+                                <div
+                                  type="form"
+                                  method="PATCH"
+                                  action="/courses/${request.state.course
+                                    .publicId}/settings/course-ai-sources"
+                                  enctype="multipart/form-data"
+                                  css="${css`
+                                    padding: var(--size--0-5rem)
+                                      var(--size--0rem);
+                                    border-bottom: var(--border-width--1px)
+                                      solid
+                                      light-dark(
+                                        var(--color--slate--8),
+                                        var(--color--slate--2)
+                                      );
+                                    display: flex;
+                                    flex-direction: column;
+                                    gap: var(--size--1rem);
+                                  `}"
+                                  javascript="${javascript`
+                                    this.morph = false;
+                                    this.onsubmit = () => {
+                                      delete this.morph;
+                                      this.querySelector(
+                                        '[name="courseAISourcesToAdd[]"]',
+                                      ).value = "";
+                                    };
+                                  `}"
+                                >
+                                  <div
+                                    css="${css`
+                                      display: flex;
+                                      flex-direction: column;
+                                      gap: var(--size--0-5rem);
+                                    `}"
+                                  >
+                                    <div
+                                      key="courseAISources--toAdd"
+                                      css="${css`
+                                        &:empty {
+                                          display: none;
+                                        }
+                                      `}"
+                                    ></div>
+                                    <div
+                                      css="${css`
+                                        font-size: var(--font-size--0-75rem);
+                                        line-height: var(
+                                          --font-size--0-75rem--line-height
+                                        );
+                                        font-weight: var(--font-weight--600);
+                                        color: light-dark(
+                                          var(--color--slate--4),
+                                          var(--color--slate--6)
+                                        );
+                                        display: flex;
+                                        align-items: baseline;
+                                        gap: var(--size--1rem);
+                                      `}"
+                                    >
+                                      <label
+                                        class="button button--rectangle button--transparent"
+                                      >
+                                        <input
+                                          type="file"
+                                          name="courseAISourcesToAdd[]"
+                                          multiple
+                                          hidden
+                                          javascript="${javascript`
+                                            this.oninput = () => {
+                                              this.closest(
+                                                '[type~="form"]',
+                                              ).querySelector(
+                                                '[key~="courseAISources--toAdd"]',
+                                              ).innerHTML = html\`$\${[
+                                                ...this.files,
+                                              ].map(
+                                                (file) => html\`<div>
+                                                  \${file.name}
+                                                </div>\`,
+                                              )}\`;
+                                            };
+                                          `}"
+                                        />
+                                        Add
+                                      </label>
+                                      <button
+                                        type="button"
+                                        class="button button--rectangle button--transparent"
+                                        javascript="${javascript`
+                                          radicallyStraightforward.popover({
+                                            element: this,
+                                            trigger: "click",
+                                          });
+                                        `}"
+                                      >
+                                        <form>
+                                          <span
+                                            css="${css`
+                                              color: light-dark(
+                                                var(--color--slate--5),
+                                                var(--color--slate--5)
+                                              );
+                                            `}"
+                                            >Visibility:</span
+                                          >  <input
+                                            type="radio"
+                                            name="courseAISourceVisibility"
+                                            value="courseAISourceVisibilityVisibleByEveryone"
+                                            required
+                                            checked
+                                            hidden
+                                          /><span
+                                            css="${css`
+                                              :not(:checked) + & {
+                                                display: none;
+                                              }
+                                            `}"
+                                            >Visible by everyone</span
+                                          ><input
+                                            type="radio"
+                                            name="courseAISourceVisibility"
+                                            value="courseAISourceVisibilityUsedByCourseAIButNotVisible"
+                                            required
+                                            hidden
+                                          /><span
+                                            css="${css`
+                                              :not(:checked) + & {
+                                                display: none;
+                                              }
+                                            `}"
+                                            >Used by Course AI, but not
+                                            visible</span
+                                          >
+                                          <i class="bi bi-chevron-down"></i>
+                                        </form>
+                                      </button>
+                                      <div
+                                        type="popover"
+                                        css="${css`
+                                          display: flex;
+                                          flex-direction: column;
+                                          gap: var(--size--0-5rem);
+                                        `}"
+                                      >
+                                        <button
+                                          type="button"
+                                          class="button button--rectangle button--transparent button--dropdown-menu"
+                                          javascript="${javascript`
+                                            this.onclick = () => {
+                                              this.closest('[type~="form"]')
+                                                .querySelector(
+                                                  '[name="courseAISourceVisibility"][value="courseAISourceVisibilityVisibleByEveryone"]',
+                                                )
+                                                .click();
+                                            };
+                                          `}"
+                                        >
+                                          Visible by everyone
+                                        </button>
+                                        <button
+                                          type="button"
+                                          class="button button--rectangle button--transparent button--dropdown-menu"
+                                          javascript="${javascript`
+                                            this.onclick = () => {
+                                              this.closest('[type~="form"]')
+                                                .querySelector(
+                                                  '[name="courseAISourceVisibility"][value="courseAISourceVisibilityUsedByCourseAIButNotVisible"]',
+                                                )
+                                                .click();
+                                            };
+                                          `}"
+                                        >
+                                          Used by Course AI, but not visible
+                                        </button>
+                                      </div>
+                                    </div>
+                                  </div>
+                                  <!-- prettier-ignore -->
+                                  <div
+                                    key="courseAISources"
+                                    css="${css`
+                                          display: flex;
+                                          flex-direction: column;
+                                          gap: var(--size--1rem);
+
+                                          &:empty {
+                                            display: none;
+                                          }
+                                        `}"
+                                  >$${application.database
+                                        .all<{
+                                          publicId: string;
+                                          file: string;
+                                          courseAISourceVisibility:
+                                            | "courseAISourceVisibilityVisibleByEveryone"
+                                            | "courseAISourceVisibilityUsedByCourseAIButNotVisible";
+                                        }>(sql`
+                                          select
+                                            "publicId",
+                                            "file",
+                                            "courseAISourceVisibility"
+                                          from
+                                            "courseAISources"
+                                          where
+                                            "course" = ${request.state.course!
+                                              .id}
+                                          order by
+                                            "id" asc;
+                                        `)
+                                        .map(
+                                          (courseAISource) => html`<div
+                                            key="courseAISource ${courseAISource.publicId}"
+                                            css="${css`
+                                              display: flex;
+                                              flex-direction: column;
+                                              gap: var(--size--0-5rem);
+                                            `}"
+                                          >
+                                            <input
+                                              type="hidden"
+                                              name="courseAISourcesPublicIds[]"
+                                              value="${courseAISource.publicId}"
+                                            />
+                                            <div>
+                                              <a
+                                                href="${courseAISource.file}"
+                                                target="_blank"
+                                                class="button button--rectangle button--transparent"
+                                                >${path.basename(
+                                                  courseAISource.file,
+                                                )}</a
+                                              >
+                                            </div>
+                                            <div
+                                              css="${css`
+                                                font-size: var(
+                                                  --font-size--0-75rem
+                                                );
+                                                line-height: var(
+                                                  --font-size--0-75rem--line-height
+                                                );
+                                                font-weight: var(
+                                                  --font-weight--600
+                                                );
+                                                color: light-dark(
+                                                  var(--color--slate--4),
+                                                  var(--color--slate--6)
+                                                );
+                                                display: flex;
+                                                align-items: baseline;
+                                                flex-wrap: wrap;
+                                                column-gap: var(--size--1rem);
+                                                row-gap: var(--size--0-5rem);
+                                              `}"
+                                            >
+                                              <button
+                                                type="button"
+                                                class="button button--rectangle button--transparent"
+                                                javascript="${javascript`
+                                                  radicallyStraightforward.popover(
+                                                    {
+                                                      element: this,
+                                                      trigger: "click",
+                                                    },
+                                                  );
+                                                `}"
+                                              >
+                                                <form>
+                                                  <span
+                                                    css="${css`
+                                                      color: light-dark(
+                                                        var(--color--slate--5),
+                                                        var(--color--slate--5)
+                                                      );
+                                                    `}"
+                                                    >Visibility:</span
+                                                  >  <input
+                                                    type="radio"
+                                                    name="courseAISources[${courseAISource.publicId}].courseAISourceVisibility"
+                                                    value="courseAISourceVisibilityVisibleByEveryone"
+                                                    required
+                                                    $${courseAISource.courseAISourceVisibility ===
+                                                    "courseAISourceVisibilityVisibleByEveryone"
+                                                      ? html`checked`
+                                                      : html``}
+                                                    hidden
+                                                  /><span
+                                                    css="${css`
+                                                      :not(:checked) + & {
+                                                        display: none;
+                                                      }
+                                                    `}"
+                                                    >Visible by everyone</span
+                                                  ><input
+                                                    type="radio"
+                                                    name="courseAISources[${courseAISource.publicId}].courseAISourceVisibility"
+                                                    value="courseAISourceVisibilityUsedByCourseAIButNotVisible"
+                                                    required
+                                                    $${courseAISource.courseAISourceVisibility ===
+                                                    "courseAISourceVisibilityUsedByCourseAIButNotVisible"
+                                                      ? html`checked`
+                                                      : html``}
+                                                    hidden
+                                                  /><span
+                                                    css="${css`
+                                                      :not(:checked) + & {
+                                                        display: none;
+                                                      }
+                                                    `}"
+                                                    >Used by Course AI, but not
+                                                    visible</span
+                                                  >
+                                                  <i
+                                                    class="bi bi-chevron-down"
+                                                  ></i>
+                                                </form>
+                                              </button>
+                                              <div
+                                                type="popover"
+                                                css="${css`
+                                                  display: flex;
+                                                  flex-direction: column;
+                                                  gap: var(--size--0-5rem);
+                                                `}"
+                                              >
+                                                <button
+                                                  type="button"
+                                                  class="button button--rectangle button--transparent button--dropdown-menu"
+                                                  javascript="${javascript`
+                                                    this.onclick = () => {
+                                                      this.closest(
+                                                        '[key~="courseAISource"]',
+                                                      )
+                                                        .querySelector(
+                                                          '[value="courseAISourceVisibilityVisibleByEveryone"]',
+                                                        )
+                                                        .click();
+                                                    };
+                                                  `}"
+                                                >
+                                                  Visible by everyone
+                                                </button>
+                                                <button
+                                                  type="button"
+                                                  class="button button--rectangle button--transparent button--dropdown-menu"
+                                                  javascript="${javascript`
+                                                    this.onclick = () => {
+                                                      this.closest(
+                                                        '[key~="courseAISource"]',
+                                                      )
+                                                        .querySelector(
+                                                          '[value="courseAISourceVisibilityUsedByCourseAIButNotVisible"]',
+                                                        )
+                                                        .click();
+                                                    };
+                                                  `}"
+                                                >
+                                                  Used by Course AI, but not
+                                                  visible
+                                                </button>
+                                              </div>
+                                              <button
+                                                type="button"
+                                                class="button button--rectangle button--transparent"
+                                                javascript="${javascript`
+                                                  radicallyStraightforward.popover(
+                                                    {
+                                                      element: this,
+                                                      trigger: "click",
+                                                    },
+                                                  );
+                                                `}"
+                                              >
+                                                Remove
+                                              </button>
+                                              <div
+                                                type="popover"
+                                                css="${css`
+                                                  display: flex;
+                                                  flex-direction: column;
+                                                  gap: var(--size--0-5rem);
+                                                `}"
+                                              >
+                                                <div
+                                                  css="${css`
+                                                    font-size: var(
+                                                      --font-size--0-75rem
+                                                    );
+                                                    line-height: var(
+                                                      --font-size--0-75rem--line-height
+                                                    );
+                                                    font-weight: var(
+                                                      --font-weight--600
+                                                    );
+                                                    color: light-dark(
+                                                      var(--color--red--5),
+                                                      var(--color--red--5)
+                                                    );
+                                                  `}"
+                                                >
+                                                  <i
+                                                    class="bi bi-exclamation-triangle-fill"
+                                                  ></i
+                                                  > The source will no longer be
+                                                  used by Course AI, but
+                                                  existing answers that mention
+                                                  it will continue to be able to
+                                                  access it.
+                                                </div>
+                                                <div>
+                                                  <button
+                                                    type="button"
+                                                    class="button button--rectangle button--red"
+                                                    css="${css`
+                                                      font-size: var(
+                                                        --font-size--0-75rem
+                                                      );
+                                                      line-height: var(
+                                                        --font-size--0-75rem--line-height
+                                                      );
+                                                    `}"
+                                                    javascript="${javascript`
+                                                      this.onclick = () => {
+                                                        radicallyStraightforward.execute(
+                                                          this.closest(
+                                                            '[type~="form"]',
+                                                          ).insertAdjacentElement(
+                                                            "beforeend",
+                                                            radicallyStraightforward.stringToElement(
+                                                              html\`
+                                                                <input
+                                                                  type="hidden"
+                                                                  name="courseAISourcesToRemove[]"
+                                                                  value="\${${courseAISource.publicId}}"
+                                                                  javascript="\${${javascript`
+                                                                    this.isModified = true;
+                                                                  `}}"
+                                                                />
+                                                              \`,
+                                                            ),
+                                                          ),
+                                                        );
+                                                        this.closest(
+                                                          '[key~="courseAISource"]',
+                                                        ).remove();
+                                                      };
+                                                    `}"
+                                                  >
+                                                    Remove source
+                                                  </button>
+                                                </div>
+                                              </div>
+                                            </div>
+                                          </div>`,
+                                        )}</div>
+                                  <div
+                                    css="${css`
+                                      font-size: var(--font-size--0-75rem);
+                                      line-height: var(
+                                        --font-size--0-75rem--line-height
+                                      );
+                                    `}"
+                                  >
+                                    <button
+                                      type="submit"
+                                      class="button button--rectangle button--blue"
+                                    >
+                                      Update Course AI sources
+                                    </button>
+                                  </div>
+                                </div>
+                              </details>
+                            `
+                          : html``}
+                      </div>
+                    </details>
+                    <details>
+                      <summary
+                        class="button button--rectangle button--transparent"
+                        css="${css` font-weight: var(--font-weight--500); `}"
+                      >
+                        <span
+                          css="${css`
+                            display: inline-block;
+                            transition-property: var(
+                              --transition-property--transform
+                            );
+                            transition-duration: var(
+                              --transition-duration--150ms
+                            );
+                            transition-timing-function: var(
+                              --transition-timing-function--ease-in-out
+                            );
+                            details[open] > summary > & {
+                              rotate: var(--rotate--90deg);
+                            }
+                          `}"
+                        >
+                          <i class="bi bi-chevron-right"></i>
+                        </span>
+                        Permissions
+                      </summary>
+                      <div
+                        type="form"
+                        method="PATCH"
+                        action="/courses/${request.state.course
+                          .publicId}/settings/permissions"
+                        css="${css`
+                          padding: var(--size--0-5rem) var(--size--0rem);
+                          border-bottom: var(--border-width--1px) solid
+                            light-dark(
+                              var(--color--slate--8),
+                              var(--color--slate--2)
+                            );
+                          display: flex;
+                          flex-direction: column;
+                          gap: var(--size--1rem);
+                        `}"
+                      >
+                        <div
+                          css="${css`
+                            display: flex;
+                            flex-direction: column;
+                            gap: var(--size--0-25rem);
+                          `}"
+                        >
                           <div
                             css="${css`
                               font-size: var(--font-size--0-75rem);
-                              line-height: var(--font-size--0-75rem--line-height);
+                              line-height: var(
+                                --font-size--0-75rem--line-height
+                              );
+                              font-weight: var(--font-weight--600);
+                              color: light-dark(
+                                var(--color--slate--5),
+                                var(--color--slate--5)
+                              );
                             `}"
                           >
-                            <button
-                              type="submit"
-                              class="button button--rectangle button--blue"
+                            Anonymity
+                          </div>
+                          <form
+                            css="${css`
+                              display: flex;
+                              flex-direction: column;
+                              gap: var(--size--0-5rem);
+                            `}"
+                          >
+                            <label
+                              class="button button--rectangle button--transparent"
                             >
-                              Update permissions
-                            </button>
+                              <input
+                                type="radio"
+                                name="courseParticipationRoleStudentsAnonymityAllowed"
+                                value="courseParticipationRoleStudentsAnonymityAllowedNone"
+                                $${request.state.course
+                                  .courseParticipationRoleStudentsAnonymityAllowed ===
+                                "courseParticipationRoleStudentsAnonymityAllowedNone"
+                                  ? html`checked`
+                                  : html``}
+                                class="input--radio"
+                              />  Students may not send anonymous messages
+                            </label>
+                            <label
+                              class="button button--rectangle button--transparent"
+                            >
+                              <input
+                                type="radio"
+                                name="courseParticipationRoleStudentsAnonymityAllowed"
+                                value="courseParticipationRoleStudentsAnonymityAllowedCourseParticipationRoleStudents"
+                                $${request.state.course
+                                  .courseParticipationRoleStudentsAnonymityAllowed ===
+                                "courseParticipationRoleStudentsAnonymityAllowedCourseParticipationRoleStudents"
+                                  ? html`checked`
+                                  : html``}
+                                class="input--radio"
+                              />  Students may send messages that are anonymous
+                              to other students, but not anonymous to
+                              instructors
+                            </label>
+                            <label
+                              class="button button--rectangle button--transparent"
+                            >
+                              <input
+                                type="radio"
+                                name="courseParticipationRoleStudentsAnonymityAllowed"
+                                value="courseParticipationRoleStudentsAnonymityAllowedEveryone"
+                                $${request.state.course
+                                  .courseParticipationRoleStudentsAnonymityAllowed ===
+                                "courseParticipationRoleStudentsAnonymityAllowedEveryone"
+                                  ? html`checked`
+                                  : html``}
+                                class="input--radio"
+                              />  Students may send messages that are anonymous
+                              to everyone, including instructors
+                            </label>
+                          </form>
+                        </div>
+                        <div
+                          css="${css`
+                            display: flex;
+                            flex-direction: column;
+                            gap: var(--size--0-25rem);
+                          `}"
+                        >
+                          <div
+                            css="${css`
+                              font-size: var(--font-size--0-75rem);
+                              line-height: var(
+                                --font-size--0-75rem--line-height
+                              );
+                              font-weight: var(--font-weight--600);
+                              color: light-dark(
+                                var(--color--slate--5),
+                                var(--color--slate--5)
+                              );
+                            `}"
+                          >
+                            Attachments
+                          </div>
+                          <div
+                            css="${css`
+                              display: flex;
+                              flex-direction: column;
+                              gap: var(--size--0-5rem);
+                            `}"
+                          >
+                            <label
+                              class="button button--rectangle button--transparent"
+                            >
+                              <input
+                                type="checkbox"
+                                name="courseParticipationRoleStudentsMayAttachFileOrImagesToTheirMessages"
+                                $${Boolean(
+                                  request.state.course
+                                    .courseParticipationRoleStudentsMayAttachFileOrImagesToTheirMessages,
+                                )
+                                  ? html`checked`
+                                  : html``}
+                                class="input--checkbox"
+                              />  Students may attach files or images to their
+                              messages
+                            </label>
                           </div>
                         </div>
-                      </details>
-                    `
-                  : html``
-              }
+                        <div
+                          css="${css`
+                            font-size: var(--font-size--0-75rem);
+                            line-height: var(--font-size--0-75rem--line-height);
+                          `}"
+                        >
+                          <button
+                            type="submit"
+                            class="button button--rectangle button--blue"
+                          >
+                            Update permissions
+                          </button>
+                        </div>
+                      </div>
+                    </details>
+                  `
+                : html``}
               <details>
                 <summary
                   class="button button--rectangle button--transparent"
-                  css="${css`
-                    font-weight: var(--font-weight--500);
-                  `}"
+                  css="${css` font-weight: var(--font-weight--500); `}"
                 >
                   <span
                     css="${css`
@@ -4349,129 +4759,123 @@ export default async (application: Application): Promise<void> => {
                   css="${css`
                     padding: var(--size--0-5rem) var(--size--0rem);
                     border-bottom: var(--border-width--1px) solid
-                      light-dark(
-                        var(--color--slate--8),
-                        var(--color--slate--2)
-                      );
+                      light-dark(var(--color--slate--8), var(--color--slate--2));
                     display: flex;
                     flex-direction: column;
                     gap: var(--size--1rem);
                   `}"
                 >
-                  $${
-                    request.state.courseParticipation
-                      .courseParticipationRole ===
-                    "courseParticipationRoleInstructor"
-                      ? html`
+                  $${request.state.courseParticipation
+                    .courseParticipationRole ===
+                  "courseParticipationRoleInstructor"
+                    ? html`
+                        <div
+                          type="form"
+                          method="PATCH"
+                          action="/courses/${request.state.course
+                            .publicId}/settings/course-state"
+                          css="${css`
+                            padding: var(--size--0-5rem) var(--size--0rem);
+                            border-bottom: var(--border-width--1px) solid
+                              light-dark(
+                                var(--color--slate--8),
+                                var(--color--slate--2)
+                              );
+                            display: flex;
+                            flex-direction: column;
+                            gap: var(--size--1rem);
+                          `}"
+                        >
                           <div
-                            type="form"
-                            method="PATCH"
-                            action="/courses/${
-                              request.state.course.publicId
-                            }/settings/course-state"
                             css="${css`
-                              padding: var(--size--0-5rem) var(--size--0rem);
-                              border-bottom: var(--border-width--1px) solid
-                                light-dark(
-                                  var(--color--slate--8),
-                                  var(--color--slate--2)
-                                );
                               display: flex;
                               flex-direction: column;
-                              gap: var(--size--1rem);
+                              gap: var(--size--0-25rem);
                             `}"
                           >
                             <div
                               css="${css`
+                                font-size: var(--font-size--0-75rem);
+                                line-height: var(
+                                  --font-size--0-75rem--line-height
+                                );
+                                font-weight: var(--font-weight--600);
+                                color: light-dark(
+                                  var(--color--slate--5),
+                                  var(--color--slate--5)
+                                );
+                              `}"
+                            >
+                              Course state
+                            </div>
+                            <form
+                              css="${css`
                                 display: flex;
                                 flex-direction: column;
-                                gap: var(--size--0-25rem);
+                                gap: var(--size--0-5rem);
                               `}"
                             >
-                              <div
-                                css="${css`
-                                  font-size: var(--font-size--0-75rem);
-                                  line-height: var(--font-size--0-75rem--line-height);
-                                  font-weight: var(--font-weight--600);
-                                  color: light-dark(
-                                    var(--color--slate--5),
-                                    var(--color--slate--5)
-                                  );
-                                `}"
+                              <label
+                                class="button button--rectangle button--transparent"
                               >
-                                Course state
-                              </div>
-                              <form
-                                css="${css`
-                                  display: flex;
-                                  flex-direction: column;
-                                  gap: var(--size--0-5rem);
-                                `}"
+                                <input
+                                  type="radio"
+                                  name="courseState"
+                                  value="courseStateActive"
+                                  $${request.state.course.courseState ===
+                                  "courseStateActive"
+                                    ? html`checked`
+                                    : html``}
+                                  class="input--radio"
+                                />  Active
+                              </label>
+                              <label
+                                class="button button--rectangle button--transparent"
                               >
-                                <label
-                                  class="button button--rectangle button--transparent"
+                                <input
+                                  type="radio"
+                                  name="courseState"
+                                  value="courseStateArchived"
+                                  $${request.state.course.courseState ===
+                                  "courseStateArchived"
+                                    ? html`checked`
+                                    : html``}
+                                  class="input--radio"
+                                />  Archived
+                                <span
+                                  css="${css`
+                                    font-size: var(--font-size--0-75rem);
+                                    line-height: var(
+                                      --font-size--0-75rem--line-height
+                                    );
+                                    color: light-dark(
+                                      var(--color--slate--4),
+                                      var(--color--slate--6)
+                                    );
+                                  `}"
+                                  >(read-only)</span
                                 >
-                                  <input
-                                    type="radio"
-                                    name="courseState"
-                                    value="courseStateActive"
-                                    $${
-                                      request.state.course.courseState ===
-                                      "courseStateActive"
-                                        ? html`checked`
-                                        : html``
-                                    }
-                                    class="input--radio"
-                                  />  Active
-                                </label>
-                                <label
-                                  class="button button--rectangle button--transparent"
-                                >
-                                  <input
-                                    type="radio"
-                                    name="courseState"
-                                    value="courseStateArchived"
-                                    $${
-                                      request.state.course.courseState ===
-                                      "courseStateArchived"
-                                        ? html`checked`
-                                        : html``
-                                    }
-                                    class="input--radio"
-                                  />  Archived
-                                  <span
-                                    css="${css`
-                                      font-size: var(--font-size--0-75rem);
-                                      line-height: var(
-                                        --font-size--0-75rem--line-height
-                                      );
-                                      color: light-dark(
-                                        var(--color--slate--4),
-                                        var(--color--slate--6)
-                                      );
-                                    `}"
-                                    >(read-only)</span
-                                  >
-                                </label>
-                              </form>
-                            </div>
-                            <div
-                              css="${css`
-                                font-size: var(--font-size--0-75rem);
-                                line-height: var(--font-size--0-75rem--line-height);
-                              `}"
-                            >
-                              <button
-                                type="submit"
-                                class="button button--rectangle button--blue"
-                              >
-                                Update course state
-                              </button>
-                            </div>
+                              </label>
+                            </form>
                           </div>
-                        `
-                      : html``
-                  }
+                          <div
+                            css="${css`
+                              font-size: var(--font-size--0-75rem);
+                              line-height: var(
+                                --font-size--0-75rem--line-height
+                              );
+                            `}"
+                          >
+                            <button
+                              type="submit"
+                              class="button button--rectangle button--blue"
+                            >
+                              Update course state
+                            </button>
+                          </div>
+                        </div>
+                      `
+                    : html``}
                   <div
                     css="${css`
                       font-size: var(--font-size--0-75rem);
@@ -4482,7 +4886,11 @@ export default async (application: Application): Promise<void> => {
                       type="button"
                       class="button button--rectangle button--red"
                       javascript="${javascript`
-                        radicallyStraightforward.popover({ element: this, trigger: "click", remainOpenWhileFocused: true });
+                        radicallyStraightforward.popover({
+                          element: this,
+                          trigger: "click",
+                          remainOpenWhileFocused: true,
+                        });
                       `}"
                     >
                       Remove myself from the course
@@ -4490,9 +4898,8 @@ export default async (application: Application): Promise<void> => {
                     <div
                       type="form popover"
                       method="DELETE"
-                      action="/courses/${
-                        request.state.course.publicId
-                      }/settings/participation"
+                      action="/courses/${request.state.course
+                        .publicId}/settings/participation"
                       css="${css`
                         display: flex;
                         flex-direction: column;
@@ -4528,24 +4935,20 @@ export default async (application: Application): Promise<void> => {
                         >
                           Course name confirmation
                         </div>
-                        <div
-                          css="${css`
-                            display: flex;
-                          `}"
-                        >
+                        <div css="${css` display: flex; `}">
                           <input
                             type="text"
                             placeholder="${request.state.course.name}"
                             required
                             maxlength="2000"
                             class="input--text"
-                            css="${css`
-                              flex: 1;
-                            `}"
+                            css="${css` flex: 1; `}"
                             javascript="${javascript`
                               this.onvalidate = () => {
                                 if (this.value !== ${request.state.course.name})
-                                  throw new radicallyStraightforward.ValidationError(${`Incorrect course name confirmation: “${request.state.course.name}”`});
+                                  throw new radicallyStraightforward.ValidationError(
+                                    ${`Incorrect course name confirmation: “${request.state.course.name}”`},
+                                  );
                               };
                             `}"
                           />
@@ -4605,15 +5008,16 @@ export default async (application: Application): Promise<void> => {
         typeof request.body.information !== "string"
       )
         throw "validation";
-      application.database.run(
-        sql`
-          update "courses"
-          set
-            "name" = ${request.body.name},
-            "information" = ${request.body.information.trim() !== "" ? request.body.information : null}
-          where "id" = ${request.state.course.id};
-        `,
-      );
+      application.database.run(sql`
+        update "courses"
+        set
+          "name" = ${request.body.name},
+          "information" = ${request.body.information.trim() !== ""
+            ? request.body.information
+            : null}
+        where
+          "id" = ${request.state.course.id};
+      `);
       response.setFlash!(html`
         <div class="flash--green">General settings updated successfully.</div>
       `);
@@ -4646,15 +5050,20 @@ export default async (application: Application): Promise<void> => {
           "courseParticipationRoleInstructor"
       )
         return;
-      application.database.run(
-        sql`
-          update "courses"
-          set
-            "invitationLinkCourseParticipationRoleInstructorsEnabled" = ${Number(request.body.invitationLinkCourseParticipationRoleInstructorsEnabled === "on")},
-            "invitationLinkCourseParticipationRoleStudentsEnabled" = ${Number(request.body.invitationLinkCourseParticipationRoleStudentsEnabled === "on")}
-          where "id" = ${request.state.course.id};
-        `,
-      );
+      application.database.run(sql`
+        update "courses"
+        set
+          "invitationLinkCourseParticipationRoleInstructorsEnabled" = ${Number(
+            request.body
+              .invitationLinkCourseParticipationRoleInstructorsEnabled === "on",
+          )},
+          "invitationLinkCourseParticipationRoleStudentsEnabled" = ${Number(
+            request.body
+              .invitationLinkCourseParticipationRoleStudentsEnabled === "on",
+          )}
+        where
+          "id" = ${request.state.course.id};
+      `);
       response.setFlash!(html`
         <div class="flash--green">Invitation links updated successfully.</div>
       `);
@@ -4691,24 +5100,30 @@ export default async (application: Application): Promise<void> => {
         request.body
           .renewInvitationLinkCourseParticipationRoleInstructorsToken === "true"
       )
-        application.database.run(
-          sql`
-            update "courses"
-            set "invitationLinkCourseParticipationRoleInstructorsTokenEncrypted" = ${cryptography.SymmetricEncryption.encrypt(application.applicationConfiguration.secretKey, cryptoRandomString({ length: 20, type: "numeric" }))}
-            where "id" = ${request.state.course.id};
-          `,
-        );
+        application.database.run(sql`
+          update "courses"
+          set
+            "invitationLinkCourseParticipationRoleInstructorsTokenEncrypted" = ${cryptography.SymmetricEncryption.encrypt(
+              application.applicationConfiguration.secretKey,
+              cryptoRandomString({ length: 20, type: "numeric" }),
+            )}
+          where
+            "id" = ${request.state.course.id};
+        `);
       if (
         request.body.renewInvitationLinkCourseParticipationRoleStudentsToken ===
         "true"
       )
-        application.database.run(
-          sql`
-            update "courses"
-            set "invitationLinkCourseParticipationRoleStudentsTokenEncrypted" = ${cryptography.SymmetricEncryption.encrypt(application.applicationConfiguration.secretKey, cryptoRandomString({ length: 20, type: "numeric" }))}
-            where "id" = ${request.state.course.id};
-          `,
-        );
+        application.database.run(sql`
+          update "courses"
+          set
+            "invitationLinkCourseParticipationRoleStudentsTokenEncrypted" = ${cryptography.SymmetricEncryption.encrypt(
+              application.applicationConfiguration.secretKey,
+              cryptoRandomString({ length: 20, type: "numeric" }),
+            )}
+          where
+            "id" = ${request.state.course.id};
+        `);
       response.setFlash!(html`
         <div class="flash--green">Invitation link renewed successfully.</div>
       `);
@@ -4776,35 +5191,35 @@ export default async (application: Application): Promise<void> => {
         courseAIProviderAPIKeyEncrypted: string | null;
         courseAIProviderBaseURL: string | null;
         courseAIProviderModel: string | null;
-      }>(
-        sql`
-          select
-            "id",
-            "publicId",
-            "name",
-            "information",
-            "invitationLinkCourseParticipationRoleInstructorsEnabled",
-            "invitationLinkCourseParticipationRoleInstructorsTokenEncrypted",
-            "invitationLinkCourseParticipationRoleStudentsEnabled",
-            "invitationLinkCourseParticipationRoleStudentsTokenEncrypted",
-            "courseForumConversationRequiresTagging",
-            "courseParticipationRoleStudentsAnonymityAllowed",
-            "courseParticipationRoleStudentsMayAttachFileOrImagesToTheirMessages",
-            "courseState",
-            "courseForumConversationsNextPublicId",
-            "ltiPlatformId",
-            "ltiClientId",
-            "ltiContextId",
-            "ltiNamesAndRoleProvisioningServicesURL",
-            "courseAIEnabled",
-            "courseAIProviderType",
-            "courseAIProviderAPIKeyEncrypted",
-            "courseAIProviderBaseURL",
-            "courseAIProviderModel"
-          from "courses"
-          where "publicId" = ${request.pathname.coursePublicId};
-        `,
-      );
+      }>(sql`
+        select
+          "id",
+          "publicId",
+          "name",
+          "information",
+          "invitationLinkCourseParticipationRoleInstructorsEnabled",
+          "invitationLinkCourseParticipationRoleInstructorsTokenEncrypted",
+          "invitationLinkCourseParticipationRoleStudentsEnabled",
+          "invitationLinkCourseParticipationRoleStudentsTokenEncrypted",
+          "courseForumConversationRequiresTagging",
+          "courseParticipationRoleStudentsAnonymityAllowed",
+          "courseParticipationRoleStudentsMayAttachFileOrImagesToTheirMessages",
+          "courseState",
+          "courseForumConversationsNextPublicId",
+          "ltiPlatformId",
+          "ltiClientId",
+          "ltiContextId",
+          "ltiNamesAndRoleProvisioningServicesURL",
+          "courseAIEnabled",
+          "courseAIProviderType",
+          "courseAIProviderAPIKeyEncrypted",
+          "courseAIProviderBaseURL",
+          "courseAIProviderModel"
+        from
+          "courses"
+        where
+          "publicId" = ${request.pathname.coursePublicId};
+      `);
       if (request.state.invitationCourse === undefined) return;
       if (
         Boolean(
@@ -4946,9 +5361,9 @@ export default async (application: Application): Promise<void> => {
               <div
                 type="form"
                 method="POST"
-                action="/courses/${
-                  request.pathname.coursePublicId
-                }/invitations/${request.pathname.invitationLinkToken}"
+                action="/courses/${request.pathname
+                  .coursePublicId}/invitations/${request.pathname
+                  .invitationLinkToken}"
                 css="${css`
                   display: flex;
                   flex-direction: column;
@@ -5002,9 +5417,9 @@ export default async (application: Application): Promise<void> => {
       )
         return;
       application.database.transaction(() => {
-        application.database.run(
-          sql`
-            insert into "courseParticipations" (
+        application.database.run(sql`
+          insert into
+            "courseParticipations" (
               "publicId",
               "user",
               "course",
@@ -5013,53 +5428,48 @@ export default async (application: Application): Promise<void> => {
               "mostRecentlyVisitedMode",
               "mostRecentlyVisitedCourseForumConversation"
             )
-            values (
+          values
+            (
               ${cryptoRandomString({ length: 20, type: "numeric" })},
               ${request.state.user!.id},
               ${request.state.invitationCourse!.id},
-              ${
-                request.state
-                  .invitationCourseParticipationCourseParticipationRole!
-              },
-              ${
-                [
-                  "red",
-                  "orange",
-                  "amber",
-                  "yellow",
-                  "lime",
-                  "green",
-                  "emerald",
-                  "teal",
-                  "cyan",
-                  "violet",
-                  "purple",
-                  "fuchsia",
-                  "pink",
-                  "rose",
-                ][
-                  application.database.get<{ count: number }>(
-                    sql`
-                      select count(*) as "count"
-                      from "courseParticipations"
-                      where "user" = ${request.state.user!.id};
-                    `,
-                  )!.count % 14
-                ]
-              },
+              ${request.state
+                .invitationCourseParticipationCourseParticipationRole!},
+              ${[
+                "red",
+                "orange",
+                "amber",
+                "yellow",
+                "lime",
+                "green",
+                "emerald",
+                "teal",
+                "cyan",
+                "violet",
+                "purple",
+                "fuchsia",
+                "pink",
+                "rose",
+              ][
+                application.database.get<{ count: number }>(sql`
+                  select
+                    count(*) as "count"
+                  from
+                    "courseParticipations"
+                  where
+                    "user" = ${request.state.user!.id};
+                `)!.count % 14
+              ]},
               ${"courseForum"},
               ${null}
             );
-          `,
-        );
-        application.database.run(
-          sql`
-            delete from "coursePendingInvitationEmails"
-            where
-              "course" = ${request.state.invitationCourse!.id} and
-              "email" = ${request.state.user!.email};
-          `,
-        );
+        `);
+        application.database.run(sql`
+          delete from "coursePendingInvitationEmails"
+          where
+            "course" = ${request.state.invitationCourse!.id}
+            and "email" = ${request.state.user!.email};
+        `);
       });
       response.redirect!(`/courses/${request.state.invitationCourse.publicId}`);
     },
@@ -5122,49 +5532,50 @@ export default async (application: Application): Promise<void> => {
                 throw new Error();
               })();
         if (
-          application.database.get(
-            sql`
-              select true
-              from "courseParticipations"
-              join "users" on
-                "courseParticipations"."user" = "users"."id" and
-                "users"."email" = ${userEmail}
-              where "courseParticipations"."course" = ${request.state.course.id};
-            `,
-          ) !== undefined ||
-          application.database.get(
-            sql`
-              select true
-              from "coursePendingInvitationEmails"
-              where
-                "coursePendingInvitationEmails"."course" = ${request.state.course.id} and
-                "coursePendingInvitationEmails"."email" = ${userEmail};
-            `,
-          ) !== undefined
+          application.database.get(sql`
+            select
+              true
+            from
+              "courseParticipations"
+              join "users" on "courseParticipations"."user" = "users"."id"
+              and "users"."email" = ${userEmail}
+            where
+              "courseParticipations"."course" = ${request.state.course.id};
+          `) !== undefined ||
+          application.database.get(sql`
+            select
+              true
+            from
+              "coursePendingInvitationEmails"
+            where
+              "coursePendingInvitationEmails"."course" = ${request.state.course
+                .id}
+              and "coursePendingInvitationEmails"."email" = ${userEmail};
+          `) !== undefined
         )
           continue;
         const coursePendingInvitationEmailToken = cryptoRandomString({
           length: 20,
           type: "numeric",
         });
-        application.database.run(
-          sql`
-            insert into "coursePendingInvitationEmails" (
+        application.database.run(sql`
+          insert into
+            "coursePendingInvitationEmails" (
               "publicId",
               "tokenTokenHash",
               "course",
               "email",
               "courseParticipationRole"
             )
-            values (
+          values
+            (
               ${cryptoRandomString({ length: 20, type: "numeric" })},
               ${cryptography.TokenHash.hash(coursePendingInvitationEmailToken)},
               ${request.state.course.id},
               ${userEmail},
               ${request.body.courseParticipationRole}
             );
-          `,
-        );
+        `);
         application.database.backgroundJob({
           type: "email",
           parameters: {
@@ -5183,31 +5594,28 @@ export default async (application: Application): Promise<void> => {
               <p>
                 If you wish to join, please follow this invitation link:
                 <a
-                  href="https://${application.userConfiguration.hostname}/courses/${
-                    request.state.course.publicId
-                  }/invitation-emails/${coursePendingInvitationEmailToken}"
-                  >https://${application.userConfiguration.hostname}/courses/${
-                    request.state.course.publicId
-                  }/invitation-emails/${coursePendingInvitationEmailToken}</a
+                  href="https://${application.userConfiguration
+                    .hostname}/courses/${request.state.course
+                    .publicId}/invitation-emails/${coursePendingInvitationEmailToken}"
+                  >https://${application.userConfiguration
+                    .hostname}/courses/${request.state.course
+                    .publicId}/invitation-emails/${coursePendingInvitationEmailToken}</a
                 >
               </p>
               <p>
                 If you believe that this was a mistake, please report the issue
                 to
                 <a
-                  href="mailto:${
-                    application.userConfiguration.systemAdministratorEmail ??
-                    "system-administrator@courselore.org"
-                  }?${new URLSearchParams({
+                  href="mailto:${application.userConfiguration
+                    .systemAdministratorEmail ??
+                  "system-administrator@courselore.org"}?${new URLSearchParams({
                     subject: "Potential invitation issue",
                     body: `Course: ${request.state.course.publicId}\n\nEmail: ${userEmail}`,
                   })
                     .toString()
                     .replaceAll("+", "%20")}"
-                  >${
-                    application.userConfiguration.systemAdministratorEmail ??
-                    "system-administrator@courselore.org"
-                  }</a
+                  >${application.userConfiguration.systemAdministratorEmail ??
+                  "system-administrator@courselore.org"}</a
                 >
               </p>
             `,
@@ -5291,35 +5699,35 @@ export default async (application: Application): Promise<void> => {
         courseAIProviderAPIKeyEncrypted: string | null;
         courseAIProviderBaseURL: string | null;
         courseAIProviderModel: string | null;
-      }>(
-        sql`
-          select
-            "id",
-            "publicId",
-            "name",
-            "information",
-            "invitationLinkCourseParticipationRoleInstructorsEnabled",
-            "invitationLinkCourseParticipationRoleInstructorsTokenEncrypted",
-            "invitationLinkCourseParticipationRoleStudentsEnabled",
-            "invitationLinkCourseParticipationRoleStudentsTokenEncrypted",
-            "courseForumConversationRequiresTagging",
-            "courseParticipationRoleStudentsAnonymityAllowed",
-            "courseParticipationRoleStudentsMayAttachFileOrImagesToTheirMessages",
-            "courseState",
-            "courseForumConversationsNextPublicId",
-            "ltiPlatformId",
-            "ltiClientId",
-            "ltiContextId",
-            "ltiNamesAndRoleProvisioningServicesURL",
-            "courseAIEnabled",
-            "courseAIProviderType",
-            "courseAIProviderAPIKeyEncrypted",
-            "courseAIProviderBaseURL",
-            "courseAIProviderModel"
-          from "courses"
-          where "publicId" = ${request.pathname.coursePublicId};
-        `,
-      );
+      }>(sql`
+        select
+          "id",
+          "publicId",
+          "name",
+          "information",
+          "invitationLinkCourseParticipationRoleInstructorsEnabled",
+          "invitationLinkCourseParticipationRoleInstructorsTokenEncrypted",
+          "invitationLinkCourseParticipationRoleStudentsEnabled",
+          "invitationLinkCourseParticipationRoleStudentsTokenEncrypted",
+          "courseForumConversationRequiresTagging",
+          "courseParticipationRoleStudentsAnonymityAllowed",
+          "courseParticipationRoleStudentsMayAttachFileOrImagesToTheirMessages",
+          "courseState",
+          "courseForumConversationsNextPublicId",
+          "ltiPlatformId",
+          "ltiClientId",
+          "ltiContextId",
+          "ltiNamesAndRoleProvisioningServicesURL",
+          "courseAIEnabled",
+          "courseAIProviderType",
+          "courseAIProviderAPIKeyEncrypted",
+          "courseAIProviderBaseURL",
+          "courseAIProviderModel"
+        from
+          "courses"
+        where
+          "publicId" = ${request.pathname.coursePublicId};
+      `);
       if (request.state.invitationCourse === undefined) return;
       request.state.coursePendingInvitationEmail = application.database.get<{
         id: number;
@@ -5329,21 +5737,22 @@ export default async (application: Application): Promise<void> => {
         courseParticipationRole:
           | "courseParticipationRoleInstructor"
           | "courseParticipationRoleStudent";
-      }>(
-        sql`
-          select
-            "id",
-            "publicId",
-            "tokenTokenHash",
-            "email",
-            "courseParticipationRole"
-          from "coursePendingInvitationEmails"
-          where
-            "tokenTokenHash" = ${cryptography.TokenHash.hash(request.pathname.coursePendingInvitationEmailToken)} and
-            "course" = ${request.state.invitationCourse.id} and
-            "email" = ${request.state.user.email};
-        `,
-      );
+      }>(sql`
+        select
+          "id",
+          "publicId",
+          "tokenTokenHash",
+          "email",
+          "courseParticipationRole"
+        from
+          "coursePendingInvitationEmails"
+        where
+          "tokenTokenHash" = ${cryptography.TokenHash.hash(
+            request.pathname.coursePendingInvitationEmailToken,
+          )}
+          and "course" = ${request.state.invitationCourse.id}
+          and "email" = ${request.state.user.email};
+      `);
       if (request.state.coursePendingInvitationEmail === undefined) return;
     },
   });
@@ -5434,11 +5843,9 @@ export default async (application: Application): Promise<void> => {
               <div
                 type="form"
                 method="POST"
-                action="/courses/${
-                  request.pathname.coursePublicId
-                }/invitation-emails/${
-                  request.pathname.coursePendingInvitationEmailToken
-                }"
+                action="/courses/${request.pathname
+                  .coursePublicId}/invitation-emails/${request.pathname
+                  .coursePendingInvitationEmailToken}"
                 css="${css`
                   display: flex;
                   flex-direction: column;
@@ -5494,9 +5901,9 @@ export default async (application: Application): Promise<void> => {
       )
         return;
       application.database.transaction(() => {
-        application.database.run(
-          sql`
-            insert into "courseParticipations" (
+        application.database.run(sql`
+          insert into
+            "courseParticipations" (
               "publicId",
               "user",
               "course",
@@ -5505,48 +5912,47 @@ export default async (application: Application): Promise<void> => {
               "mostRecentlyVisitedMode",
               "mostRecentlyVisitedCourseForumConversation"
             )
-            values (
+          values
+            (
               ${cryptoRandomString({ length: 20, type: "numeric" })},
               ${request.state.user!.id},
               ${request.state.invitationCourse!.id},
-              ${request.state.coursePendingInvitationEmail!.courseParticipationRole},
-              ${
-                [
-                  "red",
-                  "orange",
-                  "amber",
-                  "yellow",
-                  "lime",
-                  "green",
-                  "emerald",
-                  "teal",
-                  "cyan",
-                  "violet",
-                  "purple",
-                  "fuchsia",
-                  "pink",
-                  "rose",
-                ][
-                  application.database.get<{ count: number }>(
-                    sql`
-                      select count(*) as "count"
-                      from "courseParticipations"
-                      where "user" = ${request.state.user!.id};
-                    `,
-                  )!.count % 14
-                ]
-              },
+              ${request.state.coursePendingInvitationEmail!
+                .courseParticipationRole},
+              ${[
+                "red",
+                "orange",
+                "amber",
+                "yellow",
+                "lime",
+                "green",
+                "emerald",
+                "teal",
+                "cyan",
+                "violet",
+                "purple",
+                "fuchsia",
+                "pink",
+                "rose",
+              ][
+                application.database.get<{ count: number }>(sql`
+                  select
+                    count(*) as "count"
+                  from
+                    "courseParticipations"
+                  where
+                    "user" = ${request.state.user!.id};
+                `)!.count % 14
+              ]},
               ${"courseForum"},
               ${null}
             );
-          `,
-        );
-        application.database.run(
-          sql`
-            delete from "coursePendingInvitationEmails"
-            where "id" = ${request.state.coursePendingInvitationEmail!.id};
-          `,
-        );
+        `);
+        application.database.run(sql`
+          delete from "coursePendingInvitationEmails"
+          where
+            "id" = ${request.state.coursePendingInvitationEmail!.id};
+        `);
       });
       response.redirect!(`/courses/${request.state.invitationCourse.publicId}`);
     },
@@ -5613,47 +6019,46 @@ export default async (application: Application): Promise<void> => {
           const coursePendingInvitationEmail = application.database.get<{
             id: number;
             publicId: string;
-          }>(
-            sql`
-              select "id", "publicId"
-              from "coursePendingInvitationEmails"
-              where
-                "course" = ${request.state.course!.id} and
-                "publicId" = ${coursePendingInvitationEmailPublicId};
-            `,
-          );
+          }>(sql`
+            select
+              "id",
+              "publicId"
+            from
+              "coursePendingInvitationEmails"
+            where
+              "course" = ${request.state.course!.id}
+              and "publicId" = ${coursePendingInvitationEmailPublicId};
+          `);
           if (coursePendingInvitationEmail === undefined) continue;
-          application.database.run(
-            sql`
-              update "coursePendingInvitationEmails"
-              set "courseParticipationRole" = ${
-                request.body[
-                  `coursePendingInvitationEmails[${coursePendingInvitationEmail.publicId}].courseParticipationRole`
-                ]!
-              }
-              where "id" = ${coursePendingInvitationEmail.id};
-            `,
-          );
+          application.database.run(sql`
+            update "coursePendingInvitationEmails"
+            set
+              "courseParticipationRole" = ${request.body[
+                `coursePendingInvitationEmails[${coursePendingInvitationEmail.publicId}].courseParticipationRole`
+              ]!}
+            where
+              "id" = ${coursePendingInvitationEmail.id};
+          `);
         }
         for (const coursePendingInvitationEmailPublicId of request.body
           .coursePendingInvitationEmailsPublicIdsToRemove!) {
           const coursePendingInvitationEmail = application.database.get<{
             id: number;
-          }>(
-            sql`
-              select "id"
-              from "coursePendingInvitationEmails"
-              where
-                "course" = ${request.state.course!.id} and
-                "publicId" = ${coursePendingInvitationEmailPublicId};
-            `,
-          );
+          }>(sql`
+            select
+              "id"
+            from
+              "coursePendingInvitationEmails"
+            where
+              "course" = ${request.state.course!.id}
+              and "publicId" = ${coursePendingInvitationEmailPublicId};
+          `);
           if (coursePendingInvitationEmail === undefined) continue;
-          application.database.run(
-            sql`
-              delete from "coursePendingInvitationEmails" where "id" = ${coursePendingInvitationEmail.id};
-            `,
-          );
+          application.database.run(sql`
+            delete from "coursePendingInvitationEmails"
+            where
+              "id" = ${coursePendingInvitationEmail.id};
+          `);
         }
       });
       response.setFlash!(html`
@@ -5724,107 +6129,110 @@ export default async (application: Application): Promise<void> => {
           const courseParticipation = application.database.get<{
             id: number;
             publicId: string;
-          }>(
-            sql`
-              select "id", "publicId"
-              from "courseParticipations"
-              where
-                "course" = ${request.state.course!.id} and
-                "publicId" = ${courseParticipationPublicId};
-            `,
-          );
+          }>(sql`
+            select
+              "id",
+              "publicId"
+            from
+              "courseParticipations"
+            where
+              "course" = ${request.state.course!.id}
+              and "publicId" = ${courseParticipationPublicId};
+          `);
           if (courseParticipation === undefined) continue;
-          application.database.run(
-            sql`
-              update "courseParticipations"
-              set "courseParticipationRole" = ${
-                request.body[
-                  `courseParticipations[${courseParticipation.publicId}].courseParticipationRole`
-                ]!
-              }
-              where "id" = ${courseParticipation.id};
-            `,
-          );
+          application.database.run(sql`
+            update "courseParticipations"
+            set
+              "courseParticipationRole" = ${request.body[
+                `courseParticipations[${courseParticipation.publicId}].courseParticipationRole`
+              ]!}
+            where
+              "id" = ${courseParticipation.id};
+          `);
         }
         for (const courseParticipationPublicId of request.body
           .courseParticipationsPublicIdsToRemove!) {
           const courseParticipation = application.database.get<{
             id: number;
-          }>(
-            sql`
-              select "id"
-              from "courseParticipations"
-              where
-                "course" = ${request.state.course!.id} and
-                "publicId" = ${courseParticipationPublicId};
-            `,
-          );
+          }>(sql`
+            select
+              "id"
+            from
+              "courseParticipations"
+            where
+              "course" = ${request.state.course!.id}
+              and "publicId" = ${courseParticipationPublicId};
+          `);
           if (courseParticipation === undefined) continue;
-          application.database.run(
-            sql`
-              update "users"
-              set "mostRecentlyVisitedCourseParticipation" = null
-              where "mostRecentlyVisitedCourseParticipation" = ${courseParticipation.id};
-            `,
-          );
-          application.database.run(
-            sql`
-              delete from "courseForumConversationParticipations" where "courseParticipation" = ${courseParticipation.id};
-            `,
-          );
-          application.database.run(
-            sql`
-              delete from "courseForumConversationMessageDrafts" where "createdByCourseParticipation" = ${courseParticipation.id};
-            `,
-          );
-          application.database.run(
-            sql`
-              update "courseForumConversationMessages"
-              set "createdByCourseParticipation" = null
-              where "createdByCourseParticipation" = ${courseParticipation.id};
-            `,
-          );
-          application.database.run(
-            sql`
-              update "courseForumConversationMessageViews"
-              set "courseParticipation" = null
-              where "courseParticipation" = ${courseParticipation.id};
-            `,
-          );
-          application.database.run(
-            sql`
-              update "courseForumConversationMessageLikes"
-              set "courseParticipation" = null
-              where "courseParticipation" = ${courseParticipation.id};
-            `,
-          );
-          application.database.run(
-            sql`
-              delete from "courseForumConversationMessageEmailNotificationReplyTokens"
-              where "courseParticipation" = ${courseParticipation.id};
-            `,
-          );
+          application.database.run(sql`
+            update "users"
+            set
+              "mostRecentlyVisitedCourseParticipation" = null
+            where
+              "mostRecentlyVisitedCourseParticipation" = ${courseParticipation.id};
+          `);
+          application.database.run(sql`
+            delete from "courseForumConversationParticipations"
+            where
+              "courseParticipation" = ${courseParticipation.id};
+          `);
+          application.database.run(sql`
+            delete from "courseForumConversationMessageDrafts"
+            where
+              "createdByCourseParticipation" = ${courseParticipation.id};
+          `);
+          application.database.run(sql`
+            update "courseForumConversationMessages"
+            set
+              "createdByCourseParticipation" = null
+            where
+              "createdByCourseParticipation" = ${courseParticipation.id};
+          `);
+          application.database.run(sql`
+            update "courseForumConversationMessageViews"
+            set
+              "courseParticipation" = null
+            where
+              "courseParticipation" = ${courseParticipation.id};
+          `);
+          application.database.run(sql`
+            update "courseForumConversationMessageLikes"
+            set
+              "courseParticipation" = null
+            where
+              "courseParticipation" = ${courseParticipation.id};
+          `);
+          application.database.run(sql`
+            delete from "courseForumConversationMessageEmailNotificationReplyTokens"
+            where
+              "courseParticipation" = ${courseParticipation.id};
+          `);
           for (const courseAIChat of application.database.all<{ id: number }>(
             sql`
-              select "id" from "courseAIChats" where "courseParticipation" = ${courseParticipation.id};
+              select
+                "id"
+              from
+                "courseAIChats"
+              where
+                "courseParticipation" = ${courseParticipation.id};
             `,
           )) {
-            application.database.run(
-              sql`
-                delete from "courseAIChatMessages" where "courseAIChat" = ${courseAIChat.id};
-              `,
-            );
-            application.database.run(
-              sql`
-                delete from "courseAIChats" where "id" = ${courseAIChat.id};
-              `,
-            );
+            application.database.run(sql`
+              delete from "courseAIChatMessages"
+              where
+                "courseAIChat" = ${courseAIChat.id};
+            `);
+            application.database.run(sql`
+              delete from "courseAIChats"
+              where
+                "id" = ${courseAIChat.id};
+            `);
           }
-          application.database.run(
-            sql`
-              delete from "courseParticipations" where "id" = ${courseParticipation.id};
-            `,
-          );
+          application.database.run(sql`
+            delete from "courseParticipations"
+            where
+              "id" = ${courseParticipation.id};
+          `);
         }
       });
       response.setFlash!(html`
@@ -5895,17 +6303,17 @@ export default async (application: Application): Promise<void> => {
       request.state.course.ltiContextId = request.body.ltiContextId;
       request.state.course.ltiNamesAndRoleProvisioningServicesURL =
         request.body.ltiNamesAndRoleProvisioningServicesURL;
-      application.database.run(
-        sql`
-          update "courses"
-          set
-            "ltiPlatformId" = ${request.state.course.ltiPlatformId},
-            "ltiClientId" = ${request.state.course.ltiClientId},
-            "ltiContextId" = ${request.state.course.ltiContextId},
-            "ltiNamesAndRoleProvisioningServicesURL" = ${request.state.course.ltiNamesAndRoleProvisioningServicesURL}
-          where "id" = ${request.state.course.id};
-        `,
-      );
+      application.database.run(sql`
+        update "courses"
+        set
+          "ltiPlatformId" = ${request.state.course.ltiPlatformId},
+          "ltiClientId" = ${request.state.course.ltiClientId},
+          "ltiContextId" = ${request.state.course.ltiContextId},
+          "ltiNamesAndRoleProvisioningServicesURL" = ${request.state.course
+            .ltiNamesAndRoleProvisioningServicesURL}
+        where
+          "id" = ${request.state.course.id};
+      `);
       response.setFlash!(html`
         <div class="flash--green">
           Learning Management System (LMS) course connected successfully.
@@ -6065,113 +6473,111 @@ export default async (application: Application): Promise<void> => {
       application.database.transaction(() => {
         for (const ltiCourseMember of ltiCourseMembers) {
           const user =
-            application.database.get<{ id: number }>(
-              sql`
-                select "id"
-                from "users"
-                where "email" = ${ltiCourseMember.email};
-              `,
-            ) ??
-            application.database.get<{ id: number }>(
-              sql`
-                select *
-                from "users"
-                where "id" = ${
-                  application.database.run(
-                    sql`
-                      insert into "users" (
-                        "publicId",
-                        "name",
-                        "email",
-                        "emailVerificationEmail",
-                        "emailVerificationNonceTokenHash",
-                        "emailVerificationNonceCreatedAt",
-                        "passwordPasswordHash",
-                        "passwordResetNonceTokenHash",
-                        "passwordResetNonceCreatedAt",
-                        "twoFactorAuthenticationEnabled",
-                        "twoFactorAuthenticationSecretEncrypted",
-                        "twoFactorAuthenticationRecoveryCodesPasswordHashes",
-                        "avatarColor",
-                        "avatarImage",
-                        "userRole",
-                        "darkMode",
-                        "sidebarWidth",
-                        "emailNotificationsForCourseForumForAllMessages",
-                        "emailNotificationsForCourseForumForMessagesIncludingAMention",
-                        "emailNotificationsForCourseForumForMessagesInConversationsInWhichYouParticipated",
-                        "emailNotificationsForCourseForumForMessagesInConversationsThatYouStarted",
-                        "userAnonymityPreferred",
-                        "mostRecentlyVisitedCourseParticipation",
-                        "deleteMyAccountNonceTokenHash",
-                        "deleteMyAccountNonceCreatedAt"
-                      )
-                      values (
-                        ${cryptoRandomString({ length: 20, type: "numeric" })},
-                        ${ltiCourseMember.name},
-                        ${ltiCourseMember.email},
-                        ${null},
-                        ${null},
-                        ${null},
-                        ${null},
-                        ${null},
-                        ${null},
-                        ${Number(false)},
-                        ${null},
-                        ${null},
-                        ${
-                          [
-                            "red",
-                            "orange",
-                            "amber",
-                            "yellow",
-                            "lime",
-                            "green",
-                            "emerald",
-                            "teal",
-                            "cyan",
-                            "sky",
-                            "blue",
-                            "indigo",
-                            "violet",
-                            "purple",
-                            "fuchsia",
-                            "pink",
-                            "rose",
-                          ][Math.floor(Math.random() * 17)]
-                        },
-                        ${null},
-                        ${"userRoleUser"},
-                        ${"userDarkModeSystem"},
-                        ${80 * 4},
-                        ${Number(false)},
-                        ${Number(true)},
-                        ${Number(true)},
-                        ${Number(true)},
-                        ${"userAnonymityPreferredNone"},
-                        ${null},
-                        ${null},
-                        ${null}
-                      );
-                    `,
-                  ).lastInsertRowid
-                };
-              `,
-            )!;
+            application.database.get<{ id: number }>(sql`
+              select
+                "id"
+              from
+                "users"
+              where
+                "email" = ${ltiCourseMember.email};
+            `) ??
+            application.database.get<{ id: number }>(sql`
+              select
+                *
+              from
+                "users"
+              where
+                "id" = ${application.database.run(sql`
+                  insert into
+                    "users" (
+                      "publicId",
+                      "name",
+                      "email",
+                      "emailVerificationEmail",
+                      "emailVerificationNonceTokenHash",
+                      "emailVerificationNonceCreatedAt",
+                      "passwordPasswordHash",
+                      "passwordResetNonceTokenHash",
+                      "passwordResetNonceCreatedAt",
+                      "twoFactorAuthenticationEnabled",
+                      "twoFactorAuthenticationSecretEncrypted",
+                      "twoFactorAuthenticationRecoveryCodesPasswordHashes",
+                      "avatarColor",
+                      "avatarImage",
+                      "userRole",
+                      "darkMode",
+                      "sidebarWidth",
+                      "emailNotificationsForCourseForumForAllMessages",
+                      "emailNotificationsForCourseForumForMessagesIncludingAMention",
+                      "emailNotificationsForCourseForumForMessagesInConversationsInWhichYouParticipated",
+                      "emailNotificationsForCourseForumForMessagesInConversationsThatYouStarted",
+                      "userAnonymityPreferred",
+                      "mostRecentlyVisitedCourseParticipation",
+                      "deleteMyAccountNonceTokenHash",
+                      "deleteMyAccountNonceCreatedAt"
+                    )
+                  values
+                    (
+                      ${cryptoRandomString({ length: 20, type: "numeric" })},
+                      ${ltiCourseMember.name},
+                      ${ltiCourseMember.email},
+                      ${null},
+                      ${null},
+                      ${null},
+                      ${null},
+                      ${null},
+                      ${null},
+                      ${Number(false)},
+                      ${null},
+                      ${null},
+                      ${[
+                        "red",
+                        "orange",
+                        "amber",
+                        "yellow",
+                        "lime",
+                        "green",
+                        "emerald",
+                        "teal",
+                        "cyan",
+                        "sky",
+                        "blue",
+                        "indigo",
+                        "violet",
+                        "purple",
+                        "fuchsia",
+                        "pink",
+                        "rose",
+                      ][Math.floor(Math.random() * 17)]},
+                      ${null},
+                      ${"userRoleUser"},
+                      ${"userDarkModeSystem"},
+                      ${80 * 4},
+                      ${Number(false)},
+                      ${Number(true)},
+                      ${Number(true)},
+                      ${Number(true)},
+                      ${"userAnonymityPreferredNone"},
+                      ${null},
+                      ${null},
+                      ${null}
+                    );
+                `).lastInsertRowid};
+            `)!;
           if (
-            application.database.get(
-              sql`
-                select true
-                from "courseParticipations"
-                where
-                  "user" = ${user.id} and
-                  "course" = ${request.state.course!.id};
-              `,
-            ) === undefined
+            application.database.get(sql`
+              select
+                true
+              from
+                "courseParticipations"
+              where
+                "user" = ${user.id}
+                and "course" = ${request.state.course!.id};
+            `) === undefined
           )
-            application.database.run(
-              sql`
-                insert into "courseParticipations" (
+            application.database.run(sql`
+              insert into
+                "courseParticipations" (
                   "publicId",
                   "user",
                   "course",
@@ -6180,42 +6586,41 @@ export default async (application: Application): Promise<void> => {
                   "mostRecentlyVisitedMode",
                   "mostRecentlyVisitedCourseForumConversation"
                 )
-                values (
+              values
+                (
                   ${cryptoRandomString({ length: 20, type: "numeric" })},
                   ${user.id},
                   ${request.state.course!.id},
                   ${ltiCourseMember.courseParticipationRole},
-                  ${
-                    [
-                      "red",
-                      "orange",
-                      "amber",
-                      "yellow",
-                      "lime",
-                      "green",
-                      "emerald",
-                      "teal",
-                      "cyan",
-                      "violet",
-                      "purple",
-                      "fuchsia",
-                      "pink",
-                      "rose",
-                    ][
-                      application.database.get<{ count: number }>(
-                        sql`
-                          select count(*) as "count"
-                          from "courseParticipations"
-                          where "user" = ${user.id};
-                        `,
-                      )!.count % 14
-                    ]
-                  },
+                  ${[
+                    "red",
+                    "orange",
+                    "amber",
+                    "yellow",
+                    "lime",
+                    "green",
+                    "emerald",
+                    "teal",
+                    "cyan",
+                    "violet",
+                    "purple",
+                    "fuchsia",
+                    "pink",
+                    "rose",
+                  ][
+                    application.database.get<{ count: number }>(sql`
+                      select
+                        count(*) as "count"
+                      from
+                        "courseParticipations"
+                      where
+                        "user" = ${user.id};
+                    `)!.count % 14
+                  ]},
                   ${"courseForum"},
                   ${null}
                 );
-              `,
-            );
+            `);
         }
         for (const courseParticipation of application.database.all<{
           id: number;
@@ -6224,36 +6629,41 @@ export default async (application: Application): Promise<void> => {
             | "ltiStateMissingInLMS"
             | "ltiStateMissingInLMSAndExplicitlyKept"
             | null;
-        }>(
-          sql`
-            select "id", "user", "ltiState"
-            from "courseParticipations"
-            where "course" = ${request.state.course!.id};
-          `,
-        )) {
+        }>(sql`
+          select
+            "id",
+            "user",
+            "ltiState"
+          from
+            "courseParticipations"
+          where
+            "course" = ${request.state.course!.id};
+        `)) {
           const user = application.database.get<{ id: number; email: string }>(
             sql`
-              select "id", "email"
-              from "users"
-              where "id" = ${courseParticipation.user};
+              select
+                "id",
+                "email"
+              from
+                "users"
+              where
+                "id" = ${courseParticipation.user};
             `,
           );
           if (user === undefined) throw new Error();
-          application.database.run(
-            sql`
-              update "courseParticipations"
-              set "ltiState" = ${
-                ltiCourseMembers.find(
-                  (ltiCourseMember) => ltiCourseMember.email === user.email,
-                ) !== undefined
-                  ? null
-                  : courseParticipation.ltiState === null
-                    ? "ltiStateMissingInLMS"
-                    : courseParticipation.ltiState
-              }
-              where "id" = ${courseParticipation.id};
-            `,
-          );
+          application.database.run(sql`
+            update "courseParticipations"
+            set
+              "ltiState" = ${ltiCourseMembers.find(
+                (ltiCourseMember) => ltiCourseMember.email === user.email,
+              ) !== undefined
+                ? null
+                : courseParticipation.ltiState === null
+                  ? "ltiStateMissingInLMS"
+                  : courseParticipation.ltiState}
+            where
+              "id" = ${courseParticipation.id};
+          `);
         }
       });
       response.setFlash!(html`
@@ -6315,98 +6725,103 @@ export default async (application: Application): Promise<void> => {
           const courseParticipation = application.database.get<{
             id: number;
             publicId: string;
-          }>(
-            sql`
-              select "id", "publicId"
-              from "courseParticipations"
-              where
-                "course" = ${request.state.course!.id} and
-                "publicId" = ${courseParticipationPublicId};
-            `,
-          );
+          }>(sql`
+            select
+              "id",
+              "publicId"
+            from
+              "courseParticipations"
+            where
+              "course" = ${request.state.course!.id}
+              and "publicId" = ${courseParticipationPublicId};
+          `);
           if (courseParticipation === undefined) continue;
           if (
             request.body[
               `courseParticipations[${courseParticipation.publicId}].action`
             ] === "keep"
           )
-            application.database.run(
-              sql`
-                update "courseParticipations"
-                set "ltiState" = 'ltiStateMissingInLMSAndExplicitlyKept'
-                where "id" = ${courseParticipation.id};
-              `,
-            );
+            application.database.run(sql`
+              update "courseParticipations"
+              set
+                "ltiState" = 'ltiStateMissingInLMSAndExplicitlyKept'
+              where
+                "id" = ${courseParticipation.id};
+            `);
           else if (
             request.body[
               `courseParticipations[${courseParticipation.publicId}].action`
             ] === "remove"
           ) {
-            application.database.run(
-              sql`
-                update "users"
-                set "mostRecentlyVisitedCourseParticipation" = null
-                where "mostRecentlyVisitedCourseParticipation" = ${courseParticipation.id};
-              `,
-            );
-            application.database.run(
-              sql`
-                delete from "courseForumConversationParticipations" where "courseParticipation" = ${courseParticipation.id};
-              `,
-            );
-            application.database.run(
-              sql`
-                delete from "courseForumConversationMessageDrafts" where "createdByCourseParticipation" = ${courseParticipation.id};
-              `,
-            );
-            application.database.run(
-              sql`
-                update "courseForumConversationMessages"
-                set "createdByCourseParticipation" = null
-                where "createdByCourseParticipation" = ${courseParticipation.id};
-              `,
-            );
-            application.database.run(
-              sql`
-                update "courseForumConversationMessageViews"
-                set "courseParticipation" = null
-                where "courseParticipation" = ${courseParticipation.id};
-              `,
-            );
-            application.database.run(
-              sql`
-                update "courseForumConversationMessageLikes"
-                set "courseParticipation" = null
-                where "courseParticipation" = ${courseParticipation.id};
-              `,
-            );
-            application.database.run(
-              sql`
-                delete from "courseForumConversationMessageEmailNotificationReplyTokens"
-                where "courseParticipation" = ${courseParticipation.id};
-              `,
-            );
+            application.database.run(sql`
+              update "users"
+              set
+                "mostRecentlyVisitedCourseParticipation" = null
+              where
+                "mostRecentlyVisitedCourseParticipation" = ${courseParticipation.id};
+            `);
+            application.database.run(sql`
+              delete from "courseForumConversationParticipations"
+              where
+                "courseParticipation" = ${courseParticipation.id};
+            `);
+            application.database.run(sql`
+              delete from "courseForumConversationMessageDrafts"
+              where
+                "createdByCourseParticipation" = ${courseParticipation.id};
+            `);
+            application.database.run(sql`
+              update "courseForumConversationMessages"
+              set
+                "createdByCourseParticipation" = null
+              where
+                "createdByCourseParticipation" = ${courseParticipation.id};
+            `);
+            application.database.run(sql`
+              update "courseForumConversationMessageViews"
+              set
+                "courseParticipation" = null
+              where
+                "courseParticipation" = ${courseParticipation.id};
+            `);
+            application.database.run(sql`
+              update "courseForumConversationMessageLikes"
+              set
+                "courseParticipation" = null
+              where
+                "courseParticipation" = ${courseParticipation.id};
+            `);
+            application.database.run(sql`
+              delete from "courseForumConversationMessageEmailNotificationReplyTokens"
+              where
+                "courseParticipation" = ${courseParticipation.id};
+            `);
             for (const courseAIChat of application.database.all<{ id: number }>(
               sql`
-                select "id" from "courseAIChats" where "courseParticipation" = ${courseParticipation.id};
+                select
+                  "id"
+                from
+                  "courseAIChats"
+                where
+                  "courseParticipation" = ${courseParticipation.id};
               `,
             )) {
-              application.database.run(
-                sql`
-                  delete from "courseAIChatMessages" where "courseAIChat" = ${courseAIChat.id};
-                `,
-              );
-              application.database.run(
-                sql`
-                  delete from "courseAIChats" where "id" = ${courseAIChat.id};
-                `,
-              );
+              application.database.run(sql`
+                delete from "courseAIChatMessages"
+                where
+                  "courseAIChat" = ${courseAIChat.id};
+              `);
+              application.database.run(sql`
+                delete from "courseAIChats"
+                where
+                  "id" = ${courseAIChat.id};
+              `);
             }
-            application.database.run(
-              sql`
-                delete from "courseParticipations" where "id" = ${courseParticipation.id};
-              `,
-            );
+            application.database.run(sql`
+              delete from "courseParticipations"
+              where
+                "id" = ${courseParticipation.id};
+            `);
           }
         }
       });
@@ -6453,17 +6868,17 @@ export default async (application: Application): Promise<void> => {
       request.state.course.ltiClientId = null;
       request.state.course.ltiContextId = null;
       request.state.course.ltiNamesAndRoleProvisioningServicesURL = null;
-      application.database.run(
-        sql`
-          update "courses"
-          set
-            "ltiPlatformId" = ${request.state.course.ltiPlatformId},
-            "ltiClientId" = ${request.state.course.ltiClientId},
-            "ltiContextId" = ${request.state.course.ltiContextId},
-            "ltiNamesAndRoleProvisioningServicesURL" = ${request.state.course.ltiNamesAndRoleProvisioningServicesURL}
-          where "id" = ${request.state.course.id};
-        `,
-      );
+      application.database.run(sql`
+        update "courses"
+        set
+          "ltiPlatformId" = ${request.state.course.ltiPlatformId},
+          "ltiClientId" = ${request.state.course.ltiClientId},
+          "ltiContextId" = ${request.state.course.ltiContextId},
+          "ltiNamesAndRoleProvisioningServicesURL" = ${request.state.course
+            .ltiNamesAndRoleProvisioningServicesURL}
+        where
+          "id" = ${request.state.course.id};
+      `);
       response.setFlash!(html`
         <div class="flash--green">
           Learning Management System (LMS) course disconnected successfully.
@@ -6532,13 +6947,15 @@ export default async (application: Application): Promise<void> => {
       )
         throw "validation";
       application.database.transaction(() => {
-        application.database.run(
-          sql`
-            update "courses"
-            set "courseForumConversationRequiresTagging" = ${Number(request.body.courseForumConversationRequiresTagging === "on")}
-            where "id" = ${request.state.course!.id};
-          `,
-        );
+        application.database.run(sql`
+          update "courses"
+          set
+            "courseForumConversationRequiresTagging" = ${Number(
+              request.body.courseForumConversationRequiresTagging === "on",
+            )}
+          where
+            "id" = ${request.state.course!.id};
+        `);
         for (const [
           order,
           courseForumConversationsTagPublicId,
@@ -6550,35 +6967,46 @@ export default async (application: Application): Promise<void> => {
                 courseForumConversationsTag.publicId,
             );
           if (courseForumConversationsTag === undefined)
-            application.database.run(
-              sql`
-                insert into "courseForumConversationsTags" (
+            application.database.run(sql`
+              insert into
+                "courseForumConversationsTags" (
                   "publicId",
                   "course",
                   "order",
                   "name",
                   "privateToCourseParticipationRoleInstructors"
                 )
-                values (
+              values
+                (
                   ${cryptoRandomString({ length: 20, type: "numeric" })},
                   ${request.state.course!.id},
                   ${order},
-                  ${request.body[`courseForumConversationsTags[${courseForumConversationsTagPublicId}].name`]!},
-                  ${Number(request.body[`courseForumConversationsTags[${courseForumConversationsTagPublicId}].privateToCourseParticipationRoleInstructors`] === "on")}
+                  ${request.body[
+                    `courseForumConversationsTags[${courseForumConversationsTagPublicId}].name`
+                  ]!},
+                  ${Number(
+                    request.body[
+                      `courseForumConversationsTags[${courseForumConversationsTagPublicId}].privateToCourseParticipationRoleInstructors`
+                    ] === "on",
+                  )}
                 );
-              `,
-            );
+            `);
           else
-            application.database.run(
-              sql`
-                update "courseForumConversationsTags"
-                set
-                  "order" = ${order},
-                  "name" = ${request.body[`courseForumConversationsTags[${courseForumConversationsTagPublicId}].name`]!},
-                  "privateToCourseParticipationRoleInstructors" = ${Number(request.body[`courseForumConversationsTags[${courseForumConversationsTagPublicId}].privateToCourseParticipationRoleInstructors`] === "on")}
-                where "id" = ${courseForumConversationsTag.id};
-              `,
-            );
+            application.database.run(sql`
+              update "courseForumConversationsTags"
+              set
+                "order" = ${order},
+                "name" = ${request.body[
+                  `courseForumConversationsTags[${courseForumConversationsTagPublicId}].name`
+                ]!},
+                "privateToCourseParticipationRoleInstructors" = ${Number(
+                  request.body[
+                    `courseForumConversationsTags[${courseForumConversationsTagPublicId}].privateToCourseParticipationRoleInstructors`
+                  ] === "on",
+                )}
+              where
+                "id" = ${courseForumConversationsTag.id};
+            `);
         }
         for (const courseForumConversationsTagPublicId of request.body
           .courseForumConversationsTagsPublicIdsToRemove!) {
@@ -6589,16 +7017,16 @@ export default async (application: Application): Promise<void> => {
                 courseForumConversationsTag.publicId,
             );
           if (courseForumConversationsTag === undefined) continue;
-          application.database.run(
-            sql`
-              delete from "courseForumConversationTaggings" where "courseForumConversationsTag" = ${courseForumConversationsTag.id};
-            `,
-          );
-          application.database.run(
-            sql`
-              delete from "courseForumConversationsTags" where "id" = ${courseForumConversationsTag.id};
-            `,
-          );
+          application.database.run(sql`
+            delete from "courseForumConversationTaggings"
+            where
+              "courseForumConversationsTag" = ${courseForumConversationsTag.id};
+          `);
+          application.database.run(sql`
+            delete from "courseForumConversationsTags"
+            where
+              "id" = ${courseForumConversationsTag.id};
+          `);
         }
       });
       response.setFlash!(html`
@@ -6641,26 +7069,25 @@ export default async (application: Application): Promise<void> => {
       )
         return;
       if (request.body.courseAIEnabled === "on")
-        application.database.run(
-          sql`
-            update "courses"
-            set "courseAIEnabled" = ${Number(true)}
-            where "id" = ${request.state.course.id};
-          `,
-        );
+        application.database.run(sql`
+          update "courses"
+          set
+            "courseAIEnabled" = ${Number(true)}
+          where
+            "id" = ${request.state.course.id};
+        `);
       else
-        application.database.run(
-          sql`
-            update "courses"
-            set
-              "courseAIEnabled" = ${Number(false)},
-              "courseAIProviderType" = null,
-              "courseAIProviderAPIKeyEncrypted" = null,
-              "courseAIProviderBaseURL" = null,
-              "courseAIProviderModel" = null
-            where "id" = ${request.state.course.id};
-          `,
-        );
+        application.database.run(sql`
+          update "courses"
+          set
+            "courseAIEnabled" = ${Number(false)},
+            "courseAIProviderType" = null,
+            "courseAIProviderAPIKeyEncrypted" = null,
+            "courseAIProviderBaseURL" = null,
+            "courseAIProviderModel" = null
+          where
+            "id" = ${request.state.course.id};
+        `);
       response.setFlash!(html`
         <div class="flash--green">Course AI updated successfully.</div>
       `);
@@ -6728,36 +7155,40 @@ export default async (application: Application): Promise<void> => {
               request.body.courseAIProviderModel.trim() === ""))
         )
           throw "validation";
-        application.database.run(
-          sql`
-            update "courses"
-            set
-              "courseAIProviderType" = ${request.body.courseAIProviderType},
-              ${
-                typeof request.body.courseAIProviderAPIKey === "string" &&
-                0 < request.body.courseAIProviderAPIKey.trim().length
-                  ? sql`
-                      "courseAIProviderAPIKeyEncrypted" = ${cryptography.SymmetricEncryption.encrypt(application.applicationConfiguration.secretKey, request.body.courseAIProviderAPIKey)},
-                    `
-                  : sql``
-              }
-              "courseAIProviderBaseURL" = ${request.body.courseAIProviderType === "openAICompatible" ? request.body.courseAIProviderBaseURL! : null},
-              "courseAIProviderModel" = ${request.body.courseAIProviderType === "openAICompatible" ? request.body.courseAIProviderModel! : null}
-            where "id" = ${request.state.course.id};
-          `,
-        );
+        application.database.run(sql`
+          update "courses"
+          set
+            "courseAIProviderType" = ${request.body.courseAIProviderType},
+            ${typeof request.body.courseAIProviderAPIKey === "string" &&
+            0 < request.body.courseAIProviderAPIKey.trim().length
+              ? sql`
+                  "courseAIProviderAPIKeyEncrypted" = ${cryptography.SymmetricEncryption.encrypt(
+                    application.applicationConfiguration.secretKey,
+                    request.body.courseAIProviderAPIKey,
+                  )},
+                `
+              : sql``} "courseAIProviderBaseURL" = ${request.body
+              .courseAIProviderType === "openAICompatible"
+              ? request.body.courseAIProviderBaseURL!
+              : null},
+            "courseAIProviderModel" = ${request.body.courseAIProviderType ===
+            "openAICompatible"
+              ? request.body.courseAIProviderModel!
+              : null}
+          where
+            "id" = ${request.state.course.id};
+        `);
       } else
-        application.database.run(
-          sql`
-            update "courses"
-            set
-              "courseAIProviderType" = null,
-              "courseAIProviderAPIKeyEncrypted" = null,
-              "courseAIProviderBaseURL" = null,
-              "courseAIProviderModel" = null
-            where "id" = ${request.state.course.id};
-          `,
-        );
+        application.database.run(sql`
+          update "courses"
+          set
+            "courseAIProviderType" = null,
+            "courseAIProviderAPIKeyEncrypted" = null,
+            "courseAIProviderBaseURL" = null,
+            "courseAIProviderModel" = null
+          where
+            "id" = ${request.state.course.id};
+        `);
       response.setFlash!(html`
         <div class="flash--green">Course AI provider updated successfully.</div>
       `);
@@ -6850,28 +7281,29 @@ export default async (application: Application): Promise<void> => {
           courseAISourceVisibility:
             | "courseAISourceVisibilityVisibleByEveryone"
             | "courseAISourceVisibilityUsedByCourseAIButNotVisible";
-        }>(
-          sql`
-            select * from "courseAISources" where "id" = ${
-              application.database.run(
-                sql`
-                  insert into "courseAISources" (
-                    "publicId",
-                    "course",
-                    "file",
-                    "courseAISourceVisibility"
-                  )
-                  values (
-                    ${cryptoRandomString({ length: 20, type: "numeric" })},
-                    ${request.state.course.id},
-                    ${relativePath},
-                    ${request.body.courseAISourceVisibility!}
-                  );
-                `,
-              ).lastInsertRowid
-            };
-          `,
-        )!;
+        }>(sql`
+          select
+            *
+          from
+            "courseAISources"
+          where
+            "id" = ${application.database.run(sql`
+              insert into
+                "courseAISources" (
+                  "publicId",
+                  "course",
+                  "file",
+                  "courseAISourceVisibility"
+                )
+              values
+                (
+                  ${cryptoRandomString({ length: 20, type: "numeric" })},
+                  ${request.state.course.id},
+                  ${relativePath},
+                  ${request.body.courseAISourceVisibility!}
+                );
+            `).lastInsertRowid};
+        `)!;
         application.database.backgroundJob({
           type: "courseAISource",
           parameters: { courseAISourceId: courseAISource.id },
@@ -6879,37 +7311,38 @@ export default async (application: Application): Promise<void> => {
       }
       for (const courseAISourcePublicId of request.body
         .courseAISourcesPublicIds)
-        application.database.run(
-          sql`
-            update "courseAISources"
-            set "courseAISourceVisibility" = ${request.body[`courseAISources[${courseAISourcePublicId}].courseAISourceVisibility`]!}
-            where
-              "publicId" = ${courseAISourcePublicId} and
-              "course" = ${request.state.course.id};
-          `,
-        );
+        application.database.run(sql`
+          update "courseAISources"
+          set
+            "courseAISourceVisibility" = ${request.body[
+              `courseAISources[${courseAISourcePublicId}].courseAISourceVisibility`
+            ]!}
+          where
+            "publicId" = ${courseAISourcePublicId}
+            and "course" = ${request.state.course.id};
+        `);
       for (const courseAISourcePublicId of request.body
         .courseAISourcesToRemove) {
-        const courseAISource = application.database.get<{ id: number }>(
-          sql`
-            select "id"
-            from "courseAISources"
-            where
-              "publicId" = ${courseAISourcePublicId} and
-              "course" = ${request.state.course.id};
-          `,
-        );
+        const courseAISource = application.database.get<{ id: number }>(sql`
+          select
+            "id"
+          from
+            "courseAISources"
+          where
+            "publicId" = ${courseAISourcePublicId}
+            and "course" = ${request.state.course.id};
+        `);
         if (courseAISource === undefined) continue;
-        application.database.run(
-          sql`
-            delete from "courseAISourceChunks" where "courseAISource" = ${courseAISource.id};
-          `,
-        );
-        application.database.run(
-          sql`
-            delete from "courseAISources" where "id" = ${courseAISource.id};
-          `,
-        );
+        application.database.run(sql`
+          delete from "courseAISourceChunks"
+          where
+            "courseAISource" = ${courseAISource.id};
+        `);
+        application.database.run(sql`
+          delete from "courseAISources"
+          where
+            "id" = ${courseAISource.id};
+        `);
       }
       response.setFlash!(html`
         <div class="flash--green">Course AI sources updated successfully.</div>
@@ -6931,11 +7364,15 @@ export default async (application: Application): Promise<void> => {
         const courseAISource = application.database.get<{
           id: number;
           file: string;
-        }>(
-          sql`
-            select "id", "file" from "courseAISources" where "id" = ${parameters.courseAISourceId};
-          `,
-        );
+        }>(sql`
+          select
+            "id",
+            "file"
+          from
+            "courseAISources"
+          where
+            "id" = ${parameters.courseAISourceId};
+        `);
         if (courseAISource === undefined) return;
         const courseAISourceChunks = new Array<{
           location: string;
@@ -6985,23 +7422,24 @@ export default async (application: Application): Promise<void> => {
               });
         application.database.transaction(() => {
           for (const courseAISourceChunk of courseAISourceChunks)
-            application.database.run(
-              sql`
-                insert into "courseAISourceChunks" (
+            application.database.run(sql`
+              insert into
+                "courseAISourceChunks" (
                   "courseAISource",
                   "location",
                   "content",
                   "contentLexicalSearch",
                   "contentSemanticSearch"
-                ) values (
+                )
+              values
+                (
                   ${courseAISource.id},
                   ${courseAISourceChunk.location},
                   ${courseAISourceChunk.content},
                   ${courseAISourceChunk.contentLexicalSearch},
-                  vec_f32(${courseAISourceChunk.contentSemanticSearch})
+                  vec_f32 (${courseAISourceChunk.contentSemanticSearch})
                 );
-              `,
-            );
+            `);
         });
       },
     );
@@ -7044,15 +7482,19 @@ export default async (application: Application): Promise<void> => {
           "courseParticipationRoleStudentsAnonymityAllowedEveryone"
       )
         throw "validation";
-      application.database.run(
-        sql`
-          update "courses"
-          set
-            "courseParticipationRoleStudentsAnonymityAllowed" = ${request.body.courseParticipationRoleStudentsAnonymityAllowed},
-            "courseParticipationRoleStudentsMayAttachFileOrImagesToTheirMessages" = ${Number(request.body.courseParticipationRoleStudentsMayAttachFileOrImagesToTheirMessages === "on")}
-          where "id" = ${request.state.course.id};
-        `,
-      );
+      application.database.run(sql`
+        update "courses"
+        set
+          "courseParticipationRoleStudentsAnonymityAllowed" = ${request.body
+            .courseParticipationRoleStudentsAnonymityAllowed},
+          "courseParticipationRoleStudentsMayAttachFileOrImagesToTheirMessages" = ${Number(
+            request.body
+              .courseParticipationRoleStudentsMayAttachFileOrImagesToTheirMessages ===
+              "on",
+          )}
+        where
+          "id" = ${request.state.course.id};
+      `);
       response.setFlash!(html`
         <div class="flash--green">Permissions updated successfully.</div>
       `);
@@ -7089,13 +7531,13 @@ export default async (application: Application): Promise<void> => {
         request.body.courseState !== "courseStateArchived"
       )
         throw "validation";
-      application.database.run(
-        sql`
-          update "courses"
-          set "courseState" = ${request.body.courseState}
-          where "id" = ${request.state.course.id};
-        `,
-      );
+      application.database.run(sql`
+        update "courses"
+        set
+          "courseState" = ${request.body.courseState}
+        where
+          "id" = ${request.state.course.id};
+      `);
       response.setFlash!(html`
         <div class="flash--green">Course state updated successfully.</div>
       `);
@@ -7124,71 +7566,76 @@ export default async (application: Application): Promise<void> => {
       )
         return;
       application.database.transaction(() => {
-        application.database.run(
-          sql`
-            update "users"
-            set "mostRecentlyVisitedCourseParticipation" = null
-            where "mostRecentlyVisitedCourseParticipation" = ${request.state.courseParticipation!.id};
-          `,
-        );
-        application.database.run(
-          sql`
-            delete from "courseForumConversationParticipations" where "courseParticipation" = ${request.state.courseParticipation!.id};
-          `,
-        );
-        application.database.run(
-          sql`
-            delete from "courseForumConversationMessageDrafts" where "createdByCourseParticipation" = ${request.state.courseParticipation!.id};
-          `,
-        );
-        application.database.run(
-          sql`
-            update "courseForumConversationMessages"
-            set "createdByCourseParticipation" = null
-            where "createdByCourseParticipation" = ${request.state.courseParticipation!.id};
-          `,
-        );
-        application.database.run(
-          sql`
-            update "courseForumConversationMessageViews"
-            set "courseParticipation" = null
-            where "courseParticipation" = ${request.state.courseParticipation!.id};
-          `,
-        );
-        application.database.run(
-          sql`
-            update "courseForumConversationMessageLikes"
-            set "courseParticipation" = null
-            where "courseParticipation" = ${request.state.courseParticipation!.id};
-          `,
-        );
-        application.database.run(
-          sql`
-            delete from "courseForumConversationMessageEmailNotificationReplyTokens"
-            where "courseParticipation" = ${request.state.courseParticipation!.id};
-          `,
-        );
-        for (const courseAIChat of application.database.all<{ id: number }>(
-          sql`
-            select "id" from "courseAIChats" where "courseParticipation" = ${request.state.courseParticipation!.id};
-          `,
-        )) {
-          application.database.run(
-            sql`
-              delete from "courseAIChatMessages" where "courseAIChat" = ${courseAIChat.id};
-            `,
-          );
-          application.database.run(
-            sql`
-              delete from "courseAIChats" where "id" = ${courseAIChat.id};
-            `,
-          );
+        application.database.run(sql`
+          update "users"
+          set
+            "mostRecentlyVisitedCourseParticipation" = null
+          where
+            "mostRecentlyVisitedCourseParticipation" = ${request.state
+              .courseParticipation!.id};
+        `);
+        application.database.run(sql`
+          delete from "courseForumConversationParticipations"
+          where
+            "courseParticipation" = ${request.state.courseParticipation!.id};
+        `);
+        application.database.run(sql`
+          delete from "courseForumConversationMessageDrafts"
+          where
+            "createdByCourseParticipation" = ${request.state
+              .courseParticipation!.id};
+        `);
+        application.database.run(sql`
+          update "courseForumConversationMessages"
+          set
+            "createdByCourseParticipation" = null
+          where
+            "createdByCourseParticipation" = ${request.state
+              .courseParticipation!.id};
+        `);
+        application.database.run(sql`
+          update "courseForumConversationMessageViews"
+          set
+            "courseParticipation" = null
+          where
+            "courseParticipation" = ${request.state.courseParticipation!.id};
+        `);
+        application.database.run(sql`
+          update "courseForumConversationMessageLikes"
+          set
+            "courseParticipation" = null
+          where
+            "courseParticipation" = ${request.state.courseParticipation!.id};
+        `);
+        application.database.run(sql`
+          delete from "courseForumConversationMessageEmailNotificationReplyTokens"
+          where
+            "courseParticipation" = ${request.state.courseParticipation!.id};
+        `);
+        for (const courseAIChat of application.database.all<{ id: number }>(sql`
+          select
+            "id"
+          from
+            "courseAIChats"
+          where
+            "courseParticipation" = ${request.state.courseParticipation!.id};
+        `)) {
+          application.database.run(sql`
+            delete from "courseAIChatMessages"
+            where
+              "courseAIChat" = ${courseAIChat.id};
+          `);
+          application.database.run(sql`
+            delete from "courseAIChats"
+            where
+              "id" = ${courseAIChat.id};
+          `);
         }
-        application.database.run(
-          sql`
-            delete from "courseParticipations" where "id" = ${request.state.courseParticipation!.id};
-          `,
-        );
+        application.database.run(sql`
+          delete from "courseParticipations"
+          where
+            "id" = ${request.state.courseParticipation!.id};
+        `);
       });
       response.setFlash!(html`
         <div class="flash--green">

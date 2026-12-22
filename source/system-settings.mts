@@ -51,9 +51,7 @@ export default async (application: Application): Promise<void> => {
               <details>
                 <summary
                   class="button button--rectangle button--transparent"
-                  css="${css`
-                    font-weight: var(--font-weight--500);
-                  `}"
+                  css="${css` font-weight: var(--font-weight--500); `}"
                 >
                   <span
                     css="${css`
@@ -81,10 +79,7 @@ export default async (application: Application): Promise<void> => {
                   css="${css`
                     padding: var(--size--0-5rem) var(--size--0rem);
                     border-bottom: var(--border-width--1px) solid
-                      light-dark(
-                        var(--color--slate--8),
-                        var(--color--slate--2)
-                      );
+                      light-dark(var(--color--slate--8), var(--color--slate--2));
                     display: flex;
                     flex-direction: column;
                     gap: var(--size--1rem);
@@ -124,12 +119,10 @@ export default async (application: Application): Promise<void> => {
                           type="radio"
                           name="userRolesWhoMayCreateCourses"
                           value="userRoleUser"
-                          $${
-                            request.state.systemSettings
-                              .userRolesWhoMayCreateCourses === "userRoleUser"
-                              ? html`checked`
-                              : html``
-                          }
+                          $${request.state.systemSettings
+                            .userRolesWhoMayCreateCourses === "userRoleUser"
+                            ? html`checked`
+                            : html``}
                           class="input--radio"
                         />  User
                       </label>
@@ -140,12 +133,10 @@ export default async (application: Application): Promise<void> => {
                           type="radio"
                           name="userRolesWhoMayCreateCourses"
                           value="userRoleStaff"
-                          $${
-                            request.state.systemSettings
-                              .userRolesWhoMayCreateCourses === "userRoleStaff"
-                              ? html`checked`
-                              : html``
-                          }
+                          $${request.state.systemSettings
+                            .userRolesWhoMayCreateCourses === "userRoleStaff"
+                            ? html`checked`
+                            : html``}
                           class="input--radio"
                         />  Staff
                       </label>
@@ -156,13 +147,11 @@ export default async (application: Application): Promise<void> => {
                           type="radio"
                           name="userRolesWhoMayCreateCourses"
                           value="userRoleSystemAdministrator"
-                          $${
-                            request.state.systemSettings
-                              .userRolesWhoMayCreateCourses ===
-                            "userRoleSystemAdministrator"
-                              ? html`checked`
-                              : html``
-                          }
+                          $${request.state.systemSettings
+                            .userRolesWhoMayCreateCourses ===
+                          "userRoleSystemAdministrator"
+                            ? html`checked`
+                            : html``}
                           class="input--radio"
                         />  System administrator
                       </label>
@@ -186,9 +175,7 @@ export default async (application: Application): Promise<void> => {
               <details>
                 <summary
                   class="button button--rectangle button--transparent"
-                  css="${css`
-                    font-weight: var(--font-weight--500);
-                  `}"
+                  css="${css` font-weight: var(--font-weight--500); `}"
                 >
                   <span
                     css="${css`
@@ -216,10 +203,7 @@ export default async (application: Application): Promise<void> => {
                   css="${css`
                     padding: var(--size--0-5rem) var(--size--0rem);
                     border-bottom: var(--border-width--1px) solid
-                      light-dark(
-                        var(--color--slate--8),
-                        var(--color--slate--2)
-                      );
+                      light-dark(var(--color--slate--8), var(--color--slate--2));
                     display: flex;
                     flex-direction: column;
                     gap: var(--size--1rem);
@@ -260,23 +244,22 @@ export default async (application: Application): Promise<void> => {
                         | "userRoleSystemAdministrator"
                         | "userRoleStaff"
                         | "userRoleUser";
-                    }>(
-                      sql`
-                        select
-                          "id",
-                          "publicId",
-                          "name",
-                          "email",
-                          "avatarColor",
-                          "avatarImage",
-                          "userRole"
-                        from "users"
-                        order by
-                          "userRole" = 'userRoleSystemAdministrator' desc,
-                          "userRole" = 'userRoleStaff' desc,
-                          "name" asc;
-                      `,
-                    );
+                    }>(sql`
+                      select
+                        "id",
+                        "publicId",
+                        "name",
+                        "email",
+                        "avatarColor",
+                        "avatarImage",
+                        "userRole"
+                      from
+                        "users"
+                      order by
+                        "userRole" = 'userRoleSystemAdministrator' desc,
+                        "userRole" = 'userRoleStaff' desc,
+                        "name" asc;
+                    `);
                     return html`
                       <div
                         css="${css`
@@ -312,15 +295,18 @@ export default async (application: Application): Promise<void> => {
                         ${String(
                           users.filter(
                             (user) =>
-                              application.database.get(
-                                sql`
-                                  select true
-                                  from "userSessions"
-                                  where
-                                    "user" = ${user.id} and
-                                    ${Temporal.Now.instant().subtract({ minutes: 6 }).toString()} < "lastUsedAt";
-                                `,
-                              ) !== undefined,
+                              application.database.get(sql`
+                                select
+                                  true
+                                from
+                                  "userSessions"
+                                where
+                                  "user" = ${user.id}
+                                  and
+                                  ${Temporal.Now.instant()
+                                    .subtract({ minutes: 6 })
+                                    .toString()} < "lastUsedAt";
+                              `) !== undefined,
                           ).length,
                         )}
                         online
@@ -379,7 +365,9 @@ export default async (application: Application): Promise<void> => {
                               <div
                                 css="${css`
                                   font-size: var(--font-size--0-75rem);
-                                  line-height: var(--font-size--0-75rem--line-height);
+                                  line-height: var(
+                                    --font-size--0-75rem--line-height
+                                  );
                                   font-weight: var(--font-weight--600);
                                   color: light-dark(
                                     var(--color--slate--4),
@@ -396,7 +384,10 @@ export default async (application: Application): Promise<void> => {
                                   type="button"
                                   class="button button--rectangle button--transparent"
                                   javascript="${javascript`
-                                    radicallyStraightforward.popover({ element: this, trigger: "click" });
+                                    radicallyStraightforward.popover({
+                                      element: this,
+                                      trigger: "click",
+                                    });
                                   `}"
                                 >
                                   <form>
@@ -413,12 +404,10 @@ export default async (application: Application): Promise<void> => {
                                       name="users[${user.publicId}].userRole"
                                       value="userRoleSystemAdministrator"
                                       required
-                                      $${
-                                        user.userRole ===
-                                        "userRoleSystemAdministrator"
-                                          ? html`checked`
-                                          : html``
-                                      }
+                                      $${user.userRole ===
+                                      "userRoleSystemAdministrator"
+                                        ? html`checked`
+                                        : html``}
                                       hidden
                                     /><span
                                       css="${css`
@@ -432,11 +421,9 @@ export default async (application: Application): Promise<void> => {
                                       name="users[${user.publicId}].userRole"
                                       value="userRoleStaff"
                                       required
-                                      $${
-                                        user.userRole === "userRoleStaff"
-                                          ? html`checked`
-                                          : html``
-                                      }
+                                      $${user.userRole === "userRoleStaff"
+                                        ? html`checked`
+                                        : html``}
                                       hidden
                                     /><span
                                       css="${css`
@@ -450,11 +437,9 @@ export default async (application: Application): Promise<void> => {
                                       name="users[${user.publicId}].userRole"
                                       value="userRoleUser"
                                       required
-                                      $${
-                                        user.userRole === "userRoleUser"
-                                          ? html`checked`
-                                          : html``
-                                      }
+                                      $${user.userRole === "userRoleUser"
+                                        ? html`checked`
+                                        : html``}
                                       hidden
                                     /><span
                                       css="${css`
@@ -479,7 +464,11 @@ export default async (application: Application): Promise<void> => {
                                     class="button button--rectangle button--transparent button--dropdown-menu"
                                     javascript="${javascript`
                                       this.onclick = () => {
-                                        this.closest('[key~="user"]').querySelector(${`[name="users[${user.publicId}].userRole"][value="userRoleSystemAdministrator"]`}).click();
+                                        this.closest('[key~="user"]')
+                                          .querySelector(
+                                            ${`[name="users[${user.publicId}].userRole"][value="userRoleSystemAdministrator"]`},
+                                          )
+                                          .click();
                                       };
                                     `}"
                                   >
@@ -490,7 +479,11 @@ export default async (application: Application): Promise<void> => {
                                     class="button button--rectangle button--transparent button--dropdown-menu"
                                     javascript="${javascript`
                                       this.onclick = () => {
-                                        this.closest('[key~="user"]').querySelector(${`[name="users[${user.publicId}].userRole"][value="userRoleStaff"]`}).click();
+                                        this.closest('[key~="user"]')
+                                          .querySelector(
+                                            ${`[name="users[${user.publicId}].userRole"][value="userRoleStaff"]`},
+                                          )
+                                          .click();
                                       };
                                     `}"
                                   >
@@ -501,7 +494,11 @@ export default async (application: Application): Promise<void> => {
                                     class="button button--rectangle button--transparent button--dropdown-menu"
                                     javascript="${javascript`
                                       this.onclick = () => {
-                                        this.closest('[key~="user"]').querySelector(${`[name="users[${user.publicId}].userRole"][value="userRoleUser"]`}).click();
+                                        this.closest('[key~="user"]')
+                                          .querySelector(
+                                            ${`[name="users[${user.publicId}].userRole"][value="userRoleUser"]`},
+                                          )
+                                          .click();
                                       };
                                     `}"
                                   >
@@ -512,7 +509,10 @@ export default async (application: Application): Promise<void> => {
                                   type="button"
                                   class="button button--rectangle button--transparent"
                                   javascript="${javascript`
-                                    radicallyStraightforward.popover({ element: this, trigger: "click" });
+                                    radicallyStraightforward.popover({
+                                      element: this,
+                                      trigger: "click",
+                                    });
                                   `}"
                                 >
                                   Remove
@@ -557,10 +557,12 @@ export default async (application: Application): Promise<void> => {
                                       javascript="${javascript`
                                         this.onclick = () => {
                                           radicallyStraightforward.execute(
-                                            this.closest('[type~="form"]')
-                                              .insertAdjacentElement(
-                                                "beforeend",
-                                                radicallyStraightforward.stringToElement(${html`
+                                            this.closest(
+                                              '[type~="form"]',
+                                            ).insertAdjacentElement(
+                                              "beforeend",
+                                              radicallyStraightforward.stringToElement(
+                                                ${html`
                                                   <input
                                                     type="hidden"
                                                     name="usersPublicIdsToRemove[]"
@@ -569,10 +571,13 @@ export default async (application: Application): Promise<void> => {
                                                       this.isModified = true;
                                                     `}"
                                                   />
-                                                `})
-                                              )
+                                                `},
+                                              ),
+                                            ),
                                           );
-                                          this.closest('[key~="user"]').remove();
+                                          this.closest(
+                                            '[key~="user"]',
+                                          ).remove();
                                         };
                                       `}"
                                     >
@@ -605,9 +610,7 @@ export default async (application: Application): Promise<void> => {
               <details>
                 <summary
                   class="button button--rectangle button--transparent"
-                  css="${css`
-                    font-weight: var(--font-weight--500);
-                  `}"
+                  css="${css` font-weight: var(--font-weight--500); `}"
                 >
                   <span
                     css="${css`
@@ -632,10 +635,7 @@ export default async (application: Application): Promise<void> => {
                   css="${css`
                     padding: var(--size--0-5rem) var(--size--0rem);
                     border-bottom: var(--border-width--1px) solid
-                      light-dark(
-                        var(--color--slate--8),
-                        var(--color--slate--2)
-                      );
+                      light-dark(var(--color--slate--8), var(--color--slate--2));
                     display: flex;
                     flex-direction: column;
                     gap: var(--size--1rem);
@@ -649,21 +649,20 @@ export default async (application: Application): Promise<void> => {
                       information: string | null;
                       courseState: "courseStateActive" | "courseStateArchived";
                       courseForumConversationsNextPublicId: number;
-                    }>(
-                      sql`
-                        select 
-                          "id",
-                          "publicId",
-                          "name",
-                          "information",
-                          "courseState",
-                          "courseForumConversationsNextPublicId"
-                        from "courses"
-                        order by
-                          "courseState" = 'courseStateActive' desc,
-                          "id" desc;
-                      `,
-                    );
+                    }>(sql`
+                      select
+                        "id",
+                        "publicId",
+                        "name",
+                        "information",
+                        "courseState",
+                        "courseForumConversationsNextPublicId"
+                      from
+                        "courses"
+                      order by
+                        "courseState" = 'courseStateActive' desc,
+                        "id" desc;
+                    `);
                     return html`
                       <div
                         css="${css`
@@ -709,31 +708,31 @@ export default async (application: Application): Promise<void> => {
                                     font-weight: var(--font-weight--500);
                                   `}"
                                   >${course.name}</span
-                                >  $${
-                                  typeof course.information === "string"
-                                    ? html`
-                                        <span
-                                          css="${css`
-                                            font-size: var(--font-size--0-75rem);
-                                            line-height: var(
-                                              --font-size--0-75rem--line-height
-                                            );
-                                            color: light-dark(
-                                              var(--color--slate--4),
-                                              var(--color--slate--6)
-                                            );
-                                          `}"
-                                        >
-                                          ${course.information}
-                                        </span>
-                                      `
-                                    : html``
-                                }
+                                >  $${typeof course.information === "string"
+                                  ? html`
+                                      <span
+                                        css="${css`
+                                          font-size: var(--font-size--0-75rem);
+                                          line-height: var(
+                                            --font-size--0-75rem--line-height
+                                          );
+                                          color: light-dark(
+                                            var(--color--slate--4),
+                                            var(--color--slate--6)
+                                          );
+                                        `}"
+                                      >
+                                        ${course.information}
+                                      </span>
+                                    `
+                                  : html``}
                               </div>
                               <div
                                 css="${css`
                                   font-size: var(--font-size--0-75rem);
-                                  line-height: var(--font-size--0-75rem--line-height);
+                                  line-height: var(
+                                    --font-size--0-75rem--line-height
+                                  );
                                   font-weight: var(--font-weight--600);
                                   color: light-dark(
                                     var(--color--slate--4),
@@ -758,13 +757,14 @@ export default async (application: Application): Promise<void> => {
                                   > $${String(
                                     application.database.get<{
                                       count: number;
-                                    }>(
-                                      sql`
-                                        select count(*) as "count"
-                                        from "courseParticipations"
-                                        where "course" = ${course.id};
-                                      `,
-                                    )!.count,
+                                    }>(sql`
+                                      select
+                                        count(*) as "count"
+                                      from
+                                        "courseParticipations"
+                                      where
+                                        "course" = ${course.id};
+                                    `)!.count,
                                   )}
                                 </div>
                                 <div>
@@ -779,30 +779,32 @@ export default async (application: Application): Promise<void> => {
                                   > $${String(
                                     application.database.get<{
                                       count: number;
-                                    }>(
-                                      sql`
-                                      select count(*) as "count"
-                                      from "courseForumConversations"
-                                      where "course" = ${course.id};
-                                    `,
-                                    )!.count,
+                                    }>(sql`
+                                      select
+                                        count(*) as "count"
+                                      from
+                                        "courseForumConversations"
+                                      where
+                                        "course" = ${course.id};
+                                    `)!.count,
                                   )}
                                 </div>
                                 $${(() => {
                                   const mostRecentcourseForumConversationMessage =
                                     application.database.get<{
                                       createdAt: string;
-                                    }>(
-                                      sql`
-                                        select "courseForumConversationMessages"."createdAt" as "createdAt"
-                                        from "courseForumConversationMessages"
-                                        join "courseForumConversations" on
-                                          "courseForumConversationMessages"."courseForumConversation" = "courseForumConversations"."id" and
-                                          "courseForumConversations"."course" = ${course.id}
-                                        order by "courseForumConversationMessages"."createdAt" desc
-                                        limit 1;
-                                      `,
-                                    );
+                                    }>(sql`
+                                      select
+                                        "courseForumConversationMessages"."createdAt" as "createdAt"
+                                      from
+                                        "courseForumConversationMessages"
+                                        join "courseForumConversations" on "courseForumConversationMessages"."courseForumConversation" = "courseForumConversations"."id"
+                                        and "courseForumConversations"."course" = ${course.id}
+                                      order by
+                                        "courseForumConversationMessages"."createdAt" desc
+                                      limit
+                                        1;
+                                    `);
                                   return mostRecentcourseForumConversationMessage !==
                                     undefined
                                     ? html`
@@ -817,33 +819,49 @@ export default async (application: Application): Promise<void> => {
                                             >Most recent message:</span
                                           > <span
                                             javascript="${javascript`
-                                              radicallyStraightforward.popover({ element: this });
+                                              radicallyStraightforward.popover({
+                                                element: this,
+                                              });
                                             `}"
-                                            >${utilities.capitalize(utilities.zonedDateTimeToRelativeTimeFormat(Temporal.Instant.from(mostRecentcourseForumConversationMessage.createdAt).toZonedDateTimeISO(request.state.userSession!.timeZone)))}</span
+                                            >${utilities.capitalize(
+                                              utilities.zonedDateTimeToRelativeTimeFormat(
+                                                Temporal.Instant.from(
+                                                  mostRecentcourseForumConversationMessage.createdAt,
+                                                ).toZonedDateTimeISO(
+                                                  request.state.userSession!
+                                                    .timeZone,
+                                                ),
+                                              ),
+                                            )}</span
                                           ><span type="popover"
-                                            >${utilities.formatDateTime(Temporal.Instant.from(mostRecentcourseForumConversationMessage.createdAt).toZonedDateTimeISO(request.state.userSession!.timeZone))}</span
+                                            >${utilities.formatDateTime(
+                                              Temporal.Instant.from(
+                                                mostRecentcourseForumConversationMessage.createdAt,
+                                              ).toZonedDateTimeISO(
+                                                request.state.userSession!
+                                                  .timeZone,
+                                              ),
+                                            )}</span
                                           >
                                         </div>
                                       `
                                     : html``;
                                 })()}
-                                $${
-                                  course.courseState === "courseStateArchived"
-                                    ? html`
-                                        <div
-                                          key="courseForumConversation--archived"
-                                          css="${css`
-                                            color: light-dark(
-                                              var(--color--red--5),
-                                              var(--color--red--5)
-                                            );
-                                          `}"
-                                        >
-                                          Archived
-                                        </div>
-                                      `
-                                    : html``
-                                }
+                                $${course.courseState === "courseStateArchived"
+                                  ? html`
+                                      <div
+                                        key="courseForumConversation--archived"
+                                        css="${css`
+                                          color: light-dark(
+                                            var(--color--red--5),
+                                            var(--color--red--5)
+                                          );
+                                        `}"
+                                      >
+                                        Archived
+                                      </div>
+                                    `
+                                  : html``}
                               </div>
                             </div>
                           </div>
@@ -889,13 +907,14 @@ export default async (application: Application): Promise<void> => {
           "userRoleSystemAdministrator"
       )
         throw "validation";
-      application.database.run(
-        sql`
-          update "systemSettings"
-          set "userRolesWhoMayCreateCourses" = ${request.body.userRolesWhoMayCreateCourses}
-          where "id" = ${request.state.user.id};
-        `,
-      );
+      application.database.run(sql`
+        update "systemSettings"
+        set
+          "userRolesWhoMayCreateCourses" = ${request.body
+            .userRolesWhoMayCreateCourses}
+        where
+          "id" = ${request.state.user.id};
+      `);
       response.setFlash!(html`
         <div class="flash--green">General settings updated successfully.</div>
       `);
@@ -955,122 +974,129 @@ export default async (application: Application): Promise<void> => {
           const user = application.database.get<{
             id: number;
             publicId: string;
-          }>(
-            sql`
-              select "id", "publicId"
-              from "users"
-              where "publicId" = ${userPublicId};
-            `,
-          );
+          }>(sql`
+            select
+              "id",
+              "publicId"
+            from
+              "users"
+            where
+              "publicId" = ${userPublicId};
+          `);
           if (user === undefined) continue;
-          application.database.run(
-            sql`
-              update "users"
-              set "userRole" = ${
-                request.body[`users[${user.publicId}].userRole`]!
-              }
-              where "id" = ${user.id};
-            `,
-          );
+          application.database.run(sql`
+            update "users"
+            set
+              "userRole" = ${request.body[`users[${user.publicId}].userRole`]!}
+            where
+              "id" = ${user.id};
+          `);
         }
         for (const userPublicId of request.body.usersPublicIdsToRemove!) {
           const user = application.database.get<{
             id: number;
-          }>(
-            sql`
-              select "id"
-              from "users"
-              where "publicId" = ${userPublicId};
-            `,
-          );
+          }>(sql`
+            select
+              "id"
+            from
+              "users"
+            where
+              "publicId" = ${userPublicId};
+          `);
           if (user === undefined) continue;
-          application.database.run(
-            sql`
-              update "users"
-              set "mostRecentlyVisitedCourseParticipation" = null
-              where "id" = ${user.id};
-            `,
-          );
+          application.database.run(sql`
+            update "users"
+            set
+              "mostRecentlyVisitedCourseParticipation" = null
+            where
+              "id" = ${user.id};
+          `);
           for (const courseParticipation of application.database.all<{
             id: number;
-          }>(
-            sql`
-              select "id"
-              from "courseParticipations"
-              where "user" = ${user.id}
-              order by "id" asc;
-            `,
-          )) {
-            application.database.run(
-              sql`
-                delete from "courseForumConversationParticipations" where "courseParticipation" = ${courseParticipation.id};
-              `,
-            );
-            application.database.run(
-              sql`
-                delete from "courseForumConversationMessageDrafts" where "createdByCourseParticipation" = ${courseParticipation.id};
-              `,
-            );
-            application.database.run(
-              sql`
-                update "courseForumConversationMessages"
-                set "createdByCourseParticipation" = null
-                where "createdByCourseParticipation" = ${courseParticipation.id};
-              `,
-            );
-            application.database.run(
-              sql`
-                update "courseForumConversationMessageViews"
-                set "courseParticipation" = null
-                where "courseParticipation" = ${courseParticipation.id};
-              `,
-            );
-            application.database.run(
-              sql`
-                update "courseForumConversationMessageLikes"
-                set "courseParticipation" = null
-                where "courseParticipation" = ${courseParticipation.id};
-              `,
-            );
-            application.database.run(
-              sql`
-                delete from "courseForumConversationMessageEmailNotificationReplyTokens"
-                where "courseParticipation" = ${courseParticipation.id};
-              `,
-            );
+          }>(sql`
+            select
+              "id"
+            from
+              "courseParticipations"
+            where
+              "user" = ${user.id}
+            order by
+              "id" asc;
+          `)) {
+            application.database.run(sql`
+              delete from "courseForumConversationParticipations"
+              where
+                "courseParticipation" = ${courseParticipation.id};
+            `);
+            application.database.run(sql`
+              delete from "courseForumConversationMessageDrafts"
+              where
+                "createdByCourseParticipation" = ${courseParticipation.id};
+            `);
+            application.database.run(sql`
+              update "courseForumConversationMessages"
+              set
+                "createdByCourseParticipation" = null
+              where
+                "createdByCourseParticipation" = ${courseParticipation.id};
+            `);
+            application.database.run(sql`
+              update "courseForumConversationMessageViews"
+              set
+                "courseParticipation" = null
+              where
+                "courseParticipation" = ${courseParticipation.id};
+            `);
+            application.database.run(sql`
+              update "courseForumConversationMessageLikes"
+              set
+                "courseParticipation" = null
+              where
+                "courseParticipation" = ${courseParticipation.id};
+            `);
+            application.database.run(sql`
+              delete from "courseForumConversationMessageEmailNotificationReplyTokens"
+              where
+                "courseParticipation" = ${courseParticipation.id};
+            `);
             for (const courseAIChat of application.database.all<{ id: number }>(
               sql`
-                select "id" from "courseAIChats" where "courseParticipation" = ${courseParticipation.id};
+                select
+                  "id"
+                from
+                  "courseAIChats"
+                where
+                  "courseParticipation" = ${courseParticipation.id};
               `,
             )) {
-              application.database.run(
-                sql`
-                  delete from "courseAIChatMessages" where "courseAIChat" = ${courseAIChat.id};
-                `,
-              );
-              application.database.run(
-                sql`
-                  delete from "courseAIChats" where "id" = ${courseAIChat.id};
-                `,
-              );
+              application.database.run(sql`
+                delete from "courseAIChatMessages"
+                where
+                  "courseAIChat" = ${courseAIChat.id};
+              `);
+              application.database.run(sql`
+                delete from "courseAIChats"
+                where
+                  "id" = ${courseAIChat.id};
+              `);
             }
 
-            application.database.run(
-              sql`
-                delete from "courseParticipations" where "id" = ${courseParticipation.id};
-              `,
-            );
+            application.database.run(sql`
+              delete from "courseParticipations"
+              where
+                "id" = ${courseParticipation.id};
+            `);
           }
-          application.database.run(
-            sql`
-              delete from "userSessions" where "user" = ${user.id};
-            `,
-          );
-          application.database.run(
-            sql`
-              delete from "users" where "id" = ${user.id};
-            `,
-          );
+          application.database.run(sql`
+            delete from "userSessions"
+            where
+              "user" = ${user.id};
+          `);
+          application.database.run(sql`
+            delete from "users"
+            where
+              "id" = ${user.id};
+          `);
         }
       });
       response.setFlash!(html`

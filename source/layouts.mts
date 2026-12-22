@@ -208,30 +208,30 @@ export default async (application: Application): Promise<void> => {
             font-weight: var(--font-weight--600);
             color: light-dark(var(--color--white), var(--color--white));
             background-color: light-dark(
-              var(--color--${color}--5),
-              var(--color--${color}--5)
+              var(--color-- ${color}--5),
+              var(--color-- ${color}--5)
             );
             border: var(--border-width--1px) solid
-              light-dark(var(--color--${color}--4), var(--color--${color}--4));
+              light-dark(var(--color-- ${color}--4), var(--color-- ${color}--4));
             &:hover,
             &:focus-within {
               background-color: light-dark(
-                var(--color--${color}--6),
-                var(--color--${color}--6)
+                var(--color-- ${color}--6),
+                var(--color-- ${color}--6)
               );
               border-color: light-dark(
-                var(--color--${color}--5),
-                var(--color--${color}--5)
+                var(--color-- ${color}--5),
+                var(--color-- ${color}--5)
               );
             }
             &:active {
               background-color: light-dark(
-                var(--color--${color}--4),
-                var(--color--${color}--4)
+                var(--color-- ${color}--4),
+                var(--color-- ${color}--4)
               );
               border-color: light-dark(
-                var(--color--${color}--3),
-                var(--color--${color}--3)
+                var(--color-- ${color}--3),
+                var(--color-- ${color}--3)
               );
             }
           }
@@ -303,25 +303,20 @@ export default async (application: Application): Promise<void> => {
   }) => html`
     <!doctype html>
     <html
-      css="${
-        request.state.user === undefined ||
-        request.state.user.darkMode === "userDarkModeSystem"
-          ? css`
-              color-scheme: light dark;
-            `
-          : request.state.user.darkMode === "userDarkModeLight"
-            ? css`
-                color-scheme: light;
-              `
-            : request.state.user.darkMode === "userDarkModeDark"
-              ? css`
-                  color-scheme: dark;
-                `
-              : css``
-      }"
+      css="${request.state.user === undefined ||
+      request.state.user.darkMode === "userDarkModeSystem"
+        ? css` color-scheme: light dark; `
+        : request.state.user.darkMode === "userDarkModeLight"
+          ? css` color-scheme: light; `
+          : request.state.user.darkMode === "userDarkModeDark"
+            ? css` color-scheme: dark; `
+            : css``}"
       javascript="${javascript`
         const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-        if (${request.state.userSession !== undefined} && ${request.state.userSession?.timeZone} !== timeZone) {
+        if (
+          ${request.state.userSession !== undefined} &&
+          ${request.state.userSession?.timeZone} !== timeZone
+        ) {
           await fetch("/settings/time-zone", {
             method: "PATCH",
             headers: { "CSRF-Protection": "true" },
@@ -331,7 +326,10 @@ export default async (application: Application): Promise<void> => {
           return;
         }
         if (${response.mayStartLiveConnection()})
-          radicallyStraightforward.liveConnection(${request.id}, { reloadOnReconnect: ${application.userConfiguration.environment === "development"} });
+          radicallyStraightforward.liveConnection(${request.id}, {
+            reloadOnReconnect: ${application.userConfiguration.environment ===
+            "development"},
+          });
       `}"
     >
       <head>
@@ -382,43 +380,36 @@ export default async (application: Application): Promise<void> => {
               `
             : html``;
         })()}
-        $${
-          request.state.courseParticipation !== undefined
-            ? html`
-                <div
-                  key="courseParticipation--decoration ${
-                    request.state.courseParticipation.decorationColor
-                  }"
-                  style="
-                    --background-color--light: var(--color--${
-                    request.state.courseParticipation.decorationColor
-                  }--5);
-                    --background-color--dark: var(--color--${
-                    request.state.courseParticipation.decorationColor
-                  }--5);
-                    --border-color--light: var(--color--${
-                    request.state.courseParticipation.decorationColor
-                  }--4);
-                    --border-color--dark: var(--color--${
-                    request.state.courseParticipation.decorationColor
-                  }--4);
-                  "
-                  css="${css`
-                    background-color: light-dark(
-                      var(--background-color--light),
-                      var(--background-color--dark)
+        $${request.state.courseParticipation !== undefined
+          ? html`
+              <div
+                key="courseParticipation--decoration ${request.state
+                  .courseParticipation.decorationColor}"
+                style="
+                  --background-color--light: var(--color--${request.state
+                      .courseParticipation.decorationColor}--5);
+                  --background-color--dark: var(--color--${request.state
+                      .courseParticipation.decorationColor}--5);
+                  --border-color--light: var(--color--${request.state
+                      .courseParticipation.decorationColor}--4);
+                  --border-color--dark: var(--color--${request.state
+                      .courseParticipation.decorationColor}--4);
+                "
+                css="${css`
+                  background-color: light-dark(
+                    var(--background-color--light),
+                    var(--background-color--dark)
+                  );
+                  height: var(--size--0-25rem);
+                  border-bottom: var(--border-width--1px) solid
+                    light-dark(
+                      var(--border-color--light),
+                      var(--border-color--dark)
                     );
-                    height: var(--size--0-25rem);
-                    border-bottom: var(--border-width--1px) solid
-                      light-dark(
-                        var(--border-color--light),
-                        var(--border-color--dark)
-                      );
-                  `}"
-                ></div>
-              `
-            : html``
-        }
+                `}"
+              ></div>
+            `
+          : html``}
         $${(() => {
           const headerCourseNavigation =
             request.state.user !== undefined &&
@@ -431,115 +422,98 @@ export default async (application: Application): Promise<void> => {
                     css="${css`
                       display: flex;
                       gap: var(--size--0-125rem);
-                    `} ${
-                      request.URL.pathname.startsWith(
-                        `/courses/${request.state.course.publicId}/forum/`,
-                      )
-                        ? css`
-                            font-weight: var(--font-weight--800);
-                          `
-                        : css``
-                    }"
+                    `} ${request.URL.pathname.startsWith(
+                      `/courses/${request.state.course.publicId}/forum/`,
+                    )
+                      ? css` font-weight: var(--font-weight--800); `
+                      : css``}"
                   >
                     Forum
-                    $${
-                      application.database.get(
-                        sql`
-                          select true
-                          from "courseForumConversationMessages"
-                          join "courseForumConversations" on
-                            "courseForumConversationMessages"."courseForumConversation" = "courseForumConversations"."id" and
-                            "courseForumConversations"."course" = ${request.state.course.id}
-                            and (
-                              "courseForumConversations"."courseForumConversationVisibility" = 'courseForumConversationVisibilityEveryone'
-                              ${
-                                request.state.courseParticipation
-                                  .courseParticipationRole ===
-                                "courseParticipationRoleInstructor"
-                                  ? sql`
-                                      or
-                                      "courseForumConversations"."courseForumConversationVisibility" = 'courseForumConversationVisibilityCourseParticipationRoleInstructorsAndCourseForumConversationParticipations'
-                                    `
-                                  : sql``
-                              }
-                              or (
-                                select true
-                                from "courseForumConversationParticipations"
-                                where
-                                  "courseForumConversations"."id" = "courseForumConversationParticipations"."courseForumConversation" and
-                                  "courseForumConversationParticipations"."courseParticipation" = ${request.state.courseParticipation.id}
-                              )
-                            )
-                          left join "courseForumConversationMessageViews" on
-                            "courseForumConversationMessages"."id" = "courseForumConversationMessageViews"."courseForumConversationMessage" and
-                            "courseForumConversationMessageViews"."courseParticipation" = ${request.state.courseParticipation.id}
-                          where
-                            ${
-                              request.state.courseParticipation
-                                .courseParticipationRole !==
-                              "courseParticipationRoleInstructor"
-                                ? sql`
-                                    "courseForumConversationMessages"."courseForumConversationMessageVisibility" != 'courseForumConversationMessageVisibilityCourseParticipationRoleInstructors' and
-                                  `
-                                : sql``
-                            }
-                            "courseForumConversationMessageViews"."id" is null
-                          limit 1;
-                        `,
-                      ) !== undefined
-                        ? html`
-                            <span
-                              css="${css`
-                                font-size: var(--size--0-375rem);
-                                line-height: var(
-                                  --font-size--0-875rem--line-height
-                                );
-                                color: light-dark(
-                                  var(--color--blue--5),
-                                  var(--color--blue--5)
-                                );
-                              `}"
-                            >
-                              <i class="bi bi-circle-fill"></i>
-                            </span>
-                          `
-                        : html``
-                    }
-                  </a>
-                  $${
-                    Boolean(request.state.course.courseAIEnabled)
+                    $${application.database.get(sql`
+                      select
+                        true
+                      from
+                        "courseForumConversationMessages"
+                        join "courseForumConversations" on "courseForumConversationMessages"."courseForumConversation" = "courseForumConversations"."id"
+                        and "courseForumConversations"."course" = ${request
+                          .state.course.id}
+                        and (
+                          "courseForumConversations"."courseForumConversationVisibility" = 'courseForumConversationVisibilityEveryone'
+                          ${request.state.courseParticipation
+                            .courseParticipationRole ===
+                          "courseParticipationRoleInstructor"
+                            ? sql`
+                                or "courseForumConversations"."courseForumConversationVisibility" = 'courseForumConversationVisibilityCourseParticipationRoleInstructorsAndCourseForumConversationParticipations'
+                              `
+                            : sql``}
+                          or (
+                            select
+                              true
+                            from
+                              "courseForumConversationParticipations"
+                            where
+                              "courseForumConversations"."id" = "courseForumConversationParticipations"."courseForumConversation"
+                              and "courseForumConversationParticipations"."courseParticipation" = ${request
+                                .state.courseParticipation.id}
+                          )
+                        )
+                        left join "courseForumConversationMessageViews" on "courseForumConversationMessages"."id" = "courseForumConversationMessageViews"."courseForumConversationMessage"
+                        and "courseForumConversationMessageViews"."courseParticipation" = ${request
+                          .state.courseParticipation.id}
+                      where
+                        ${request.state.courseParticipation
+                          .courseParticipationRole !==
+                        "courseParticipationRoleInstructor"
+                          ? sql`
+                              "courseForumConversationMessages"."courseForumConversationMessageVisibility" != 'courseForumConversationMessageVisibilityCourseParticipationRoleInstructors'
+                              and
+                            `
+                          : sql``} "courseForumConversationMessageViews"."id" is null
+                      limit
+                        1;
+                    `) !== undefined
                       ? html`
-                          <a
-                            href="/courses/${request.state.course.publicId}/ai"
-                            class="button button--rectangle button--transparent"
-                            css="${
-                              request.URL.pathname.match(
-                                new RegExp(
-                                  `^/courses/${request.state.course.publicId}/ai(?:$|/)`,
-                                ),
-                              )
-                                ? css`
-                                    font-weight: var(--font-weight--800);
-                                  `
-                                : css``
-                            }"
+                          <span
+                            css="${css`
+                              font-size: var(--size--0-375rem);
+                              line-height: var(
+                                --font-size--0-875rem--line-height
+                              );
+                              color: light-dark(
+                                var(--color--blue--5),
+                                var(--color--blue--5)
+                              );
+                            `}"
                           >
-                            Course AI
-                          </a>
+                            <i class="bi bi-circle-fill"></i>
+                          </span>
                         `
-                      : html``
-                  }
+                      : html``}
+                  </a>
+                  $${Boolean(request.state.course.courseAIEnabled)
+                    ? html`
+                        <a
+                          href="/courses/${request.state.course.publicId}/ai"
+                          class="button button--rectangle button--transparent"
+                          css="${request.URL.pathname.match(
+                            new RegExp(
+                              `^/courses/${request.state.course.publicId}/ai(?:$|/)`,
+                            ),
+                          )
+                            ? css` font-weight: var(--font-weight--800); `
+                            : css``}"
+                        >
+                          Course AI
+                        </a>
+                      `
+                    : html``}
                   <a
                     href="/courses/${request.state.course.publicId}/settings"
                     class="button button--rectangle button--transparent"
-                    css="${
-                      request.URL.pathname ===
-                      `/courses/${request.state.course.publicId}/settings`
-                        ? css`
-                            font-weight: var(--font-weight--800);
-                          `
-                        : css``
-                    }"
+                    css="${request.URL.pathname ===
+                    `/courses/${request.state.course.publicId}/settings`
+                      ? css` font-weight: var(--font-weight--800); `
+                      : css``}"
                   >
                     Course settings
                   </a>
@@ -593,351 +567,37 @@ export default async (application: Application): Promise<void> => {
                   gap: var(--size--1rem);
                 `}"
               >
-                $${
-                  request.state.user !== undefined &&
-                  request.state.course !== undefined &&
-                  request.state.courseParticipation !== undefined
-                    ? html`
-                        <button
-                          type="button"
-                          class="button button--rectangle button--transparent"
-                          css="${css`
-                            max-width: 100%;
-                            display: flex;
-                            gap: var(--size--0-25rem);
-                            align-items: center;
-                          `}"
-                          javascript="${javascript`
-                            radicallyStraightforward.popover({ element: this, trigger: "click", remainOpenWhileFocused: true });
-                          `}"
-                        >
-                          <div
-                            css="${css`
-                              white-space: nowrap;
-                              overflow: hidden;
-                              text-overflow: ellipsis;
-                            `}"
-                          >
-                            ${request.state.course.name}
-                          </div>
-                          <i class="bi bi-chevron-down"></i>
-                        </button>
-                        <div
-                          type="popover"
-                          css="${css`
-                            display: flex;
-                            flex-direction: column;
-                            gap: var(--size--0-5rem);
-                          `}"
-                        >
-                          $${application.database
-                            .all<{
-                              id: number;
-                              course: number;
-                              courseParticipationRole:
-                                | "courseParticipationRoleInstructor"
-                                | "courseParticipationRoleStudent";
-                            }>(
-                              sql`
-                                select
-                                  "courseParticipations"."id" as "id",
-                                  "courseParticipations"."course" as "course",
-                                  "courseParticipations"."courseParticipationRole" as "courseParticipationRole"
-                                from "courseParticipations"
-                                join "courses" on
-                                  "courseParticipations"."course" = "courses"."id" and
-                                  "courseParticipations"."user" = ${request.state.user.id}
-                                order by
-                                  "courses"."courseState" = 'courseStateActive' desc,
-                                  "courseParticipations"."id" desc;
-                              `,
-                            )
-                            .map((courseParticipation) => {
-                              const course = application.database.get<{
-                                id: number;
-                                publicId: string;
-                                name: string;
-                                information: string | null;
-                                courseState:
-                                  "courseStateActive" | "courseStateArchived";
-                              }>(
-                                sql`
-                                  select
-                                    "id",
-                                    "publicId",
-                                    "name",
-                                    "information",
-                                    "courseState"
-                                  from "courses"
-                                  where "id" = ${courseParticipation.course};
-                                `,
-                              );
-                              if (course === undefined) throw new Error();
-                              return html`
-                                <a
-                                  key="course-selector ${course.publicId}"
-                                  href="/courses/${course.publicId}"
-                                  class="button button--rectangle button--transparent ${
-                                    request.URL.pathname.match(
-                                      new RegExp(
-                                        `^/courses/${course.publicId}(?:$|/)`,
-                                      ),
-                                    )
-                                      ? "button--blue"
-                                      : ""
-                                  } button--dropdown-menu"
-                                  css="${css`
-                                    display: flex;
-                                    gap: var(--size--0-5rem);
-                                  `}"
-                                  javascript="${javascript`
-                                    this.onclick = () => {
-                                      document.querySelector("body").click();
-                                    };
-                                  `}"
-                                >
-                                  <div
-                                    css="${css`
-                                      flex: 1;
-                                    `}"
-                                  >
-                                    <div
-                                      css="${css`
-                                        font-weight: var(--font-weight--500);
-                                      `}"
-                                    >
-                                      ${course.name}
-                                    </div>
-                                    $${(() => {
-                                      const courseInformationHTML = [
-                                        course.courseState ===
-                                        "courseStateArchived"
-                                          ? html`<span
-                                              css="${css`
-                                                font-weight: var(
-                                                  --font-weight--700
-                                                );
-                                                [key~="course-selector"]:not(
-                                                    .button--blue
-                                                  )
-                                                  & {
-                                                  color: light-dark(
-                                                    var(--color--red--5),
-                                                    var(--color--red--5)
-                                                  );
-                                                }
-                                              `}"
-                                              >Archived</span
-                                            >`
-                                          : html``,
-                                        html`${course.information ?? ""}`,
-                                      ]
-                                        .filter(
-                                          (courseInformationPart) =>
-                                            courseInformationPart !== "",
-                                        )
-                                        .join(" · ");
-                                      return courseInformationHTML !== html``
-                                        ? html`
-                                            <div
-                                              css="${css`
-                                                font-size: var(
-                                                  --font-size--0-75rem
-                                                );
-                                                line-height: var(
-                                                  --font-size--0-75rem--line-height
-                                                );
-                                                [key~="course-selector"]:not(
-                                                    .button--blue
-                                                  )
-                                                  & {
-                                                  color: light-dark(
-                                                    var(--color--slate--4),
-                                                    var(--color--slate--6)
-                                                  );
-                                                }
-                                                [key~="course-selector"].button--blue
-                                                  & {
-                                                  color: light-dark(
-                                                    var(--color--blue--8),
-                                                    var(--color--blue--8)
-                                                  );
-                                                }
-                                              `}"
-                                            >
-                                              $${courseInformationHTML}
-                                            </div>
-                                          `
-                                        : html``;
-                                    })()}
-                                  </div>
-                                  <div
-                                    css="${css`
-                                      font-size: var(--size--0-375rem);
-                                      line-height: var(
-                                        --font-size--0-875rem--line-height
-                                      );
-                                      color: light-dark(
-                                        var(--color--blue--5),
-                                        var(--color--blue--5)
-                                      );
-                                    `} ${
-                                      request.state.course!.id === course.id ||
-                                      application.database.get(
-                                        sql`
-                                      select true
-                                      from "courseForumConversationMessages"
-                                      join "courseForumConversations" on
-                                        "courseForumConversationMessages"."courseForumConversation" = "courseForumConversations"."id" and
-                                        "courseForumConversations"."course" = ${course.id}
-                                        and (
-                                          "courseForumConversations"."courseForumConversationVisibility" = 'courseForumConversationVisibilityEveryone'
-                                          ${
-                                            courseParticipation.courseParticipationRole ===
-                                            "courseParticipationRoleInstructor"
-                                              ? sql`
-                                                  or
-                                                  "courseForumConversations"."courseForumConversationVisibility" = 'courseForumConversationVisibilityCourseParticipationRoleInstructorsAndCourseForumConversationParticipations'
-                                                `
-                                              : sql``
-                                          }
-                                          or (
-                                            select true
-                                            from "courseForumConversationParticipations"
-                                            where
-                                              "courseForumConversations"."id" = "courseForumConversationParticipations"."courseForumConversation" and
-                                              "courseForumConversationParticipations"."courseParticipation" = ${courseParticipation.id}
-                                          )
-                                        )
-                                      left join "courseForumConversationMessageViews" on
-                                        "courseForumConversationMessages"."id" = "courseForumConversationMessageViews"."courseForumConversationMessage" and
-                                        "courseForumConversationMessageViews"."courseParticipation" = ${courseParticipation.id}
-                                      where
-                                        ${
-                                          courseParticipation.courseParticipationRole !==
-                                          "courseParticipationRoleInstructor"
-                                            ? sql`
-                                                "courseForumConversationMessages"."courseForumConversationMessageVisibility" != 'courseForumConversationMessageVisibilityCourseParticipationRoleInstructors' and
-                                              `
-                                            : sql``
-                                        }
-                                        "courseForumConversationMessageViews"."id" is null
-                                      limit 1;
-                                    `,
-                                      ) === undefined
-                                        ? css`
-                                            visibility: hidden;
-                                          `
-                                        : css``
-                                    }"
-                                  >
-                                    <i class="bi bi-circle-fill"></i>
-                                  </div>
-                                </a>
-                              `;
-                            })}
-                          <hr class="separator" />
-                          $${
-                            request.state.systemSettings !== undefined &&
-                            ((request.state.systemSettings
-                              .userRolesWhoMayCreateCourses ===
-                              "userRoleUser" &&
-                              (request.state.user.userRole === "userRoleUser" ||
-                                request.state.user.userRole ===
-                                  "userRoleStaff" ||
-                                request.state.user.userRole ===
-                                  "userRoleSystemAdministrator")) ||
-                              (request.state.systemSettings
-                                .userRolesWhoMayCreateCourses ===
-                                "userRoleStaff" &&
-                                (request.state.user.userRole ===
-                                  "userRoleStaff" ||
-                                  request.state.user.userRole ===
-                                    "userRoleSystemAdministrator")) ||
-                              (request.state.systemSettings
-                                .userRolesWhoMayCreateCourses ===
-                                "userRoleSystemAdministrator" &&
-                                request.state.user.userRole ===
-                                  "userRoleSystemAdministrator"))
-                              ? html`
-                                  <a
-                                    href="/courses/new"
-                                    class="button button--rectangle button--transparent button--dropdown-menu"
-                                    javascript="${javascript`
-                                  this.onclick = () => {
-                                    document.querySelector("body").click();
-                                  };
-                                `}"
-                                    >Create a new course</a
-                                  >
-                                `
-                              : html``
-                          }
-                          <div>
-                            <button
-                              type="button"
-                              class="button button--rectangle button--transparent button--dropdown-menu"
-                              javascript="${javascript`
-                              radicallyStraightforward.popover({ element: this, trigger: "click" });
-                            `}"
-                            >
-                              Join an existing course
-                            </button>
-                            <div type="popover">
-                              To join an existing course you must receive an
-                              invitation from the instructors, either via an
-                              invitation link or via email.
-                            </div>
-                          </div>
-                        </div>
-                        <div
-                          key="header--course--navigation"
-                          css="${css`
-                            display: flex;
-                            gap: var(--size--1rem);
-                            @media (max-width: 899px) {
-                              display: none;
-                            }
-                          `}"
-                        >
-                          $${headerCourseNavigation}
-                        </div>
-                      `
-                    : request.state.user !== undefined &&
-                        application.database.get(
-                          sql`
-                          select true
-                          from "courseParticipations"
-                          where "user" = ${request.state.user.id}
-                          limit 1;
-                        `,
-                        )
-                      ? html`
-                          <a
-                            href="/"
-                            class="button button--rectangle button--transparent"
-                          >
-                            <i class="bi bi-arrow-left"></i> Return to courses
-                          </a>
-                        `
-                      : html``
-                }
-              </div>
-              $${
-                request.state.user !== undefined
+                $${request.state.user !== undefined &&
+                request.state.course !== undefined &&
+                request.state.courseParticipation !== undefined
                   ? html`
                       <button
-                        key="header--user"
                         type="button"
-                        class="button button--square button--transparent"
+                        class="button button--rectangle button--transparent"
+                        css="${css`
+                          max-width: 100%;
+                          display: flex;
+                          gap: var(--size--0-25rem);
+                          align-items: center;
+                        `}"
                         javascript="${javascript`
-                        radicallyStraightforward.popover({ element: this, trigger: "click", placement: "bottom-end" });
-                      `}"
+                          radicallyStraightforward.popover({
+                            element: this,
+                            trigger: "click",
+                            remainOpenWhileFocused: true,
+                          });
+                        `}"
                       >
-                        $${application.partials.userAvatar({
-                          user: request.state.user,
-                          onlineIndicator: false,
-                        })}
+                        <div
+                          css="${css`
+                            white-space: nowrap;
+                            overflow: hidden;
+                            text-overflow: ellipsis;
+                          `}"
+                        >
+                          ${request.state.course.name}
+                        </div>
+                        <i class="bi bi-chevron-down"></i>
                       </button>
                       <div
                         type="popover"
@@ -947,110 +607,408 @@ export default async (application: Application): Promise<void> => {
                           gap: var(--size--0-5rem);
                         `}"
                       >
-                        <div
-                          css="${css`
-                            display: flex;
-                            gap: var(--size--0-5rem);
-                          `}"
-                        >
-                          <div>
-                            $${application.partials.userAvatar({
-                              user: request.state.user,
-                              onlineIndicator: false,
-                              size: 9,
-                            })}
-                          </div>
-                          <div>
-                            <div
-                              css="${css`
-                                font-weight: var(--font-weight--700);
-                              `}"
-                            >
-                              ${request.state.user.name}
-                            </div>
-                            <div
-                              css="${css`
-                                font-size: var(--font-size--0-75rem);
-                                line-height: var(
-                                  --font-size--0-75rem--line-height
-                                );
-                                color: light-dark(
-                                  var(--color--slate--4),
-                                  var(--color--slate--6)
-                                );
-                              `}"
-                            >
-                              ${request.state.user.email}
-                            </div>
-                          </div>
-                        </div>
-                        <hr class="separator" />
-                        $${
-                          request.state.user.userRole ===
-                          "userRoleSystemAdministrator"
-                            ? html`
-                                <a
-                                  href="/system-settings"
-                                  class="button button--rectangle button--transparent button--dropdown-menu"
+                        $${application.database
+                          .all<{
+                            id: number;
+                            course: number;
+                            courseParticipationRole:
+                              | "courseParticipationRoleInstructor"
+                              | "courseParticipationRoleStudent";
+                          }>(sql`
+                            select
+                              "courseParticipations"."id" as "id",
+                              "courseParticipations"."course" as "course",
+                              "courseParticipations"."courseParticipationRole" as "courseParticipationRole"
+                            from
+                              "courseParticipations"
+                              join "courses" on "courseParticipations"."course" = "courses"."id"
+                              and "courseParticipations"."user" = ${request
+                                .state.user.id}
+                            order by
+                              "courses"."courseState" = 'courseStateActive' desc,
+                              "courseParticipations"."id" desc;
+                          `)
+                          .map((courseParticipation) => {
+                            const course = application.database.get<{
+                              id: number;
+                              publicId: string;
+                              name: string;
+                              information: string | null;
+                              courseState:
+                                "courseStateActive" | "courseStateArchived";
+                            }>(sql`
+                              select
+                                "id",
+                                "publicId",
+                                "name",
+                                "information",
+                                "courseState"
+                              from
+                                "courses"
+                              where
+                                "id" = ${courseParticipation.course};
+                            `);
+                            if (course === undefined) throw new Error();
+                            return html`
+                              <a
+                                key="course-selector ${course.publicId}"
+                                href="/courses/${course.publicId}"
+                                class="button button--rectangle button--transparent ${request.URL.pathname.match(
+                                  new RegExp(
+                                    `^/courses/${course.publicId}(?:$|/)`,
+                                  ),
+                                )
+                                  ? "button--blue"
+                                  : ""} button--dropdown-menu"
+                                css="${css`
+                                  display: flex;
+                                  gap: var(--size--0-5rem);
+                                `}"
+                                javascript="${javascript`
+                                  this.onclick = () => {
+                                    document.querySelector("body").click();
+                                  };
+                                `}"
+                              >
+                                <div css="${css` flex: 1; `}">
+                                  <div
+                                    css="${css`
+                                      font-weight: var(--font-weight--500);
+                                    `}"
+                                  >
+                                    ${course.name}
+                                  </div>
+                                  $${(() => {
+                                    const courseInformationHTML = [
+                                      course.courseState ===
+                                      "courseStateArchived"
+                                        ? html`<span
+                                            css="${css`
+                                              font-weight: var(
+                                                --font-weight--700
+                                              );
+                                              [key~="course-selector"]:not(
+                                                  .button--blue
+                                                )
+                                                & {
+                                                color: light-dark(
+                                                  var(--color--red--5),
+                                                  var(--color--red--5)
+                                                );
+                                              }
+                                            `}"
+                                            >Archived</span
+                                          >`
+                                        : html``,
+                                      html`${course.information ?? ""}`,
+                                    ]
+                                      .filter(
+                                        (courseInformationPart) =>
+                                          courseInformationPart !== "",
+                                      )
+                                      .join(" · ");
+                                    return courseInformationHTML !== html``
+                                      ? html`
+                                          <div
+                                            css="${css`
+                                              font-size: var(
+                                                --font-size--0-75rem
+                                              );
+                                              line-height: var(
+                                                --font-size--0-75rem--line-height
+                                              );
+                                              [key~="course-selector"]:not(
+                                                  .button--blue
+                                                )
+                                                & {
+                                                color: light-dark(
+                                                  var(--color--slate--4),
+                                                  var(--color--slate--6)
+                                                );
+                                              }
+                                              [key~="course-selector"].button--blue
+                                                & {
+                                                color: light-dark(
+                                                  var(--color--blue--8),
+                                                  var(--color--blue--8)
+                                                );
+                                              }
+                                            `}"
+                                          >
+                                            $${courseInformationHTML}
+                                          </div>
+                                        `
+                                      : html``;
+                                  })()}
+                                </div>
+                                <div
+                                  css="${css`
+                                    font-size: var(--size--0-375rem);
+                                    line-height: var(
+                                      --font-size--0-875rem--line-height
+                                    );
+                                    color: light-dark(
+                                      var(--color--blue--5),
+                                      var(--color--blue--5)
+                                    );
+                                  `} ${request.state.course!.id === course.id ||
+                                  application.database.get(sql`
+                                    select
+                                      true
+                                    from
+                                      "courseForumConversationMessages"
+                                      join "courseForumConversations" on "courseForumConversationMessages"."courseForumConversation" = "courseForumConversations"."id"
+                                      and "courseForumConversations"."course" = ${course.id}
+                                      and (
+                                        "courseForumConversations"."courseForumConversationVisibility" = 'courseForumConversationVisibilityEveryone'
+                                        ${courseParticipation.courseParticipationRole ===
+                                        "courseParticipationRoleInstructor"
+                                          ? sql`
+                                              or "courseForumConversations"."courseForumConversationVisibility" = 'courseForumConversationVisibilityCourseParticipationRoleInstructorsAndCourseForumConversationParticipations'
+                                            `
+                                          : sql``}
+                                        or (
+                                          select
+                                            true
+                                          from
+                                            "courseForumConversationParticipations"
+                                          where
+                                            "courseForumConversations"."id" = "courseForumConversationParticipations"."courseForumConversation"
+                                            and "courseForumConversationParticipations"."courseParticipation" = ${courseParticipation.id}
+                                        )
+                                      )
+                                      left join "courseForumConversationMessageViews" on "courseForumConversationMessages"."id" = "courseForumConversationMessageViews"."courseForumConversationMessage"
+                                      and "courseForumConversationMessageViews"."courseParticipation" = ${courseParticipation.id}
+                                    where
+                                      ${courseParticipation.courseParticipationRole !==
+                                      "courseParticipationRoleInstructor"
+                                        ? sql`
+                                            "courseForumConversationMessages"."courseForumConversationMessageVisibility" != 'courseForumConversationMessageVisibilityCourseParticipationRoleInstructors'
+                                            and
+                                          `
+                                        : sql``} "courseForumConversationMessageViews"."id" is null
+                                    limit
+                                      1;
+                                  `) === undefined
+                                    ? css` visibility: hidden; `
+                                    : css``}"
                                 >
-                                  System settings
-                                </a>
-                              `
-                            : html``
-                        }
-                        <a
-                          href="/settings"
-                          class="button button--rectangle button--transparent button--dropdown-menu"
-                        >
-                          User settings
-                        </a>
-                        <div
-                          type="form"
-                          method="POST"
-                          action="/authentication/sign-out"
-                        >
+                                  <i class="bi bi-circle-fill"></i>
+                                </div>
+                              </a>
+                            `;
+                          })}
+                        <hr class="separator" />
+                        $${request.state.systemSettings !== undefined &&
+                        ((request.state.systemSettings
+                          .userRolesWhoMayCreateCourses === "userRoleUser" &&
+                          (request.state.user.userRole === "userRoleUser" ||
+                            request.state.user.userRole === "userRoleStaff" ||
+                            request.state.user.userRole ===
+                              "userRoleSystemAdministrator")) ||
+                          (request.state.systemSettings
+                            .userRolesWhoMayCreateCourses === "userRoleStaff" &&
+                            (request.state.user.userRole === "userRoleStaff" ||
+                              request.state.user.userRole ===
+                                "userRoleSystemAdministrator")) ||
+                          (request.state.systemSettings
+                            .userRolesWhoMayCreateCourses ===
+                            "userRoleSystemAdministrator" &&
+                            request.state.user.userRole ===
+                              "userRoleSystemAdministrator"))
+                          ? html`
+                              <a
+                                href="/courses/new"
+                                class="button button--rectangle button--transparent button--dropdown-menu"
+                                javascript="${javascript`
+                                  this.onclick = () => {
+                                    document.querySelector("body").click();
+                                  };
+                                `}"
+                                >Create a new course</a
+                              >
+                            `
+                          : html``}
+                        <div>
                           <button
-                            type="submit"
+                            type="button"
                             class="button button--rectangle button--transparent button--dropdown-menu"
+                            javascript="${javascript`
+                              radicallyStraightforward.popover({
+                                element: this,
+                                trigger: "click",
+                              });
+                            `}"
                           >
-                            Sign out
+                            Join an existing course
                           </button>
+                          <div type="popover">
+                            To join an existing course you must receive an
+                            invitation from the instructors, either via an
+                            invitation link or via email.
+                          </div>
                         </div>
                       </div>
+                      <div
+                        key="header--course--navigation"
+                        css="${css`
+                          display: flex;
+                          gap: var(--size--1rem);
+                          @media (max-width: 899px) {
+                            display: none;
+                          }
+                        `}"
+                      >
+                        $${headerCourseNavigation}
+                      </div>
                     `
-                  : html``
-              }
-              $${headerAfter}
-            </div>
-            $${
-              request.state.user !== undefined &&
-              request.state.course !== undefined &&
-              request.state.courseParticipation !== undefined
+                  : request.state.user !== undefined &&
+                      application.database.get(sql`
+                        select
+                          true
+                        from
+                          "courseParticipations"
+                        where
+                          "user" = ${request.state.user.id}
+                        limit
+                          1;
+                      `)
+                    ? html`
+                        <a
+                          href="/"
+                          class="button button--rectangle button--transparent"
+                        >
+                          <i class="bi bi-arrow-left"></i> Return to courses
+                        </a>
+                      `
+                    : html``}
+              </div>
+              $${request.state.user !== undefined
                 ? html`
-                    <div
-                      key="header--course--navigation"
-                      css="${css`
-                        padding: var(--size--0-5rem) var(--size--1rem);
-                        border-bottom: var(--border-width--1px) solid
-                          light-dark(
-                            var(--color--slate--8),
-                            var(--color--slate--2)
-                          );
-                        display: flex;
-                        align-items: center;
-                        flex-wrap: wrap;
-                        column-gap: var(--size--1rem);
-                        row-gap: var(--size--0-5rem);
-                        @media (min-width: 900px) {
-                          display: none;
-                        }
+                    <button
+                      key="header--user"
+                      type="button"
+                      class="button button--square button--transparent"
+                      javascript="${javascript`
+                        radicallyStraightforward.popover({
+                          element: this,
+                          trigger: "click",
+                          placement: "bottom-end",
+                        });
                       `}"
                     >
-                      $${headerCourseNavigation}
+                      $${application.partials.userAvatar({
+                        user: request.state.user,
+                        onlineIndicator: false,
+                      })}
+                    </button>
+                    <div
+                      type="popover"
+                      css="${css`
+                        display: flex;
+                        flex-direction: column;
+                        gap: var(--size--0-5rem);
+                      `}"
+                    >
+                      <div
+                        css="${css`
+                          display: flex;
+                          gap: var(--size--0-5rem);
+                        `}"
+                      >
+                        <div>
+                          $${application.partials.userAvatar({
+                            user: request.state.user,
+                            onlineIndicator: false,
+                            size: 9,
+                          })}
+                        </div>
+                        <div>
+                          <div
+                            css="${css`
+                              font-weight: var(--font-weight--700);
+                            `}"
+                          >
+                            ${request.state.user.name}
+                          </div>
+                          <div
+                            css="${css`
+                              font-size: var(--font-size--0-75rem);
+                              line-height: var(
+                                --font-size--0-75rem--line-height
+                              );
+                              color: light-dark(
+                                var(--color--slate--4),
+                                var(--color--slate--6)
+                              );
+                            `}"
+                          >
+                            ${request.state.user.email}
+                          </div>
+                        </div>
+                      </div>
+                      <hr class="separator" />
+                      $${request.state.user.userRole ===
+                      "userRoleSystemAdministrator"
+                        ? html`
+                            <a
+                              href="/system-settings"
+                              class="button button--rectangle button--transparent button--dropdown-menu"
+                            >
+                              System settings
+                            </a>
+                          `
+                        : html``}
+                      <a
+                        href="/settings"
+                        class="button button--rectangle button--transparent button--dropdown-menu"
+                      >
+                        User settings
+                      </a>
+                      <div
+                        type="form"
+                        method="POST"
+                        action="/authentication/sign-out"
+                      >
+                        <button
+                          type="submit"
+                          class="button button--rectangle button--transparent button--dropdown-menu"
+                        >
+                          Sign out
+                        </button>
+                      </div>
                     </div>
                   `
-                : html``
-            }
+                : html``}
+              $${headerAfter}
+            </div>
+            $${request.state.user !== undefined &&
+            request.state.course !== undefined &&
+            request.state.courseParticipation !== undefined
+              ? html`
+                  <div
+                    key="header--course--navigation"
+                    css="${css`
+                      padding: var(--size--0-5rem) var(--size--1rem);
+                      border-bottom: var(--border-width--1px) solid
+                        light-dark(
+                          var(--color--slate--8),
+                          var(--color--slate--2)
+                        );
+                      display: flex;
+                      align-items: center;
+                      flex-wrap: wrap;
+                      column-gap: var(--size--1rem);
+                      row-gap: var(--size--0-5rem);
+                      @media (min-width: 900px) {
+                        display: none;
+                      }
+                    `}"
+                  >
+                    $${headerCourseNavigation}
+                  </div>
+                `
+              : html``}
           `;
         })()}
         <div
@@ -1119,7 +1077,10 @@ export default async (application: Application): Promise<void> => {
           `}"
           javascript="${javascript`
             this.onclick = () => {
-              radicallyStraightforward.stateAdd(document.querySelector('[key~="main--two-column-layout"]'), "sidebar--open");
+              radicallyStraightforward.stateAdd(
+                document.querySelector('[key~="main--two-column-layout"]'),
+                "sidebar--open",
+              );
             };
           `}"
         >
@@ -1195,7 +1156,12 @@ export default async (application: Application): Promise<void> => {
                 `}"
                 javascript="${javascript`
                   this.onclick = () => {
-                    radicallyStraightforward.stateRemove(document.querySelector('[key~="main--two-column-layout"]'), "sidebar--open");
+                    radicallyStraightforward.stateRemove(
+                      document.querySelector(
+                        '[key~="main--two-column-layout"]',
+                      ),
+                      "sidebar--open",
+                    );
                   };
                 `}"
               >
@@ -1231,7 +1197,10 @@ export default async (application: Application): Promise<void> => {
             `}"
             javascript="${javascript`
               this.onclick = () => {
-                radicallyStraightforward.stateRemove(document.querySelector('[key~="main--two-column-layout"]'), "sidebar--open");
+                radicallyStraightforward.stateRemove(
+                  document.querySelector('[key~="main--two-column-layout"]'),
+                  "sidebar--open",
+                );
               };
             `}"
           ></div>
@@ -1271,14 +1240,30 @@ export default async (application: Application): Promise<void> => {
                 this.onpointerdown = (event) => {
                   if (event.button !== 0) return;
                   radicallyStraightforward.stateAdd(this, "active");
-                  radicallyStraightforward.stateAdd(document.querySelector("body"), "noninteractive");
+                  radicallyStraightforward.stateAdd(
+                    document.querySelector("body"),
+                    "noninteractive",
+                  );
                   document.querySelector("body").style.cursor = "col-resize";
                   document.onpointermove = (event) => {
-                    this.closest('[key~="main--two-column-layout"]').querySelector('[key~="sidebar"]').style.setProperty("--width", String(Math.min(Math.max(Math.floor(event.clientX), 60 * 4), 112 * 4)) + "px");
+                    this.closest('[key~="main--two-column-layout"]')
+                      .querySelector('[key~="sidebar"]')
+                      .style.setProperty(
+                        "--width",
+                        String(
+                          Math.min(
+                            Math.max(Math.floor(event.clientX), 60 * 4),
+                            112 * 4,
+                          ),
+                        ) + "px",
+                      );
                   };
                   document.onpointerup = () => {
                     radicallyStraightforward.stateRemove(this, "active");
-                    radicallyStraightforward.stateRemove(document.querySelector("body"), "noninteractive");
+                    radicallyStraightforward.stateRemove(
+                      document.querySelector("body"),
+                      "noninteractive",
+                    );
                     document.querySelector("body").style.cursor = "";
                     document.onpointermove = undefined;
                     document.onpointerup = undefined;
@@ -1286,14 +1271,23 @@ export default async (application: Application): Promise<void> => {
                   };
                 };
                 this.ondblclick = () => {
-                  this.closest('[key~="main--two-column-layout"]').querySelector('[key~="sidebar"]').style.setProperty("--width", String(80 * 4) +"px");
+                  this.closest('[key~="main--two-column-layout"]')
+                    .querySelector('[key~="sidebar"]')
+                    .style.setProperty("--width", String(80 * 4) + "px");
                   updateSidebarWidth();
                 };
                 const updateSidebarWidth = utilities.throttle(async () => {
                   await fetch("/settings/sidebar-width", {
                     method: "PATCH",
                     headers: { "CSRF-Protection": "true" },
-                    body: new URLSearchParams({ sidebarWidth: this.closest('[key~="main--two-column-layout"]').querySelector('[key~="sidebar"]').style.getPropertyValue("--width").slice(0, -"px".length) }),
+                    body: new URLSearchParams({
+                      sidebarWidth: this.closest(
+                        '[key~="main--two-column-layout"]',
+                      )
+                        .querySelector('[key~="sidebar"]')
+                        .style.getPropertyValue("--width")
+                        .slice(0, -"px".length),
+                    }),
                   });
                 });
               `}"
@@ -1301,9 +1295,7 @@ export default async (application: Application): Promise<void> => {
           </div>
           <div
             key="main--main ${request.URL.pathname}${request.URL.search}"
-            css="${css`
-              flex: 1;
-            `}"
+            css="${css` flex: 1; `}"
           >
             $${body}
           </div>

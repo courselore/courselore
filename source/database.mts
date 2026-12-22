@@ -19,7 +19,8 @@ export default async (application: Application): Promise<void> => {
           "nonce" TEXT NOT NULL UNIQUE,
           "content" TEXT NOT NULL
         );
-        CREATE INDEX "flashesCreatedAtIndex" ON "flashes" (datetime("createdAt"));
+
+        CREATE INDEX "flashesCreatedAtIndex" ON "flashes" (datetime ("createdAt"));
 
         CREATE TABLE "users" (
           "id" INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -36,21 +37,42 @@ export default async (application: Application): Promise<void> => {
           "biographyPreprocessed" TEXT NULL,
           "emailNotifications" TEXT NOT NULL
         );
-        CREATE VIRTUAL TABLE "usersNameSearchIndex" USING fts5(
+
+        CREATE VIRTUAL TABLE "usersNameSearchIndex" USING fts5 (
           content = "users",
           content_rowid = "id",
           "nameSearch",
           tokenize = 'porter'
         );
+
         CREATE TRIGGER "usersNameSearchIndexInsert" AFTER INSERT ON "users" BEGIN
-          INSERT INTO "usersNameSearchIndex" ("rowid", "nameSearch") VALUES ("new"."id", "new"."nameSearch");
+        INSERT INTO
+          "usersNameSearchIndex" ("rowid", "nameSearch")
+        VALUES
+          ("new"."id", "new"."nameSearch");
+
         END;
-        CREATE TRIGGER "usersNameSearchIndexUpdate" AFTER UPDATE ON "users" BEGIN
-          INSERT INTO "usersNameSearchIndex" ("usersNameSearchIndex", "rowid", "nameSearch") VALUES ('delete', "old"."id", "old"."nameSearch");
-          INSERT INTO "usersNameSearchIndex" ("rowid", "nameSearch") VALUES ("new"."id", "new"."nameSearch");
+
+        CREATE TRIGGER "usersNameSearchIndexUpdate" AFTER
+        UPDATE ON "users" BEGIN
+        INSERT INTO
+          "usersNameSearchIndex" ("usersNameSearchIndex", "rowid", "nameSearch")
+        VALUES
+          ('delete', "old"."id", "old"."nameSearch");
+
+        INSERT INTO
+          "usersNameSearchIndex" ("rowid", "nameSearch")
+        VALUES
+          ("new"."id", "new"."nameSearch");
+
         END;
+
         CREATE TRIGGER "usersNameSearchIndexDelete" AFTER DELETE ON "users" BEGIN
-          INSERT INTO "usersNameSearchIndex" ("usersNameSearchIndex", "rowid", "nameSearch") VALUES ('delete', "old"."id", "old"."nameSearch");
+        INSERT INTO
+          "usersNameSearchIndex" ("usersNameSearchIndex", "rowid", "nameSearch")
+        VALUES
+          ('delete', "old"."id", "old"."nameSearch");
+
         END;
 
         CREATE TABLE "emailConfirmations" (
@@ -59,7 +81,8 @@ export default async (application: Application): Promise<void> => {
           "nonce" TEXT NOT NULL UNIQUE,
           "user" INTEGER NOT NULL UNIQUE REFERENCES "users" ON DELETE CASCADE
         );
-        CREATE INDEX "emailConfirmationsCreatedAtIndex" ON "emailConfirmations" (datetime("createdAt"));
+
+        CREATE INDEX "emailConfirmationsCreatedAtIndex" ON "emailConfirmations" (datetime ("createdAt"));
 
         CREATE TABLE "passwordResets" (
           "id" INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -67,7 +90,8 @@ export default async (application: Application): Promise<void> => {
           "nonce" TEXT NOT NULL UNIQUE,
           "user" INTEGER NOT NULL UNIQUE REFERENCES "users" ON DELETE CASCADE
         );
-        CREATE INDEX "passwordResetsCreatedAtIndex" ON "passwordResets" (datetime("createdAt"));
+
+        CREATE INDEX "passwordResetsCreatedAtIndex" ON "passwordResets" (datetime ("createdAt"));
 
         CREATE TABLE "sessions" (
           "id" INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -75,7 +99,8 @@ export default async (application: Application): Promise<void> => {
           "token" TEXT NOT NULL UNIQUE,
           "user" INTEGER NOT NULL REFERENCES "users" ON DELETE CASCADE
         );
-        CREATE INDEX "sessionsCreatedAtIndex" ON "sessions" (datetime("createdAt"));
+
+        CREATE INDEX "sessionsCreatedAtIndex" ON "sessions" (datetime ("createdAt"));
 
         CREATE TABLE "courses" (
           "id" INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -101,7 +126,9 @@ export default async (application: Application): Promise<void> => {
           "role" TEXT NOT NULL,
           UNIQUE ("course", "reference")
         );
+
         CREATE INDEX "invitationsCourseIndex" ON "invitations" ("course");
+
         CREATE INDEX "invitationsEmailIndex" ON "invitations" ("email");
 
         CREATE TABLE "enrollments" (
@@ -115,7 +142,9 @@ export default async (application: Application): Promise<void> => {
           UNIQUE ("user", "course"),
           UNIQUE ("course", "reference")
         );
+
         CREATE INDEX "enrollmentsUserIndex" ON "enrollments" ("user");
+
         CREATE INDEX "enrollmentsCourseIndex" ON "enrollments" ("course");
 
         CREATE TABLE "tags" (
@@ -127,6 +156,7 @@ export default async (application: Application): Promise<void> => {
           "staffOnlyAt" TEXT NULL,
           UNIQUE ("course", "reference")
         );
+
         CREATE INDEX "tagsCourseIndex" ON "tags" ("course");
 
         CREATE TABLE "conversations" (
@@ -145,41 +175,103 @@ export default async (application: Application): Promise<void> => {
           "nextMessageReference" INTEGER NOT NULL,
           UNIQUE ("course", "reference")
         );
+
         CREATE INDEX "conversationsCourseIndex" ON "conversations" ("course");
-        CREATE VIRTUAL TABLE "conversationsReferenceIndex" USING fts5(
+
+        CREATE VIRTUAL TABLE "conversationsReferenceIndex" USING fts5 (
           content = "conversations",
           content_rowid = "id",
           "reference",
           tokenize = 'porter'
         );
+
         CREATE TRIGGER "conversationsReferenceIndexInsert" AFTER INSERT ON "conversations" BEGIN
-          INSERT INTO "conversationsReferenceIndex" ("rowid", "reference") VALUES ("new"."id", "new"."reference");
+        INSERT INTO
+          "conversationsReferenceIndex" ("rowid", "reference")
+        VALUES
+          ("new"."id", "new"."reference");
+
         END;
-        CREATE TRIGGER "conversationsReferenceIndexUpdate" AFTER UPDATE ON "conversations" BEGIN
-          INSERT INTO "conversationsReferenceIndex" ("conversationsReferenceIndex", "rowid", "reference") VALUES ('delete', "old"."id", "old"."reference");
-          INSERT INTO "conversationsReferenceIndex" ("rowid", "reference") VALUES ("new"."id", "new"."reference");
+
+        CREATE TRIGGER "conversationsReferenceIndexUpdate" AFTER
+        UPDATE ON "conversations" BEGIN
+        INSERT INTO
+          "conversationsReferenceIndex" (
+            "conversationsReferenceIndex",
+            "rowid",
+            "reference"
+          )
+        VALUES
+          ('delete', "old"."id", "old"."reference");
+
+        INSERT INTO
+          "conversationsReferenceIndex" ("rowid", "reference")
+        VALUES
+          ("new"."id", "new"."reference");
+
         END;
+
         CREATE TRIGGER "conversationsReferenceIndexDelete" AFTER DELETE ON "conversations" BEGIN
-          INSERT INTO "conversationsReferenceIndex" ("conversationsReferenceIndex", "rowid", "reference") VALUES ('delete', "old"."id", "old"."reference");
+        INSERT INTO
+          "conversationsReferenceIndex" (
+            "conversationsReferenceIndex",
+            "rowid",
+            "reference"
+          )
+        VALUES
+          ('delete', "old"."id", "old"."reference");
+
         END;
+
         CREATE INDEX "conversationsTypeIndex" ON "conversations" ("type");
+
         CREATE INDEX "conversationsPinnedAtIndex" ON "conversations" ("pinnedAt");
+
         CREATE INDEX "conversationsStaffOnlyAtIndex" ON "conversations" ("staffOnlyAt");
-        CREATE VIRTUAL TABLE "conversationsTitleSearchIndex" USING fts5(
+
+        CREATE VIRTUAL TABLE "conversationsTitleSearchIndex" USING fts5 (
           content = "conversations",
           content_rowid = "id",
           "titleSearch",
           tokenize = 'porter'
         );
+
         CREATE TRIGGER "conversationsTitleSearchIndexInsert" AFTER INSERT ON "conversations" BEGIN
-          INSERT INTO "conversationsTitleSearchIndex" ("rowid", "titleSearch") VALUES ("new"."id", "new"."titleSearch");
+        INSERT INTO
+          "conversationsTitleSearchIndex" ("rowid", "titleSearch")
+        VALUES
+          ("new"."id", "new"."titleSearch");
+
         END;
-        CREATE TRIGGER "conversationsTitleSearchIndexUpdate" AFTER UPDATE ON "conversations" BEGIN
-          INSERT INTO "conversationsTitleSearchIndex" ("conversationsTitleSearchIndex", "rowid", "titleSearch") VALUES ('delete', "old"."id", "old"."titleSearch");
-          INSERT INTO "conversationsTitleSearchIndex" ("rowid", "titleSearch") VALUES ("new"."id", "new"."titleSearch");
+
+        CREATE TRIGGER "conversationsTitleSearchIndexUpdate" AFTER
+        UPDATE ON "conversations" BEGIN
+        INSERT INTO
+          "conversationsTitleSearchIndex" (
+            "conversationsTitleSearchIndex",
+            "rowid",
+            "titleSearch"
+          )
+        VALUES
+          ('delete', "old"."id", "old"."titleSearch");
+
+        INSERT INTO
+          "conversationsTitleSearchIndex" ("rowid", "titleSearch")
+        VALUES
+          ("new"."id", "new"."titleSearch");
+
         END;
+
         CREATE TRIGGER "conversationsTitleSearchIndexDelete" AFTER DELETE ON "conversations" BEGIN
-          INSERT INTO "conversationsTitleSearchIndex" ("conversationsTitleSearchIndex", "rowid", "titleSearch") VALUES ('delete', "old"."id", "old"."titleSearch");
+        INSERT INTO
+          "conversationsTitleSearchIndex" (
+            "conversationsTitleSearchIndex",
+            "rowid",
+            "titleSearch"
+          )
+        VALUES
+          ('delete', "old"."id", "old"."titleSearch");
+
         END;
 
         CREATE TABLE "taggings" (
@@ -189,7 +281,9 @@ export default async (application: Application): Promise<void> => {
           "tag" INTEGER NOT NULL REFERENCES "tags" ON DELETE CASCADE,
           UNIQUE ("conversation", "tag")
         );
+
         CREATE INDEX "taggingsConversationIndex" ON "taggings" ("conversation");
+
         CREATE INDEX "taggingsTagIndex" ON "taggings" ("tag");
 
         CREATE TABLE "messages" (
@@ -206,39 +300,91 @@ export default async (application: Application): Promise<void> => {
           "contentSearch" TEXT NOT NULL,
           UNIQUE ("conversation", "reference")
         );
+
         CREATE INDEX "messagesConversationIndex" ON "messages" ("conversation");
-        CREATE VIRTUAL TABLE "messagesReferenceIndex" USING fts5(
+
+        CREATE VIRTUAL TABLE "messagesReferenceIndex" USING fts5 (
           content = "messages",
           content_rowid = "id",
           "reference",
           tokenize = 'porter'
         );
+
         CREATE TRIGGER "messagesReferenceIndexInsert" AFTER INSERT ON "messages" BEGIN
-          INSERT INTO "messagesReferenceIndex" ("rowid", "reference") VALUES ("new"."id", "new"."reference");
+        INSERT INTO
+          "messagesReferenceIndex" ("rowid", "reference")
+        VALUES
+          ("new"."id", "new"."reference");
+
         END;
-        CREATE TRIGGER "messagesReferenceIndexUpdate" AFTER UPDATE ON "messages" BEGIN
-          INSERT INTO "messagesReferenceIndex" ("messagesReferenceIndex", "rowid", "reference") VALUES ('delete', "old"."id", "old"."reference");
-          INSERT INTO "messagesReferenceIndex" ("rowid", "reference") VALUES ("new"."id", "new"."reference");
+
+        CREATE TRIGGER "messagesReferenceIndexUpdate" AFTER
+        UPDATE ON "messages" BEGIN
+        INSERT INTO
+          "messagesReferenceIndex" ("messagesReferenceIndex", "rowid", "reference")
+        VALUES
+          ('delete', "old"."id", "old"."reference");
+
+        INSERT INTO
+          "messagesReferenceIndex" ("rowid", "reference")
+        VALUES
+          ("new"."id", "new"."reference");
+
         END;
+
         CREATE TRIGGER "messagesReferenceIndexDelete" AFTER DELETE ON "messages" BEGIN
-          INSERT INTO "messagesReferenceIndex" ("messagesReferenceIndex", "rowid", "reference") VALUES ('delete', "old"."id", "old"."reference");
+        INSERT INTO
+          "messagesReferenceIndex" ("messagesReferenceIndex", "rowid", "reference")
+        VALUES
+          ('delete', "old"."id", "old"."reference");
+
         END;
+
         CREATE INDEX "messagesAnswerAtIndex" ON "messages" ("answerAt");
-        CREATE VIRTUAL TABLE "messagesContentSearchIndex" USING fts5(
+
+        CREATE VIRTUAL TABLE "messagesContentSearchIndex" USING fts5 (
           content = "messages",
           content_rowid = "id",
           "contentSearch",
           tokenize = 'porter'
         );
+
         CREATE TRIGGER "messagesContentSearchIndexInsert" AFTER INSERT ON "messages" BEGIN
-          INSERT INTO "messagesContentSearchIndex" ("rowid", "contentSearch") VALUES ("new"."id", "new"."contentSearch");
+        INSERT INTO
+          "messagesContentSearchIndex" ("rowid", "contentSearch")
+        VALUES
+          ("new"."id", "new"."contentSearch");
+
         END;
-        CREATE TRIGGER "messagesContentSearchIndexUpdate" AFTER UPDATE ON "messages" BEGIN
-          INSERT INTO "messagesContentSearchIndex" ("messagesContentSearchIndex", "rowid", "contentSearch") VALUES ('delete', "old"."id", "old"."contentSearch");
-          INSERT INTO "messagesContentSearchIndex" ("rowid", "contentSearch") VALUES ("new"."id", "new"."contentSearch");
+
+        CREATE TRIGGER "messagesContentSearchIndexUpdate" AFTER
+        UPDATE ON "messages" BEGIN
+        INSERT INTO
+          "messagesContentSearchIndex" (
+            "messagesContentSearchIndex",
+            "rowid",
+            "contentSearch"
+          )
+        VALUES
+          ('delete', "old"."id", "old"."contentSearch");
+
+        INSERT INTO
+          "messagesContentSearchIndex" ("rowid", "contentSearch")
+        VALUES
+          ("new"."id", "new"."contentSearch");
+
         END;
+
         CREATE TRIGGER "messagesContentSearchIndexDelete" AFTER DELETE ON "messages" BEGIN
-          INSERT INTO "messagesContentSearchIndex" ("messagesContentSearchIndex", "rowid", "contentSearch") VALUES ('delete', "old"."id", "old"."contentSearch");
+        INSERT INTO
+          "messagesContentSearchIndex" (
+            "messagesContentSearchIndex",
+            "rowid",
+            "contentSearch"
+          )
+        VALUES
+          ('delete', "old"."id", "old"."contentSearch");
+
         END;
 
         CREATE TABLE "readings" (
@@ -264,6 +410,7 @@ export default async (application: Application): Promise<void> => {
           "enrollment" INTEGER NULL REFERENCES "enrollments" ON DELETE SET NULL,
           UNIQUE ("message", "enrollment")
         );
+
         CREATE INDEX "endorsementsMessageIndex" ON "endorsements" ("message");
 
         CREATE TABLE "likes" (
@@ -273,6 +420,7 @@ export default async (application: Application): Promise<void> => {
           "enrollment" INTEGER NULL REFERENCES "enrollments" ON DELETE SET NULL,
           UNIQUE ("message", "enrollment")
         );
+
         CREATE INDEX "likesMessageIndex" ON "likes" ("message");
       `,
 
@@ -285,25 +433,33 @@ export default async (application: Application): Promise<void> => {
           "expiresAt" TEXT NOT NULL,
           "mailOptions" TEXT NOT NULL
         );
+
         CREATE INDEX "sendEmailJobsStartAtIndex" ON "sendEmailJobs" ("startAt");
+
         CREATE INDEX "sendEmailJobsStartedAtIndex" ON "sendEmailJobs" ("startedAt");
+
         CREATE INDEX "sendEmailJobsExpiresAtIndex" ON "sendEmailJobs" ("expiresAt");
 
         DROP INDEX "flashesCreatedAtIndex";
+
         CREATE INDEX "flashesCreatedAtIndex" ON "flashes" ("createdAt");
 
         DROP INDEX "emailConfirmationsCreatedAtIndex";
+
         CREATE INDEX "emailConfirmationsCreatedAtIndex" ON "emailConfirmations" ("createdAt");
 
         DROP INDEX "passwordResetsCreatedAtIndex";
+
         CREATE INDEX "passwordResetsCreatedAtIndex" ON "passwordResets" ("createdAt");
 
         DROP INDEX "sessionsCreatedAtIndex";
+
         CREATE INDEX "sessionsCreatedAtIndex" ON "sessions" ("createdAt");
       `,
 
       sql`
-        ALTER TABLE "conversations" ADD COLUMN "resolvedAt" TEXT NULL;
+        ALTER TABLE "conversations"
+        ADD COLUMN "resolvedAt" TEXT NULL;
       `,
 
       sql`
@@ -311,24 +467,28 @@ export default async (application: Application): Promise<void> => {
       `,
 
       sql`
-        DELETE FROM "readings" WHERE "id" IN (
-          SELECT "readings"."id"
-          FROM "readings"
-          JOIN "enrollments" ON
-            "readings"."enrollment" = "enrollments"."id" AND
-            "enrollments"."role" = 'student'
-          JOIN "messages" ON "readings"."message" = "messages"."id"
-          JOIN "conversations" ON
-            "messages"."conversation" = "conversations"."id" AND
-            "conversations"."staffOnlyAt" IS NOT NULL AND
-            NOT EXISTS(
-              SELECT TRUE
-              FROM "messages"
-              WHERE
-                "enrollments"."id" = "messages"."authorEnrollment" AND
-                "conversations"."id" = "messages"."conversation"
-            )
-        );
+        DELETE FROM "readings"
+        WHERE
+          "id" IN (
+            SELECT
+              "readings"."id"
+            FROM
+              "readings"
+              JOIN "enrollments" ON "readings"."enrollment" = "enrollments"."id"
+              AND "enrollments"."role" = 'student'
+              JOIN "messages" ON "readings"."message" = "messages"."id"
+              JOIN "conversations" ON "messages"."conversation" = "conversations"."id"
+              AND "conversations"."staffOnlyAt" IS NOT NULL
+              AND NOT EXISTS (
+                SELECT
+                  TRUE
+                FROM
+                  "messages"
+                WHERE
+                  "enrollments"."id" = "messages"."authorEnrollment"
+                  AND "conversations"."id" = "messages"."conversation"
+              )
+          );
       `,
 
       (database) => {
@@ -348,62 +508,68 @@ export default async (application: Application): Promise<void> => {
           id: number;
           biographySource: string | null;
           biographyPreprocessed: string | null;
-        }>(
-          sql`
-            SELECT "id", "biographySource", "biographyPreprocessed"
-            FROM "users"
-            ORDER BY "id"
-          `,
-        ))
+        }>(sql`
+          SELECT
+            "id",
+            "biographySource",
+            "biographyPreprocessed"
+          FROM
+            "users"
+          ORDER BY
+            "id"
+        `))
           if (
             user.biographySource !== null &&
             user.biographyPreprocessed !== null
           )
-            database.run(
-              sql`
-                UPDATE "users"
-                SET
-                  "biographySource" = ${makeMessageReferenceInMessagePermanentLinkVisibleToServerForPaginationToWork(
-                    user.biographySource,
-                  )},
-                  "biographyPreprocessed" = ${makeMessageReferenceInMessagePermanentLinkVisibleToServerForPaginationToWork(
-                    user.biographyPreprocessed,
-                  )}
-                WHERE "id" = ${user.id}
-              `,
-            );
+            database.run(sql`
+              UPDATE "users"
+              SET
+                "biographySource" = ${makeMessageReferenceInMessagePermanentLinkVisibleToServerForPaginationToWork(
+                  user.biographySource,
+                )},
+                "biographyPreprocessed" = ${makeMessageReferenceInMessagePermanentLinkVisibleToServerForPaginationToWork(
+                  user.biographyPreprocessed,
+                )}
+              WHERE
+                "id" = ${user.id}
+            `);
         for (const message of database.all<{
           id: number;
           contentSource: string;
           contentPreprocessed: string;
           contentSearch: string;
-        }>(
-          sql`
-            SELECT "id", "contentSource", "contentPreprocessed", "contentSearch"
-            FROM "messages"
-            ORDER BY "id"
-          `,
-        ))
-          database.run(
-            sql`
-              UPDATE "messages"
-              SET
-                "contentSource" = ${makeMessageReferenceInMessagePermanentLinkVisibleToServerForPaginationToWork(
-                  message.contentSource,
-                )},
-                "contentPreprocessed" = ${makeMessageReferenceInMessagePermanentLinkVisibleToServerForPaginationToWork(
-                  message.contentPreprocessed,
-                )},
-                "contentSearch" = ${makeMessageReferenceInMessagePermanentLinkVisibleToServerForPaginationToWork(
-                  message.contentSearch,
-                )}
-              WHERE "id" = ${message.id}
-            `,
-          );
+        }>(sql`
+          SELECT
+            "id",
+            "contentSource",
+            "contentPreprocessed",
+            "contentSearch"
+          FROM
+            "messages"
+          ORDER BY
+            "id"
+        `))
+          database.run(sql`
+            UPDATE "messages"
+            SET
+              "contentSource" = ${makeMessageReferenceInMessagePermanentLinkVisibleToServerForPaginationToWork(
+                message.contentSource,
+              )},
+              "contentPreprocessed" = ${makeMessageReferenceInMessagePermanentLinkVisibleToServerForPaginationToWork(
+                message.contentPreprocessed,
+              )},
+              "contentSearch" = ${makeMessageReferenceInMessagePermanentLinkVisibleToServerForPaginationToWork(
+                message.contentSearch,
+              )}
+            WHERE
+              "id" = ${message.id}
+          `);
       },
 
       sql`
         DROP TABLE "flashes";
+
         CREATE TABLE "flashes" (
           "id" INTEGER PRIMARY KEY AUTOINCREMENT,
           "createdAt" TEXT NOT NULL,
@@ -411,11 +577,13 @@ export default async (application: Application): Promise<void> => {
           "theme" TEXT NOT NULL,
           "content" TEXT NOT NULL
         );
-        CREATE INDEX "flashesCreatedAtIndex" ON "flashes" (datetime("createdAt"));
+
+        CREATE INDEX "flashesCreatedAtIndex" ON "flashes" (datetime ("createdAt"));
       `,
 
       sql`
         DROP INDEX "flashesCreatedAtIndex";
+
         CREATE INDEX "flashesCreatedAtIndex" ON "flashes" ("createdAt");
       `,
 
@@ -438,6 +606,7 @@ export default async (application: Application): Promise<void> => {
 
       sql`
         DROP TABLE "conversationDrafts";
+
         CREATE TABLE "conversationDrafts" (
           "id" INTEGER PRIMARY KEY AUTOINCREMENT,
           "createdAt" TEXT NOT NULL,
@@ -473,102 +642,115 @@ export default async (application: Application): Promise<void> => {
           id: number;
           biographySource: string | null;
           biographyPreprocessed: string | null;
-        }>(
-          sql`
-            SELECT "id", "biographySource", "biographyPreprocessed"
-            FROM "users"
-            ORDER BY "id"
-          `,
-        ))
+        }>(sql`
+          SELECT
+            "id",
+            "biographySource",
+            "biographyPreprocessed"
+          FROM
+            "users"
+          ORDER BY
+            "id"
+        `))
           if (
             user.biographySource !== null &&
             user.biographyPreprocessed !== null
           )
-            database.run(
-              sql`
-                UPDATE "users"
-                SET
-                  "biographySource" = ${changeMessageReferencePermanentLinkQueryParameter(
-                    user.biographySource,
-                  )},
-                  "biographyPreprocessed" = ${changeMessageReferencePermanentLinkQueryParameter(
-                    user.biographyPreprocessed,
-                  )}
-                WHERE "id" = ${user.id}
-              `,
-            );
+            database.run(sql`
+              UPDATE "users"
+              SET
+                "biographySource" = ${changeMessageReferencePermanentLinkQueryParameter(
+                  user.biographySource,
+                )},
+                "biographyPreprocessed" = ${changeMessageReferencePermanentLinkQueryParameter(
+                  user.biographyPreprocessed,
+                )}
+              WHERE
+                "id" = ${user.id}
+            `);
         for (const message of database.all<{
           id: number;
           contentSource: string;
           contentPreprocessed: string;
           contentSearch: string;
-        }>(
-          sql`
-            SELECT "id", "contentSource", "contentPreprocessed", "contentSearch"
-            FROM "messages"
-            ORDER BY "id"
-          `,
-        ))
-          database.run(
-            sql`
-              UPDATE "messages"
-              SET
-                "contentSource" = ${changeMessageReferencePermanentLinkQueryParameter(
-                  message.contentSource,
-                )},
-                "contentPreprocessed" = ${changeMessageReferencePermanentLinkQueryParameter(
-                  message.contentPreprocessed,
-                )},
-                "contentSearch" = ${changeMessageReferencePermanentLinkQueryParameter(
-                  message.contentSearch,
-                )}
-              WHERE "id" = ${message.id}
-            `,
-          );
+        }>(sql`
+          SELECT
+            "id",
+            "contentSource",
+            "contentPreprocessed",
+            "contentSearch"
+          FROM
+            "messages"
+          ORDER BY
+            "id"
+        `))
+          database.run(sql`
+            UPDATE "messages"
+            SET
+              "contentSource" = ${changeMessageReferencePermanentLinkQueryParameter(
+                message.contentSource,
+              )},
+              "contentPreprocessed" = ${changeMessageReferencePermanentLinkQueryParameter(
+                message.contentPreprocessed,
+              )},
+              "contentSearch" = ${changeMessageReferencePermanentLinkQueryParameter(
+                message.contentSearch,
+              )}
+            WHERE
+              "id" = ${message.id}
+          `);
       },
 
       sql`
-        ALTER TABLE "courses" ADD COLUMN "archivedAt" TEXT NULL;
+        ALTER TABLE "courses"
+        ADD COLUMN "archivedAt" TEXT NULL;
       `,
 
       sql`
         UPDATE "users"
-        SET "emailNotifications" = 'mentions'
-        WHERE "emailNotifications" = 'staff-announcements-and-mentions';
+        SET
+          "emailNotifications" = 'mentions'
+        WHERE
+          "emailNotifications" = 'staff-announcements-and-mentions';
 
         UPDATE "conversations"
-        SET "type" = 'note'
-        WHERE "type" = 'announcement';
+        SET
+          "type" = 'note'
+        WHERE
+          "type" = 'announcement';
       `,
 
       sql`
         DROP INDEX "emailConfirmationsCreatedAtIndex";
-        ALTER TABLE "emailConfirmations" RENAME TO "emailVerifications";
+
+        ALTER TABLE "emailConfirmations"
+        RENAME TO "emailVerifications";
+
         CREATE INDEX "emailVerificationsCreatedAtIndex" ON "emailVerifications" ("createdAt");
-        ALTER TABLE "users" RENAME COLUMN "emailConfirmedAt" TO "emailVerifiedAt";
+
+        ALTER TABLE "users"
+        RENAME COLUMN "emailConfirmedAt" TO "emailVerifiedAt";
       `,
 
       (database) => {
-        database.execute(
-          sql`
-            CREATE TABLE "new_users" (
-              "id" INTEGER PRIMARY KEY AUTOINCREMENT,
-              "createdAt" TEXT NOT NULL,
-              "lastSeenOnlineAt" TEXT NOT NULL,
-              "reference" TEXT NOT NULL UNIQUE,
-              "email" TEXT NOT NULL UNIQUE COLLATE NOCASE,
-              "password" TEXT NOT NULL,
-              "emailVerifiedAt" TEXT NULL,
-              "name" TEXT NOT NULL,
-              "nameSearch" TEXT NOT NULL,
-              "avatar" TEXT NULL,
-              "avatarlessBackgroundColor" TEXT NOT NULL,
-              "biographySource" TEXT NULL,
-              "biographyPreprocessed" TEXT NULL,
-              "emailNotifications" TEXT NOT NULL
-            );
-          `,
-        );
+        database.execute(sql`
+          CREATE TABLE "new_users" (
+            "id" INTEGER PRIMARY KEY AUTOINCREMENT,
+            "createdAt" TEXT NOT NULL,
+            "lastSeenOnlineAt" TEXT NOT NULL,
+            "reference" TEXT NOT NULL UNIQUE,
+            "email" TEXT NOT NULL UNIQUE COLLATE NOCASE,
+            "password" TEXT NOT NULL,
+            "emailVerifiedAt" TEXT NULL,
+            "name" TEXT NOT NULL,
+            "nameSearch" TEXT NOT NULL,
+            "avatar" TEXT NULL,
+            "avatarlessBackgroundColor" TEXT NOT NULL,
+            "biographySource" TEXT NULL,
+            "biographyPreprocessed" TEXT NULL,
+            "emailNotifications" TEXT NOT NULL
+          );
+        `);
         for (const user of database.all<{
           id: number;
           createdAt: string;
@@ -583,28 +765,27 @@ export default async (application: Application): Promise<void> => {
           biographySource: string | null;
           biographyPreprocessed: string | null;
           emailNotifications: string;
-        }>(
-          sql`
-            SELECT
-              "id",
-              "createdAt",
-              "lastSeenOnlineAt",
-              "email",
-              "password",
-              "emailVerifiedAt",
-              "name",
-              "nameSearch",
-              "avatar",
-              "avatarlessBackgroundColor",
-              "biographySource",
-              "biographyPreprocessed",
-              "emailNotifications"
-            FROM "users"
-          `,
-        ))
-          database.run(
-            sql`
-              INSERT INTO "new_users" (
+        }>(sql`
+          SELECT
+            "id",
+            "createdAt",
+            "lastSeenOnlineAt",
+            "email",
+            "password",
+            "emailVerifiedAt",
+            "name",
+            "nameSearch",
+            "avatar",
+            "avatarlessBackgroundColor",
+            "biographySource",
+            "biographyPreprocessed",
+            "emailNotifications"
+          FROM
+            "users"
+        `))
+          database.run(sql`
+            INSERT INTO
+              "new_users" (
                 "id",
                 "createdAt",
                 "lastSeenOnlineAt",
@@ -620,7 +801,8 @@ export default async (application: Application): Promise<void> => {
                 "biographyPreprocessed",
                 "emailNotifications"
               )
-              VALUES (
+            VALUES
+              (
                 ${user.id},
                 ${user.createdAt},
                 ${user.lastSeenOnlineAt},
@@ -636,51 +818,68 @@ export default async (application: Application): Promise<void> => {
                 ${user.biographyPreprocessed},
                 ${user.emailNotifications}
               )
-            `,
-          );
-        database.execute(
-          sql`
-            DROP TABLE "users";
-            ALTER TABLE "new_users" RENAME TO "users";
-            CREATE TRIGGER "usersNameSearchIndexInsert" AFTER INSERT ON "users" BEGIN
-              INSERT INTO "usersNameSearchIndex" ("rowid", "nameSearch") VALUES ("new"."id", "new"."nameSearch");
-            END;
-            CREATE TRIGGER "usersNameSearchIndexUpdate" AFTER UPDATE ON "users" BEGIN
-              INSERT INTO "usersNameSearchIndex" ("usersNameSearchIndex", "rowid", "nameSearch") VALUES ('delete', "old"."id", "old"."nameSearch");
-              INSERT INTO "usersNameSearchIndex" ("rowid", "nameSearch") VALUES ("new"."id", "new"."nameSearch");
-            END;
-            CREATE TRIGGER "usersNameSearchIndexDelete" AFTER DELETE ON "users" BEGIN
-              INSERT INTO "usersNameSearchIndex" ("usersNameSearchIndex", "rowid", "nameSearch") VALUES ('delete', "old"."id", "old"."nameSearch");
-            END;
-          `,
-        );
+          `);
+        database.execute(sql`
+          DROP TABLE "users";
+
+          ALTER TABLE "new_users"
+          RENAME TO "users";
+
+          CREATE TRIGGER "usersNameSearchIndexInsert" AFTER INSERT ON "users" BEGIN
+          INSERT INTO
+            "usersNameSearchIndex" ("rowid", "nameSearch")
+          VALUES
+            ("new"."id", "new"."nameSearch");
+
+          END;
+
+          CREATE TRIGGER "usersNameSearchIndexUpdate" AFTER
+          UPDATE ON "users" BEGIN
+          INSERT INTO
+            "usersNameSearchIndex" ("usersNameSearchIndex", "rowid", "nameSearch")
+          VALUES
+            ('delete', "old"."id", "old"."nameSearch");
+
+          INSERT INTO
+            "usersNameSearchIndex" ("rowid", "nameSearch")
+          VALUES
+            ("new"."id", "new"."nameSearch");
+
+          END;
+
+          CREATE TRIGGER "usersNameSearchIndexDelete" AFTER DELETE ON "users" BEGIN
+          INSERT INTO
+            "usersNameSearchIndex" ("usersNameSearchIndex", "rowid", "nameSearch")
+          VALUES
+            ('delete', "old"."id", "old"."nameSearch");
+
+          END;
+        `);
       },
 
       (database) => {
-        database.execute(
-          sql`
-            CREATE TABLE "new_users" (
-              "id" INTEGER PRIMARY KEY AUTOINCREMENT,
-              "createdAt" TEXT NOT NULL,
-              "lastSeenOnlineAt" TEXT NOT NULL,
-              "reference" TEXT NOT NULL UNIQUE,
-              "email" TEXT NOT NULL UNIQUE COLLATE NOCASE,
-              "password" TEXT NOT NULL,
-              "emailVerifiedAt" TEXT NULL,
-              "name" TEXT NOT NULL,
-              "nameSearch" TEXT NOT NULL,
-              "avatar" TEXT NULL,
-              "avatarlessBackgroundColor" TEXT NOT NULL,
-              "biographySource" TEXT NULL,
-              "biographyPreprocessed" TEXT NULL,
-              "emailNotificationsForAllMessagesAt" TEXT NULL,
-              "emailNotificationsForMentionsAt" TEXT NULL,
-              "emailNotificationsForMessagesInConversationsInWhichYouParticipatedAt" TEXT NULL,
-              "emailNotificationsForMessagesInConversationsYouStartedAt" TEXT NULL,
-              "emailNotificationsDigestsFrequency" TEXT NULL
-            );
-          `,
-        );
+        database.execute(sql`
+          CREATE TABLE "new_users" (
+            "id" INTEGER PRIMARY KEY AUTOINCREMENT,
+            "createdAt" TEXT NOT NULL,
+            "lastSeenOnlineAt" TEXT NOT NULL,
+            "reference" TEXT NOT NULL UNIQUE,
+            "email" TEXT NOT NULL UNIQUE COLLATE NOCASE,
+            "password" TEXT NOT NULL,
+            "emailVerifiedAt" TEXT NULL,
+            "name" TEXT NOT NULL,
+            "nameSearch" TEXT NOT NULL,
+            "avatar" TEXT NULL,
+            "avatarlessBackgroundColor" TEXT NOT NULL,
+            "biographySource" TEXT NULL,
+            "biographyPreprocessed" TEXT NULL,
+            "emailNotificationsForAllMessagesAt" TEXT NULL,
+            "emailNotificationsForMentionsAt" TEXT NULL,
+            "emailNotificationsForMessagesInConversationsInWhichYouParticipatedAt" TEXT NULL,
+            "emailNotificationsForMessagesInConversationsYouStartedAt" TEXT NULL,
+            "emailNotificationsDigestsFrequency" TEXT NULL
+          );
+        `);
         for (const user of database.all<{
           id: number;
           createdAt: string;
@@ -696,29 +895,28 @@ export default async (application: Application): Promise<void> => {
           biographySource: string | null;
           biographyPreprocessed: string | null;
           emailNotifications: "all-messages" | "mentions" | "none";
-        }>(
-          sql`
-            SELECT
-              "id",
-              "createdAt",
-              "lastSeenOnlineAt",
-              "reference",
-              "email",
-              "password",
-              "emailVerifiedAt",
-              "name",
-              "nameSearch",
-              "avatar",
-              "avatarlessBackgroundColor",
-              "biographySource",
-              "biographyPreprocessed",
-              "emailNotifications"
-            FROM "users"
-          `,
-        ))
-          database.run(
-            sql`
-              INSERT INTO "new_users" (
+        }>(sql`
+          SELECT
+            "id",
+            "createdAt",
+            "lastSeenOnlineAt",
+            "reference",
+            "email",
+            "password",
+            "emailVerifiedAt",
+            "name",
+            "nameSearch",
+            "avatar",
+            "avatarlessBackgroundColor",
+            "biographySource",
+            "biographyPreprocessed",
+            "emailNotifications"
+          FROM
+            "users"
+        `))
+          database.run(sql`
+            INSERT INTO
+              "new_users" (
                 "id",
                 "createdAt",
                 "lastSeenOnlineAt",
@@ -738,7 +936,8 @@ export default async (application: Application): Promise<void> => {
                 "emailNotificationsForMessagesInConversationsYouStartedAt",
                 "emailNotificationsDigestsFrequency"
               )
-              VALUES (
+            VALUES
+              (
                 ${user.id},
                 ${user.createdAt},
                 ${user.lastSeenOnlineAt},
@@ -752,51 +951,65 @@ export default async (application: Application): Promise<void> => {
                 ${user.avatarlessBackgroundColor},
                 ${user.biographySource},
                 ${user.biographyPreprocessed},
-                ${
-                  user.emailNotifications === "all-messages"
-                    ? Temporal.Now.instant().toString()
-                    : null
-                },
-                ${
-                  user.emailNotifications !== "none"
-                    ? Temporal.Now.instant().toString()
-                    : null
-                },
-                ${
-                  user.emailNotifications !== "none"
-                    ? Temporal.Now.instant().toString()
-                    : null
-                },
-                ${
-                  user.emailNotifications !== "none"
-                    ? Temporal.Now.instant().toString()
-                    : null
-                },
+                ${user.emailNotifications === "all-messages"
+                  ? Temporal.Now.instant().toString()
+                  : null},
+                ${user.emailNotifications !== "none"
+                  ? Temporal.Now.instant().toString()
+                  : null},
+                ${user.emailNotifications !== "none"
+                  ? Temporal.Now.instant().toString()
+                  : null},
+                ${user.emailNotifications !== "none"
+                  ? Temporal.Now.instant().toString()
+                  : null},
                 ${user.emailNotifications === "mentions" ? "daily" : null}
               )
-            `,
-          );
-        database.execute(
-          sql`
-            DROP TABLE "users";
-            ALTER TABLE "new_users" RENAME TO "users";
-            CREATE TRIGGER "usersNameSearchIndexInsert" AFTER INSERT ON "users" BEGIN
-              INSERT INTO "usersNameSearchIndex" ("rowid", "nameSearch") VALUES ("new"."id", "new"."nameSearch");
-            END;
-            CREATE TRIGGER "usersNameSearchIndexUpdate" AFTER UPDATE ON "users" BEGIN
-              INSERT INTO "usersNameSearchIndex" ("usersNameSearchIndex", "rowid", "nameSearch") VALUES ('delete', "old"."id", "old"."nameSearch");
-              INSERT INTO "usersNameSearchIndex" ("rowid", "nameSearch") VALUES ("new"."id", "new"."nameSearch");
-            END;
-            CREATE TRIGGER "usersNameSearchIndexDelete" AFTER DELETE ON "users" BEGIN
-              INSERT INTO "usersNameSearchIndex" ("usersNameSearchIndex", "rowid", "nameSearch") VALUES ('delete', "old"."id", "old"."nameSearch");
-            END;
-          `,
-        );
+          `);
+        database.execute(sql`
+          DROP TABLE "users";
+
+          ALTER TABLE "new_users"
+          RENAME TO "users";
+
+          CREATE TRIGGER "usersNameSearchIndexInsert" AFTER INSERT ON "users" BEGIN
+          INSERT INTO
+            "usersNameSearchIndex" ("rowid", "nameSearch")
+          VALUES
+            ("new"."id", "new"."nameSearch");
+
+          END;
+
+          CREATE TRIGGER "usersNameSearchIndexUpdate" AFTER
+          UPDATE ON "users" BEGIN
+          INSERT INTO
+            "usersNameSearchIndex" ("usersNameSearchIndex", "rowid", "nameSearch")
+          VALUES
+            ('delete', "old"."id", "old"."nameSearch");
+
+          INSERT INTO
+            "usersNameSearchIndex" ("rowid", "nameSearch")
+          VALUES
+            ("new"."id", "new"."nameSearch");
+
+          END;
+
+          CREATE TRIGGER "usersNameSearchIndexDelete" AFTER DELETE ON "users" BEGIN
+          INSERT INTO
+            "usersNameSearchIndex" ("usersNameSearchIndex", "rowid", "nameSearch")
+          VALUES
+            ('delete', "old"."id", "old"."nameSearch");
+
+          END;
+        `);
       },
 
       sql`
-        ALTER TABLE "invitations" RENAME COLUMN "role" TO "courseRole";
-        ALTER TABLE "enrollments" RENAME COLUMN "role" TO "courseRole";
+        ALTER TABLE "invitations"
+        RENAME COLUMN "role" TO "courseRole";
+
+        ALTER TABLE "enrollments"
+        RENAME COLUMN "role" TO "courseRole";
       `,
 
       sql`
@@ -805,35 +1018,36 @@ export default async (application: Application): Promise<void> => {
           "userSystemRolesWhoMayCreateCourses" TEXT NOT NULL
         );
 
-        INSERT INTO "administrationOptions" ("userSystemRolesWhoMayCreateCourses") VALUES ('all');
+        INSERT INTO
+          "administrationOptions" ("userSystemRolesWhoMayCreateCourses")
+        VALUES
+          ('all');
       `,
 
       (database) => {
-        database.execute(
-          sql`
-            CREATE TABLE "new_users" (
-              "id" INTEGER PRIMARY KEY AUTOINCREMENT,
-              "createdAt" TEXT NOT NULL,
-              "lastSeenOnlineAt" TEXT NOT NULL,
-              "reference" TEXT NOT NULL UNIQUE,
-              "email" TEXT NOT NULL UNIQUE COLLATE NOCASE,
-              "password" TEXT NOT NULL,
-              "emailVerifiedAt" TEXT NULL,
-              "name" TEXT NOT NULL,
-              "nameSearch" TEXT NOT NULL,
-              "avatar" TEXT NULL,
-              "avatarlessBackgroundColor" TEXT NOT NULL,
-              "biographySource" TEXT NULL,
-              "biographyPreprocessed" TEXT NULL,
-              "systemRole" TEXT NOT NULL,
-              "emailNotificationsForAllMessagesAt" TEXT NULL,
-              "emailNotificationsForMentionsAt" TEXT NULL,
-              "emailNotificationsForMessagesInConversationsInWhichYouParticipatedAt" TEXT NULL,
-              "emailNotificationsForMessagesInConversationsYouStartedAt" TEXT NULL,
-              "emailNotificationsDigestsFrequency" TEXT NULL
-            );
-          `,
-        );
+        database.execute(sql`
+          CREATE TABLE "new_users" (
+            "id" INTEGER PRIMARY KEY AUTOINCREMENT,
+            "createdAt" TEXT NOT NULL,
+            "lastSeenOnlineAt" TEXT NOT NULL,
+            "reference" TEXT NOT NULL UNIQUE,
+            "email" TEXT NOT NULL UNIQUE COLLATE NOCASE,
+            "password" TEXT NOT NULL,
+            "emailVerifiedAt" TEXT NULL,
+            "name" TEXT NOT NULL,
+            "nameSearch" TEXT NOT NULL,
+            "avatar" TEXT NULL,
+            "avatarlessBackgroundColor" TEXT NOT NULL,
+            "biographySource" TEXT NULL,
+            "biographyPreprocessed" TEXT NULL,
+            "systemRole" TEXT NOT NULL,
+            "emailNotificationsForAllMessagesAt" TEXT NULL,
+            "emailNotificationsForMentionsAt" TEXT NULL,
+            "emailNotificationsForMessagesInConversationsInWhichYouParticipatedAt" TEXT NULL,
+            "emailNotificationsForMessagesInConversationsYouStartedAt" TEXT NULL,
+            "emailNotificationsDigestsFrequency" TEXT NULL
+          );
+        `);
         for (const user of database.all<{
           id: number;
           createdAt: string;
@@ -855,33 +1069,32 @@ export default async (application: Application): Promise<void> => {
           emailNotificationsForMessagesInConversationsYouStartedAt:
             string | null;
           emailNotificationsDigestsFrequency: "hourly" | "daily" | null;
-        }>(
-          sql`
-            SELECT
-              "id",
-              "createdAt",
-              "lastSeenOnlineAt",
-              "reference",
-              "email",
-              "password",
-              "emailVerifiedAt",
-              "name",
-              "nameSearch",
-              "avatar",
-              "avatarlessBackgroundColor",
-              "biographySource",
-              "biographyPreprocessed",
-              "emailNotificationsForAllMessagesAt",
-              "emailNotificationsForMentionsAt",
-              "emailNotificationsForMessagesInConversationsInWhichYouParticipatedAt",
-              "emailNotificationsForMessagesInConversationsYouStartedAt",
-              "emailNotificationsDigestsFrequency"
-            FROM "users"
-          `,
-        ))
-          database.run(
-            sql`
-              INSERT INTO "new_users" (
+        }>(sql`
+          SELECT
+            "id",
+            "createdAt",
+            "lastSeenOnlineAt",
+            "reference",
+            "email",
+            "password",
+            "emailVerifiedAt",
+            "name",
+            "nameSearch",
+            "avatar",
+            "avatarlessBackgroundColor",
+            "biographySource",
+            "biographyPreprocessed",
+            "emailNotificationsForAllMessagesAt",
+            "emailNotificationsForMentionsAt",
+            "emailNotificationsForMessagesInConversationsInWhichYouParticipatedAt",
+            "emailNotificationsForMessagesInConversationsYouStartedAt",
+            "emailNotificationsDigestsFrequency"
+          FROM
+            "users"
+        `))
+          database.run(sql`
+            INSERT INTO
+              "new_users" (
                 "id",
                 "createdAt",
                 "lastSeenOnlineAt",
@@ -902,7 +1115,8 @@ export default async (application: Application): Promise<void> => {
                 "emailNotificationsForMessagesInConversationsYouStartedAt",
                 "emailNotificationsDigestsFrequency"
               )
-              VALUES (
+            VALUES
+              (
                 ${user.id},
                 ${user.createdAt},
                 ${user.lastSeenOnlineAt},
@@ -923,33 +1137,53 @@ export default async (application: Application): Promise<void> => {
                 ${user.emailNotificationsForMessagesInConversationsYouStartedAt},
                 ${user.emailNotificationsDigestsFrequency}
               )
-            `,
-          );
-        database.execute(
-          sql`
-            DROP TABLE "users";
-            ALTER TABLE "new_users" RENAME TO "users";
-            CREATE TRIGGER "usersNameSearchIndexInsert" AFTER INSERT ON "users" BEGIN
-              INSERT INTO "usersNameSearchIndex" ("rowid", "nameSearch") VALUES ("new"."id", "new"."nameSearch");
-            END;
-            CREATE TRIGGER "usersNameSearchIndexUpdate" AFTER UPDATE ON "users" BEGIN
-              INSERT INTO "usersNameSearchIndex" ("usersNameSearchIndex", "rowid", "nameSearch") VALUES ('delete', "old"."id", "old"."nameSearch");
-              INSERT INTO "usersNameSearchIndex" ("rowid", "nameSearch") VALUES ("new"."id", "new"."nameSearch");
-            END;
-            CREATE TRIGGER "usersNameSearchIndexDelete" AFTER DELETE ON "users" BEGIN
-              INSERT INTO "usersNameSearchIndex" ("usersNameSearchIndex", "rowid", "nameSearch") VALUES ('delete', "old"."id", "old"."nameSearch");
-            END;
-          `,
-        );
+          `);
+        database.execute(sql`
+          DROP TABLE "users";
+
+          ALTER TABLE "new_users"
+          RENAME TO "users";
+
+          CREATE TRIGGER "usersNameSearchIndexInsert" AFTER INSERT ON "users" BEGIN
+          INSERT INTO
+            "usersNameSearchIndex" ("rowid", "nameSearch")
+          VALUES
+            ("new"."id", "new"."nameSearch");
+
+          END;
+
+          CREATE TRIGGER "usersNameSearchIndexUpdate" AFTER
+          UPDATE ON "users" BEGIN
+          INSERT INTO
+            "usersNameSearchIndex" ("usersNameSearchIndex", "rowid", "nameSearch")
+          VALUES
+            ('delete', "old"."id", "old"."nameSearch");
+
+          INSERT INTO
+            "usersNameSearchIndex" ("rowid", "nameSearch")
+          VALUES
+            ("new"."id", "new"."nameSearch");
+
+          END;
+
+          CREATE TRIGGER "usersNameSearchIndexDelete" AFTER DELETE ON "users" BEGIN
+          INSERT INTO
+            "usersNameSearchIndex" ("usersNameSearchIndex", "rowid", "nameSearch")
+          VALUES
+            ('delete', "old"."id", "old"."nameSearch");
+
+          END;
+        `);
       },
 
       async (database) => {
         if (
-          database.get<{ count: number }>(
-            sql`
-              SELECT COUNT(*) AS "count" FROM "users"
-            `,
-          )!.count === 0
+          database.get<{ count: number }>(sql`
+            SELECT
+              COUNT(*) AS "count"
+            FROM
+              "users"
+          `)!.count === 0
         )
           return;
         if (!process.stdin.isTTY)
@@ -963,53 +1197,56 @@ export default async (application: Application): Promise<void> => {
         while (true) {
           const user = database.get<{
             id: number;
-          }>(
-            sql`
-              SELECT "id"
-              FROM "users"
-              WHERE "email" = ${await readlineInterface.question("Courselore 4.0.0 introduces an administration interface and the role of system administrators. Please enter the email of an existing user to become a system administrator: ")}
-            `,
-          );
+          }>(sql`
+            SELECT
+              "id"
+            FROM
+              "users"
+            WHERE
+              "email" = ${await readlineInterface.question(
+                "Courselore 4.0.0 introduces an administration interface and the role of system administrators. Please enter the email of an existing user to become a system administrator: ",
+              )}
+          `);
           if (user === undefined) {
             console.log("User not found.");
             continue;
           }
-          database.run(
-            sql`
-              UPDATE "users" SET "systemRole" = 'administrator' WHERE "id" = ${user.id}
-            `,
-          );
+          database.run(sql`
+            UPDATE "users"
+            SET
+              "systemRole" = 'administrator'
+            WHERE
+              "id" = ${user.id}
+          `);
           break;
         }
         readlineInterface.close();
       },
 
       (database) => {
-        database.execute(
-          sql`
-            CREATE TABLE "new_users" (
-              "id" INTEGER PRIMARY KEY AUTOINCREMENT,
-              "createdAt" TEXT NOT NULL,
-              "lastSeenOnlineAt" TEXT NOT NULL,
-              "reference" TEXT NOT NULL UNIQUE,
-              "email" TEXT NOT NULL UNIQUE COLLATE NOCASE,
-              "password" TEXT NOT NULL,
-              "emailVerifiedAt" TEXT NULL,
-              "name" TEXT NOT NULL,
-              "nameSearch" TEXT NOT NULL,
-              "avatar" TEXT NULL,
-              "avatarlessBackgroundColor" TEXT NOT NULL,
-              "biographySource" TEXT NULL,
-              "biographyPreprocessed" TEXT NULL,
-              "systemRole" TEXT NOT NULL,
-              "emailNotificationsForAllMessages" TEXT NOT NULL,
-              "emailNotificationsForAllMessagesDigestDeliveredAt" TEXT NULL,
-              "emailNotificationsForMentionsAt" TEXT NULL,
-              "emailNotificationsForMessagesInConversationsInWhichYouParticipatedAt" TEXT NULL,
-              "emailNotificationsForMessagesInConversationsYouStartedAt" TEXT NULL
-            );
-          `,
-        );
+        database.execute(sql`
+          CREATE TABLE "new_users" (
+            "id" INTEGER PRIMARY KEY AUTOINCREMENT,
+            "createdAt" TEXT NOT NULL,
+            "lastSeenOnlineAt" TEXT NOT NULL,
+            "reference" TEXT NOT NULL UNIQUE,
+            "email" TEXT NOT NULL UNIQUE COLLATE NOCASE,
+            "password" TEXT NOT NULL,
+            "emailVerifiedAt" TEXT NULL,
+            "name" TEXT NOT NULL,
+            "nameSearch" TEXT NOT NULL,
+            "avatar" TEXT NULL,
+            "avatarlessBackgroundColor" TEXT NOT NULL,
+            "biographySource" TEXT NULL,
+            "biographyPreprocessed" TEXT NULL,
+            "systemRole" TEXT NOT NULL,
+            "emailNotificationsForAllMessages" TEXT NOT NULL,
+            "emailNotificationsForAllMessagesDigestDeliveredAt" TEXT NULL,
+            "emailNotificationsForMentionsAt" TEXT NULL,
+            "emailNotificationsForMessagesInConversationsInWhichYouParticipatedAt" TEXT NULL,
+            "emailNotificationsForMessagesInConversationsYouStartedAt" TEXT NULL
+          );
+        `);
         const hour = Temporal.Now.instant().round({
           smallestUnit: "hour",
           roundingMode: "floor",
@@ -1039,34 +1276,33 @@ export default async (application: Application): Promise<void> => {
           emailNotificationsForMessagesInConversationsYouStartedAt:
             string | null;
           emailNotificationsDigestsFrequency: "hourly" | "daily" | null;
-        }>(
-          sql`
-            SELECT
-              "id",
-              "createdAt",
-              "lastSeenOnlineAt",
-              "reference",
-              "email",
-              "password",
-              "emailVerifiedAt",
-              "name",
-              "nameSearch",
-              "avatar",
-              "avatarlessBackgroundColor",
-              "biographySource",
-              "biographyPreprocessed",
-              "systemRole",
-              "emailNotificationsForAllMessagesAt",
-              "emailNotificationsForMentionsAt",
-              "emailNotificationsForMessagesInConversationsInWhichYouParticipatedAt",
-              "emailNotificationsForMessagesInConversationsYouStartedAt",
-              "emailNotificationsDigestsFrequency"
-            FROM "users"
-          `,
-        ))
-          database.run(
-            sql`
-              INSERT INTO "new_users" (
+        }>(sql`
+          SELECT
+            "id",
+            "createdAt",
+            "lastSeenOnlineAt",
+            "reference",
+            "email",
+            "password",
+            "emailVerifiedAt",
+            "name",
+            "nameSearch",
+            "avatar",
+            "avatarlessBackgroundColor",
+            "biographySource",
+            "biographyPreprocessed",
+            "systemRole",
+            "emailNotificationsForAllMessagesAt",
+            "emailNotificationsForMentionsAt",
+            "emailNotificationsForMessagesInConversationsInWhichYouParticipatedAt",
+            "emailNotificationsForMessagesInConversationsYouStartedAt",
+            "emailNotificationsDigestsFrequency"
+          FROM
+            "users"
+        `))
+          database.run(sql`
+            INSERT INTO
+              "new_users" (
                 "id",
                 "createdAt",
                 "lastSeenOnlineAt",
@@ -1087,7 +1323,8 @@ export default async (application: Application): Promise<void> => {
                 "emailNotificationsForMessagesInConversationsInWhichYouParticipatedAt",
                 "emailNotificationsForMessagesInConversationsYouStartedAt"
               )
-              VALUES (
+            VALUES
+              (
                 ${user.id},
                 ${user.createdAt},
                 ${user.lastSeenOnlineAt},
@@ -1102,56 +1339,70 @@ export default async (application: Application): Promise<void> => {
                 ${user.biographySource},
                 ${user.biographyPreprocessed},
                 ${user.systemRole},
-                ${
-                  user.emailNotificationsForAllMessagesAt === null
-                    ? "none"
-                    : user.emailNotificationsDigestsFrequency === null
-                      ? "instant"
-                      : user.emailNotificationsDigestsFrequency === "hourly"
-                        ? "hourly-digests"
-                        : user.emailNotificationsDigestsFrequency === "daily"
-                          ? "daily-digests"
-                          : null
-                },
-                ${
-                  user.emailNotificationsForAllMessagesAt === null
+                ${user.emailNotificationsForAllMessagesAt === null
+                  ? "none"
+                  : user.emailNotificationsDigestsFrequency === null
+                    ? "instant"
+                    : user.emailNotificationsDigestsFrequency === "hourly"
+                      ? "hourly-digests"
+                      : user.emailNotificationsDigestsFrequency === "daily"
+                        ? "daily-digests"
+                        : null},
+                ${user.emailNotificationsForAllMessagesAt === null
+                  ? null
+                  : user.emailNotificationsDigestsFrequency === null
                     ? null
-                    : user.emailNotificationsDigestsFrequency === null
-                      ? null
-                      : user.emailNotificationsDigestsFrequency === "hourly"
-                        ? hour.toString()
-                        : user.emailNotificationsDigestsFrequency === "daily"
-                          ? day.toString()
-                          : null
-                },
+                    : user.emailNotificationsDigestsFrequency === "hourly"
+                      ? hour.toString()
+                      : user.emailNotificationsDigestsFrequency === "daily"
+                        ? day.toString()
+                        : null},
                 ${user.emailNotificationsForMentionsAt},
-                ${
-                  user.emailNotificationsForMessagesInConversationsInWhichYouParticipatedAt
-                },
+                ${user.emailNotificationsForMessagesInConversationsInWhichYouParticipatedAt},
                 ${user.emailNotificationsForMessagesInConversationsYouStartedAt}
               )
-            `,
-          );
-        database.execute(
-          sql`
-            DROP TABLE "users";
-            ALTER TABLE "new_users" RENAME TO "users";
-            CREATE TRIGGER "usersNameSearchIndexInsert" AFTER INSERT ON "users" BEGIN
-              INSERT INTO "usersNameSearchIndex" ("rowid", "nameSearch") VALUES ("new"."id", "new"."nameSearch");
-            END;
-            CREATE TRIGGER "usersNameSearchIndexUpdate" AFTER UPDATE ON "users" BEGIN
-              INSERT INTO "usersNameSearchIndex" ("usersNameSearchIndex", "rowid", "nameSearch") VALUES ('delete', "old"."id", "old"."nameSearch");
-              INSERT INTO "usersNameSearchIndex" ("rowid", "nameSearch") VALUES ("new"."id", "new"."nameSearch");
-            END;
-            CREATE TRIGGER "usersNameSearchIndexDelete" AFTER DELETE ON "users" BEGIN
-              INSERT INTO "usersNameSearchIndex" ("usersNameSearchIndex", "rowid", "nameSearch") VALUES ('delete', "old"."id", "old"."nameSearch");
-            END;
-          `,
-        );
+          `);
+        database.execute(sql`
+          DROP TABLE "users";
+
+          ALTER TABLE "new_users"
+          RENAME TO "users";
+
+          CREATE TRIGGER "usersNameSearchIndexInsert" AFTER INSERT ON "users" BEGIN
+          INSERT INTO
+            "usersNameSearchIndex" ("rowid", "nameSearch")
+          VALUES
+            ("new"."id", "new"."nameSearch");
+
+          END;
+
+          CREATE TRIGGER "usersNameSearchIndexUpdate" AFTER
+          UPDATE ON "users" BEGIN
+          INSERT INTO
+            "usersNameSearchIndex" ("usersNameSearchIndex", "rowid", "nameSearch")
+          VALUES
+            ('delete', "old"."id", "old"."nameSearch");
+
+          INSERT INTO
+            "usersNameSearchIndex" ("rowid", "nameSearch")
+          VALUES
+            ("new"."id", "new"."nameSearch");
+
+          END;
+
+          CREATE TRIGGER "usersNameSearchIndexDelete" AFTER DELETE ON "users" BEGIN
+          INSERT INTO
+            "usersNameSearchIndex" ("usersNameSearchIndex", "rowid", "nameSearch")
+          VALUES
+            ('delete', "old"."id", "old"."nameSearch");
+
+          END;
+        `);
       },
 
       sql`
-        ALTER TABLE "notificationDeliveries" RENAME TO "emailNotificationDeliveries";
+        ALTER TABLE "notificationDeliveries"
+        RENAME TO "emailNotificationDeliveries";
 
         CREATE TABLE "emailNotificationMessageJobs" (
           "id" INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -1161,8 +1412,11 @@ export default async (application: Application): Promise<void> => {
           "expiresAt" TEXT NOT NULL,
           "message" INTEGER NOT NULL REFERENCES "messages" ON DELETE CASCADE
         );
+
         CREATE INDEX "emailNotificationMessageJobsStartAtIndex" ON "emailNotificationMessageJobs" ("startAt");
+
         CREATE INDEX "emailNotificationMessageJobsStartedAtIndex" ON "emailNotificationMessageJobs" ("startedAt");
+
         CREATE INDEX "emailNotificationMessageJobsExpiresAtIndex" ON "emailNotificationMessageJobs" ("expiresAt");
 
         CREATE TABLE "emailNotificationDigestMessages" (
@@ -1171,6 +1425,7 @@ export default async (application: Application): Promise<void> => {
           "enrollment" INTEGER NOT NULL REFERENCES "enrollments" ON DELETE CASCADE,
           UNIQUE ("message", "enrollment") ON CONFLICT IGNORE
         );
+
         CREATE INDEX "emailNotificationDigestMessagesEnrollmentIndex" ON "emailNotificationDigestMessages" ("enrollment");
 
         CREATE TABLE "emailNotificationDigestJobs" (
@@ -1178,43 +1433,44 @@ export default async (application: Application): Promise<void> => {
           "startedAt" TEXT NOT NULL,
           "user" INTEGER NOT NULL UNIQUE REFERENCES "users" ON DELETE CASCADE
         );
+
         CREATE INDEX "emailNotificationDigestJobsStartedAtIndex" ON "emailNotificationDigestJobs" ("startedAt");
+
         CREATE INDEX "emailNotificationDigestJobsUserIndex" ON "emailNotificationDigestJobs" ("user");
       `,
 
       (database) => {
-        database.execute(
-          sql`
-            CREATE TABLE "new_conversations" (
-              "id" INTEGER PRIMARY KEY AUTOINCREMENT,
-              "createdAt" TEXT NOT NULL,
-              "updatedAt" TEXT NULL,
-              "course" INTEGER NOT NULL REFERENCES "courses" ON DELETE CASCADE,
-              "reference" TEXT NOT NULL,
-              "authorEnrollment" INTEGER NULL REFERENCES "enrollments" ON DELETE SET NULL,
-              "participants" TEXT NOT NULL,
-              "anonymousAt" TEXT NULL,
-              "type" TEXT NOT NULL,
-              "pinnedAt" TEXT NULL,
-              "resolvedAt" TEXT NULL,
-              "title" TEXT NOT NULL,
-              "titleSearch" TEXT NOT NULL,
-              "nextMessageReference" INTEGER NOT NULL,
-              UNIQUE ("course", "reference")
-            );
+        database.execute(sql`
+          CREATE TABLE "new_conversations" (
+            "id" INTEGER PRIMARY KEY AUTOINCREMENT,
+            "createdAt" TEXT NOT NULL,
+            "updatedAt" TEXT NULL,
+            "course" INTEGER NOT NULL REFERENCES "courses" ON DELETE CASCADE,
+            "reference" TEXT NOT NULL,
+            "authorEnrollment" INTEGER NULL REFERENCES "enrollments" ON DELETE SET NULL,
+            "participants" TEXT NOT NULL,
+            "anonymousAt" TEXT NULL,
+            "type" TEXT NOT NULL,
+            "pinnedAt" TEXT NULL,
+            "resolvedAt" TEXT NULL,
+            "title" TEXT NOT NULL,
+            "titleSearch" TEXT NOT NULL,
+            "nextMessageReference" INTEGER NOT NULL,
+            UNIQUE ("course", "reference")
+          );
 
-            CREATE TABLE "conversationSelectedParticipants" (
-              "id" INTEGER PRIMARY KEY AUTOINCREMENT,
-              "createdAt" TEXT NOT NULL,
-              "conversation" INTEGER NOT NULL REFERENCES "conversations" ON DELETE CASCADE,
-              "enrollment" INTEGER NOT NULL REFERENCES "enrollments" ON DELETE CASCADE,
-              UNIQUE ("conversation", "enrollment") ON CONFLICT IGNORE
-            );
+          CREATE TABLE "conversationSelectedParticipants" (
+            "id" INTEGER PRIMARY KEY AUTOINCREMENT,
+            "createdAt" TEXT NOT NULL,
+            "conversation" INTEGER NOT NULL REFERENCES "conversations" ON DELETE CASCADE,
+            "enrollment" INTEGER NOT NULL REFERENCES "enrollments" ON DELETE CASCADE,
+            UNIQUE ("conversation", "enrollment") ON CONFLICT IGNORE
+          );
 
-            CREATE INDEX "conversationSelectedParticipantsConversationIndex" ON "conversationSelectedParticipants" ("conversation");
-            CREATE INDEX "conversationSelectedParticipantsEnrollmentIndex" ON "conversationSelectedParticipants" ("enrollment");
-          `,
-        );
+          CREATE INDEX "conversationSelectedParticipantsConversationIndex" ON "conversationSelectedParticipants" ("conversation");
+
+          CREATE INDEX "conversationSelectedParticipantsEnrollmentIndex" ON "conversationSelectedParticipants" ("enrollment");
+        `);
 
         for (const conversation of database.all<{
           id: number;
@@ -1231,29 +1487,28 @@ export default async (application: Application): Promise<void> => {
           titleSearch: string;
           nextMessageReference: number;
           resolvedAt: string | null;
-        }>(
-          sql`
-            SELECT
-              "id",
-              "createdAt",
-              "updatedAt",
-              "course",
-              "reference",
-              "authorEnrollment",
-              "anonymousAt",
-              "type",
-              "pinnedAt",
-              "staffOnlyAt",
-              "title",
-              "titleSearch",
-              "nextMessageReference",
-              "resolvedAt"
-            FROM "conversations"
-          `,
-        )) {
-          database.run(
-            sql`
-              INSERT INTO "new_conversations" (
+        }>(sql`
+          SELECT
+            "id",
+            "createdAt",
+            "updatedAt",
+            "course",
+            "reference",
+            "authorEnrollment",
+            "anonymousAt",
+            "type",
+            "pinnedAt",
+            "staffOnlyAt",
+            "title",
+            "titleSearch",
+            "nextMessageReference",
+            "resolvedAt"
+          FROM
+            "conversations"
+        `)) {
+          database.run(sql`
+            INSERT INTO
+              "new_conversations" (
                 "id",
                 "createdAt",
                 "updatedAt",
@@ -1268,7 +1523,9 @@ export default async (application: Application): Promise<void> => {
                 "title",
                 "titleSearch",
                 "nextMessageReference"
-              ) VALUES (
+              )
+            VALUES
+              (
                 ${conversation.id},
                 ${conversation.createdAt},
                 ${conversation.updatedAt},
@@ -1284,123 +1541,177 @@ export default async (application: Application): Promise<void> => {
                 ${conversation.titleSearch},
                 ${conversation.nextMessageReference}
               )
-            `,
-          );
+          `);
           if (conversation.staffOnlyAt !== null)
             for (const enrollment of database.all<{
               id: number;
-            }>(
-              sql`
-                SELECT "enrollments"."id"
-                FROM "enrollments"
-                LEFT JOIN "conversations" ON
-                  "enrollments"."id" = "conversations"."authorEnrollment" AND
-                  "conversations"."id" = ${conversation.id}
-                LEFT JOIN "messages" ON
-                  "enrollments"."id" = "messages"."authorEnrollment" AND
-                  "messages"."conversation" = ${conversation.id}
-                WHERE
-                  "enrollments"."courseRole" = 'student' AND (
-                    "conversations"."id" IS NOT NULL OR
-                    "messages"."id" IS NOT NULL
-                  )
-                GROUP BY "enrollments"."id"
-              `,
-            ))
-              database.run(
-                sql`
-                  INSERT INTO "conversationSelectedParticipants" (
-                    "createdAt",
-                    "conversation",
-                    "enrollment"
-                  )
-                  VALUES (
+            }>(sql`
+              SELECT
+                "enrollments"."id"
+              FROM
+                "enrollments"
+                LEFT JOIN "conversations" ON "enrollments"."id" = "conversations"."authorEnrollment"
+                AND "conversations"."id" = ${conversation.id}
+                LEFT JOIN "messages" ON "enrollments"."id" = "messages"."authorEnrollment"
+                AND "messages"."conversation" = ${conversation.id}
+              WHERE
+                "enrollments"."courseRole" = 'student'
+                AND (
+                  "conversations"."id" IS NOT NULL
+                  OR "messages"."id" IS NOT NULL
+                )
+              GROUP BY
+                "enrollments"."id"
+            `))
+              database.run(sql`
+                INSERT INTO
+                  "conversationSelectedParticipants" ("createdAt", "conversation", "enrollment")
+                VALUES
+                  (
                     ${Temporal.Now.instant().toString()},
                     ${conversation.id},
                     ${enrollment.id}
                   )
-                `,
-              );
+              `);
         }
 
-        database.execute(
-          sql`
-            DROP TABLE "conversations";
-            ALTER TABLE "new_conversations" RENAME TO "conversations";
-            CREATE INDEX "conversationsCourseIndex" ON "conversations" ("course");
-            CREATE TRIGGER "conversationsReferenceIndexInsert" AFTER INSERT ON "conversations" BEGIN
-              INSERT INTO "conversationsReferenceIndex" ("rowid", "reference") VALUES ("new"."id", "new"."reference");
-            END;
-            CREATE TRIGGER "conversationsReferenceIndexUpdate" AFTER UPDATE ON "conversations" BEGIN
-              INSERT INTO "conversationsReferenceIndex" ("conversationsReferenceIndex", "rowid", "reference") VALUES ('delete', "old"."id", "old"."reference");
-              INSERT INTO "conversationsReferenceIndex" ("rowid", "reference") VALUES ("new"."id", "new"."reference");
-            END;
-            CREATE TRIGGER "conversationsReferenceIndexDelete" AFTER DELETE ON "conversations" BEGIN
-              INSERT INTO "conversationsReferenceIndex" ("conversationsReferenceIndex", "rowid", "reference") VALUES ('delete', "old"."id", "old"."reference");
-            END;
-            CREATE INDEX "conversationsParticipantsIndex" ON "conversations" ("participants");
-            CREATE INDEX "conversationsTypeIndex" ON "conversations" ("type");
-            CREATE INDEX "conversationsPinnedAtIndex" ON "conversations" ("pinnedAt");
-            CREATE INDEX "conversationsResolvedAtIndex" ON "conversations" ("resolvedAt");
-            CREATE TRIGGER "conversationsTitleSearchIndexInsert" AFTER INSERT ON "conversations" BEGIN
-              INSERT INTO "conversationsTitleSearchIndex" ("rowid", "titleSearch") VALUES ("new"."id", "new"."titleSearch");
-            END;
-            CREATE TRIGGER "conversationsTitleSearchIndexUpdate" AFTER UPDATE ON "conversations" BEGIN
-              INSERT INTO "conversationsTitleSearchIndex" ("conversationsTitleSearchIndex", "rowid", "titleSearch") VALUES ('delete', "old"."id", "old"."titleSearch");
-              INSERT INTO "conversationsTitleSearchIndex" ("rowid", "titleSearch") VALUES ("new"."id", "new"."titleSearch");
-            END;
-            CREATE TRIGGER "conversationsTitleSearchIndexDelete" AFTER DELETE ON "conversations" BEGIN
-              INSERT INTO "conversationsTitleSearchIndex" ("conversationsTitleSearchIndex", "rowid", "titleSearch") VALUES ('delete', "old"."id", "old"."titleSearch");
-            END;
-          `,
-        );
+        database.execute(sql`
+          DROP TABLE "conversations";
+
+          ALTER TABLE "new_conversations"
+          RENAME TO "conversations";
+
+          CREATE INDEX "conversationsCourseIndex" ON "conversations" ("course");
+
+          CREATE TRIGGER "conversationsReferenceIndexInsert" AFTER INSERT ON "conversations" BEGIN
+          INSERT INTO
+            "conversationsReferenceIndex" ("rowid", "reference")
+          VALUES
+            ("new"."id", "new"."reference");
+
+          END;
+
+          CREATE TRIGGER "conversationsReferenceIndexUpdate" AFTER
+          UPDATE ON "conversations" BEGIN
+          INSERT INTO
+            "conversationsReferenceIndex" (
+              "conversationsReferenceIndex",
+              "rowid",
+              "reference"
+            )
+          VALUES
+            ('delete', "old"."id", "old"."reference");
+
+          INSERT INTO
+            "conversationsReferenceIndex" ("rowid", "reference")
+          VALUES
+            ("new"."id", "new"."reference");
+
+          END;
+
+          CREATE TRIGGER "conversationsReferenceIndexDelete" AFTER DELETE ON "conversations" BEGIN
+          INSERT INTO
+            "conversationsReferenceIndex" (
+              "conversationsReferenceIndex",
+              "rowid",
+              "reference"
+            )
+          VALUES
+            ('delete', "old"."id", "old"."reference");
+
+          END;
+
+          CREATE INDEX "conversationsParticipantsIndex" ON "conversations" ("participants");
+
+          CREATE INDEX "conversationsTypeIndex" ON "conversations" ("type");
+
+          CREATE INDEX "conversationsPinnedAtIndex" ON "conversations" ("pinnedAt");
+
+          CREATE INDEX "conversationsResolvedAtIndex" ON "conversations" ("resolvedAt");
+
+          CREATE TRIGGER "conversationsTitleSearchIndexInsert" AFTER INSERT ON "conversations" BEGIN
+          INSERT INTO
+            "conversationsTitleSearchIndex" ("rowid", "titleSearch")
+          VALUES
+            ("new"."id", "new"."titleSearch");
+
+          END;
+
+          CREATE TRIGGER "conversationsTitleSearchIndexUpdate" AFTER
+          UPDATE ON "conversations" BEGIN
+          INSERT INTO
+            "conversationsTitleSearchIndex" (
+              "conversationsTitleSearchIndex",
+              "rowid",
+              "titleSearch"
+            )
+          VALUES
+            ('delete', "old"."id", "old"."titleSearch");
+
+          INSERT INTO
+            "conversationsTitleSearchIndex" ("rowid", "titleSearch")
+          VALUES
+            ("new"."id", "new"."titleSearch");
+
+          END;
+
+          CREATE TRIGGER "conversationsTitleSearchIndexDelete" AFTER DELETE ON "conversations" BEGIN
+          INSERT INTO
+            "conversationsTitleSearchIndex" (
+              "conversationsTitleSearchIndex",
+              "rowid",
+              "titleSearch"
+            )
+          VALUES
+            ('delete', "old"."id", "old"."titleSearch");
+
+          END;
+        `);
       },
 
       sql`
-        ALTER TABLE "conversations" ADD COLUMN "announcementAt" TEXT NULL;
+        ALTER TABLE "conversations"
+        ADD COLUMN "announcementAt" TEXT NULL;
       `,
 
-      sql`
-        DELETE FROM "sessions";
-      `,
+      sql` DELETE FROM "sessions"; `,
 
       (database) => {
-        database.execute(
-          sql`
-            CREATE TABLE "new_administrationOptions" (
-              "id" INTEGER PRIMARY KEY AUTOINCREMENT CHECK ("id" = 1),
-              "userSystemRolesWhoMayCreateCourses" TEXT NOT NULL,
-              "latestVersion" TEXT NOT NULL
-            );
-          `,
-        );
+        database.execute(sql`
+          CREATE TABLE "new_administrationOptions" (
+            "id" INTEGER PRIMARY KEY AUTOINCREMENT CHECK ("id" = 1),
+            "userSystemRolesWhoMayCreateCourses" TEXT NOT NULL,
+            "latestVersion" TEXT NOT NULL
+          );
+        `);
         const administrationOptions = database.get<{
           userSystemRolesWhoMayCreateCourses: string;
-        }>(
-          sql`
-            SELECT "userSystemRolesWhoMayCreateCourses" FROM "administrationOptions"
-          `,
-        );
+        }>(sql`
+          SELECT
+            "userSystemRolesWhoMayCreateCourses"
+          FROM
+            "administrationOptions"
+        `);
         if (administrationOptions === undefined)
           throw new Error("Failed to find ‘administrationOptions’");
-        database.run(
-          sql`
-            INSERT INTO "new_administrationOptions" (
+        database.run(sql`
+          INSERT INTO
+            "new_administrationOptions" (
               "userSystemRolesWhoMayCreateCourses",
               "latestVersion"
             )
-            VALUES (
+          VALUES
+            (
               ${administrationOptions.userSystemRolesWhoMayCreateCourses},
               ${"THIS IS NO LONGER SUPPORTED SINCE 9.0.0"}
-          )
-        `,
-        );
-        database.execute(
-          sql`
-            DROP TABLE "administrationOptions";
-            ALTER TABLE "new_administrationOptions" RENAME TO "administrationOptions";
-          `,
-        );
+            )
+        `);
+        database.execute(sql`
+          DROP TABLE "administrationOptions";
+
+          ALTER TABLE "new_administrationOptions"
+          RENAME TO "administrationOptions";
+        `);
       },
 
       sql`
@@ -1412,15 +1723,21 @@ export default async (application: Application): Promise<void> => {
           "processNumber" INTEGER NULL,
           "liveUpdateAt" TEXT NULL
         );
+
         CREATE INDEX "liveConnectionsMetadataExpiresAtIndex" ON "liveConnectionsMetadata" ("expiresAt");
+
         CREATE INDEX "liveConnectionsMetadataNonceIndex" ON "liveConnectionsMetadata" ("nonce");
+
         CREATE INDEX "liveConnectionsMetadataURLIndex" ON "liveConnectionsMetadata" ("url");
+
         CREATE INDEX "liveConnectionsMetadataProcessNumberIndex" ON "liveConnectionsMetadata" ("processNumber");
+
         CREATE INDEX "liveConnectionsMetadataLiveUpdateAtIndex" ON "liveConnectionsMetadata" ("liveUpdateAt");
       `,
 
       sql`
         CREATE INDEX "sessionsTokenIndex" ON "sessions" ("token");
+
         CREATE INDEX "sessionsUserIndex" ON "sessions" ("user");
       `,
 
@@ -1428,13 +1745,15 @@ export default async (application: Application): Promise<void> => {
         for (const user of database.all<{
           id: number;
           avatar: string;
-        }>(
-          sql`
-            SELECT "id", "avatar"
-            FROM "users"
-            WHERE "avatar" IS NOT NULL
-          `,
-        )) {
+        }>(sql`
+          SELECT
+            "id",
+            "avatar"
+          FROM
+            "users"
+          WHERE
+            "avatar" IS NOT NULL
+        `)) {
           if (
             !user.avatar.startsWith(
               `https://${application.userConfiguration.hostname}/files/`,
@@ -1485,22 +1804,27 @@ export default async (application: Application): Promise<void> => {
             continue;
           }
 
-          database.run(
-            sql`
-              UPDATE "users"
-              SET "avatar" = ${`https://${
+          database.run(sql`
+            UPDATE "users"
+            SET
+              "avatar" = ${`https://${
                 application.userConfiguration.hostname
               }/files/${directory}/${encodeURIComponent(nameAvatar)}`}
-              WHERE "id" = ${user.id}
-            `,
-          );
+            WHERE
+              "id" = ${user.id}
+          `);
         }
       },
 
       sql`
-        ALTER TABLE "users" ADD COLUMN "preferContentEditorProgrammerModeAt" TEXT NULL;
-        ALTER TABLE "users" ADD COLUMN "preferContentEditorToolbarInCompactAt" TEXT NULL;
-        ALTER TABLE "users" ADD COLUMN "preferAnonymousAt" TEXT NULL;
+        ALTER TABLE "users"
+        ADD COLUMN "preferContentEditorProgrammerModeAt" TEXT NULL;
+
+        ALTER TABLE "users"
+        ADD COLUMN "preferContentEditorToolbarInCompactAt" TEXT NULL;
+
+        ALTER TABLE "users"
+        ADD COLUMN "preferAnonymousAt" TEXT NULL;
 
         CREATE TABLE "messageDrafts" (
           "id" INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -1514,20 +1838,18 @@ export default async (application: Application): Promise<void> => {
       `,
 
       (database) => {
-        database.execute(
-          sql`
-            CREATE TABLE "new_tags" (
-              "id" INTEGER PRIMARY KEY AUTOINCREMENT,
-              "createdAt" TEXT NOT NULL,
-              "course" INTEGER NOT NULL REFERENCES "courses" ON DELETE CASCADE,
-              "reference" TEXT NOT NULL,
-              "order" INTEGER NOT NULL,
-              "name" TEXT NOT NULL,
-              "staffOnlyAt" TEXT NULL,
-              UNIQUE ("course", "reference")
-            );
-          `,
-        );
+        database.execute(sql`
+          CREATE TABLE "new_tags" (
+            "id" INTEGER PRIMARY KEY AUTOINCREMENT,
+            "createdAt" TEXT NOT NULL,
+            "course" INTEGER NOT NULL REFERENCES "courses" ON DELETE CASCADE,
+            "reference" TEXT NOT NULL,
+            "order" INTEGER NOT NULL,
+            "name" TEXT NOT NULL,
+            "staffOnlyAt" TEXT NULL,
+            UNIQUE ("course", "reference")
+          );
+        `);
 
         let previousCourse = -1;
         let order = -1;
@@ -1538,25 +1860,24 @@ export default async (application: Application): Promise<void> => {
           reference: string;
           name: string;
           staffOnlyAt: string | null;
-        }>(
-          sql`
-            SELECT
-              "id",
-              "createdAt",
-              "course",
-              "reference",
-              "name",
-              "staffOnlyAt"
-            FROM "tags"
-            ORDER BY
-              "course" ASC,
-              "id" ASC
-          `,
-        )) {
+        }>(sql`
+          SELECT
+            "id",
+            "createdAt",
+            "course",
+            "reference",
+            "name",
+            "staffOnlyAt"
+          FROM
+            "tags"
+          ORDER BY
+            "course" ASC,
+            "id" ASC
+        `)) {
           if (previousCourse !== tag.course) order = 0;
-          database.run(
-            sql`
-              INSERT INTO "new_tags" (
+          database.run(sql`
+            INSERT INTO
+              "new_tags" (
                 "id",
                 "createdAt",
                 "course",
@@ -1565,7 +1886,8 @@ export default async (application: Application): Promise<void> => {
                 "name",
                 "staffOnlyAt"
               )
-              VALUES (
+            VALUES
+              (
                 ${tag.id},
                 ${tag.createdAt},
                 ${tag.course},
@@ -1574,95 +1896,91 @@ export default async (application: Application): Promise<void> => {
                 ${tag.name},
                 ${tag.staffOnlyAt}
               )
-            `,
-          );
+          `);
           previousCourse = tag.course;
           order++;
         }
 
-        database.execute(
-          sql`
-            DROP TABLE "tags";
-            ALTER TABLE "new_tags" RENAME TO "tags";
-            CREATE INDEX "tagsCourseIndex" ON "tags" ("course");
-          `,
-        );
+        database.execute(sql`
+          DROP TABLE "tags";
+
+          ALTER TABLE "new_tags"
+          RENAME TO "tags";
+
+          CREATE INDEX "tagsCourseIndex" ON "tags" ("course");
+        `);
       },
 
       (database) => {
-        database.execute(
-          sql`
-            CREATE TABLE "messagePolls" (
-              "id" INTEGER PRIMARY KEY AUTOINCREMENT,
-              "createdAt" TEXT NOT NULL,
-              "course" INTEGER NOT NULL REFERENCES "courses" ON DELETE CASCADE,
-              "reference" TEXT NOT NULL,
-              "authorEnrollment" INTEGER NULL REFERENCES "enrollments" ON DELETE SET NULL,
-              "multipleChoicesAt" TEXT NULL,
-              "closesAt" TEXT NULL,
-              UNIQUE ("course", "reference")
-            );
+        database.execute(sql`
+          CREATE TABLE "messagePolls" (
+            "id" INTEGER PRIMARY KEY AUTOINCREMENT,
+            "createdAt" TEXT NOT NULL,
+            "course" INTEGER NOT NULL REFERENCES "courses" ON DELETE CASCADE,
+            "reference" TEXT NOT NULL,
+            "authorEnrollment" INTEGER NULL REFERENCES "enrollments" ON DELETE SET NULL,
+            "multipleChoicesAt" TEXT NULL,
+            "closesAt" TEXT NULL,
+            UNIQUE ("course", "reference")
+          );
 
-            CREATE TABLE "messagePollOptions" (
-              "id" INTEGER PRIMARY KEY AUTOINCREMENT,
-              "createdAt" TEXT NOT NULL,
-              "messagePoll" INTEGER NOT NULL REFERENCES "messagePolls" ON DELETE CASCADE,
-              "reference" TEXT NOT NULL,
-              "order" INTEGER NOT NULL,
-              "contentSource" TEXT NOT NULL,
-              "contentPreprocessed" TEXT NOT NULL,
-              UNIQUE ("messagePoll", "reference")
-            );
+          CREATE TABLE "messagePollOptions" (
+            "id" INTEGER PRIMARY KEY AUTOINCREMENT,
+            "createdAt" TEXT NOT NULL,
+            "messagePoll" INTEGER NOT NULL REFERENCES "messagePolls" ON DELETE CASCADE,
+            "reference" TEXT NOT NULL,
+            "order" INTEGER NOT NULL,
+            "contentSource" TEXT NOT NULL,
+            "contentPreprocessed" TEXT NOT NULL,
+            UNIQUE ("messagePoll", "reference")
+          );
 
-            CREATE TABLE "messagePollVotes" (
-              "id" INTEGER PRIMARY KEY AUTOINCREMENT,
-              "createdAt" TEXT NOT NULL,
-              "messagePollOption" INTEGER NOT NULL REFERENCES "messagePollOptions" ON DELETE CASCADE,
-              "enrollment" INTEGER NULL REFERENCES "enrollments" ON DELETE SET NULL,
-              UNIQUE ("messagePollOption", "enrollment")
-            );
+          CREATE TABLE "messagePollVotes" (
+            "id" INTEGER PRIMARY KEY AUTOINCREMENT,
+            "createdAt" TEXT NOT NULL,
+            "messagePollOption" INTEGER NOT NULL REFERENCES "messagePollOptions" ON DELETE CASCADE,
+            "enrollment" INTEGER NULL REFERENCES "enrollments" ON DELETE SET NULL,
+            UNIQUE ("messagePollOption", "enrollment")
+          );
 
-            ALTER TABLE "courses" ADD COLUMN "studentsMayCreatePollsAt" TEXT NULL;
-          `,
-        );
-        database.run(
-          sql`
-            UPDATE "courses"
-            SET "studentsMayCreatePollsAt" = ${Temporal.Now.instant().toString()};
-          `,
-        );
+          ALTER TABLE "courses"
+          ADD COLUMN "studentsMayCreatePollsAt" TEXT NULL;
+        `);
+        database.run(sql`
+          UPDATE "courses"
+          SET
+            "studentsMayCreatePollsAt" = ${Temporal.Now.instant().toString()};
+        `);
       },
 
       (database) => {
-        database.execute(
-          sql`
-            CREATE TABLE "new_users" (
-              "id" INTEGER PRIMARY KEY AUTOINCREMENT,
-              "createdAt" TEXT NOT NULL,
-              "lastSeenOnlineAt" TEXT NOT NULL,
-              "reference" TEXT NOT NULL UNIQUE,
-              "email" TEXT NOT NULL UNIQUE COLLATE NOCASE,
-              "password" TEXT NOT NULL,
-              "emailVerifiedAt" TEXT NULL,
-              "name" TEXT NOT NULL,
-              "nameSearch" TEXT NOT NULL,
-              "avatar" TEXT NULL,
-              "avatarlessBackgroundColor" TEXT NOT NULL,
-              "biographySource" TEXT NULL,
-              "biographyPreprocessed" TEXT NULL,
-              "systemRole" TEXT NOT NULL,
-              "emailNotificationsForAllMessages" TEXT NOT NULL,
-              "emailNotificationsForAllMessagesDigestDeliveredAt" TEXT NULL,
-              "emailNotificationsForMentionsAt" TEXT NULL,
-              "emailNotificationsForMessagesInConversationsInWhichYouParticipatedAt" TEXT NULL,
-              "emailNotificationsForMessagesInConversationsYouStartedAt" TEXT NULL,
-              "preferContentEditorProgrammerModeAt" TEXT NULL,
-              "preferContentEditorToolbarInCompactAt" TEXT NULL,
-              "preferAnonymousAt" TEXT NULL,
-              "latestNewsVersion" TEXT NOT NULL
-            );
-          `,
-        );
+        database.execute(sql`
+          CREATE TABLE "new_users" (
+            "id" INTEGER PRIMARY KEY AUTOINCREMENT,
+            "createdAt" TEXT NOT NULL,
+            "lastSeenOnlineAt" TEXT NOT NULL,
+            "reference" TEXT NOT NULL UNIQUE,
+            "email" TEXT NOT NULL UNIQUE COLLATE NOCASE,
+            "password" TEXT NOT NULL,
+            "emailVerifiedAt" TEXT NULL,
+            "name" TEXT NOT NULL,
+            "nameSearch" TEXT NOT NULL,
+            "avatar" TEXT NULL,
+            "avatarlessBackgroundColor" TEXT NOT NULL,
+            "biographySource" TEXT NULL,
+            "biographyPreprocessed" TEXT NULL,
+            "systemRole" TEXT NOT NULL,
+            "emailNotificationsForAllMessages" TEXT NOT NULL,
+            "emailNotificationsForAllMessagesDigestDeliveredAt" TEXT NULL,
+            "emailNotificationsForMentionsAt" TEXT NULL,
+            "emailNotificationsForMessagesInConversationsInWhichYouParticipatedAt" TEXT NULL,
+            "emailNotificationsForMessagesInConversationsYouStartedAt" TEXT NULL,
+            "preferContentEditorProgrammerModeAt" TEXT NULL,
+            "preferContentEditorToolbarInCompactAt" TEXT NULL,
+            "preferAnonymousAt" TEXT NULL,
+            "latestNewsVersion" TEXT NOT NULL
+          );
+        `);
         for (const user of database.all<{
           id: number;
           createdAt: string;
@@ -1689,37 +2007,36 @@ export default async (application: Application): Promise<void> => {
           preferContentEditorProgrammerModeAt: string | null;
           preferContentEditorToolbarInCompactAt: string | null;
           preferAnonymousAt: string | null;
-        }>(
-          sql`
-            SELECT
-              "id",
-              "createdAt",
-              "lastSeenOnlineAt",
-              "reference",
-              "email",
-              "password",
-              "emailVerifiedAt",
-              "name",
-              "nameSearch",
-              "avatar",
-              "avatarlessBackgroundColor",
-              "biographySource",
-              "biographyPreprocessed",
-              "systemRole",
-              "emailNotificationsForAllMessages",
-              "emailNotificationsForAllMessagesDigestDeliveredAt",
-              "emailNotificationsForMentionsAt",
-              "emailNotificationsForMessagesInConversationsInWhichYouParticipatedAt",
-              "emailNotificationsForMessagesInConversationsYouStartedAt",
-              "preferContentEditorProgrammerModeAt",
-              "preferContentEditorToolbarInCompactAt",
-              "preferAnonymousAt"
-            FROM "users"
-          `,
-        ))
-          database.run(
-            sql`
-              INSERT INTO "new_users" (
+        }>(sql`
+          SELECT
+            "id",
+            "createdAt",
+            "lastSeenOnlineAt",
+            "reference",
+            "email",
+            "password",
+            "emailVerifiedAt",
+            "name",
+            "nameSearch",
+            "avatar",
+            "avatarlessBackgroundColor",
+            "biographySource",
+            "biographyPreprocessed",
+            "systemRole",
+            "emailNotificationsForAllMessages",
+            "emailNotificationsForAllMessagesDigestDeliveredAt",
+            "emailNotificationsForMentionsAt",
+            "emailNotificationsForMessagesInConversationsInWhichYouParticipatedAt",
+            "emailNotificationsForMessagesInConversationsYouStartedAt",
+            "preferContentEditorProgrammerModeAt",
+            "preferContentEditorToolbarInCompactAt",
+            "preferAnonymousAt"
+          FROM
+            "users"
+        `))
+          database.run(sql`
+            INSERT INTO
+              "new_users" (
                 "id",
                 "createdAt",
                 "lastSeenOnlineAt",
@@ -1744,7 +2061,8 @@ export default async (application: Application): Promise<void> => {
                 "preferAnonymousAt",
                 "latestNewsVersion"
               )
-              VALUES (
+            VALUES
+              (
                 ${user.id},
                 ${user.createdAt},
                 ${user.lastSeenOnlineAt},
@@ -1769,24 +2087,43 @@ export default async (application: Application): Promise<void> => {
                 ${user.preferAnonymousAt},
                 ${"6.0.10"}
               )
-            `,
-          );
-        database.execute(
-          sql`
-            DROP TABLE "users";
-            ALTER TABLE "new_users" RENAME TO "users";
-            CREATE TRIGGER "usersNameSearchIndexInsert" AFTER INSERT ON "users" BEGIN
-              INSERT INTO "usersNameSearchIndex" ("rowid", "nameSearch") VALUES ("new"."id", "new"."nameSearch");
-            END;
-            CREATE TRIGGER "usersNameSearchIndexUpdate" AFTER UPDATE ON "users" BEGIN
-              INSERT INTO "usersNameSearchIndex" ("usersNameSearchIndex", "rowid", "nameSearch") VALUES ('delete', "old"."id", "old"."nameSearch");
-              INSERT INTO "usersNameSearchIndex" ("rowid", "nameSearch") VALUES ("new"."id", "new"."nameSearch");
-            END;
-            CREATE TRIGGER "usersNameSearchIndexDelete" AFTER DELETE ON "users" BEGIN
-              INSERT INTO "usersNameSearchIndex" ("usersNameSearchIndex", "rowid", "nameSearch") VALUES ('delete', "old"."id", "old"."nameSearch");
-            END;
-          `,
-        );
+          `);
+        database.execute(sql`
+          DROP TABLE "users";
+
+          ALTER TABLE "new_users"
+          RENAME TO "users";
+
+          CREATE TRIGGER "usersNameSearchIndexInsert" AFTER INSERT ON "users" BEGIN
+          INSERT INTO
+            "usersNameSearchIndex" ("rowid", "nameSearch")
+          VALUES
+            ("new"."id", "new"."nameSearch");
+
+          END;
+
+          CREATE TRIGGER "usersNameSearchIndexUpdate" AFTER
+          UPDATE ON "users" BEGIN
+          INSERT INTO
+            "usersNameSearchIndex" ("usersNameSearchIndex", "rowid", "nameSearch")
+          VALUES
+            ('delete', "old"."id", "old"."nameSearch");
+
+          INSERT INTO
+            "usersNameSearchIndex" ("rowid", "nameSearch")
+          VALUES
+            ("new"."id", "new"."nameSearch");
+
+          END;
+
+          CREATE TRIGGER "usersNameSearchIndexDelete" AFTER DELETE ON "users" BEGIN
+          INSERT INTO
+            "usersNameSearchIndex" ("usersNameSearchIndex", "rowid", "nameSearch")
+          VALUES
+            ('delete', "old"."id", "old"."nameSearch");
+
+          END;
+        `);
       },
 
       sql`
@@ -1802,40 +2139,41 @@ export default async (application: Application): Promise<void> => {
 
         DELETE FROM "sessions";
 
-        ALTER TABLE "sessions" ADD COLUMN "samlIdentifier" TEXT NULL;
-        ALTER TABLE "sessions" ADD COLUMN "samlSessionIndex" TEXT NULL;
+        ALTER TABLE "sessions"
+        ADD COLUMN "samlIdentifier" TEXT NULL;
+
+        ALTER TABLE "sessions"
+        ADD COLUMN "samlSessionIndex" TEXT NULL;
       `,
 
       (database) => {
-        database.execute(
-          sql`
-            CREATE TABLE "new_users" (
-              "id" INTEGER PRIMARY KEY AUTOINCREMENT,
-              "createdAt" TEXT NOT NULL,
-              "lastSeenOnlineAt" TEXT NOT NULL,
-              "reference" TEXT NOT NULL UNIQUE,
-              "email" TEXT NOT NULL UNIQUE COLLATE NOCASE,
-              "password" TEXT NULL,
-              "emailVerifiedAt" TEXT NULL,
-              "name" TEXT NOT NULL,
-              "nameSearch" TEXT NOT NULL,
-              "avatar" TEXT NULL,
-              "avatarlessBackgroundColor" TEXT NOT NULL,
-              "biographySource" TEXT NULL,
-              "biographyPreprocessed" TEXT NULL,
-              "systemRole" TEXT NOT NULL,
-              "emailNotificationsForAllMessages" TEXT NOT NULL,
-              "emailNotificationsForAllMessagesDigestDeliveredAt" TEXT NULL,
-              "emailNotificationsForMentionsAt" TEXT NULL,
-              "emailNotificationsForMessagesInConversationsInWhichYouParticipatedAt" TEXT NULL,
-              "emailNotificationsForMessagesInConversationsYouStartedAt" TEXT NULL,
-              "preferContentEditorProgrammerModeAt" TEXT NULL,
-              "preferContentEditorToolbarInCompactAt" TEXT NULL,
-              "preferAnonymousAt" TEXT NULL,
-              "latestNewsVersion" TEXT NOT NULL
-            );
-          `,
-        );
+        database.execute(sql`
+          CREATE TABLE "new_users" (
+            "id" INTEGER PRIMARY KEY AUTOINCREMENT,
+            "createdAt" TEXT NOT NULL,
+            "lastSeenOnlineAt" TEXT NOT NULL,
+            "reference" TEXT NOT NULL UNIQUE,
+            "email" TEXT NOT NULL UNIQUE COLLATE NOCASE,
+            "password" TEXT NULL,
+            "emailVerifiedAt" TEXT NULL,
+            "name" TEXT NOT NULL,
+            "nameSearch" TEXT NOT NULL,
+            "avatar" TEXT NULL,
+            "avatarlessBackgroundColor" TEXT NOT NULL,
+            "biographySource" TEXT NULL,
+            "biographyPreprocessed" TEXT NULL,
+            "systemRole" TEXT NOT NULL,
+            "emailNotificationsForAllMessages" TEXT NOT NULL,
+            "emailNotificationsForAllMessagesDigestDeliveredAt" TEXT NULL,
+            "emailNotificationsForMentionsAt" TEXT NULL,
+            "emailNotificationsForMessagesInConversationsInWhichYouParticipatedAt" TEXT NULL,
+            "emailNotificationsForMessagesInConversationsYouStartedAt" TEXT NULL,
+            "preferContentEditorProgrammerModeAt" TEXT NULL,
+            "preferContentEditorToolbarInCompactAt" TEXT NULL,
+            "preferAnonymousAt" TEXT NULL,
+            "latestNewsVersion" TEXT NOT NULL
+          );
+        `);
         for (const user of database.all<{
           id: number;
           createdAt: string;
@@ -1863,38 +2201,37 @@ export default async (application: Application): Promise<void> => {
           preferContentEditorToolbarInCompactAt: string | null;
           preferAnonymousAt: string | null;
           latestNewsVersion: string;
-        }>(
-          sql`
-            SELECT
-              "id",
-              "createdAt",
-              "lastSeenOnlineAt",
-              "reference",
-              "email",
-              "password",
-              "emailVerifiedAt",
-              "name",
-              "nameSearch",
-              "avatar",
-              "avatarlessBackgroundColor",
-              "biographySource",
-              "biographyPreprocessed",
-              "systemRole",
-              "emailNotificationsForAllMessages",
-              "emailNotificationsForAllMessagesDigestDeliveredAt",
-              "emailNotificationsForMentionsAt",
-              "emailNotificationsForMessagesInConversationsInWhichYouParticipatedAt",
-              "emailNotificationsForMessagesInConversationsYouStartedAt",
-              "preferContentEditorProgrammerModeAt",
-              "preferContentEditorToolbarInCompactAt",
-              "preferAnonymousAt",
-              "latestNewsVersion"
-            FROM "users"
-          `,
-        ))
-          database.run(
-            sql`
-              INSERT INTO "new_users" (
+        }>(sql`
+          SELECT
+            "id",
+            "createdAt",
+            "lastSeenOnlineAt",
+            "reference",
+            "email",
+            "password",
+            "emailVerifiedAt",
+            "name",
+            "nameSearch",
+            "avatar",
+            "avatarlessBackgroundColor",
+            "biographySource",
+            "biographyPreprocessed",
+            "systemRole",
+            "emailNotificationsForAllMessages",
+            "emailNotificationsForAllMessagesDigestDeliveredAt",
+            "emailNotificationsForMentionsAt",
+            "emailNotificationsForMessagesInConversationsInWhichYouParticipatedAt",
+            "emailNotificationsForMessagesInConversationsYouStartedAt",
+            "preferContentEditorProgrammerModeAt",
+            "preferContentEditorToolbarInCompactAt",
+            "preferAnonymousAt",
+            "latestNewsVersion"
+          FROM
+            "users"
+        `))
+          database.run(sql`
+            INSERT INTO
+              "new_users" (
                 "id",
                 "createdAt",
                 "lastSeenOnlineAt",
@@ -1919,7 +2256,8 @@ export default async (application: Application): Promise<void> => {
                 "preferAnonymousAt",
                 "latestNewsVersion"
               )
-              VALUES (
+            VALUES
+              (
                 ${user.id},
                 ${user.createdAt},
                 ${user.lastSeenOnlineAt},
@@ -1944,49 +2282,67 @@ export default async (application: Application): Promise<void> => {
                 ${user.preferAnonymousAt},
                 ${user.latestNewsVersion}
               )
-            `,
-          );
-        database.execute(
-          sql`
-            DROP TABLE "users";
-            ALTER TABLE "new_users" RENAME TO "users";
-            CREATE TRIGGER "usersNameSearchIndexInsert" AFTER INSERT ON "users" BEGIN
-              INSERT INTO "usersNameSearchIndex" ("rowid", "nameSearch") VALUES ("new"."id", "new"."nameSearch");
-            END;
-            CREATE TRIGGER "usersNameSearchIndexUpdate" AFTER UPDATE ON "users" BEGIN
-              INSERT INTO "usersNameSearchIndex" ("usersNameSearchIndex", "rowid", "nameSearch") VALUES ('delete', "old"."id", "old"."nameSearch");
-              INSERT INTO "usersNameSearchIndex" ("rowid", "nameSearch") VALUES ("new"."id", "new"."nameSearch");
-            END;
-            CREATE TRIGGER "usersNameSearchIndexDelete" AFTER DELETE ON "users" BEGIN
-              INSERT INTO "usersNameSearchIndex" ("usersNameSearchIndex", "rowid", "nameSearch") VALUES ('delete', "old"."id", "old"."nameSearch");
-            END;
-          `,
-        );
+          `);
+        database.execute(sql`
+          DROP TABLE "users";
+
+          ALTER TABLE "new_users"
+          RENAME TO "users";
+
+          CREATE TRIGGER "usersNameSearchIndexInsert" AFTER INSERT ON "users" BEGIN
+          INSERT INTO
+            "usersNameSearchIndex" ("rowid", "nameSearch")
+          VALUES
+            ("new"."id", "new"."nameSearch");
+
+          END;
+
+          CREATE TRIGGER "usersNameSearchIndexUpdate" AFTER
+          UPDATE ON "users" BEGIN
+          INSERT INTO
+            "usersNameSearchIndex" ("usersNameSearchIndex", "rowid", "nameSearch")
+          VALUES
+            ('delete', "old"."id", "old"."nameSearch");
+
+          INSERT INTO
+            "usersNameSearchIndex" ("rowid", "nameSearch")
+          VALUES
+            ("new"."id", "new"."nameSearch");
+
+          END;
+
+          CREATE TRIGGER "usersNameSearchIndexDelete" AFTER DELETE ON "users" BEGIN
+          INSERT INTO
+            "usersNameSearchIndex" ("usersNameSearchIndex", "rowid", "nameSearch")
+          VALUES
+            ('delete', "old"."id", "old"."nameSearch");
+
+          END;
+        `);
       },
 
       sql`
-        ALTER TABLE "messageDrafts" DROP COLUMN "answerAt";
+        ALTER TABLE "messageDrafts"
+        DROP COLUMN "answerAt";
       `,
 
       (database) => {
-        database.execute(
-          sql`
-            CREATE TABLE "new_messages" (
-              "id" INTEGER PRIMARY KEY AUTOINCREMENT,
-              "createdAt" TEXT NOT NULL,
-              "updatedAt" TEXT NULL,
-              "conversation" INTEGER NOT NULL REFERENCES "conversations" ON DELETE CASCADE,
-              "reference" TEXT NOT NULL,
-              "authorEnrollment" INTEGER NULL REFERENCES "enrollments" ON DELETE SET NULL,
-              "anonymousAt" TEXT NULL,
-              "type" TEXT NOT NULL,
-              "contentSource" TEXT NOT NULL,
-              "contentPreprocessed" TEXT NOT NULL,
-              "contentSearch" TEXT NOT NULL,
-              UNIQUE ("conversation", "reference")
-            );
-          `,
-        );
+        database.execute(sql`
+          CREATE TABLE "new_messages" (
+            "id" INTEGER PRIMARY KEY AUTOINCREMENT,
+            "createdAt" TEXT NOT NULL,
+            "updatedAt" TEXT NULL,
+            "conversation" INTEGER NOT NULL REFERENCES "conversations" ON DELETE CASCADE,
+            "reference" TEXT NOT NULL,
+            "authorEnrollment" INTEGER NULL REFERENCES "enrollments" ON DELETE SET NULL,
+            "anonymousAt" TEXT NULL,
+            "type" TEXT NOT NULL,
+            "contentSource" TEXT NOT NULL,
+            "contentPreprocessed" TEXT NOT NULL,
+            "contentSearch" TEXT NOT NULL,
+            UNIQUE ("conversation", "reference")
+          );
+        `);
 
         for (const message of database.all<{
           id: number;
@@ -2000,26 +2356,25 @@ export default async (application: Application): Promise<void> => {
           contentSource: string;
           contentPreprocessed: string;
           contentSearch: string;
-        }>(
-          sql`
-            SELECT
-              "id",
-              "createdAt",
-              "updatedAt",
-              "conversation",
-              "reference",
-              "authorEnrollment",
-              "anonymousAt",
-              "answerAt",
-              "contentSource",
-              "contentPreprocessed",
-              "contentSearch"
-            FROM "messages"
-          `,
-        ))
-          database.run(
-            sql`
-              INSERT INTO "new_messages" (
+        }>(sql`
+          SELECT
+            "id",
+            "createdAt",
+            "updatedAt",
+            "conversation",
+            "reference",
+            "authorEnrollment",
+            "anonymousAt",
+            "answerAt",
+            "contentSource",
+            "contentPreprocessed",
+            "contentSearch"
+          FROM
+            "messages"
+        `))
+          database.run(sql`
+            INSERT INTO
+              "new_messages" (
                 "id",
                 "createdAt",
                 "updatedAt",
@@ -2032,7 +2387,8 @@ export default async (application: Application): Promise<void> => {
                 "contentPreprocessed",
                 "contentSearch"
               )
-              VALUES (
+            VALUES
+              (
                 ${message.id},
                 ${message.createdAt},
                 ${message.updatedAt},
@@ -2045,83 +2401,182 @@ export default async (application: Application): Promise<void> => {
                 ${message.contentPreprocessed},
                 ${message.contentSearch}
               )
-            `,
-          );
+          `);
 
-        database.execute(
-          sql`
-            DROP TABLE "messages";
+        database.execute(sql`
+          DROP TABLE "messages";
 
-            ALTER TABLE "new_messages" RENAME TO "messages";
+          ALTER TABLE "new_messages"
+          RENAME TO "messages";
 
-            CREATE INDEX "messagesConversationIndex" ON "messages" ("conversation");
-            CREATE INDEX "messagesTypeIndex" ON "messages" ("type");
+          CREATE INDEX "messagesConversationIndex" ON "messages" ("conversation");
 
-            CREATE TRIGGER "messagesReferenceIndexInsert" AFTER INSERT ON "messages" BEGIN
-              INSERT INTO "messagesReferenceIndex" ("rowid", "reference") VALUES ("new"."id", "new"."reference");
-            END;
-            CREATE TRIGGER "messagesReferenceIndexUpdate" AFTER UPDATE ON "messages" BEGIN
-              INSERT INTO "messagesReferenceIndex" ("messagesReferenceIndex", "rowid", "reference") VALUES ('delete', "old"."id", "old"."reference");
-              INSERT INTO "messagesReferenceIndex" ("rowid", "reference") VALUES ("new"."id", "new"."reference");
-            END;
-            CREATE TRIGGER "messagesReferenceIndexDelete" AFTER DELETE ON "messages" BEGIN
-              INSERT INTO "messagesReferenceIndex" ("messagesReferenceIndex", "rowid", "reference") VALUES ('delete', "old"."id", "old"."reference");
-            END;
+          CREATE INDEX "messagesTypeIndex" ON "messages" ("type");
 
-            CREATE TRIGGER "messagesContentSearchIndexInsert" AFTER INSERT ON "messages" BEGIN
-              INSERT INTO "messagesContentSearchIndex" ("rowid", "contentSearch") VALUES ("new"."id", "new"."contentSearch");
-            END;
-            CREATE TRIGGER "messagesContentSearchIndexUpdate" AFTER UPDATE ON "messages" BEGIN
-              INSERT INTO "messagesContentSearchIndex" ("messagesContentSearchIndex", "rowid", "contentSearch") VALUES ('delete', "old"."id", "old"."contentSearch");
-              INSERT INTO "messagesContentSearchIndex" ("rowid", "contentSearch") VALUES ("new"."id", "new"."contentSearch");
-            END;
-            CREATE TRIGGER "messagesContentSearchIndexDelete" AFTER DELETE ON "messages" BEGIN
-              INSERT INTO "messagesContentSearchIndex" ("messagesContentSearchIndex", "rowid", "contentSearch") VALUES ('delete', "old"."id", "old"."contentSearch");
-            END;
-          `,
-        );
+          CREATE TRIGGER "messagesReferenceIndexInsert" AFTER INSERT ON "messages" BEGIN
+          INSERT INTO
+            "messagesReferenceIndex" ("rowid", "reference")
+          VALUES
+            ("new"."id", "new"."reference");
+
+          END;
+
+          CREATE TRIGGER "messagesReferenceIndexUpdate" AFTER
+          UPDATE ON "messages" BEGIN
+          INSERT INTO
+            "messagesReferenceIndex" ("messagesReferenceIndex", "rowid", "reference")
+          VALUES
+            ('delete', "old"."id", "old"."reference");
+
+          INSERT INTO
+            "messagesReferenceIndex" ("rowid", "reference")
+          VALUES
+            ("new"."id", "new"."reference");
+
+          END;
+
+          CREATE TRIGGER "messagesReferenceIndexDelete" AFTER DELETE ON "messages" BEGIN
+          INSERT INTO
+            "messagesReferenceIndex" ("messagesReferenceIndex", "rowid", "reference")
+          VALUES
+            ('delete', "old"."id", "old"."reference");
+
+          END;
+
+          CREATE TRIGGER "messagesContentSearchIndexInsert" AFTER INSERT ON "messages" BEGIN
+          INSERT INTO
+            "messagesContentSearchIndex" ("rowid", "contentSearch")
+          VALUES
+            ("new"."id", "new"."contentSearch");
+
+          END;
+
+          CREATE TRIGGER "messagesContentSearchIndexUpdate" AFTER
+          UPDATE ON "messages" BEGIN
+          INSERT INTO
+            "messagesContentSearchIndex" (
+              "messagesContentSearchIndex",
+              "rowid",
+              "contentSearch"
+            )
+          VALUES
+            ('delete', "old"."id", "old"."contentSearch");
+
+          INSERT INTO
+            "messagesContentSearchIndex" ("rowid", "contentSearch")
+          VALUES
+            ("new"."id", "new"."contentSearch");
+
+          END;
+
+          CREATE TRIGGER "messagesContentSearchIndexDelete" AFTER DELETE ON "messages" BEGIN
+          INSERT INTO
+            "messagesContentSearchIndex" (
+              "messagesContentSearchIndex",
+              "rowid",
+              "contentSearch"
+            )
+          VALUES
+            ('delete', "old"."id", "old"."contentSearch");
+
+          END;
+        `);
       },
 
       sql`
-        ALTER TABLE "users" ADD COLUMN "mostRecentlyVisitedEnrollment" INTEGER NULL REFERENCES "enrollments" ON DELETE SET NULL;
-        ALTER TABLE "enrollments" ADD COLUMN "mostRecentlyVisitedConversation" INTEGER NULL REFERENCES "conversations" ON DELETE SET NULL;
+        ALTER TABLE "users"
+        ADD COLUMN "mostRecentlyVisitedEnrollment" INTEGER NULL REFERENCES "enrollments" ON DELETE SET NULL;
+
+        ALTER TABLE "enrollments"
+        ADD COLUMN "mostRecentlyVisitedConversation" INTEGER NULL REFERENCES "conversations" ON DELETE SET NULL;
       `,
 
       async (database) => {
-        database.execute(
-          sql`
-            DROP TABLE "conversationDrafts";
+        database.execute(sql`
+          DROP TABLE "conversationDrafts";
 
-            UPDATE "enrollments" SET "courseRole" = 'course-staff' WHERE "courseRole" = 'staff';
-            UPDATE "conversations" SET "participants" = 'course-staff' WHERE "participants" = 'staff';
-            UPDATE "messages" SET "type" = 'course-staff-whisper' WHERE "type" = 'staff-whisper';
-            ALTER TABLE "tags" RENAME COLUMN "staffOnlyAt" TO "courseStaffOnlyAt";
+          UPDATE "enrollments"
+          SET
+            "courseRole" = 'course-staff'
+          WHERE
+            "courseRole" = 'staff';
 
-            ALTER TABLE "enrollments" RENAME TO "courseParticipants";
-            DROP INDEX "enrollmentsUserIndex";
-            CREATE INDEX "courseParticipantsUserIndex" ON "courseParticipants" ("user");
-            DROP INDEX "enrollmentsCourseIndex";
-            CREATE INDEX "courseParticipantsCourseIndex" ON "courseParticipants" ("course");
-            ALTER TABLE "readings" RENAME COLUMN "enrollment" TO "courseParticipant";
-            ALTER TABLE "emailNotificationDeliveries" RENAME COLUMN "enrollment" TO "courseParticipant";
-            ALTER TABLE "endorsements" RENAME COLUMN "enrollment" TO "courseParticipant";
-            ALTER TABLE "likes" RENAME COLUMN "enrollment" TO "courseParticipant";
-            ALTER TABLE "emailNotificationDigestMessages" RENAME COLUMN "enrollment" TO "courseParticipant";
-            DROP INDEX "emailNotificationDigestMessagesEnrollmentIndex";
-            CREATE INDEX "emailNotificationDigestMessagesCourseParticipantIndex" ON "emailNotificationDigestMessages" ("courseParticipant");
-            ALTER TABLE "conversations" RENAME COLUMN "authorEnrollment" TO "authorCourseParticipant";
-            ALTER TABLE "conversationSelectedParticipants" RENAME COLUMN "enrollment" TO "courseParticipant";
-            DROP INDEX "conversationSelectedParticipantsEnrollmentIndex";
-            CREATE INDEX "conversationSelectedParticipantsCourseParticipantIndex" ON "conversationSelectedParticipants" ("courseParticipant");
-            ALTER TABLE "messageDrafts" RENAME COLUMN "authorEnrollment" TO "authorCourseParticipant";
-            ALTER TABLE "messagePolls" RENAME COLUMN "authorEnrollment" TO "authorCourseParticipant";
-            ALTER TABLE "messagePollVotes" RENAME COLUMN "enrollment" TO "courseParticipant";
-            ALTER TABLE "users" RENAME COLUMN "mostRecentlyVisitedEnrollment" TO "mostRecentlyVisitedCourseParticipant";
-            ALTER TABLE "messages" RENAME COLUMN "authorEnrollment" TO "authorCourseParticipant";
+          UPDATE "conversations"
+          SET
+            "participants" = 'course-staff'
+          WHERE
+            "participants" = 'staff';
 
-            UPDATE "conversations" SET "participants" = 'selected-participants' WHERE "participants" = 'selected-people';
-          `,
-        );
+          UPDATE "messages"
+          SET
+            "type" = 'course-staff-whisper'
+          WHERE
+            "type" = 'staff-whisper';
+
+          ALTER TABLE "tags"
+          RENAME COLUMN "staffOnlyAt" TO "courseStaffOnlyAt";
+
+          ALTER TABLE "enrollments"
+          RENAME TO "courseParticipants";
+
+          DROP INDEX "enrollmentsUserIndex";
+
+          CREATE INDEX "courseParticipantsUserIndex" ON "courseParticipants" ("user");
+
+          DROP INDEX "enrollmentsCourseIndex";
+
+          CREATE INDEX "courseParticipantsCourseIndex" ON "courseParticipants" ("course");
+
+          ALTER TABLE "readings"
+          RENAME COLUMN "enrollment" TO "courseParticipant";
+
+          ALTER TABLE "emailNotificationDeliveries"
+          RENAME COLUMN "enrollment" TO "courseParticipant";
+
+          ALTER TABLE "endorsements"
+          RENAME COLUMN "enrollment" TO "courseParticipant";
+
+          ALTER TABLE "likes"
+          RENAME COLUMN "enrollment" TO "courseParticipant";
+
+          ALTER TABLE "emailNotificationDigestMessages"
+          RENAME COLUMN "enrollment" TO "courseParticipant";
+
+          DROP INDEX "emailNotificationDigestMessagesEnrollmentIndex";
+
+          CREATE INDEX "emailNotificationDigestMessagesCourseParticipantIndex" ON "emailNotificationDigestMessages" ("courseParticipant");
+
+          ALTER TABLE "conversations"
+          RENAME COLUMN "authorEnrollment" TO "authorCourseParticipant";
+
+          ALTER TABLE "conversationSelectedParticipants"
+          RENAME COLUMN "enrollment" TO "courseParticipant";
+
+          DROP INDEX "conversationSelectedParticipantsEnrollmentIndex";
+
+          CREATE INDEX "conversationSelectedParticipantsCourseParticipantIndex" ON "conversationSelectedParticipants" ("courseParticipant");
+
+          ALTER TABLE "messageDrafts"
+          RENAME COLUMN "authorEnrollment" TO "authorCourseParticipant";
+
+          ALTER TABLE "messagePolls"
+          RENAME COLUMN "authorEnrollment" TO "authorCourseParticipant";
+
+          ALTER TABLE "messagePollVotes"
+          RENAME COLUMN "enrollment" TO "courseParticipant";
+
+          ALTER TABLE "users"
+          RENAME COLUMN "mostRecentlyVisitedEnrollment" TO "mostRecentlyVisitedCourseParticipant";
+
+          ALTER TABLE "messages"
+          RENAME COLUMN "authorEnrollment" TO "authorCourseParticipant";
+
+          UPDATE "conversations"
+          SET
+            "participants" = 'selected-participants'
+          WHERE
+            "participants" = 'selected-people';
+        `);
 
         const contentPreprocessed = (contentSource: string) => ({
           contentPreprocessed: "This became obsolete in version 9.0.0.",
@@ -2131,104 +2586,118 @@ export default async (application: Application): Promise<void> => {
         for (const message of database.all<{
           id: number;
           contentSource: string;
-        }>(
-          sql`
-            SELECT "id", "contentSource" FROM "messages"
-          `,
-        )) {
+        }>(sql`
+          SELECT
+            "id",
+            "contentSource"
+          FROM
+            "messages"
+        `)) {
           const messageContentSource = message.contentSource.replaceAll(
             /(?<=^|\s)@staff(?=[^a-z0-9-]|$)/gi,
             "@course-staff",
           );
           const messageContentPreprocessed =
             contentPreprocessed(messageContentSource);
-          database.run(
-            sql`
-              UPDATE "messages"
-              SET
-                "contentSource" = ${messageContentSource},
-                "contentPreprocessed" = ${messageContentPreprocessed.contentPreprocessed},
-                "contentSearch" = ${messageContentPreprocessed.contentSearch}
-              WHERE "id" = ${message.id}
-            `,
-          );
+          database.run(sql`
+            UPDATE "messages"
+            SET
+              "contentSource" = ${messageContentSource},
+              "contentPreprocessed" = ${messageContentPreprocessed.contentPreprocessed},
+              "contentSearch" = ${messageContentPreprocessed.contentSearch}
+            WHERE
+              "id" = ${message.id}
+          `);
         }
       },
 
       sql`
-        ALTER TABLE "sessions" ADD COLUMN "samlNameID" TEXT NULL;
-        DELETE FROM "sessions" WHERE "samlIdentifier" IS NOT NULL;
+        ALTER TABLE "sessions"
+        ADD COLUMN "samlNameID" TEXT NULL;
+
+        DELETE FROM "sessions"
+        WHERE
+          "samlIdentifier" IS NOT NULL;
       `,
 
       sql`
-        UPDATE "invitations" SET "courseRole" = 'course-staff' WHERE "courseRole" = 'staff';
+        UPDATE "invitations"
+        SET
+          "courseRole" = 'course-staff'
+        WHERE
+          "courseRole" = 'staff';
       `,
 
       async (database) => {
-        database.execute(
-          sql`
-            CREATE TABLE "new_administrationOptions" (
-              "id" INTEGER PRIMARY KEY AUTOINCREMENT CHECK ("id" = 1),
-              "latestVersion" TEXT NOT NULL,
-              "privateKey" TEXT NOT NULL,
-              "certificate" TEXT NOT NULL,
-              "userSystemRolesWhoMayCreateCourses" TEXT NOT NULL
-            );
-          `,
-        );
+        database.execute(sql`
+          CREATE TABLE "new_administrationOptions" (
+            "id" INTEGER PRIMARY KEY AUTOINCREMENT CHECK ("id" = 1),
+            "latestVersion" TEXT NOT NULL,
+            "privateKey" TEXT NOT NULL,
+            "certificate" TEXT NOT NULL,
+            "userSystemRolesWhoMayCreateCourses" TEXT NOT NULL
+          );
+        `);
         const administrationOptions =
           database.get<{
             userSystemRolesWhoMayCreateCourses: string;
             latestVersion: string;
-          }>(
-            sql`
-              SELECT
-                "userSystemRolesWhoMayCreateCourses",
-                "latestVersion"
-              FROM "administrationOptions"
-            `,
-          ) ??
+          }>(sql`
+            SELECT
+              "userSystemRolesWhoMayCreateCourses",
+              "latestVersion"
+            FROM
+              "administrationOptions"
+          `) ??
           (() => {
             throw new Error("Failed to get ‘administrationOptions’.");
           })();
-        database.run(
-          sql`
-            INSERT INTO "new_administrationOptions" (
+        database.run(sql`
+          INSERT INTO
+            "new_administrationOptions" (
               "latestVersion",
               "privateKey",
               "certificate",
               "userSystemRolesWhoMayCreateCourses"
             )
-            VALUES (
+          VALUES
+            (
               ${administrationOptions.latestVersion},
               ${"REMOVED IN VERSION 10.2.0"},
               ${"REMOVED IN VERSION 10.2.0"},
               ${administrationOptions.userSystemRolesWhoMayCreateCourses}
             )
-          `,
-        );
-        database.execute(
-          sql`
-            DROP TABLE "administrationOptions";
-            ALTER TABLE "new_administrationOptions" RENAME TO "administrationOptions";
-          `,
-        );
+        `);
+        database.execute(sql`
+          DROP TABLE "administrationOptions";
+
+          ALTER TABLE "new_administrationOptions"
+          RENAME TO "administrationOptions";
+        `);
       },
 
       sql`
-        ALTER TABLE "courses" ADD COLUMN "aiTeachingAssistantAPIKey" TEXT NULL;
+        ALTER TABLE "courses"
+        ADD COLUMN "aiTeachingAssistantAPIKey" TEXT NULL;
       `,
 
       sql`
         CREATE INDEX "sendEmailJobsCreatedAtIndex" ON "sendEmailJobs" ("createdAt");
+
         DROP INDEX "sendEmailJobsExpiresAtIndex";
-        ALTER TABLE "sendEmailJobs" DROP COLUMN "expiresAt";
+
+        ALTER TABLE "sendEmailJobs"
+        DROP COLUMN "expiresAt";
 
         CREATE INDEX "emailNotificationMessageJobsCreatedAtIndex" ON "emailNotificationMessageJobs" ("createdAt");
+
         DROP INDEX "emailNotificationMessageJobsExpiresAtIndex";
-        ALTER TABLE "emailNotificationMessageJobs" DROP COLUMN "expiresAt";
+
+        ALTER TABLE "emailNotificationMessageJobs"
+        DROP COLUMN "expiresAt";
 
         DROP TABLE "liveConnectionsMetadata";
+
         CREATE TABLE "liveConnectionsMetadata" (
           "id" INTEGER PRIMARY KEY AUTOINCREMENT,
           "createdAt" TEXT NOT NULL,
@@ -2237,273 +2706,398 @@ export default async (application: Application): Promise<void> => {
           "processNumber" INTEGER NULL,
           "liveUpdateAt" TEXT NULL
         );
+
         CREATE INDEX "liveConnectionsMetadataCreatedAtIndex" ON "liveConnectionsMetadata" ("createdAt");
+
         CREATE INDEX "liveConnectionsMetadataNonceIndex" ON "liveConnectionsMetadata" ("nonce");
+
         CREATE INDEX "liveConnectionsMetadataURLIndex" ON "liveConnectionsMetadata" ("url");
+
         CREATE INDEX "liveConnectionsMetadataProcessNumberIndex" ON "liveConnectionsMetadata" ("processNumber");
+
         CREATE INDEX "liveConnectionsMetadataLiveUpdateAtIndex" ON "liveConnectionsMetadata" ("liveUpdateAt");
       `,
 
       sql`
-        ALTER TABLE "users" ADD COLUMN "agreedToAITeachingAssistantAt" TEXT NULL;
-        ALTER TABLE "conversations" ADD COLUMN "aiTeachingAssistantChatId" TEXT NULL;
-        ALTER TABLE "messages" ADD COLUMN "authorAITeachingAssistantAt" TEXT NULL;
+        ALTER TABLE "users"
+        ADD COLUMN "agreedToAITeachingAssistantAt" TEXT NULL;
+
+        ALTER TABLE "conversations"
+        ADD COLUMN "aiTeachingAssistantChatId" TEXT NULL;
+
+        ALTER TABLE "messages"
+        ADD COLUMN "authorAITeachingAssistantAt" TEXT NULL;
       `,
 
       async (database) => {
-        database.execute(
-          sql`
-            drop trigger "conversationsReferenceIndexDelete";
-            drop trigger "conversationsReferenceIndexInsert";
-            drop trigger "conversationsReferenceIndexUpdate";
-            drop trigger "conversationsTitleSearchIndexDelete";
-            drop trigger "conversationsTitleSearchIndexInsert";
-            drop trigger "conversationsTitleSearchIndexUpdate";
-            drop trigger "usersNameSearchIndexDelete";
-            drop trigger "usersNameSearchIndexInsert";
-            drop trigger "usersNameSearchIndexUpdate";
-            drop trigger "messagesContentSearchIndexDelete";
-            drop trigger "messagesContentSearchIndexInsert";
-            drop trigger "messagesContentSearchIndexUpdate";
-            drop trigger "messagesReferenceIndexDelete";
-            drop trigger "messagesReferenceIndexInsert";
-            drop trigger "messagesReferenceIndexUpdate";
-            
-            drop table "conversationsReferenceIndex";
-            drop table "conversationsTitleSearchIndex";
-            drop table "messagesContentSearchIndex";
-            drop table "messagesReferenceIndex";
-            drop table "usersNameSearchIndex";
-            drop table "sendEmailJobs";
-            drop table "emailNotificationMessageJobs";
-            drop table "emailNotificationDigestJobs";
-            drop table "emailNotificationDigestMessages";
-            drop table "emailVerifications";
-            drop table "passwordResets";
-            drop table "liveConnectionsMetadata";
-            drop table "flashes";
-            drop table "samlCache";
-            drop table "emailNotificationDeliveries";
-            
-            alter table "administrationOptions" rename to "old_administrationOptions";
-            alter table "conversations" rename to "old_conversations";
-            alter table "conversationSelectedParticipants" rename to "old_conversationSelectedParticipants";
-            alter table "courseParticipants" rename to "old_courseParticipants";
-            alter table "courses" rename to "old_courses";
-            alter table "endorsements" rename to "old_endorsements";
-            alter table "invitations" rename to "old_invitations";
-            alter table "likes" rename to "old_likes";
-            alter table "messageDrafts" rename to "old_messageDrafts";
-            alter table "messagePollOptions" rename to "old_messagePollOptions";
-            alter table "messagePolls" rename to "old_messagePolls";
-            alter table "messagePollVotes" rename to "old_messagePollVotes";
-            alter table "messages" rename to "old_messages";
-            alter table "readings" rename to "old_readings";
-            alter table "sessions" rename to "old_sessions";
-            alter table "taggings" rename to "old_taggings";
-            alter table "tags" rename to "old_tags";
-            alter table "users" rename to "old_users";
-            
-            create table "systemOptions" (
-              "id" integer primary key autoincrement,
-              "privateKey" text not null,
-              "certificate" text not null,
-              "userRolesWhoMayCreateCourses" text not null
-            ) strict;
-            
-            create table "users" (
-              "id" integer primary key autoincrement,
-              "publicId" text not null unique,
-              "name" text not null,
-              "email" text not null unique,
-              "emailVerificationEmail" text null,
-              "emailVerificationNonce" text null unique,
-              "emailVerificationCreatedAt" text null,
-              "password" text null,
-              "passwordResetNonce" text null unique,
-              "passwordResetCreatedAt" text null,
-              "twoFactorAuthenticationEnabled" integer not null,
-              "twoFactorAuthenticationSecret" text null,
-              "twoFactorAuthenticationRecoveryCodes" text null,
-              "avatarColor" text not null,
-              "avatarImage" text null,
-              "userRole" text not null,
-              "lastSeenOnlineAt" text not null,
-              "darkMode" text not null,
-              "sidebarWidth" integer not null,
-              "emailNotificationsForAllMessages" integer not null,
-              "emailNotificationsForMessagesIncludingAMention" integer not null,
-              "emailNotificationsForMessagesInConversationsInWhichYouParticipated" integer not null,
-              "emailNotificationsForMessagesInConversationsThatYouStarted" integer not null,
-              "userAnonymityPreferred" text not null,
-              "mostRecentlyVisitedCourseParticipation" integer null references "courseParticipations"
-            ) strict;
-            create index "index_users_mostRecentlyVisitedCourseParticipation" on "users" ("mostRecentlyVisitedCourseParticipation");
-            
-            create table "userSessions" (
-              "id" integer primary key autoincrement,
-              "publicId" text not null unique,
-              "user" integer not null references "users",
-              "createdAt" text not null,
-              "needsTwoFactorAuthentication" integer not null,
-              "samlIdentifier" text null,
-              "samlProfile" text null
-            ) strict;
-            create index "index_userSessions_user" on "userSessions" ("user");
-            create index "index_userSessions_createdAt" on "userSessions" ("createdAt");
-            
-            create table "courses" (
-              "id" integer primary key autoincrement,
-              "publicId" text not null unique,
-              "name" text not null,
-              "information" text null,
-              "invitationLinkCourseParticipationRoleInstructorsEnabled" integer not null,
-              "invitationLinkCourseParticipationRoleInstructorsToken" text not null unique,
-              "invitationLinkCourseParticipationRoleStudentsEnabled" integer not null,
-              "invitationLinkCourseParticipationRoleStudentsToken" text not null unique,
-              "courseConversationRequiresTagging" integer not null,
-              "courseParticipationRoleStudentsAnonymityAllowed" text not null,
-              "courseParticipationRoleStudentsMayAttachFileOrImagesToCourseConversationMessageContent" integer not null,
-              "courseState" text not null,
-              "courseConversationsNextPublicId" integer not null
-            ) strict;
-            
-            create table "coursePendingInvitationEmails" (
-              "id" integer primary key autoincrement,
-              "publicId" text not null unique,
-              "course" integer not null references "courses",
-              "email" text not null,
-              "courseParticipationRole" text not null,
-              unique ("course", "email")
-            ) strict;
-            
-            create table "courseParticipations" (
-              "id" integer primary key autoincrement,
-              "publicId" text not null unique,
-              "user" integer not null references "users",
-              "course" integer not null references "courses",
-              "courseParticipationRole" text not null,
-              "decorationColor" text not null,
-              "mostRecentlyVisitedCourseConversation" integer null references "courseConversations",
-              unique ("user", "course")
-            ) strict;
-            create index "index_courseParticipations_mostRecentlyVisitedCourseConversation" on "courseParticipations" ("mostRecentlyVisitedCourseConversation");
+        database.execute(sql`
+          drop trigger "conversationsReferenceIndexDelete";
 
-            create table "courseConversationsTags" (
-              "id" integer primary key autoincrement,
-              "publicId" text not null unique,
-              "course" integer not null references "courses",
-              "order" integer not null,
-              "name" text not null,
-              "privateToCourseParticipationRoleInstructors" integer not null
-            ) strict;
-            create index "index_courseConversationsTags_course" on "courseConversationsTags" ("course");
-            
-            create table "courseConversations" (
-              "id" integer primary key autoincrement,
-              "publicId" text not null,
-              "course" integer not null references "courses",
-              "courseConversationType" text not null,
-              "questionResolved" integer not null,
-              "courseConversationVisibility" text not null,
-              "pinned" integer not null,
-              "title" text not null,
-              "titleSearch" text not null,
-              unique ("publicId", "course")
-            ) strict;
-            create index "index_courseConversations_courseConversationType" on "courseConversations" ("courseConversationType");
-            create index "index_courseConversations_questionResolved" on "courseConversations" ("questionResolved");
-            create index "index_courseConversations_pinned" on "courseConversations" ("pinned");
-            create virtual table "search_courseConversations_titleSearch" using fts5(
-              "titleSearch",
-              content = "courseConversations",
-              content_rowid = "id",
-              prefix = '1 2 3'
-            );
-            create trigger "search_courseConversations_titleSearch_insert" after insert on "courseConversations" begin
-              insert into "search_courseConversations_titleSearch" ("rowid", "titleSearch") values ("new"."id", "new"."titleSearch");
-            end;
-            create trigger "search_courseConversations_titleSearch_update" after update on "courseConversations" begin
-              update "search_courseConversations_titleSearch" set "titleSearch" = "new"."titleSearch" where "rowid" = "old"."id";
-            end;
-            create trigger "search_courseConversations_titleSearch_delete" after delete on "courseConversations" begin
-              delete from "search_courseConversations_titleSearch" where "rowid" = "old"."id";
-            end;
-            
-            create table "courseConversationParticipations" (
-              "id" integer primary key autoincrement,
-              "courseConversation" integer not null references "courseConversations",
-              "courseParticipation" integer not null references "courseParticipations",
-              unique ("courseConversation", "courseParticipation")
-            ) strict;
-            
-            create table "courseConversationTaggings" (
-              "id" integer primary key autoincrement,
-              "courseConversation" integer not null references "courseConversations",
-              "courseConversationsTag" integer not null references "courseConversationsTags",
-              unique ("courseConversation", "courseConversationsTag")
-            ) strict;
-            
-            create table "courseConversationMessageDrafts" (
-              "id" integer primary key autoincrement,
-              "courseConversation" integer not null references "courseConversations",
-              "createdByCourseParticipation" integer not null references "courseParticipations",
-              "createdAt" text not null,
-              "courseConversationMessageType" text not null,
-              "courseConversationMessageVisibility" text not null,
-              "courseConversationMessageAnonymity" text not null,
-              "content" text not null,
-              unique ("courseConversation", "createdByCourseParticipation")
-            ) strict;
-            
-            create table "courseConversationMessages" (
-              "id" integer primary key autoincrement,
-              "publicId" text not null unique,
-              "courseConversation" integer not null references "courseConversations",
-              "createdByCourseParticipation" integer null references "courseParticipations",
-              "createdAt" text not null,
-              "updatedAt" text null,
-              "courseConversationMessageType" text not null,
-              "courseConversationMessageVisibility" text not null,
-              "courseConversationMessageAnonymity" text not null,
-              "content" text not null,
-              "contentSearch" text not null
-            ) strict;
-            create index "index_courseConversationMessages_courseConversation" on "courseConversationMessages" ("courseConversation");
-            create index "index_courseConversationMessages_createdByCourseParticipation" on "courseConversationMessages" ("createdByCourseParticipation");
-            create index "index_courseConversationMessages_courseConversationMessageType" on "courseConversationMessages" ("courseConversationMessageType");
-            create virtual table "search_courseConversationMessages_contentSearch" using fts5(
-              "contentSearch",
-              content = "courseConversationMessages",
-              content_rowid = "id",
-              prefix = '1 2 3'
-            );
-            create trigger "search_courseConversationMessages_contentSearch_insert" after insert on "courseConversationMessages" begin
-              insert into "search_courseConversationMessages_contentSearch" ("rowid", "contentSearch") values ("new"."id", "new"."contentSearch");
-            end;
-            create trigger "search_courseConversationMessages_contentSearch_update" after update on "courseConversationMessages" begin
-              update "search_courseConversationMessages_contentSearch" set "contentSearch" = "new"."contentSearch" where "rowid" = "old"."id";
-            end;
-            create trigger "search_courseConversationMessages_contentSearch_delete" after delete on "courseConversationMessages" begin
-              delete from "search_courseConversationMessages_contentSearch" where "rowid" = "old"."id";
-            end;
-            
-            create table "courseConversationMessageViews" (
-              "id" integer primary key autoincrement,
-              "courseConversationMessage" integer not null references "courseConversationMessages",
-              "courseParticipation" integer null references "courseParticipations",
-              "createdAt" text not null,
-              unique ("courseConversationMessage", "courseParticipation")
-            ) strict;
-            
-            create table "courseConversationMessageLikes" (
-              "id" integer primary key autoincrement,
-              "courseConversationMessage" integer not null references "courseConversationMessages",
-              "courseParticipation" integer null references "courseParticipations",
-              unique ("courseConversationMessage", "courseParticipation")
-            ) strict;
-          `,
-        );
+          drop trigger "conversationsReferenceIndexInsert";
+
+          drop trigger "conversationsReferenceIndexUpdate";
+
+          drop trigger "conversationsTitleSearchIndexDelete";
+
+          drop trigger "conversationsTitleSearchIndexInsert";
+
+          drop trigger "conversationsTitleSearchIndexUpdate";
+
+          drop trigger "usersNameSearchIndexDelete";
+
+          drop trigger "usersNameSearchIndexInsert";
+
+          drop trigger "usersNameSearchIndexUpdate";
+
+          drop trigger "messagesContentSearchIndexDelete";
+
+          drop trigger "messagesContentSearchIndexInsert";
+
+          drop trigger "messagesContentSearchIndexUpdate";
+
+          drop trigger "messagesReferenceIndexDelete";
+
+          drop trigger "messagesReferenceIndexInsert";
+
+          drop trigger "messagesReferenceIndexUpdate";
+
+          drop table "conversationsReferenceIndex";
+
+          drop table "conversationsTitleSearchIndex";
+
+          drop table "messagesContentSearchIndex";
+
+          drop table "messagesReferenceIndex";
+
+          drop table "usersNameSearchIndex";
+
+          drop table "sendEmailJobs";
+
+          drop table "emailNotificationMessageJobs";
+
+          drop table "emailNotificationDigestJobs";
+
+          drop table "emailNotificationDigestMessages";
+
+          drop table "emailVerifications";
+
+          drop table "passwordResets";
+
+          drop table "liveConnectionsMetadata";
+
+          drop table "flashes";
+
+          drop table "samlCache";
+
+          drop table "emailNotificationDeliveries";
+
+          alter table "administrationOptions"
+          rename to "old_administrationOptions";
+
+          alter table "conversations"
+          rename to "old_conversations";
+
+          alter table "conversationSelectedParticipants"
+          rename to "old_conversationSelectedParticipants";
+
+          alter table "courseParticipants"
+          rename to "old_courseParticipants";
+
+          alter table "courses"
+          rename to "old_courses";
+
+          alter table "endorsements"
+          rename to "old_endorsements";
+
+          alter table "invitations"
+          rename to "old_invitations";
+
+          alter table "likes"
+          rename to "old_likes";
+
+          alter table "messageDrafts"
+          rename to "old_messageDrafts";
+
+          alter table "messagePollOptions"
+          rename to "old_messagePollOptions";
+
+          alter table "messagePolls"
+          rename to "old_messagePolls";
+
+          alter table "messagePollVotes"
+          rename to "old_messagePollVotes";
+
+          alter table "messages"
+          rename to "old_messages";
+
+          alter table "readings"
+          rename to "old_readings";
+
+          alter table "sessions"
+          rename to "old_sessions";
+
+          alter table "taggings"
+          rename to "old_taggings";
+
+          alter table "tags"
+          rename to "old_tags";
+
+          alter table "users"
+          rename to "old_users";
+
+          create table "systemOptions" (
+            "id" integer primary key autoincrement,
+            "privateKey" text not null,
+            "certificate" text not null,
+            "userRolesWhoMayCreateCourses" text not null
+          ) strict;
+
+          create table "users" (
+            "id" integer primary key autoincrement,
+            "publicId" text not null unique,
+            "name" text not null,
+            "email" text not null unique,
+            "emailVerificationEmail" text null,
+            "emailVerificationNonce" text null unique,
+            "emailVerificationCreatedAt" text null,
+            "password" text null,
+            "passwordResetNonce" text null unique,
+            "passwordResetCreatedAt" text null,
+            "twoFactorAuthenticationEnabled" integer not null,
+            "twoFactorAuthenticationSecret" text null,
+            "twoFactorAuthenticationRecoveryCodes" text null,
+            "avatarColor" text not null,
+            "avatarImage" text null,
+            "userRole" text not null,
+            "lastSeenOnlineAt" text not null,
+            "darkMode" text not null,
+            "sidebarWidth" integer not null,
+            "emailNotificationsForAllMessages" integer not null,
+            "emailNotificationsForMessagesIncludingAMention" integer not null,
+            "emailNotificationsForMessagesInConversationsInWhichYouParticipated" integer not null,
+            "emailNotificationsForMessagesInConversationsThatYouStarted" integer not null,
+            "userAnonymityPreferred" text not null,
+            "mostRecentlyVisitedCourseParticipation" integer null references "courseParticipations"
+          ) strict;
+
+          create index "index_users_mostRecentlyVisitedCourseParticipation" on "users" ("mostRecentlyVisitedCourseParticipation");
+
+          create table "userSessions" (
+            "id" integer primary key autoincrement,
+            "publicId" text not null unique,
+            "user" integer not null references "users",
+            "createdAt" text not null,
+            "needsTwoFactorAuthentication" integer not null,
+            "samlIdentifier" text null,
+            "samlProfile" text null
+          ) strict;
+
+          create index "index_userSessions_user" on "userSessions" ("user");
+
+          create index "index_userSessions_createdAt" on "userSessions" ("createdAt");
+
+          create table "courses" (
+            "id" integer primary key autoincrement,
+            "publicId" text not null unique,
+            "name" text not null,
+            "information" text null,
+            "invitationLinkCourseParticipationRoleInstructorsEnabled" integer not null,
+            "invitationLinkCourseParticipationRoleInstructorsToken" text not null unique,
+            "invitationLinkCourseParticipationRoleStudentsEnabled" integer not null,
+            "invitationLinkCourseParticipationRoleStudentsToken" text not null unique,
+            "courseConversationRequiresTagging" integer not null,
+            "courseParticipationRoleStudentsAnonymityAllowed" text not null,
+            "courseParticipationRoleStudentsMayAttachFileOrImagesToCourseConversationMessageContent" integer not null,
+            "courseState" text not null,
+            "courseConversationsNextPublicId" integer not null
+          ) strict;
+
+          create table "coursePendingInvitationEmails" (
+            "id" integer primary key autoincrement,
+            "publicId" text not null unique,
+            "course" integer not null references "courses",
+            "email" text not null,
+            "courseParticipationRole" text not null,
+            unique ("course", "email")
+          ) strict;
+
+          create table "courseParticipations" (
+            "id" integer primary key autoincrement,
+            "publicId" text not null unique,
+            "user" integer not null references "users",
+            "course" integer not null references "courses",
+            "courseParticipationRole" text not null,
+            "decorationColor" text not null,
+            "mostRecentlyVisitedCourseConversation" integer null references "courseConversations",
+            unique ("user", "course")
+          ) strict;
+
+          create index "index_courseParticipations_mostRecentlyVisitedCourseConversation" on "courseParticipations" ("mostRecentlyVisitedCourseConversation");
+
+          create table "courseConversationsTags" (
+            "id" integer primary key autoincrement,
+            "publicId" text not null unique,
+            "course" integer not null references "courses",
+            "order" integer not null,
+            "name" text not null,
+            "privateToCourseParticipationRoleInstructors" integer not null
+          ) strict;
+
+          create index "index_courseConversationsTags_course" on "courseConversationsTags" ("course");
+
+          create table "courseConversations" (
+            "id" integer primary key autoincrement,
+            "publicId" text not null,
+            "course" integer not null references "courses",
+            "courseConversationType" text not null,
+            "questionResolved" integer not null,
+            "courseConversationVisibility" text not null,
+            "pinned" integer not null,
+            "title" text not null,
+            "titleSearch" text not null,
+            unique ("publicId", "course")
+          ) strict;
+
+          create index "index_courseConversations_courseConversationType" on "courseConversations" ("courseConversationType");
+
+          create index "index_courseConversations_questionResolved" on "courseConversations" ("questionResolved");
+
+          create index "index_courseConversations_pinned" on "courseConversations" ("pinned");
+
+          create virtual table "search_courseConversations_titleSearch" using fts5 (
+            "titleSearch",
+            content = "courseConversations",
+            content_rowid = "id",
+            prefix = '1 2 3'
+          );
+
+          create trigger "search_courseConversations_titleSearch_insert" after insert on "courseConversations" begin
+          insert into
+            "search_courseConversations_titleSearch" ("rowid", "titleSearch")
+          values
+            ("new"."id", "new"."titleSearch");
+
+          end;
+
+          create trigger "search_courseConversations_titleSearch_update" after
+          update on "courseConversations" begin
+          update "search_courseConversations_titleSearch"
+          set
+            "titleSearch" = "new"."titleSearch"
+          where
+            "rowid" = "old"."id";
+
+          end;
+
+          create trigger "search_courseConversations_titleSearch_delete" after delete on "courseConversations" begin
+          delete from "search_courseConversations_titleSearch"
+          where
+            "rowid" = "old"."id";
+
+          end;
+
+          create table "courseConversationParticipations" (
+            "id" integer primary key autoincrement,
+            "courseConversation" integer not null references "courseConversations",
+            "courseParticipation" integer not null references "courseParticipations",
+            unique ("courseConversation", "courseParticipation")
+          ) strict;
+
+          create table "courseConversationTaggings" (
+            "id" integer primary key autoincrement,
+            "courseConversation" integer not null references "courseConversations",
+            "courseConversationsTag" integer not null references "courseConversationsTags",
+            unique ("courseConversation", "courseConversationsTag")
+          ) strict;
+
+          create table "courseConversationMessageDrafts" (
+            "id" integer primary key autoincrement,
+            "courseConversation" integer not null references "courseConversations",
+            "createdByCourseParticipation" integer not null references "courseParticipations",
+            "createdAt" text not null,
+            "courseConversationMessageType" text not null,
+            "courseConversationMessageVisibility" text not null,
+            "courseConversationMessageAnonymity" text not null,
+            "content" text not null,
+            unique (
+              "courseConversation",
+              "createdByCourseParticipation"
+            )
+          ) strict;
+
+          create table "courseConversationMessages" (
+            "id" integer primary key autoincrement,
+            "publicId" text not null unique,
+            "courseConversation" integer not null references "courseConversations",
+            "createdByCourseParticipation" integer null references "courseParticipations",
+            "createdAt" text not null,
+            "updatedAt" text null,
+            "courseConversationMessageType" text not null,
+            "courseConversationMessageVisibility" text not null,
+            "courseConversationMessageAnonymity" text not null,
+            "content" text not null,
+            "contentSearch" text not null
+          ) strict;
+
+          create index "index_courseConversationMessages_courseConversation" on "courseConversationMessages" ("courseConversation");
+
+          create index "index_courseConversationMessages_createdByCourseParticipation" on "courseConversationMessages" ("createdByCourseParticipation");
+
+          create index "index_courseConversationMessages_courseConversationMessageType" on "courseConversationMessages" ("courseConversationMessageType");
+
+          create virtual table "search_courseConversationMessages_contentSearch" using fts5 (
+            "contentSearch",
+            content = "courseConversationMessages",
+            content_rowid = "id",
+            prefix = '1 2 3'
+          );
+
+          create trigger "search_courseConversationMessages_contentSearch_insert" after insert on "courseConversationMessages" begin
+          insert into
+            "search_courseConversationMessages_contentSearch" ("rowid", "contentSearch")
+          values
+            ("new"."id", "new"."contentSearch");
+
+          end;
+
+          create trigger "search_courseConversationMessages_contentSearch_update" after
+          update on "courseConversationMessages" begin
+          update "search_courseConversationMessages_contentSearch"
+          set
+            "contentSearch" = "new"."contentSearch"
+          where
+            "rowid" = "old"."id";
+
+          end;
+
+          create trigger "search_courseConversationMessages_contentSearch_delete" after delete on "courseConversationMessages" begin
+          delete from "search_courseConversationMessages_contentSearch"
+          where
+            "rowid" = "old"."id";
+
+          end;
+
+          create table "courseConversationMessageViews" (
+            "id" integer primary key autoincrement,
+            "courseConversationMessage" integer not null references "courseConversationMessages",
+            "courseParticipation" integer null references "courseParticipations",
+            "createdAt" text not null,
+            unique (
+              "courseConversationMessage",
+              "courseParticipation"
+            )
+          ) strict;
+
+          create table "courseConversationMessageLikes" (
+            "id" integer primary key autoincrement,
+            "courseConversationMessage" integer not null references "courseConversationMessages",
+            "courseParticipation" integer null references "courseParticipations",
+            unique (
+              "courseConversationMessage",
+              "courseParticipation"
+            )
+          ) strict;
+        `);
 
         const old_administrationOptions =
           database.get<{
@@ -2511,34 +3105,35 @@ export default async (application: Application): Promise<void> => {
             certificate: string;
             userSystemRolesWhoMayCreateCourses:
               "all" | "staff-and-administrators" | "administrators";
-          }>(
-            sql`
-            select "privateKey", "certificate", "userSystemRolesWhoMayCreateCourses" from "old_administrationOptions";
-          `,
-          ) ??
+          }>(sql`
+            select
+              "privateKey",
+              "certificate",
+              "userSystemRolesWhoMayCreateCourses"
+            from
+              "old_administrationOptions";
+          `) ??
           (() => {
             throw new Error();
           })();
-        database.run(
-          sql`
-            insert into "systemOptions" (
+        database.run(sql`
+          insert into
+            "systemOptions" (
               "privateKey",
               "certificate",
               "userRolesWhoMayCreateCourses"
             )
-            values (
+          values
+            (
               ${old_administrationOptions.privateKey},
               ${old_administrationOptions.certificate},
-              ${
-                {
-                  all: "userRoleUser",
-                  "staff-and-administrators": "userRoleStaff",
-                  administrators: "userRoleSystemAdministrator",
-                }[old_administrationOptions.userSystemRolesWhoMayCreateCourses]
-              }
+              ${{
+                all: "userRoleUser",
+                "staff-and-administrators": "userRoleStaff",
+                administrators: "userRoleSystemAdministrator",
+              }[old_administrationOptions.userSystemRolesWhoMayCreateCourses]}
             );
-          `,
-        );
+        `);
         for (const old_user of database.all<{
           id: number;
           lastSeenOnlineAt: string;
@@ -2574,30 +3169,30 @@ export default async (application: Application): Promise<void> => {
             string | null;
           emailNotificationsForMessagesInConversationsYouStartedAt:
             string | null;
-        }>(
-          sql`
-            select
-              "id",
-              "lastSeenOnlineAt",
-              "reference",
-              "email",
-              "password",
-              "emailVerifiedAt",
-              "name",
-              "avatar",
-              "avatarlessBackgroundColor",
-              "systemRole",
-              "emailNotificationsForAllMessages",
-              "emailNotificationsForMentionsAt",
-              "emailNotificationsForMessagesInConversationsInWhichYouParticipatedAt",
-              "emailNotificationsForMessagesInConversationsYouStartedAt"
-            from "old_users"
-            order by "id" asc;
-          `,
-        ))
-          database.run(
-            sql`
-              insert into "users" (
+        }>(sql`
+          select
+            "id",
+            "lastSeenOnlineAt",
+            "reference",
+            "email",
+            "password",
+            "emailVerifiedAt",
+            "name",
+            "avatar",
+            "avatarlessBackgroundColor",
+            "systemRole",
+            "emailNotificationsForAllMessages",
+            "emailNotificationsForMentionsAt",
+            "emailNotificationsForMessagesInConversationsInWhichYouParticipatedAt",
+            "emailNotificationsForMessagesInConversationsYouStartedAt"
+          from
+            "old_users"
+          order by
+            "id" asc;
+        `))
+          database.run(sql`
+            insert into
+              "users" (
                 "id",
                 "publicId",
                 "name",
@@ -2624,7 +3219,8 @@ export default async (application: Application): Promise<void> => {
                 "userAnonymityPreferred",
                 "mostRecentlyVisitedCourseParticipation"
               )
-              values (
+            values
+              (
                 ${old_user.id},
                 ${old_user.reference},
                 ${old_user.name},
@@ -2639,53 +3235,62 @@ export default async (application: Application): Promise<void> => {
                 ${null},
                 ${null},
                 ${old_user.avatarlessBackgroundColor},
-                ${typeof old_user.avatar === "string" ? new URL(old_user.avatar).pathname : null},
-                ${
-                  {
-                    none: "userRoleUser",
-                    staff: "userRoleStaff",
-                    administrator: "userRoleSystemAdministrator",
-                  }[old_user.systemRole]
-                },
+                ${typeof old_user.avatar === "string"
+                  ? new URL(old_user.avatar).pathname
+                  : null},
+                ${{
+                  none: "userRoleUser",
+                  staff: "userRoleStaff",
+                  administrator: "userRoleSystemAdministrator",
+                }[old_user.systemRole]},
                 ${old_user.lastSeenOnlineAt},
                 ${"userDarkModeSystem"},
                 ${80 * 4},
                 ${Number(old_user.emailNotificationsForAllMessages !== "none")},
-                ${Number(typeof old_user.emailNotificationsForMentionsAt === "string")},
-                ${Number(typeof old_user.emailNotificationsForMessagesInConversationsInWhichYouParticipatedAt === "string")},
-                ${Number(typeof old_user.emailNotificationsForMessagesInConversationsYouStartedAt === "string")},
+                ${Number(
+                  typeof old_user.emailNotificationsForMentionsAt === "string",
+                )},
+                ${Number(
+                  typeof old_user.emailNotificationsForMessagesInConversationsInWhichYouParticipatedAt ===
+                    "string",
+                )},
+                ${Number(
+                  typeof old_user.emailNotificationsForMessagesInConversationsYouStartedAt ===
+                    "string",
+                )},
                 ${"userAnonymityPreferredNone"},
                 ${null}
               );
-            `,
-          );
+          `);
         for (const old_session of database.all<{
           createdAt: string;
           token: string;
           user: number;
           samlIdentifier: string | null;
-        }>(
-          sql`
-            select
-              "createdAt",
-              "token",
-              "user",
-              "samlIdentifier"
-            from "old_sessions"
-            order by "id" asc;
-          `,
-        ))
+        }>(sql`
+          select
+            "createdAt",
+            "token",
+            "user",
+            "samlIdentifier"
+          from
+            "old_sessions"
+          order by
+            "id" asc;
+        `))
           if (old_session.samlIdentifier === null)
-            database.run(
-              sql`
-                insert into "userSessions" (
+            database.run(sql`
+              insert into
+                "userSessions" (
                   "publicId",
                   "user",
                   "createdAt",
                   "needsTwoFactorAuthentication",
                   "samlIdentifier",
                   "samlProfile"
-                ) values (
+                )
+              values
+                (
                   ${old_session.token},
                   ${old_session.user},
                   ${old_session.createdAt},
@@ -2693,8 +3298,7 @@ export default async (application: Application): Promise<void> => {
                   ${null},
                   ${null}
                 );
-              `,
-            );
+            `);
         for (const old_course of database.all<{
           id: number;
           reference: string;
@@ -2705,22 +3309,22 @@ export default async (application: Application): Promise<void> => {
           code: string | null;
           nextConversationReference: number;
           archivedAt: string | null;
-        }>(
-          sql`
-            select
-              "id",
-              "reference",
-              "name",
-              "year",
-              "term",
-              "institution",
-              "code",
-              "nextConversationReference",
-              "archivedAt"
-            from "old_courses"
-            order by "id" asc;
-          `,
-        )) {
+        }>(sql`
+          select
+            "id",
+            "reference",
+            "name",
+            "year",
+            "term",
+            "institution",
+            "code",
+            "nextConversationReference",
+            "archivedAt"
+          from
+            "old_courses"
+          order by
+            "id" asc;
+        `)) {
           const courseInformation = [
             old_course.year,
             old_course.term,
@@ -2736,39 +3340,43 @@ export default async (application: Application): Promise<void> => {
           const invitationLinkCourseParticipationRoleInstructors =
             database.get<{
               reference: string;
-            }>(
-              sql`
-              select "reference"
-              from "old_invitations"
+            }>(sql`
+              select
+                "reference"
+              from
+                "old_invitations"
               where
-                "expiresAt" is null and
-                "course" = ${old_course.id} and
-                "email" is null and
-                "name" is null and
-                "courseRole" = ${"course-staff"}
-              order by "id" asc
-              limit 1;
-            `,
-            );
+                "expiresAt" is null
+                and "course" = ${old_course.id}
+                and "email" is null
+                and "name" is null
+                and "courseRole" = ${"course-staff"}
+              order by
+                "id" asc
+              limit
+                1;
+            `);
           const invitationLinkCourseParticipationRoleStudents = database.get<{
             reference: string;
-          }>(
-            sql`
-              select "reference"
-              from "old_invitations"
-              where
-                "expiresAt" is null and
-                "course" = ${old_course.id} and
-                "email" is null and
-                "name" is null and
-                "courseRole" = ${"student"}
-              order by "id" asc
-              limit 1;
-            `,
-          );
-          database.run(
-            sql`
-              insert into "courses" (
+          }>(sql`
+            select
+              "reference"
+            from
+              "old_invitations"
+            where
+              "expiresAt" is null
+              and "course" = ${old_course.id}
+              and "email" is null
+              and "name" is null
+              and "courseRole" = ${"student"}
+            order by
+              "id" asc
+            limit
+              1;
+          `);
+          database.run(sql`
+            insert into
+              "courses" (
                 "id",
                 "publicId",
                 "name",
@@ -2783,23 +3391,32 @@ export default async (application: Application): Promise<void> => {
                 "courseState",
                 "courseConversationsNextPublicId"
               )
-              values (
+            values
+              (
                 ${old_course.id},
                 ${old_course.reference},
                 ${old_course.name},
                 ${courseInformation !== "" ? courseInformation : null},
-                ${Number(invitationLinkCourseParticipationRoleInstructors !== undefined)},
-                ${invitationLinkCourseParticipationRoleInstructors?.reference ?? cryptoRandomString({ length: 20, type: "numeric" })},
-                ${Number(invitationLinkCourseParticipationRoleStudents !== undefined)},
-                ${invitationLinkCourseParticipationRoleStudents?.reference ?? cryptoRandomString({ length: 20, type: "numeric" })},
+                ${Number(
+                  invitationLinkCourseParticipationRoleInstructors !==
+                    undefined,
+                )},
+                ${invitationLinkCourseParticipationRoleInstructors?.reference ??
+                cryptoRandomString({ length: 20, type: "numeric" })},
+                ${Number(
+                  invitationLinkCourseParticipationRoleStudents !== undefined,
+                )},
+                ${invitationLinkCourseParticipationRoleStudents?.reference ??
+                cryptoRandomString({ length: 20, type: "numeric" })},
                 ${Number(true)},
                 ${"courseParticipationRoleStudentsAnonymityAllowedCourseParticipationRoleStudents"},
                 ${Number(true)},
-                ${old_course.archivedAt === null ? "courseStateActive" : "courseStateArchived"},
+                ${old_course.archivedAt === null
+                  ? "courseStateActive"
+                  : "courseStateArchived"},
                 ${old_course.nextConversationReference}
               );
-            `,
-          );
+          `);
           for (const old_courseParticipant of database.all<{
             id: number;
             user: number;
@@ -2807,22 +3424,23 @@ export default async (application: Application): Promise<void> => {
             courseRole: "student" | "course-staff";
             accentColor:
               "red" | "yellow" | "emerald" | "sky" | "violet" | "pink";
-          }>(
-            sql`
-              select
-                "id",
-                "user",
-                "reference",
-                "courseRole",
-                "accentColor"
-              from "old_courseParticipants"
-              where "course" = ${old_course.id}
-              order by "id" asc;
-            `,
-          ))
-            database.run(
-              sql`
-                insert into "courseParticipations" (
+          }>(sql`
+            select
+              "id",
+              "user",
+              "reference",
+              "courseRole",
+              "accentColor"
+            from
+              "old_courseParticipants"
+            where
+              "course" = ${old_course.id}
+            order by
+              "id" asc;
+          `))
+            database.run(sql`
+              insert into
+                "courseParticipations" (
                   "id",
                   "publicId",
                   "user",
@@ -2831,44 +3449,45 @@ export default async (application: Application): Promise<void> => {
                   "decorationColor",
                   "mostRecentlyVisitedCourseConversation"
                 )
-                values (
+              values
+                (
                   ${old_courseParticipant.id},
                   ${old_courseParticipant.reference},
                   ${old_courseParticipant.user},
                   ${old_course.id},
-                  ${
-                    {
-                      student: "courseParticipationRoleStudent",
-                      "course-staff": "courseParticipationRoleInstructor",
-                    }[old_courseParticipant.courseRole]
-                  },
-                  ${old_courseParticipant.accentColor === "sky" ? "cyan" : old_courseParticipant.accentColor},
+                  ${{
+                    student: "courseParticipationRoleStudent",
+                    "course-staff": "courseParticipationRoleInstructor",
+                  }[old_courseParticipant.courseRole]},
+                  ${old_courseParticipant.accentColor === "sky"
+                    ? "cyan"
+                    : old_courseParticipant.accentColor},
                   ${null}
                 );
-              `,
-            );
+            `);
           for (const old_tag of database.all<{
             id: number;
             reference: string;
             order: number;
             name: string;
             courseStaffOnlyAt: string | null;
-          }>(
-            sql`
-              select
-                "id",
-                "reference",
-                "order",
-                "name",
-                "courseStaffOnlyAt"
-              from "old_tags"
-              where "course" = ${old_course.id}
-              order by "id" asc;
-            `,
-          ))
-            database.run(
-              sql`
-                insert into "courseConversationsTags" (
+          }>(sql`
+            select
+              "id",
+              "reference",
+              "order",
+              "name",
+              "courseStaffOnlyAt"
+            from
+              "old_tags"
+            where
+              "course" = ${old_course.id}
+            order by
+              "id" asc;
+          `))
+            database.run(sql`
+              insert into
+                "courseConversationsTags" (
                   "id",
                   "publicId",
                   "course",
@@ -2876,7 +3495,8 @@ export default async (application: Application): Promise<void> => {
                   "name",
                   "privateToCourseParticipationRoleInstructors"
                 )
-                values (
+              values
+                (
                   ${old_tag.id},
                   ${old_tag.reference},
                   ${old_course.id},
@@ -2884,8 +3504,7 @@ export default async (application: Application): Promise<void> => {
                   ${old_tag.name},
                   ${Number(typeof old_tag.courseStaffOnlyAt === "string")}
                 );
-              `,
-            );
+            `);
           for (const old_conversation of database.all<{
             id: number;
             reference: string;
@@ -2894,24 +3513,25 @@ export default async (application: Application): Promise<void> => {
             pinnedAt: string | null;
             resolvedAt: string | null;
             title: string;
-          }>(
-            sql`
-                select
-                  "id",
-                  "reference",
-                  "participants",
-                  "type",
-                  "pinnedAt",
-                  "resolvedAt",
-                  "title"
-                from "old_conversations"
-                where "course" = ${old_course.id}
-                order by "id" asc;
-              `,
-          )) {
-            database.run(
-              sql`
-                insert into "courseConversations" (
+          }>(sql`
+            select
+              "id",
+              "reference",
+              "participants",
+              "type",
+              "pinnedAt",
+              "resolvedAt",
+              "title"
+            from
+              "old_conversations"
+            where
+              "course" = ${old_course.id}
+            order by
+              "id" asc;
+          `)) {
+            database.run(sql`
+              insert into
+                "courseConversations" (
                   "id",
                   "publicId",
                   "course",
@@ -2922,27 +3542,27 @@ export default async (application: Application): Promise<void> => {
                   "title",
                   "titleSearch"
                 )
-                values (
+              values
+                (
                   ${old_conversation.id},
                   ${old_conversation.reference},
                   ${old_course.id},
-                  ${
-                    {
-                      question: "courseConversationTypeQuestion",
-                      note: "courseConversationTypeNote",
-                      chat: "courseConversationTypeNote",
-                    }[old_conversation.type]
-                  },
-                  ${Number(old_conversation.type === "question" && typeof old_conversation.resolvedAt === "string")},
-                  ${
-                    {
-                      everyone: "courseConversationVisibilityEveryone",
-                      "course-staff":
-                        "courseConversationVisibilityCourseParticipationRoleInstructorsAndCourseConversationParticipations",
-                      "selected-participants":
-                        "courseConversationVisibilityCourseConversationParticipations",
-                    }[old_conversation.participants]
-                  },
+                  ${{
+                    question: "courseConversationTypeQuestion",
+                    note: "courseConversationTypeNote",
+                    chat: "courseConversationTypeNote",
+                  }[old_conversation.type]},
+                  ${Number(
+                    old_conversation.type === "question" &&
+                      typeof old_conversation.resolvedAt === "string",
+                  )},
+                  ${{
+                    everyone: "courseConversationVisibilityEveryone",
+                    "course-staff":
+                      "courseConversationVisibilityCourseParticipationRoleInstructorsAndCourseConversationParticipations",
+                    "selected-participants":
+                      "courseConversationVisibilityCourseConversationParticipations",
+                  }[old_conversation.participants]},
                   ${Number(typeof old_conversation.pinnedAt === "string")},
                   ${old_conversation.title},
                   ${utilities
@@ -2953,54 +3573,51 @@ export default async (application: Application): Promise<void> => {
                     .map((tokenWithPosition) => tokenWithPosition.token)
                     .join(" ")}
                 );
-              `,
-            );
+            `);
             if (
               old_conversation.participants === "course-staff" ||
               old_conversation.participants === "selected-participants"
             )
               for (const old_conversationSelectedParticipant of database.all<{
                 courseParticipant: number;
-              }>(
-                sql`
-                  select "courseParticipant"
-                  from "old_conversationSelectedParticipants"
-                  where "conversation" = ${old_conversation.id}
-                  order by "id" asc;
-                `,
-              ))
-                database.run(
-                  sql`
-                    insert into "courseConversationParticipations" (
-                      "courseConversation",
-                      "courseParticipation"
-                    )
-                    values (
+              }>(sql`
+                select
+                  "courseParticipant"
+                from
+                  "old_conversationSelectedParticipants"
+                where
+                  "conversation" = ${old_conversation.id}
+                order by
+                  "id" asc;
+              `))
+                database.run(sql`
+                  insert into
+                    "courseConversationParticipations" ("courseConversation", "courseParticipation")
+                  values
+                    (
                       ${old_conversation.id},
                       ${old_conversationSelectedParticipant.courseParticipant}
                     );
-                  `,
-                );
-            for (const old_tagging of database.all<{ tag: number }>(
-              sql`
-                select "tag"
-                from "old_taggings"
-                where "conversation" = ${old_conversation.id}
-                order by "id" asc;
-              `,
-            ))
-              database.run(
-                sql`
-                  insert into "courseConversationTaggings" (
-                    "courseConversation",
-                    "courseConversationsTag"
-                  )
-                  values (
+                `);
+            for (const old_tagging of database.all<{ tag: number }>(sql`
+              select
+                "tag"
+              from
+                "old_taggings"
+              where
+                "conversation" = ${old_conversation.id}
+              order by
+                "id" asc;
+            `))
+              database.run(sql`
+                insert into
+                  "courseConversationTaggings" ("courseConversation", "courseConversationsTag")
+                values
+                  (
                     ${old_conversation.id},
                     ${old_tagging.tag}
                   );
-                `,
-              );
+              `);
             for (const old_message of database.all<{
               id: number;
               createdAt: string;
@@ -3013,71 +3630,85 @@ export default async (application: Application): Promise<void> => {
                 | "follow-up-question"
                 | "course-staff-whisper";
               contentSource: string;
-            }>(
-              sql`
-                select
-                  "id",
-                  "createdAt",
-                  "updatedAt",
-                  "authorCourseParticipant",
-                  "anonymousAt",
-                  "type",
-                  "contentSource"
-                from "old_messages"
-                where "conversation" = ${old_conversation.id}
-                order by "id" asc;
-              `,
-            )) {
+            }>(sql`
+              select
+                "id",
+                "createdAt",
+                "updatedAt",
+                "authorCourseParticipant",
+                "anonymousAt",
+                "type",
+                "contentSource"
+              from
+                "old_messages"
+              where
+                "conversation" = ${old_conversation.id}
+              order by
+                "id" asc;
+            `)) {
               const courseConversationMessageContent = old_message.contentSource
                 .replaceAll(
                   /<courselore-poll\s+reference="(?<pollReference>\d+)"><\/courselore-poll>/g,
                   (match, pollReference) => {
-                    const old_messagePoll = database.get<{ id: number }>(
-                      sql`
-                        select "id"
-                        from "old_messagePolls"
-                        where
-                          "course" = ${old_course.id} and
-                          "reference" = ${pollReference};
-                      `,
-                    );
+                    const old_messagePoll = database.get<{ id: number }>(sql`
+                      select
+                        "id"
+                      from
+                        "old_messagePolls"
+                      where
+                        "course" = ${old_course.id}
+                        and "reference" = ${pollReference};
+                    `);
                     if (old_messagePoll === undefined) return markdown``;
                     return markdown`
                       <poll>
 
                       ${database
-                        .all<{ id: number; contentSource: string }>(
-                          sql`
-                            select
-                              "id",
-                              "contentSource"
-                            from "old_messagePollOptions"
-                            where "messagePoll" = ${old_messagePoll.id}
-                            order by "order" asc;
-                          `,
-                        )
+                        .all<{ id: number; contentSource: string }>(sql`
+                          select
+                            "id",
+                            "contentSource"
+                          from
+                            "old_messagePollOptions"
+                          where
+                            "messagePoll" = ${old_messagePoll.id}
+                          order by
+                            "order" asc;
+                        `)
                         .map((old_messagePollOption) => {
                           const old_messagePollVotesCourseParticipations =
                             database
-                              .all<{ courseParticipant: number }>(
-                                sql`
-                                  select "courseParticipant"
-                                  from "old_messagePollVotes"
-                                  where "messagePollOption" = ${old_messagePollOption.id}
-                                  order by "id" asc;
-                                `,
-                              )
+                              .all<{ courseParticipant: number }>(sql`
+                                select
+                                  "courseParticipant"
+                                from
+                                  "old_messagePollVotes"
+                                where
+                                  "messagePollOption" = ${old_messagePollOption.id}
+                                order by
+                                  "id" asc;
+                              `)
                               .map(
                                 (old_messagePollVote) =>
-                                  database.get<{ publicId: string }>(
-                                    sql`
-                                      select "publicId"
-                                      from "courseParticipations"
-                                      where "id" = ${old_messagePollVote.courseParticipant};
-                                    `,
-                                  )?.publicId ?? "0",
+                                  database.get<{ publicId: string }>(sql`
+                                    select
+                                      "publicId"
+                                    from
+                                      "courseParticipations"
+                                    where
+                                      "id" = ${old_messagePollVote.courseParticipant};
+                                  `)?.publicId ?? "0",
                               );
-                          return markdown`- [ ] ${0 < old_messagePollVotesCourseParticipations.length ? markdown`<votes>${JSON.stringify(old_messagePollVotesCourseParticipations)}</votes> ` : markdown``}${old_messagePollOption.contentSource}`;
+                          return markdown`
+                            - [ ] ${0 <
+                                  old_messagePollVotesCourseParticipations.length
+                                    ? markdown`
+                                        <votes>${JSON.stringify(
+                                          old_messagePollVotesCourseParticipations,
+                                        )}</votes>
+                                      `
+                                    : markdown``}${old_messagePollOption.contentSource}
+                          `;
                         })
                         .join("\n")}
 
@@ -3087,9 +3718,9 @@ export default async (application: Application): Promise<void> => {
                 )
                 .replaceAll("@course-staff", "@instructors")
                 .replaceAll("messages%5BmessageReference%5D", "message");
-              database.run(
-                sql`
-                  insert into "courseConversationMessages" (
+              database.run(sql`
+                insert into
+                  "courseConversationMessages" (
                     "id",
                     "publicId",
                     "courseConversation",
@@ -3102,25 +3733,28 @@ export default async (application: Application): Promise<void> => {
                     "content",
                     "contentSearch"
                   )
-                  values (
+                values
+                  (
                     ${old_message.id},
                     ${cryptoRandomString({ length: 20, type: "numeric" })},
                     ${old_conversation.id},
                     ${old_message.authorCourseParticipant},
                     ${old_message.createdAt},
                     ${old_message.updatedAt},
-                    ${
-                      {
-                        message: "courseConversationMessageTypeMessage",
-                        answer: "courseConversationMessageTypeAnswer",
-                        "follow-up-question":
-                          "courseConversationMessageTypeFollowUpQuestion",
-                        "course-staff-whisper":
-                          "courseConversationMessageTypeMessage",
-                      }[old_message.type]
-                    },
-                    ${old_message.type === "course-staff-whisper" ? "courseConversationMessageVisibilityCourseParticipationRoleInstructors" : "courseConversationMessageVisibilityEveryone"},
-                    ${typeof old_message.anonymousAt === "string" ? "courseConversationMessageAnonymityCourseParticipationRoleStudents" : "courseConversationMessageAnonymityNone"},
+                    ${{
+                      message: "courseConversationMessageTypeMessage",
+                      answer: "courseConversationMessageTypeAnswer",
+                      "follow-up-question":
+                        "courseConversationMessageTypeFollowUpQuestion",
+                      "course-staff-whisper":
+                        "courseConversationMessageTypeMessage",
+                    }[old_message.type]},
+                    ${old_message.type === "course-staff-whisper"
+                      ? "courseConversationMessageVisibilityCourseParticipationRoleInstructors"
+                      : "courseConversationMessageVisibilityEveryone"},
+                    ${typeof old_message.anonymousAt === "string"
+                      ? "courseConversationMessageAnonymityCourseParticipationRoleStudents"
+                      : "courseConversationMessageAnonymityNone"},
                     ${courseConversationMessageContent},
                     ${utilities
                       .tokenize(courseConversationMessageContent, {
@@ -3131,116 +3765,135 @@ export default async (application: Application): Promise<void> => {
                       .map((tokenWithPosition) => tokenWithPosition.token)
                       .join(" ")}
                   );
-                `,
-              );
+              `);
               for (const old_reading of database.all<{
                 createdAt: string;
                 courseParticipant: number;
-              }>(
-                sql`
-                  select
-                    "createdAt",
-                    "courseParticipant"
-                  from "old_readings"
-                  where "message" = ${old_message.id}
-                  order by "id" asc;
-                `,
-              ))
-                database.run(
-                  sql`
-                    insert into "courseConversationMessageViews" (
+              }>(sql`
+                select
+                  "createdAt",
+                  "courseParticipant"
+                from
+                  "old_readings"
+                where
+                  "message" = ${old_message.id}
+                order by
+                  "id" asc;
+              `))
+                database.run(sql`
+                  insert into
+                    "courseConversationMessageViews" (
                       "courseConversationMessage",
                       "courseParticipation",
                       "createdAt"
                     )
-                    values (
+                  values
+                    (
                       ${old_message.id},
                       ${old_reading.courseParticipant},
                       ${old_reading.createdAt}
                     );
-                  `,
-                );
+                `);
               for (const old_like of database.all<{
                 courseParticipant: number;
-              }>(
-                sql`
-                  select "courseParticipant"
-                  from "old_likes"
-                  where "message" = ${old_message.id}
-                  order by "id" asc;
-                `,
-              ))
-                database.run(
-                  sql`
-                    insert into "courseConversationMessageLikes" (
+              }>(sql`
+                select
+                  "courseParticipant"
+                from
+                  "old_likes"
+                where
+                  "message" = ${old_message.id}
+                order by
+                  "id" asc;
+              `))
+                database.run(sql`
+                  insert into
+                    "courseConversationMessageLikes" (
                       "courseConversationMessage",
                       "courseParticipation"
                     )
-                    values (
+                  values
+                    (
                       ${old_message.id},
                       ${old_like.courseParticipant}
                     );
-                  `,
-                );
+                `);
               for (const old_endorsement of database.all<{
                 courseParticipant: number;
-              }>(
-                sql`
-                  select "courseParticipant"
-                  from "old_endorsements"
-                  where "message" = ${old_message.id}
-                  order by "id" asc;
-                `,
-              ))
+              }>(sql`
+                select
+                  "courseParticipant"
+                from
+                  "old_endorsements"
+                where
+                  "message" = ${old_message.id}
+                order by
+                  "id" asc;
+              `))
                 if (
-                  database.get(
-                    sql`
-                      select true
-                      from "courseConversationMessageLikes"
-                      where
-                        "courseConversationMessage" = ${old_message.id} and
-                        "courseParticipation" = ${old_endorsement.courseParticipant}
-                    `,
-                  ) === undefined
+                  database.get(sql`
+                    select
+                      true
+                    from
+                      "courseConversationMessageLikes"
+                    where
+                      "courseConversationMessage" = ${old_message.id}
+                      and "courseParticipation" = ${old_endorsement.courseParticipant}
+                  `) === undefined
                 )
-                  database.run(
-                    sql`
-                    insert into "courseConversationMessageLikes" (
-                      "courseConversationMessage",
-                      "courseParticipation"
-                    )
-                    values (
-                      ${old_message.id},
-                      ${old_endorsement.courseParticipant}
-                    );
-                  `,
-                  );
+                  database.run(sql`
+                    insert into
+                      "courseConversationMessageLikes" (
+                        "courseConversationMessage",
+                        "courseParticipation"
+                      )
+                    values
+                      (
+                        ${old_message.id},
+                        ${old_endorsement.courseParticipant}
+                      );
+                  `);
             }
           }
         }
 
-        database.execute(
-          sql`
-            drop table "old_administrationOptions";
-            drop table "old_conversations";
-            drop table "old_conversationSelectedParticipants";
-            drop table "old_courseParticipants";
-            drop table "old_courses";
-            drop table "old_endorsements";
-            drop table "old_invitations";
-            drop table "old_likes";
-            drop table "old_messageDrafts";
-            drop table "old_messagePollOptions";
-            drop table "old_messagePolls";
-            drop table "old_messagePollVotes";
-            drop table "old_messages";
-            drop table "old_readings";
-            drop table "old_sessions";
-            drop table "old_taggings";
-            drop table "old_tags";
-            drop table "old_users";        
-          `,
-        );
+        database.execute(sql`
+          drop table "old_administrationOptions";
+
+          drop table "old_conversations";
+
+          drop table "old_conversationSelectedParticipants";
+
+          drop table "old_courseParticipants";
+
+          drop table "old_courses";
+
+          drop table "old_endorsements";
+
+          drop table "old_invitations";
+
+          drop table "old_likes";
+
+          drop table "old_messageDrafts";
+
+          drop table "old_messagePollOptions";
+
+          drop table "old_messagePolls";
+
+          drop table "old_messagePollVotes";
+
+          drop table "old_messages";
+
+          drop table "old_readings";
+
+          drop table "old_sessions";
+
+          drop table "old_taggings";
+
+          drop table "old_tags";
+
+          drop table "old_users";
+        `);
 
         if (application.userConfiguration.environment === "development") {
           const userPassword =
@@ -3776,101 +4429,106 @@ export default async (application: Application): Promise<void> => {
               return database.get<{
                 id: number;
                 email: string;
-              }>(
-                sql`
-                  select * from "users" where "id" = ${
-                    database.run(
-                      sql`
-                        insert into "users" (
-                          "publicId",
-                          "name",
-                          "email",
-                          "emailVerificationEmail",
-                          "emailVerificationNonce",
-                          "emailVerificationCreatedAt",
-                          "password",
-                          "passwordResetNonce",
-                          "passwordResetCreatedAt",
-                          "twoFactorAuthenticationEnabled",
-                          "twoFactorAuthenticationSecret",
-                          "twoFactorAuthenticationRecoveryCodes",
-                          "avatarColor",
-                          "avatarImage",
-                          "userRole",
-                          "lastSeenOnlineAt",
-                          "darkMode",
-                          "sidebarWidth",
-                          "emailNotificationsForAllMessages",
-                          "emailNotificationsForMessagesIncludingAMention",
-                          "emailNotificationsForMessagesInConversationsInWhichYouParticipated",
-                          "emailNotificationsForMessagesInConversationsThatYouStarted",
-                          "userAnonymityPreferred",
-                          "mostRecentlyVisitedCourseParticipation"
-                        )
-                        values (
-                          ${cryptoRandomString({ length: 20, type: "numeric" })},
-                          ${userName},
-                          ${`${userIndex === 0 ? "system-administrator" : `${userName.replaceAll(/[^A-Za-z]/g, "-").toLowerCase()}--${cryptoRandomString({ length: 3, type: "numeric" })}`}@courselore.org`},
-                          ${null},
-                          ${null},
-                          ${null},
-                          ${userPassword},
-                          ${null},
-                          ${null},
-                          ${Number(false)},
-                          ${null},
-                          ${null},
-                          ${
-                            [
-                              "red",
-                              "orange",
-                              "amber",
-                              "yellow",
-                              "lime",
-                              "green",
-                              "emerald",
-                              "teal",
-                              "cyan",
-                              "sky",
-                              "blue",
-                              "indigo",
-                              "violet",
-                              "purple",
-                              "fuchsia",
-                              "pink",
-                              "rose",
-                            ][Math.floor(Math.random() * 17)]
-                          },
-                          ${
-                            Math.random() < 0.1
-                              ? `/node_modules/radically-straightforward/static/avatars/${Math.floor(Math.random() * 263)}.webp`
-                              : null
-                          },
-                          ${userIndex === 0 || Math.random() < 0.05 ? "userRoleSystemAdministrator" : Math.random() < 0.2 ? "userRoleStaff" : "userRoleUser"},
-                          ${Temporal.Now.instant()
-                            .subtract({
-                              milliseconds: Math.floor(
-                                Math.random() *
-                                  Temporal.Duration.from({ days: 1 }).total(
-                                    "milliseconds",
-                                  ),
-                              ),
-                            })
-                            .toString()},
-                          ${"userDarkModeSystem"},
-                          ${80 * 4},
-                          ${Number(Math.random() < 0.1)},
-                          ${Number(Math.random() < 0.9)},
-                          ${Number(Math.random() < 0.9)},
-                          ${Number(Math.random() < 0.9)},
-                          ${Math.random() < 0.8 ? "userAnonymityPreferredNone" : Math.random() < 0.8 ? "userAnonymityPreferredCourseParticipationRoleStudents" : "userAnonymityPreferredEveryone"},
-                          ${null}
-                        );
-                      `,
-                    ).lastInsertRowid
-                  };
-            `,
-              )!;
+              }>(sql`
+                select
+                  *
+                from
+                  "users"
+                where
+                  "id" = ${database.run(sql`
+                    insert into
+                      "users" (
+                        "publicId",
+                        "name",
+                        "email",
+                        "emailVerificationEmail",
+                        "emailVerificationNonce",
+                        "emailVerificationCreatedAt",
+                        "password",
+                        "passwordResetNonce",
+                        "passwordResetCreatedAt",
+                        "twoFactorAuthenticationEnabled",
+                        "twoFactorAuthenticationSecret",
+                        "twoFactorAuthenticationRecoveryCodes",
+                        "avatarColor",
+                        "avatarImage",
+                        "userRole",
+                        "lastSeenOnlineAt",
+                        "darkMode",
+                        "sidebarWidth",
+                        "emailNotificationsForAllMessages",
+                        "emailNotificationsForMessagesIncludingAMention",
+                        "emailNotificationsForMessagesInConversationsInWhichYouParticipated",
+                        "emailNotificationsForMessagesInConversationsThatYouStarted",
+                        "userAnonymityPreferred",
+                        "mostRecentlyVisitedCourseParticipation"
+                      )
+                    values
+                      (
+                        ${cryptoRandomString({ length: 20, type: "numeric" })},
+                        ${userName},
+                        ${`${userIndex === 0 ? "system-administrator" : `${userName.replaceAll(/[^A-Za-z]/g, "-").toLowerCase()}--${cryptoRandomString({ length: 3, type: "numeric" })}`}@courselore.org`},
+                        ${null},
+                        ${null},
+                        ${null},
+                        ${userPassword},
+                        ${null},
+                        ${null},
+                        ${Number(false)},
+                        ${null},
+                        ${null},
+                        ${[
+                          "red",
+                          "orange",
+                          "amber",
+                          "yellow",
+                          "lime",
+                          "green",
+                          "emerald",
+                          "teal",
+                          "cyan",
+                          "sky",
+                          "blue",
+                          "indigo",
+                          "violet",
+                          "purple",
+                          "fuchsia",
+                          "pink",
+                          "rose",
+                        ][Math.floor(Math.random() * 17)]},
+                        ${Math.random() < 0.1
+                          ? `/node_modules/radically-straightforward/static/avatars/${Math.floor(Math.random() * 263)}.webp`
+                          : null},
+                        ${userIndex === 0 || Math.random() < 0.05
+                          ? "userRoleSystemAdministrator"
+                          : Math.random() < 0.2
+                            ? "userRoleStaff"
+                            : "userRoleUser"},
+                        ${Temporal.Now.instant()
+                          .subtract({
+                            milliseconds: Math.floor(
+                              Math.random() *
+                                Temporal.Duration.from({ days: 1 }).total(
+                                  "milliseconds",
+                                ),
+                            ),
+                          })
+                          .toString()},
+                        ${"userDarkModeSystem"},
+                        ${80 * 4},
+                        ${Number(Math.random() < 0.1)},
+                        ${Number(Math.random() < 0.9)},
+                        ${Number(Math.random() < 0.9)},
+                        ${Number(Math.random() < 0.9)},
+                        ${Math.random() < 0.8
+                          ? "userAnonymityPreferredNone"
+                          : Math.random() < 0.8
+                            ? "userAnonymityPreferredCourseParticipationRoleStudents"
+                            : "userAnonymityPreferredEveryone"},
+                        ${null}
+                      );
+                  `).lastInsertRowid};
+              `)!;
             },
           );
           /*
@@ -7202,44 +7860,49 @@ export default async (application: Application): Promise<void> => {
               id: number;
               publicId: string;
               courseConversationsNextPublicId: number;
-            }>(
-              sql`
-                select * from "courses" where "id" = ${
-                  database.run(
-                    sql`
-                      insert into "courses" (
-                        "publicId",
-                        "name",
-                        "information",
-                        "invitationLinkCourseParticipationRoleInstructorsEnabled",
-                        "invitationLinkCourseParticipationRoleInstructorsToken",
-                        "invitationLinkCourseParticipationRoleStudentsEnabled",
-                        "invitationLinkCourseParticipationRoleStudentsToken",
-                        "courseConversationRequiresTagging",
-                        "courseParticipationRoleStudentsAnonymityAllowed",
-                        "courseParticipationRoleStudentsMayAttachFileOrImagesToCourseConversationMessageContent",
-                        "courseState",
-                        "courseConversationsNextPublicId"
-                      )
-                      values (
-                        ${cryptoRandomString({ length: 10, type: "numeric" })},
-                        ${courseData.name},
-                        ${courseData.information},
-                        ${Number(Math.random() < 0.2)},
-                        ${cryptoRandomString({ length: 20, type: "numeric" })},
-                        ${Number(Math.random() < 0.8)},
-                        ${cryptoRandomString({ length: 20, type: "numeric" })},
-                        ${Number(Math.random() < 0.8)},
-                        ${Math.random() < 0.1 ? "courseParticipationRoleStudentsAnonymityAllowedNone" : Math.random() < 0.8 ? "courseParticipationRoleStudentsAnonymityAllowedCourseParticipationRoleStudents" : "courseParticipationRoleStudentsAnonymityAllowedEveryone"},
-                        ${Number(Math.random() < 0.8)},
-                        ${courseData.courseState ?? "courseStateActive"},
-                        ${courseData.courseConversations.length + 1}
-                      );
-                    `,
-                  ).lastInsertRowid
-                };
-              `,
-            )!;
+            }>(sql`
+              select
+                *
+              from
+                "courses"
+              where
+                "id" = ${database.run(sql`
+                  insert into
+                    "courses" (
+                      "publicId",
+                      "name",
+                      "information",
+                      "invitationLinkCourseParticipationRoleInstructorsEnabled",
+                      "invitationLinkCourseParticipationRoleInstructorsToken",
+                      "invitationLinkCourseParticipationRoleStudentsEnabled",
+                      "invitationLinkCourseParticipationRoleStudentsToken",
+                      "courseConversationRequiresTagging",
+                      "courseParticipationRoleStudentsAnonymityAllowed",
+                      "courseParticipationRoleStudentsMayAttachFileOrImagesToCourseConversationMessageContent",
+                      "courseState",
+                      "courseConversationsNextPublicId"
+                    )
+                  values
+                    (
+                      ${cryptoRandomString({ length: 10, type: "numeric" })},
+                      ${courseData.name},
+                      ${courseData.information},
+                      ${Number(Math.random() < 0.2)},
+                      ${cryptoRandomString({ length: 20, type: "numeric" })},
+                      ${Number(Math.random() < 0.8)},
+                      ${cryptoRandomString({ length: 20, type: "numeric" })},
+                      ${Number(Math.random() < 0.8)},
+                      ${Math.random() < 0.1
+                        ? "courseParticipationRoleStudentsAnonymityAllowedNone"
+                        : Math.random() < 0.8
+                          ? "courseParticipationRoleStudentsAnonymityAllowedCourseParticipationRoleStudents"
+                          : "courseParticipationRoleStudentsAnonymityAllowedEveryone"},
+                      ${Number(Math.random() < 0.8)},
+                      ${courseData.courseState ?? "courseStateActive"},
+                      ${courseData.courseConversations.length + 1}
+                    );
+                `).lastInsertRowid};
+            `)!;
             const usersForCoursePendingInvitationEmailsAndCourseParticipations =
               [...users];
             const coursePendingInvitationEmailsCount = Math.floor(
@@ -7251,35 +7914,35 @@ export default async (application: Application): Promise<void> => {
               coursePendingInvitationEmailsCount;
               coursePendingInvitationEmailIndex++
             )
-              database.run(
-                sql`
-                  insert into "coursePendingInvitationEmails" (
+              database.run(sql`
+                insert into
+                  "coursePendingInvitationEmails" (
                     "publicId",
                     "course",
                     "email",
                     "courseParticipationRole"
                   )
-                  values (
+                values
+                  (
                     ${cryptoRandomString({ length: 20, type: "numeric" })},
                     ${course.id},
-                    ${
-                      Math.random() < 0.5
-                        ? `${userNames
-                            .pop()!
-                            .replaceAll(/[^A-Za-z]/g, "-")
-                            .toLowerCase()}--${cryptoRandomString({ length: 3, type: "numeric" })}@courselore.org`
-                        : usersForCoursePendingInvitationEmailsAndCourseParticipations.splice(
-                            Math.floor(
-                              Math.random() *
-                                usersForCoursePendingInvitationEmailsAndCourseParticipations.length,
-                            ),
-                            1,
-                          )[0].email
-                    },
-                    ${Math.random() < 0.5 ? "courseParticipationRoleInstructor" : "courseParticipationRoleStudent"}
+                    ${Math.random() < 0.5
+                      ? `${userNames
+                          .pop()!
+                          .replaceAll(/[^A-Za-z]/g, "-")
+                          .toLowerCase()}--${cryptoRandomString({ length: 3, type: "numeric" })}@courselore.org`
+                      : usersForCoursePendingInvitationEmailsAndCourseParticipations.splice(
+                          Math.floor(
+                            Math.random() *
+                              usersForCoursePendingInvitationEmailsAndCourseParticipations.length,
+                          ),
+                          1,
+                        )[0].email},
+                    ${Math.random() < 0.5
+                      ? "courseParticipationRoleInstructor"
+                      : "courseParticipationRoleStudent"}
                   );
-                `,
-              );
+              `);
             const [courseParticipation, ...courseParticipations] = [
               user,
               ...Array.from(
@@ -7300,49 +7963,52 @@ export default async (application: Application): Promise<void> => {
                 courseParticipationRole:
                   | "courseParticipationRoleInstructor"
                   | "courseParticipationRoleStudent";
-              }>(
-                sql`
-                    select * from "courseParticipations" where "id" = ${
-                      database.run(
-                        sql`
-                          insert into "courseParticipations" (
-                            "publicId",
-                            "user",
-                            "course",
-                            "courseParticipationRole",
-                            "decorationColor",
-                            "mostRecentlyVisitedCourseConversation"
-                          )
-                          values (
-                            ${cryptoRandomString({ length: 20, type: "numeric" })},
-                            ${user.id},
-                            ${course.id},
-                            ${userIndex === 0 ? courseData.courseParticipationRole : Math.random() < 0.15 ? "courseParticipationRoleInstructor" : "courseParticipationRoleStudent"},
-                            ${
-                              [
-                                "red",
-                                "orange",
-                                "amber",
-                                "yellow",
-                                "lime",
-                                "green",
-                                "emerald",
-                                "teal",
-                                "cyan",
-                                "violet",
-                                "purple",
-                                "fuchsia",
-                                "pink",
-                                "rose",
-                              ][Math.floor(Math.random() * 14)]
-                            },
-                            ${null}
-                          );
-                        `,
-                      ).lastInsertRowid
-                    };
-                  `,
-              )!,
+              }>(sql`
+                select
+                  *
+                from
+                  "courseParticipations"
+                where
+                  "id" = ${database.run(sql`
+                    insert into
+                      "courseParticipations" (
+                        "publicId",
+                        "user",
+                        "course",
+                        "courseParticipationRole",
+                        "decorationColor",
+                        "mostRecentlyVisitedCourseConversation"
+                      )
+                    values
+                      (
+                        ${cryptoRandomString({ length: 20, type: "numeric" })},
+                        ${user.id},
+                        ${course.id},
+                        ${userIndex === 0
+                          ? courseData.courseParticipationRole
+                          : Math.random() < 0.15
+                            ? "courseParticipationRoleInstructor"
+                            : "courseParticipationRoleStudent"},
+                        ${[
+                          "red",
+                          "orange",
+                          "amber",
+                          "yellow",
+                          "lime",
+                          "green",
+                          "emerald",
+                          "teal",
+                          "cyan",
+                          "violet",
+                          "purple",
+                          "fuchsia",
+                          "pink",
+                          "rose",
+                        ][Math.floor(Math.random() * 14)]},
+                        ${null}
+                      );
+                  `).lastInsertRowid};
+              `)!,
             );
             const courseParticipationsByCourseParticipationRole = {
               courseParticipationRoleInstructor: new Array<
@@ -7372,30 +8038,34 @@ export default async (application: Application): Promise<void> => {
                 privateToCourseParticipationRoleInstructors: true,
               },
             ].map((courseConversationsTag, courseConversationsTagIndex) =>
-              database.get<{ id: number }>(
-                sql`
-                    select * from "courseConversationsTags" where "id" = ${
-                      database.run(
-                        sql`
-                          insert into "courseConversationsTags" (
-                            "publicId",
-                            "course",
-                            "order",
-                            "name",
-                            "privateToCourseParticipationRoleInstructors"
-                          )
-                          values (
-                            ${cryptoRandomString({ length: 20, type: "numeric" })},
-                            ${course.id},
-                            ${courseConversationsTagIndex},
-                            ${courseConversationsTag.name},
-                            ${Number(courseConversationsTag.privateToCourseParticipationRoleInstructors ?? false)}
-                          );
-                        `,
-                      ).lastInsertRowid
-                    };
-                  `,
-              )!,
+              database.get<{ id: number }>(sql`
+                select
+                  *
+                from
+                  "courseConversationsTags"
+                where
+                  "id" = ${database.run(sql`
+                    insert into
+                      "courseConversationsTags" (
+                        "publicId",
+                        "course",
+                        "order",
+                        "name",
+                        "privateToCourseParticipationRoleInstructors"
+                      )
+                    values
+                      (
+                        ${cryptoRandomString({ length: 20, type: "numeric" })},
+                        ${course.id},
+                        ${courseConversationsTagIndex},
+                        ${courseConversationsTag.name},
+                        ${Number(
+                          courseConversationsTag.privateToCourseParticipationRoleInstructors ??
+                            false,
+                        )}
+                      );
+                  `).lastInsertRowid};
+              `)!,
             );
             for (const [
               courseConversationIndex,
@@ -7407,44 +8077,50 @@ export default async (application: Application): Promise<void> => {
                   | "courseConversationVisibilityEveryone"
                   | "courseConversationVisibilityCourseParticipationRoleInstructorsAndCourseConversationParticipations"
                   | "courseConversationVisibilityCourseConversationParticipations";
-              }>(
-                sql`
-                  select * from "courseConversations" where "id" = ${
-                    database.run(
-                      sql`
-                        insert into "courseConversations" (
-                          "publicId",
-                          "course",
-                          "courseConversationType",
-                          "questionResolved",
-                          "courseConversationVisibility",
-                          "pinned",
-                          "title",
-                          "titleSearch"
-                        )
-                        values (
-                          ${String(courseConversationIndex + 1)},
-                          ${course.id},
-                          ${courseConversationData.courseConversationType},
-                          ${Number(Math.random() < 0.5)},
-                          ${courseConversationIndex === 0 || Math.random() < 0.3 ? "courseConversationVisibilityEveryone" : Math.random() < 0.8 ? "courseConversationVisibilityCourseParticipationRoleInstructorsAndCourseConversationParticipations" : "courseConversationVisibilityCourseConversationParticipations"},
-                          ${Number(courseConversationIndex !== 0 && Math.random() < 0.02)},
-                          ${courseConversationData.title},
-                          ${utilities
-                            .tokenize(courseConversationData.title, {
-                              stopWords:
-                                application.applicationConfiguration.stopWords,
-                              stem: (token) =>
-                                natural.PorterStemmer.stem(token),
-                            })
-                            .map((tokenWithPosition) => tokenWithPosition.token)
-                            .join(" ")}
-                        );
-                      `,
-                    ).lastInsertRowid
-                  };
-                `,
-              )!;
+              }>(sql`
+                select
+                  *
+                from
+                  "courseConversations"
+                where
+                  "id" = ${database.run(sql`
+                    insert into
+                      "courseConversations" (
+                        "publicId",
+                        "course",
+                        "courseConversationType",
+                        "questionResolved",
+                        "courseConversationVisibility",
+                        "pinned",
+                        "title",
+                        "titleSearch"
+                      )
+                    values
+                      (
+                        ${String(courseConversationIndex + 1)},
+                        ${course.id},
+                        ${courseConversationData.courseConversationType},
+                        ${Number(Math.random() < 0.5)},
+                        ${courseConversationIndex === 0 || Math.random() < 0.3
+                          ? "courseConversationVisibilityEveryone"
+                          : Math.random() < 0.8
+                            ? "courseConversationVisibilityCourseParticipationRoleInstructorsAndCourseConversationParticipations"
+                            : "courseConversationVisibilityCourseConversationParticipations"},
+                        ${Number(
+                          courseConversationIndex !== 0 && Math.random() < 0.02,
+                        )},
+                        ${courseConversationData.title},
+                        ${utilities
+                          .tokenize(courseConversationData.title, {
+                            stopWords:
+                              application.applicationConfiguration.stopWords,
+                            stem: (token) => natural.PorterStemmer.stem(token),
+                          })
+                          .map((tokenWithPosition) => tokenWithPosition.token)
+                          .join(" ")}
+                      );
+                  `).lastInsertRowid};
+              `)!;
               if (
                 courseConversation.courseConversationVisibility ===
                   "courseConversationVisibilityCourseParticipationRoleInstructorsAndCourseConversationParticipations" ||
@@ -7475,18 +8151,15 @@ export default async (application: Application): Promise<void> => {
                       )[0],
                   ),
                 ])
-                  database.run(
-                    sql`
-                      insert into "courseConversationParticipations" (
-                        "courseConversation",
-                        "courseParticipation"
-                      )
-                      values (
+                  database.run(sql`
+                    insert into
+                      "courseConversationParticipations" ("courseConversation", "courseParticipation")
+                    values
+                      (
                         ${courseConversation.id},
                         ${courseParticipationForCourseConversationParticipations.id}
                       );
-                    `,
-                  );
+                  `);
               }
               const courseConversationsTagsForCourseConversationTaggings = [
                 ...courseConversationsTags,
@@ -7499,18 +8172,21 @@ export default async (application: Application): Promise<void> => {
                 courseConversationTaggingsCount;
                 courseConversationTaggingIndex++
               )
-                database.run(
-                  sql`
-                    insert into "courseConversationTaggings" (
-                      "courseConversation",
-                      "courseConversationsTag"
-                    )
-                    values (
+                database.run(sql`
+                  insert into
+                    "courseConversationTaggings" ("courseConversation", "courseConversationsTag")
+                  values
+                    (
                       ${courseConversation.id},
-                      ${courseConversationsTagsForCourseConversationTaggings.splice(Math.floor(Math.random() * courseConversationsTagsForCourseConversationTaggings.length), 1)[0].id}
+                      ${courseConversationsTagsForCourseConversationTaggings.splice(
+                        Math.floor(
+                          Math.random() *
+                            courseConversationsTagsForCourseConversationTaggings.length,
+                        ),
+                        1,
+                      )[0].id}
                     );
-                  `,
-                );
+                `);
               const firstCourseConversationMessageCreatedAt =
                 Temporal.Now.instant().subtract({
                   milliseconds: Math.floor(
@@ -7530,89 +8206,96 @@ export default async (application: Application): Promise<void> => {
                 const courseConversationMessage = database.get<{
                   id: number;
                   publicId: string;
-                }>(
-                  sql`
-                    select * from "courseConversationMessages" where "id" = ${
-                      database.run(
-                        sql`
-                          insert into "courseConversationMessages" (
-                            "publicId",
-                            "courseConversation",
-                            "createdByCourseParticipation",
-                            "createdAt",
-                            "updatedAt",
-                            "courseConversationMessageType",
-                            "courseConversationMessageVisibility",
-                            "courseConversationMessageAnonymity",
-                            "content",
-                            "contentSearch"
-                          )
-                          values (
-                            ${cryptoRandomString({ length: 20, type: "numeric" })},
-                            ${courseConversation.id},
-                            ${
-                              Math.random() < 0.9
-                                ? (
-                                    courseParticipationsByCourseParticipationRole as any
-                                  )[
-                                    courseConversationMessageData
-                                      .courseParticipationRole
-                                  ][
-                                    Math.floor(
-                                      Math.random() *
-                                        (
-                                          courseParticipationsByCourseParticipationRole as any
-                                        )[
-                                          courseConversationMessageData
-                                            .courseParticipationRole
-                                        ].length,
-                                    )
-                                  ].id
-                                : null
-                            },
-                            ${firstCourseConversationMessageCreatedAt.add({ milliseconds: Math.floor((courseConversationMessageIndex + Math.random()) * Temporal.Duration.from({ hours: 1 }).total("milliseconds")) }).toString()},
-                            ${
-                              Math.random() < 0.1
-                                ? Temporal.Now.zonedDateTimeISO()
-                                    .subtract({ days: 5 })
-                                    .toInstant()
-                                    .toString()
-                                : null
-                            },
-                            ${
-                              courseConversationMessageIndex === 0 ||
-                              Math.random() < 0.7
-                                ? "courseConversationMessageTypeMessage"
-                                : Math.random() < 0.7
-                                  ? "courseConversationMessageTypeAnswer"
-                                  : "courseConversationMessageTypeFollowUpQuestion"
-                            },
-                            ${
-                              courseConversationMessageIndex === 0 ||
-                              Math.random() < 0.7
-                                ? "courseConversationMessageVisibilityEveryone"
-                                : "courseConversationMessageVisibilityCourseParticipationRoleInstructors"
-                            },
-                            ${Math.random() < 0.5 ? "courseConversationMessageAnonymityNone" : Math.random() < 0.9 ? "courseConversationMessageAnonymityCourseParticipationRoleStudents" : "courseConversationMessageAnonymityEveryone"},
-                            ${courseConversationMessageData.content},
-                            ${utilities
-                              .tokenize(courseConversationMessageData.content, {
-                                stopWords:
-                                  application.applicationConfiguration
-                                    .stopWords,
-                                stem: (token) =>
-                                  natural.PorterStemmer.stem(token),
-                              })
-                              .map(
-                                (tokenWithPosition) => tokenWithPosition.token,
-                              )
-                              .join(" ")}
-                          );
-                        `,
-                      ).lastInsertRowid
-                    };
-                  `,
-                )!;
+                }>(sql`
+                  select
+                    *
+                  from
+                    "courseConversationMessages"
+                  where
+                    "id" = ${database.run(sql`
+                      insert into
+                        "courseConversationMessages" (
+                          "publicId",
+                          "courseConversation",
+                          "createdByCourseParticipation",
+                          "createdAt",
+                          "updatedAt",
+                          "courseConversationMessageType",
+                          "courseConversationMessageVisibility",
+                          "courseConversationMessageAnonymity",
+                          "content",
+                          "contentSearch"
+                        )
+                      values
+                        (
+                          ${cryptoRandomString({
+                            length: 20,
+                            type: "numeric",
+                          })},
+                          ${courseConversation.id},
+                          ${Math.random() < 0.9
+                            ? (
+                                courseParticipationsByCourseParticipationRole as any
+                              )[
+                                courseConversationMessageData
+                                  .courseParticipationRole
+                              ][
+                                Math.floor(
+                                  Math.random() *
+                                    (
+                                      courseParticipationsByCourseParticipationRole as any
+                                    )[
+                                      courseConversationMessageData
+                                        .courseParticipationRole
+                                    ].length,
+                                )
+                              ].id
+                            : null},
+                          ${firstCourseConversationMessageCreatedAt
+                            .add({
+                              milliseconds: Math.floor(
+                                (courseConversationMessageIndex +
+                                  Math.random()) *
+                                  Temporal.Duration.from({ hours: 1 }).total(
+                                    "milliseconds",
+                                  ),
+                              ),
+                            })
+                            .toString()},
+                          ${Math.random() < 0.1
+                            ? Temporal.Now.zonedDateTimeISO()
+                                .subtract({ days: 5 })
+                                .toInstant()
+                                .toString()
+                            : null},
+                          ${courseConversationMessageIndex === 0 ||
+                          Math.random() < 0.7
+                            ? "courseConversationMessageTypeMessage"
+                            : Math.random() < 0.7
+                              ? "courseConversationMessageTypeAnswer"
+                              : "courseConversationMessageTypeFollowUpQuestion"},
+                          ${courseConversationMessageIndex === 0 ||
+                          Math.random() < 0.7
+                            ? "courseConversationMessageVisibilityEveryone"
+                            : "courseConversationMessageVisibilityCourseParticipationRoleInstructors"},
+                          ${Math.random() < 0.5
+                            ? "courseConversationMessageAnonymityNone"
+                            : Math.random() < 0.9
+                              ? "courseConversationMessageAnonymityCourseParticipationRoleStudents"
+                              : "courseConversationMessageAnonymityEveryone"},
+                          ${courseConversationMessageData.content},
+                          ${utilities
+                            .tokenize(courseConversationMessageData.content, {
+                              stopWords:
+                                application.applicationConfiguration.stopWords,
+                              stem: (token) =>
+                                natural.PorterStemmer.stem(token),
+                            })
+                            .map((tokenWithPosition) => tokenWithPosition.token)
+                            .join(" ")}
+                        );
+                    `).lastInsertRowid};
+                `)!;
                 courseConversationMessageForCourseConversationMessageDraft =
                   courseConversationMessage;
                 const courseParticipationsForCourseConversationMessageLikes = [
@@ -7630,23 +8313,31 @@ export default async (application: Application): Promise<void> => {
                   courseConversationMessageLikesCount;
                   courseConversationMessageLikeIndex++
                 )
-                  database.run(
-                    sql`
-                      insert into "courseConversationMessageLikes" (
+                  database.run(sql`
+                    insert into
+                      "courseConversationMessageLikes" (
                         "courseConversationMessage",
                         "courseParticipation"
                       )
-                      values (
+                    values
+                      (
                         ${courseConversationMessage.id},
-                        ${Math.random() < 0.9 ? courseParticipationsForCourseConversationMessageLikes.splice(Math.floor(Math.random() * courseParticipationsForCourseConversationMessageLikes.length), 1)[0].id : null}
+                        ${Math.random() < 0.9
+                          ? courseParticipationsForCourseConversationMessageLikes.splice(
+                              Math.floor(
+                                Math.random() *
+                                  courseParticipationsForCourseConversationMessageLikes.length,
+                              ),
+                              1,
+                            )[0].id
+                          : null}
                       );
-                    `,
-                  );
+                  `);
               }
               if (courseConversationIndex === 0)
-                database.run(
-                  sql`
-                    insert into "courseConversationMessageDrafts" (
+                database.run(sql`
+                  insert into
+                    "courseConversationMessageDrafts" (
                       "courseConversation",
                       "createdByCourseParticipation",
                       "createdAt",
@@ -7655,7 +8346,8 @@ export default async (application: Application): Promise<void> => {
                       "courseConversationMessageAnonymity",
                       "content"
                     )
-                    values (
+                  values
+                    (
                       ${courseConversation.id},
                       ${courseParticipation.id},
                       ${Temporal.Now.instant().toString()},
@@ -7766,7 +8458,6 @@ export default async (application: Application): Promise<void> => {
 
                         ---
 
-                        
                         1. Search & Filtering: Narrow large collections by keyword, status, owner, or date range without losing your scroll position or current selection.
 
                            Clear defaults reduce hesitation at every step of a workflow. When a tool makes the safest option easy and keeps advanced controls tucked neatly out of the way, newcomers can get started quickly while experienced users still have room to fine-tune behavior for specific projects.
@@ -7809,39 +8500,44 @@ export default async (application: Application): Promise<void> => {
 
                         - [ ] Banana
                         - [ ] <votes>${(() => {
-                          const courseParticipationsForcourseConversationMessageContentPollOptionVotes =
-                            [...courseParticipations];
-                          return JSON.stringify(
-                            Array.from(
-                              { length: 3 + Math.floor(Math.random() * 5) },
-                              () =>
-                                courseParticipationsForcourseConversationMessageContentPollOptionVotes.splice(
-                                  Math.floor(
-                                    Math.random() *
-                                      courseParticipationsForcourseConversationMessageContentPollOptionVotes.length,
+                                const courseParticipationsForcourseConversationMessageContentPollOptionVotes =
+                                  [...courseParticipations];
+                                return JSON.stringify(
+                                  Array.from(
+                                    {
+                                      length: 3 + Math.floor(Math.random() * 5),
+                                    },
+                                    () =>
+                                      courseParticipationsForcourseConversationMessageContentPollOptionVotes.splice(
+                                        Math.floor(
+                                          Math.random() *
+                                            courseParticipationsForcourseConversationMessageContentPollOptionVotes.length,
+                                        ),
+                                        1,
+                                      )[0].publicId,
                                   ),
-                                  1,
-                                )[0].publicId,
-                            ),
-                          );
-                        })()}</votes> Pyjamas
+                                );
+                              })()}</votes> Pyjamas
                         - [ ] <votes>${(() => {
-                          const courseParticipationsForcourseConversationMessageContentPollOptionVotes =
-                            [...courseParticipations];
-                          return JSON.stringify(
-                            Array.from(
-                              { length: 30 + Math.floor(Math.random() * 10) },
-                              () =>
-                                courseParticipationsForcourseConversationMessageContentPollOptionVotes.splice(
-                                  Math.floor(
-                                    Math.random() *
-                                      courseParticipationsForcourseConversationMessageContentPollOptionVotes.length,
+                                const courseParticipationsForcourseConversationMessageContentPollOptionVotes =
+                                  [...courseParticipations];
+                                return JSON.stringify(
+                                  Array.from(
+                                    {
+                                      length:
+                                        30 + Math.floor(Math.random() * 10),
+                                    },
+                                    () =>
+                                      courseParticipationsForcourseConversationMessageContentPollOptionVotes.splice(
+                                        Math.floor(
+                                          Math.random() *
+                                            courseParticipationsForcourseConversationMessageContentPollOptionVotes.length,
+                                        ),
+                                        1,
+                                      )[0].publicId,
                                   ),
-                                  1,
-                                )[0].publicId,
-                            ),
-                          );
-                        })()}</votes> Phone
+                                );
+                              })()}</votes> Phone
 
                         </poll>
 
@@ -7852,14 +8548,14 @@ export default async (application: Application): Promise<void> => {
                         # Table
 
                         | Left-aligned | Center-aligned | Right-aligned |
-                        | :---         |     :---:      |          ---: |
-                        | git status   | git status     | git status    |
-                        | git diff     | git diff       | git diff      |
+                        | :----------- | :------------: | ------------: |
+                        | git status   |   git status   |    git status |
+                        | git diff     |    git diff    |      git diff |
 
                         | Left-aligned | Center-aligned | Right-aligned | Left-aligned | Center-aligned | Right-aligned | Left-aligned | Center-aligned | Right-aligned |
-                        | :---         |     :---:      |          ---: | :---         |     :---:      |          ---: | :---         |     :---:      |          ---: |
-                        | git status   | git status     | git status    | git status   | git status     | git status    | git status   | git status     | git status    |
-                        | git diff     | git diff       | git diff      | git diff     | git diff       | git diff      | git diff     | git diff       | git diff      |
+                        | :----------- | :------------: | ------------: | :----------- | :------------: | ------------: | :----------- | :------------: | ------------: |
+                        | git status   |   git status   |    git status | git status   |   git status   |    git status | git status   |   git status   |    git status |
+                        | git diff     |    git diff    |      git diff | git diff     |    git diff    |      git diff | git diff     |    git diff    |      git diff |
 
                         # Details
 
@@ -7927,8 +8623,12 @@ export default async (application: Application): Promise<void> => {
 
                         # Syntax Highlighting
 
-                        \`\`\`javascript
-                        for (let orderIndex = 2; orderIndex <= order; orderIndex++) {
+                        ~~~javascript
+                        for (
+                          let orderIndex = 2;
+                          orderIndex <= order;
+                          orderIndex++
+                        ) {
                           const upperLeft = [];
                           const lowerLeft = [];
                           const lowerRight = [];
@@ -7939,11 +8639,16 @@ export default async (application: Application): Promise<void> => {
                             lowerRight.push([x / 2 + 1 / 2, y / 2 + 1 / 2]);
                             upperRight.push([(1 - y) / 2 + 1 / 2, (1 - x) / 2]);
                           }
-                          points = [...upperLeft, ...lowerLeft, ...lowerRight, ...upperRight];
+                          points = [
+                            ...upperLeft,
+                            ...lowerLeft,
+                            ...lowerRight,
+                            ...upperRight,
+                          ];
                         }
-                        \`\`\`
+                        ~~~
 
-                        \`\`\`
+                        ~~~
                         L          TE
                         A       A
                         C    V
@@ -7960,7 +8665,7 @@ export default async (application: Application): Promise<void> => {
                         LA    BIEN
                         SI      RESPI
                             RER       - Apollinaire
-                        \`\`\`
+                        ~~~
 
                         <pre>
                         L          TE
@@ -7985,7 +8690,11 @@ export default async (application: Application): Promise<void> => {
 
                         Self: @self--${courseParticipation.publicId}
 
-                        Other: @other--${courseParticipations[Math.floor(Math.random() * courseParticipations.length)].publicId}
+                        Other: @other--${courseParticipations[
+                          Math.floor(
+                            Math.random() * courseParticipations.length,
+                          )
+                        ].publicId}
 
                         Non-existent: @non-existent--1571024857
 
@@ -7997,29 +8706,31 @@ export default async (application: Application): Promise<void> => {
 
                         Conversation non-existent: #999999
 
-                        Conversation existent permanent link turned reference: <https://${
-                          application.userConfiguration.hostname
-                        }/courses/${course.publicId}/forum/1>
+                        Conversation existent permanent link turned reference: <https://${application
+                          .userConfiguration
+                          .hostname}/courses/${course.publicId}/forum/1>
 
-                        Conversation non-existent permanent link turned reference: <https://${
-                          application.userConfiguration.hostname
-                        }/courses/${course.publicId}/forum/999999>
+                        Conversation non-existent permanent link turned reference: <https://${application
+                          .userConfiguration
+                          .hostname}/courses/${course.publicId}/forum/999999>
 
-                        Message existent: #1/${courseConversationMessageForCourseConversationMessageDraft!.publicId}
+                        Message existent: #1/${courseConversationMessageForCourseConversationMessageDraft!
+                          .publicId}
 
                         Message non-existent: #1/999999
 
-                        Message existent permanent link turned reference: <https://${
-                          application.userConfiguration.hostname
-                        }/courses/${course.publicId}/forum/1?message=${courseConversationMessageForCourseConversationMessageDraft!.publicId}>
+                        Message existent permanent link turned reference: <https://${application
+                          .userConfiguration
+                          .hostname}/courses/${course.publicId}/forum/1?message=${courseConversationMessageForCourseConversationMessageDraft!
+                          .publicId}>
 
-                        Message non-existent permanent link turned reference: <https://${
-                          application.userConfiguration.hostname
-                        }/courses/${course.publicId}/forum/1?message=999999>
+                        Message non-existent permanent link turned reference: <https://${application
+                          .userConfiguration
+                          .hostname}/courses/${course.publicId}/forum/1?message=999999>
 
-                        Conversation legacy permanent link turned reference: <https://${
-                          application.userConfiguration.hostname
-                        }/courses/${course.publicId}/forum/1>
+                        Conversation legacy permanent link turned reference: <https://${application
+                          .userConfiguration
+                          .hostname}/courses/${course.publicId}/forum/1>
 
                         # Comment
 
@@ -8030,15 +8741,15 @@ export default async (application: Application): Promise<void> => {
                         Equally important is knowing what happens when a step only half-succeeds. Idempotent operations, visible progress indicators, and clear rollback paths turn stressful incidents into routine maintenance.
                       `}
                     );
-                  `,
-                );
+                `);
             }
           }
         }
       },
 
       sql`
-        alter table "systemOptions" rename to "systemSettings";
+        alter table "systemOptions"
+        rename to "systemSettings";
       `,
 
       () => {
@@ -8046,60 +8757,103 @@ export default async (application: Application): Promise<void> => {
       },
 
       sql`
-        alter table "userSessions" drop column "samlIdentifier";
-        alter table "userSessions" drop column "samlProfile";
+        alter table "userSessions"
+        drop column "samlIdentifier";
+
+        alter table "userSessions"
+        drop column "samlProfile";
       `,
 
       sql`
-        alter table "courses" add column "ltiIdentifier" text null;
-        alter table "courses" add column "ltiContextId" text null;
-        alter table "courses" add column "ltiNamesAndRoleProvisioningServicesURL" text null;
+        alter table "courses"
+        add column "ltiIdentifier" text null;
+
+        alter table "courses"
+        add column "ltiContextId" text null;
+
+        alter table "courses"
+        add column "ltiNamesAndRoleProvisioningServicesURL" text null;
+
         create unique index "index_courses_ltiIdentifier_ltiContextId" on "courses" ("ltiIdentifier", "ltiContextId");
 
-        alter table "courseParticipations" add column "ltiUserId" text null;
+        alter table "courseParticipations"
+        add column "ltiUserId" text null;
+
         create unique index "index_courseParticipations_course_ltiUserId" on "courseParticipations" ("course", "ltiUserId");
       `,
 
       sql`
         drop index "index_courseParticipations_course_ltiUserId";
-        alter table "courseParticipations" drop column "ltiUserId";
+
+        alter table "courseParticipations"
+        drop column "ltiUserId";
       `,
 
       sql`
-        alter table "courseParticipations" add column "ltiState" text null;
+        alter table "courseParticipations"
+        add column "ltiState" text null;
       `,
 
       sql`
-        alter table "users" alter column "lastSeenOnlineAt" drop not null;
+        alter table "users"
+        alter column "lastSeenOnlineAt"
+        drop not null;
       `,
 
       sql`
-        alter table "users" rename column "emailVerificationNonce" to "emailVerificationNonceHash";
-        alter table "users" rename column "password" to "passwordHash";
-        alter table "users" rename column "passwordResetNonce" to "passwordResetNonceHash";
-        alter table "users" rename column "twoFactorAuthenticationRecoveryCodes" to "twoFactorAuthenticationRecoveryCodesHashes";
-        
-        alter table "userSessions" rename column "createdAt" to "lastUsedAt";
+        alter table "users"
+        rename column "emailVerificationNonce" to "emailVerificationNonceHash";
+
+        alter table "users"
+        rename column "password" to "passwordHash";
+
+        alter table "users"
+        rename column "passwordResetNonce" to "passwordResetNonceHash";
+
+        alter table "users"
+        rename column "twoFactorAuthenticationRecoveryCodes" to "twoFactorAuthenticationRecoveryCodesHashes";
+
+        alter table "userSessions"
+        rename column "createdAt" to "lastUsedAt";
+
         drop index "index_userSessions_createdAt";
+
         create index "index_userSessions_lastUsedAt" on "userSessions" ("lastUsedAt");
-        
-        alter table "users" drop column "lastSeenOnlineAt";
-        
+
+        alter table "users"
+        drop column "lastSeenOnlineAt";
+
         create index "index_users_emailVerificationCreatedAt" on "users" ("emailVerificationCreatedAt");
+
         create index "index_users_passwordResetCreatedAt" on "users" ("passwordResetCreatedAt");
-        
-        alter table "users" add column "deleteMyAccountNonceHash" text null;
-        alter table "users" add column "deleteMyAccountCreatedAt" text null;
+
+        alter table "users"
+        add column "deleteMyAccountNonceHash" text null;
+
+        alter table "users"
+        add column "deleteMyAccountCreatedAt" text null;
+
         create index "index_users_deleteMyAccountCreatedAt" on "users" ("deleteMyAccountCreatedAt");
-        
-        alter table "users" rename column "emailVerificationCreatedAt" to "emailVerificationNonceCreatedAt";
-        alter table "users" rename column "passwordResetCreatedAt" to "passwordResetNonceCreatedAt";
-        alter table "users" rename column "deleteMyAccountCreatedAt" to "deleteMyAccountNonceCreatedAt";
+
+        alter table "users"
+        rename column "emailVerificationCreatedAt" to "emailVerificationNonceCreatedAt";
+
+        alter table "users"
+        rename column "passwordResetCreatedAt" to "passwordResetNonceCreatedAt";
+
+        alter table "users"
+        rename column "deleteMyAccountCreatedAt" to "deleteMyAccountNonceCreatedAt";
+
         drop index "index_users_emailVerificationCreatedAt";
+
         drop index "index_users_passwordResetCreatedAt";
+
         drop index "index_users_deleteMyAccountCreatedAt";
+
         create index "index_users_emailVerificationNonceCreatedAt" on "users" ("emailVerificationNonceCreatedAt");
+
         create index "index_users_passwordResetNonceCreatedAt" on "users" ("passwordResetNonceCreatedAt");
+
         create index "index_users_deleteMyAccountNonceCreatedAt" on "users" ("deleteMyAccountNonceCreatedAt");
       `,
 
@@ -8108,27 +8862,29 @@ export default async (application: Application): Promise<void> => {
         for (const user of database.all<{
           id: number;
           passwordHash: string | null;
-        }>(
-          sql`
-            select "id", "passwordHash"
-            from "users"
-            order by "id" asc;
-          `,
-        )) {
+        }>(sql`
+          select
+            "id",
+            "passwordHash"
+          from
+            "users"
+          order by
+            "id" asc;
+        `)) {
           if (typeof user.passwordHash !== "string") continue;
           const phcStringParts = user.passwordHash.split("$");
           const nonce = Buffer.from(phcStringParts.at(-2)!, "base64");
           const hash = Buffer.from(phcStringParts.at(-1)!, "base64");
-          database.run(
-            sql`
-              update "users"
-              set "passwordHash" = ${JSON.stringify({
+          database.run(sql`
+            update "users"
+            set
+              "passwordHash" = ${JSON.stringify({
                 nonce: nonce.toString("hex"),
                 hash: hash.toString("hex"),
               })}
-              where "id" = ${user.id};
-            `,
-          );
+            where
+              "id" = ${user.id};
+          `);
         }
       },
 
@@ -8136,13 +8892,15 @@ export default async (application: Application): Promise<void> => {
         const systemSettings = database.get<{
           privateKey: string;
           certificate: string;
-        }>(
-          sql`
-            select "privateKey", "certificate"
-            from "systemSettings"
-            limit 1;
-          `,
-        );
+        }>(sql`
+          select
+            "privateKey",
+            "certificate"
+          from
+            "systemSettings"
+          limit
+            1;
+        `);
         if (systemSettings === undefined) throw new Error();
         if (application.userConfiguration.environment !== "development")
           console.log(
@@ -8154,92 +8912,110 @@ export default async (application: Application): Promise<void> => {
               ${systemSettings.certificate}
             `,
           );
-        database.execute(
-          sql`
-            alter table "systemSettings" drop column "privateKey";
-            alter table "systemSettings" drop column "certificate";
-          `,
-        );
+        database.execute(sql`
+          alter table "systemSettings"
+          drop column "privateKey";
+
+          alter table "systemSettings"
+          drop column "certificate";
+        `);
       },
 
       sql`
         drop index "index_courses_ltiIdentifier_ltiContextId";
-        alter table "courses" drop column "ltiIdentifier";
-        alter table "courses" drop column "ltiContextId";
-        alter table "courses" drop column "ltiNamesAndRoleProvisioningServicesURL";
-        
-        alter table "courses" add column "ltiPlatformId" text null;
-        alter table "courses" add column "ltiClientId" text null;
-        alter table "courses" add column "ltiContextId" text null;
-        alter table "courses" add column "ltiNamesAndRoleProvisioningServicesURL" text null;
+
+        alter table "courses"
+        drop column "ltiIdentifier";
+
+        alter table "courses"
+        drop column "ltiContextId";
+
+        alter table "courses"
+        drop column "ltiNamesAndRoleProvisioningServicesURL";
+
+        alter table "courses"
+        add column "ltiPlatformId" text null;
+
+        alter table "courses"
+        add column "ltiClientId" text null;
+
+        alter table "courses"
+        add column "ltiContextId" text null;
+
+        alter table "courses"
+        add column "ltiNamesAndRoleProvisioningServicesURL" text null;
+
         create unique index "index_courses_ltiPlatformId_ltiClientId_ltiContextId" on "courses" ("ltiPlatformId", "ltiClientId", "ltiContextId");
       `,
 
       sql`
-        alter table "users" rename column "emailVerificationNonceHash" to "emailVerificationNonceTokenHash";
-        alter table "users" rename column "passwordHash" to "passwordPasswordHash";
-        alter table "users" rename column "passwordResetNonceHash" to "passwordResetNonceTokenHash";
-        alter table "users" rename column "twoFactorAuthenticationRecoveryCodesHashes" to "twoFactorAuthenticationRecoveryCodesPasswordHashes";
-        alter table "users" rename column "deleteMyAccountNonceHash" to "deleteMyAccountNonceTokenHash";
-        
+        alter table "users"
+        rename column "emailVerificationNonceHash" to "emailVerificationNonceTokenHash";
+
+        alter table "users"
+        rename column "passwordHash" to "passwordPasswordHash";
+
+        alter table "users"
+        rename column "passwordResetNonceHash" to "passwordResetNonceTokenHash";
+
+        alter table "users"
+        rename column "twoFactorAuthenticationRecoveryCodesHashes" to "twoFactorAuthenticationRecoveryCodesPasswordHashes";
+
+        alter table "users"
+        rename column "deleteMyAccountNonceHash" to "deleteMyAccountNonceTokenHash";
+
         create index "index_users_passwordResetNonceTokenHash" on "users" ("passwordResetNonceTokenHash");
       `,
 
       (database) => {
-        database.execute(
-          sql`
-            alter table "users" rename column "twoFactorAuthenticationSecret" to "twoFactorAuthenticationSecretEncrypted";
-          `,
-        );
+        database.execute(sql`
+          alter table "users"
+          rename column "twoFactorAuthenticationSecret" to "twoFactorAuthenticationSecretEncrypted";
+        `);
         for (const user of database.all<{
           id: number;
           twoFactorAuthenticationSecretEncrypted: string;
           twoFactorAuthenticationRecoveryCodesPasswordHashes: string;
-        }>(
-          sql`
-            select
-              "id",
-              "twoFactorAuthenticationSecretEncrypted",
-              "twoFactorAuthenticationRecoveryCodesPasswordHashes"
-            from "users"
-            where "twoFactorAuthenticationSecretEncrypted" is not null
-            order by "id" asc;
-          `,
-        ))
-          database.run(
-            sql`
-              update "users"
-              set
-                "twoFactorAuthenticationSecretEncrypted" = ${cryptography.SymmetricEncryption.encrypt(application.applicationConfiguration.secretKey, user.twoFactorAuthenticationSecretEncrypted)},
-                "twoFactorAuthenticationRecoveryCodesPasswordHashes" = ${JSON.stringify(
-                  JSON.parse(
-                    user.twoFactorAuthenticationRecoveryCodesPasswordHashes,
-                  ).map(
-                    (
-                      twoFactorAuthenticationRecoveryCodePasswordHash: string,
-                    ) => {
-                      const phcStringParts =
-                        twoFactorAuthenticationRecoveryCodePasswordHash.split(
-                          "$",
-                        );
-                      const nonce = Buffer.from(
-                        phcStringParts.at(-2)!,
-                        "base64",
+        }>(sql`
+          select
+            "id",
+            "twoFactorAuthenticationSecretEncrypted",
+            "twoFactorAuthenticationRecoveryCodesPasswordHashes"
+          from
+            "users"
+          where
+            "twoFactorAuthenticationSecretEncrypted" is not null
+          order by
+            "id" asc;
+        `))
+          database.run(sql`
+            update "users"
+            set
+              "twoFactorAuthenticationSecretEncrypted" = ${cryptography.SymmetricEncryption.encrypt(
+                application.applicationConfiguration.secretKey,
+                user.twoFactorAuthenticationSecretEncrypted,
+              )},
+              "twoFactorAuthenticationRecoveryCodesPasswordHashes" = ${JSON.stringify(
+                JSON.parse(
+                  user.twoFactorAuthenticationRecoveryCodesPasswordHashes,
+                ).map(
+                  (twoFactorAuthenticationRecoveryCodePasswordHash: string) => {
+                    const phcStringParts =
+                      twoFactorAuthenticationRecoveryCodePasswordHash.split(
+                        "$",
                       );
-                      const hash = Buffer.from(
-                        phcStringParts.at(-1)!,
-                        "base64",
-                      );
-                      return JSON.stringify({
-                        nonce: nonce.toString("hex"),
-                        hash: hash.toString("hex"),
-                      });
-                    },
-                  ),
-                )}
-              where "id" = ${user.id};
-            `,
-          );
+                    const nonce = Buffer.from(phcStringParts.at(-2)!, "base64");
+                    const hash = Buffer.from(phcStringParts.at(-1)!, "base64");
+                    return JSON.stringify({
+                      nonce: nonce.toString("hex"),
+                      hash: hash.toString("hex"),
+                    });
+                  },
+                ),
+              )}
+            where
+              "id" = ${user.id};
+          `);
       },
 
       sql`
@@ -8254,77 +9030,84 @@ export default async (application: Application): Promise<void> => {
       `,
 
       (database) => {
-        database.execute(
-          sql`
-            alter table "courses" rename column "invitationLinkCourseParticipationRoleInstructorsToken" to "invitationLinkCourseParticipationRoleInstructorsTokenEncrypted";
-            alter table "courses" rename column "invitationLinkCourseParticipationRoleStudentsToken" to "invitationLinkCourseParticipationRoleStudentsTokenEncrypted";
-          `,
-        );
+        database.execute(sql`
+          alter table "courses"
+          rename column "invitationLinkCourseParticipationRoleInstructorsToken" to "invitationLinkCourseParticipationRoleInstructorsTokenEncrypted";
+
+          alter table "courses"
+          rename column "invitationLinkCourseParticipationRoleStudentsToken" to "invitationLinkCourseParticipationRoleStudentsTokenEncrypted";
+        `);
         for (const course of database.all<{
           id: number;
           invitationLinkCourseParticipationRoleInstructorsTokenEncrypted: string;
           invitationLinkCourseParticipationRoleStudentsTokenEncrypted: string;
-        }>(
-          sql`
-            select
-              "id",
-              "invitationLinkCourseParticipationRoleInstructorsTokenEncrypted",
-              "invitationLinkCourseParticipationRoleStudentsTokenEncrypted"
-            from "courses"
-            order by "id" asc;
-          `,
-        ))
-          database.run(
-            sql`
+        }>(sql`
+          select
+            "id",
+            "invitationLinkCourseParticipationRoleInstructorsTokenEncrypted",
+            "invitationLinkCourseParticipationRoleStudentsTokenEncrypted"
+          from
+            "courses"
+          order by
+            "id" asc;
+        `))
+          database.run(sql`
             update "courses"
             set
-              "invitationLinkCourseParticipationRoleInstructorsTokenEncrypted" = ${cryptography.SymmetricEncryption.encrypt(application.applicationConfiguration.secretKey, course.invitationLinkCourseParticipationRoleInstructorsTokenEncrypted)},
-              "invitationLinkCourseParticipationRoleStudentsTokenEncrypted" = ${cryptography.SymmetricEncryption.encrypt(application.applicationConfiguration.secretKey, course.invitationLinkCourseParticipationRoleStudentsTokenEncrypted)}
-            where "id" = ${course.id};
-          `,
-          );
+              "invitationLinkCourseParticipationRoleInstructorsTokenEncrypted" = ${cryptography.SymmetricEncryption.encrypt(
+                application.applicationConfiguration.secretKey,
+                course.invitationLinkCourseParticipationRoleInstructorsTokenEncrypted,
+              )},
+              "invitationLinkCourseParticipationRoleStudentsTokenEncrypted" = ${cryptography.SymmetricEncryption.encrypt(
+                application.applicationConfiguration.secretKey,
+                course.invitationLinkCourseParticipationRoleStudentsTokenEncrypted,
+              )}
+            where
+              "id" = ${course.id};
+          `);
       },
 
       (database) => {
-        database.execute(
-          sql`
-            alter table "userSessions" rename column "publicId" to "tokenTokenHash";
-          `,
-        );
+        database.execute(sql`
+          alter table "userSessions"
+          rename column "publicId" to "tokenTokenHash";
+        `);
         for (const userSession of database.all<{
           id: number;
           tokenTokenHash: string;
-        }>(
-          sql`
-            select "id", "tokenTokenHash"
-            from "userSessions"
-            order by "id" asc;
-          `,
-        ))
-          database.run(
-            sql`
-              update "userSessions"
-              set "tokenTokenHash" = ${cryptography.TokenHash.hash(userSession.tokenTokenHash)}
-              where "id" = ${userSession.id};
-            `,
-          );
+        }>(sql`
+          select
+            "id",
+            "tokenTokenHash"
+          from
+            "userSessions"
+          order by
+            "id" asc;
+        `))
+          database.run(sql`
+            update "userSessions"
+            set
+              "tokenTokenHash" = ${cryptography.TokenHash.hash(
+                userSession.tokenTokenHash,
+              )}
+            where
+              "id" = ${userSession.id};
+          `);
       },
 
       (database) => {
-        database.execute(
-          sql`
-            create table "new_coursePendingInvitationEmails" (
-              "id" integer primary key autoincrement,
-              "publicId" text not null,
-              "tokenTokenHash" text not null unique,
-              "course" integer not null references "courses",
-              "email" text not null,
-              "courseParticipationRole" text not null,
-              unique ("publicId", "course"),
-              unique ("course", "email")
-            ) strict;
-          `,
-        );
+        database.execute(sql`
+          create table "new_coursePendingInvitationEmails" (
+            "id" integer primary key autoincrement,
+            "publicId" text not null,
+            "tokenTokenHash" text not null unique,
+            "course" integer not null references "courses",
+            "email" text not null,
+            "courseParticipationRole" text not null,
+            unique ("publicId", "course"),
+            unique ("course", "email")
+          ) strict;
+        `);
         for (const coursePendingInvitationEmail of database.all<{
           id: number;
           publicId: string;
@@ -8333,193 +9116,250 @@ export default async (application: Application): Promise<void> => {
           courseParticipationRole:
             | "courseParticipationRoleInstructor"
             | "courseParticipationRoleStudent";
-        }>(
-          sql`
-            select
-              "id",
-              "publicId",
-              "course",
-              "email",
-              "courseParticipationRole"
-            from "coursePendingInvitationEmails"
-            order by "id" asc;
-          `,
-        ))
-          database.run(
-            sql`
-              insert into "new_coursePendingInvitationEmails" (
+        }>(sql`
+          select
+            "id",
+            "publicId",
+            "course",
+            "email",
+            "courseParticipationRole"
+          from
+            "coursePendingInvitationEmails"
+          order by
+            "id" asc;
+        `))
+          database.run(sql`
+            insert into
+              "new_coursePendingInvitationEmails" (
                 "publicId",
                 "tokenTokenHash",
                 "course",
                 "email",
                 "courseParticipationRole"
               )
-              values (
+            values
+              (
                 ${cryptoRandomString({ length: 20, type: "numeric" })},
-                ${cryptography.TokenHash.hash(coursePendingInvitationEmail.publicId)},
+                ${cryptography.TokenHash.hash(
+                  coursePendingInvitationEmail.publicId,
+                )},
                 ${coursePendingInvitationEmail.course},
                 ${coursePendingInvitationEmail.email},
                 ${coursePendingInvitationEmail.courseParticipationRole}
               );
-            `,
-          );
-        database.execute(
-          sql`
-            drop table "coursePendingInvitationEmails";
-            alter table "new_coursePendingInvitationEmails" rename to "coursePendingInvitationEmails";
-          `,
-        );
+          `);
+        database.execute(sql`
+          drop table "coursePendingInvitationEmails";
+
+          alter table "new_coursePendingInvitationEmails"
+          rename to "coursePendingInvitationEmails";
+        `);
       },
 
       (database) => {
-        database.execute(
-          sql`
-            drop trigger "search_courseConversations_titleSearch_insert";
-            drop trigger "search_courseConversations_titleSearch_update";
-            drop trigger "search_courseConversations_titleSearch_delete";
-            drop table "search_courseConversations_titleSearch";
-            alter table "courseConversations" rename column "titleSearch" to "titleLexicalSearch";
-            create virtual table "lexicalSearch_courseConversations_titleLexicalSearch" using fts5(
-              "titleLexicalSearch",
-              content = "courseConversations",
-              content_rowid = "id",
-              prefix = '1 2 3'
-            );
-            create trigger "lexicalSearch_courseConversations_titleLexicalSearch_insert" after insert on "courseConversations" begin
-              insert into "lexicalSearch_courseConversations_titleLexicalSearch" ("rowid", "titleLexicalSearch") values ("new"."id", "new"."titleLexicalSearch");
-            end;
-            create trigger "lexicalSearch_courseConversations_titleLexicalSearch_update" after update on "courseConversations" begin
-              update "lexicalSearch_courseConversations_titleLexicalSearch" set "titleLexicalSearch" = "new"."titleLexicalSearch" where "rowid" = "old"."id";
-            end;
-            create trigger "lexicalSearch_courseConversations_titleLexicalSearch_delete" after delete on "courseConversations" begin
-              delete from "lexicalSearch_courseConversations_titleLexicalSearch" where "rowid" = "old"."id";
-            end;
-            
-            drop trigger "search_courseConversationMessages_contentSearch_insert";
-            drop trigger "search_courseConversationMessages_contentSearch_update";
-            drop trigger "search_courseConversationMessages_contentSearch_delete";
-            drop table "search_courseConversationMessages_contentSearch";
-            alter table "courseConversationMessages" rename column "contentSearch" to "contentLexicalSearch";
-            create virtual table "lexicalSearch_courseConversationMessages_contentLexicalSearch" using fts5(
-              "contentLexicalSearch",
-              content = "courseConversationMessages",
-              content_rowid = "id",
-              prefix = '1 2 3'
-            );
-            create trigger "lexicalSearch_courseConversationMessages_contentLexicalSearch_insert" after insert on "courseConversationMessages" begin
-              insert into "lexicalSearch_courseConversationMessages_contentLexicalSearch" ("rowid", "contentLexicalSearch") values ("new"."id", "new"."contentLexicalSearch");
-            end;
-            create trigger "lexicalSearch_courseConversationMessages_contentLexicalSearch_update" after update on "courseConversationMessages" begin
-              update "lexicalSearch_courseConversationMessages_contentLexicalSearch" set "contentLexicalSearch" = "new"."contentLexicalSearch" where "rowid" = "old"."id";
-            end;
-            create trigger "lexicalSearch_courseConversationMessages_contentLexicalSearch_delete" after delete on "courseConversationMessages" begin
-              delete from "lexicalSearch_courseConversationMessages_contentLexicalSearch" where "rowid" = "old"."id";
-            end;
-          `,
-        );
+        database.execute(sql`
+          drop trigger "search_courseConversations_titleSearch_insert";
+
+          drop trigger "search_courseConversations_titleSearch_update";
+
+          drop trigger "search_courseConversations_titleSearch_delete";
+
+          drop table "search_courseConversations_titleSearch";
+
+          alter table "courseConversations"
+          rename column "titleSearch" to "titleLexicalSearch";
+
+          create virtual table "lexicalSearch_courseConversations_titleLexicalSearch" using fts5 (
+            "titleLexicalSearch",
+            content = "courseConversations",
+            content_rowid = "id",
+            prefix = '1 2 3'
+          );
+
+          create trigger "lexicalSearch_courseConversations_titleLexicalSearch_insert" after insert on "courseConversations" begin
+          insert into
+            "lexicalSearch_courseConversations_titleLexicalSearch" ("rowid", "titleLexicalSearch")
+          values
+            ("new"."id", "new"."titleLexicalSearch");
+
+          end;
+
+          create trigger "lexicalSearch_courseConversations_titleLexicalSearch_update" after
+          update on "courseConversations" begin
+          update "lexicalSearch_courseConversations_titleLexicalSearch"
+          set
+            "titleLexicalSearch" = "new"."titleLexicalSearch"
+          where
+            "rowid" = "old"."id";
+
+          end;
+
+          create trigger "lexicalSearch_courseConversations_titleLexicalSearch_delete" after delete on "courseConversations" begin
+          delete from "lexicalSearch_courseConversations_titleLexicalSearch"
+          where
+            "rowid" = "old"."id";
+
+          end;
+
+          drop trigger "search_courseConversationMessages_contentSearch_insert";
+
+          drop trigger "search_courseConversationMessages_contentSearch_update";
+
+          drop trigger "search_courseConversationMessages_contentSearch_delete";
+
+          drop table "search_courseConversationMessages_contentSearch";
+
+          alter table "courseConversationMessages"
+          rename column "contentSearch" to "contentLexicalSearch";
+
+          create virtual table "lexicalSearch_courseConversationMessages_contentLexicalSearch" using fts5 (
+            "contentLexicalSearch",
+            content = "courseConversationMessages",
+            content_rowid = "id",
+            prefix = '1 2 3'
+          );
+
+          create trigger "lexicalSearch_courseConversationMessages_contentLexicalSearch_insert" after insert on "courseConversationMessages" begin
+          insert into
+            "lexicalSearch_courseConversationMessages_contentLexicalSearch" ("rowid", "contentLexicalSearch")
+          values
+            ("new"."id", "new"."contentLexicalSearch");
+
+          end;
+
+          create trigger "lexicalSearch_courseConversationMessages_contentLexicalSearch_update" after
+          update on "courseConversationMessages" begin
+          update "lexicalSearch_courseConversationMessages_contentLexicalSearch"
+          set
+            "contentLexicalSearch" = "new"."contentLexicalSearch"
+          where
+            "rowid" = "old"."id";
+
+          end;
+
+          create trigger "lexicalSearch_courseConversationMessages_contentLexicalSearch_delete" after delete on "courseConversationMessages" begin
+          delete from "lexicalSearch_courseConversationMessages_contentLexicalSearch"
+          where
+            "rowid" = "old"."id";
+
+          end;
+        `);
 
         for (const courseConversation of database.all<{
           id: number;
           titleLexicalSearch: string;
-        }>(
-          sql`
-            select "id", "titleLexicalSearch"
-            from "courseConversations"
-            order by "id" asc;
-          `,
-        ))
-          database.run(
-            sql`
-              insert into "lexicalSearch_courseConversations_titleLexicalSearch" (
-                "rowid",
-                "titleLexicalSearch"
-              )
-              values (
+        }>(sql`
+          select
+            "id",
+            "titleLexicalSearch"
+          from
+            "courseConversations"
+          order by
+            "id" asc;
+        `))
+          database.run(sql`
+            insert into
+              "lexicalSearch_courseConversations_titleLexicalSearch" ("rowid", "titleLexicalSearch")
+            values
+              (
                 ${courseConversation.id},
                 ${courseConversation.titleLexicalSearch}
               );
-            `,
-          );
+          `);
 
         for (const courseConversationMessage of database.all<{
           id: number;
           contentLexicalSearch: string;
-        }>(
-          sql`
-            select "id", "contentLexicalSearch"
-            from "courseConversationMessages"
-            order by "id" asc;
-          `,
-        ))
-          database.run(
-            sql`
-              insert into "lexicalSearch_courseConversationMessages_contentLexicalSearch" (
-                "rowid",
-                "contentLexicalSearch"
-              )
-              values (
+        }>(sql`
+          select
+            "id",
+            "contentLexicalSearch"
+          from
+            "courseConversationMessages"
+          order by
+            "id" asc;
+        `))
+          database.run(sql`
+            insert into
+              "lexicalSearch_courseConversationMessages_contentLexicalSearch" ("rowid", "contentLexicalSearch")
+            values
+              (
                 ${courseConversationMessage.id},
                 ${courseConversationMessage.contentLexicalSearch}
               );
-            `,
-          );
+          `);
       },
 
       async (database) => {
-        database.execute(
-          sql`
-            alter table "courseConversations" add column "titleSemanticSearch" blob null;
-            update "courseConversations" set "titleSemanticSearch" = x'';
-            alter table "courseConversations" alter column "titleSemanticSearch" set not null;
-          `,
-        );
+        database.execute(sql`
+          alter table "courseConversations"
+          add column "titleSemanticSearch" blob null;
+
+          update "courseConversations"
+          set
+            "titleSemanticSearch" = x'';
+
+          alter table "courseConversations"
+          alter column "titleSemanticSearch"
+          set
+            not null;
+        `);
       },
 
       async (database) => {
-        database.execute(
-          sql`
-            alter table "courseConversationMessages" add column "contentSemanticSearch" blob null;
-            update "courseConversationMessages" set "contentSemanticSearch" = x'';
-            alter table "courseConversationMessages" alter column "contentSemanticSearch" set not null;
-          `,
-        );
+        database.execute(sql`
+          alter table "courseConversationMessages"
+          add column "contentSemanticSearch" blob null;
+
+          update "courseConversationMessages"
+          set
+            "contentSemanticSearch" = x'';
+
+          alter table "courseConversationMessages"
+          alter column "contentSemanticSearch"
+          set
+            not null;
+        `);
       },
 
       async (database) => {
         let courseConversationsIndex = 0;
         const courseConversationsCount = database.get<{
           count: number;
-        }>(
-          sql`
-            select count(*) as "count" from "courseConversations";
-          `,
-        )!.count;
+        }>(sql`
+          select
+            count(*) as "count"
+          from
+            "courseConversations";
+        `)!.count;
         for (const courseConversation of database.iterate<{
           id: number;
           title: string;
-        }>(
-          sql`
-            select "id", "title"
-            from "courseConversations"
-            order by "id" asc;
-          `,
-        )) {
+        }>(sql`
+          select
+            "id",
+            "title"
+          from
+            "courseConversations"
+          order by
+            "id" asc;
+        `)) {
           // process.stdout.write(
           //   `courseConversation: ${++courseConversationsIndex}/${courseConversationsCount}\r`,
           // );
-          database.run(
-            sql`
-              update "courseConversations"
-              set "titleSemanticSearch" = vec_f32(${await (
+          database.run(sql`
+            update "courseConversations"
+            set
+              "titleSemanticSearch" = vec_f32 (${await (
                 await fetch("http://localhost:19000/vector-embedding", {
                   method: "POST",
                   headers: { "CSRF-Protection": "true" },
                   body: new URLSearchParams({ text: courseConversation.title }),
                 })
               ).text()})
-              where "id" = ${courseConversation.id};
-            `,
-          );
+            where
+              "id" = ${courseConversation.id};
+          `);
         }
         // console.log();
       },
@@ -8528,28 +9368,31 @@ export default async (application: Application): Promise<void> => {
         let courseConversationMessagesIndex = 0;
         const courseConversationMessagesCount = database.get<{
           count: number;
-        }>(
-          sql`
-            select count(*) as "count" from "courseConversationMessages";
-          `,
-        )!.count;
+        }>(sql`
+          select
+            count(*) as "count"
+          from
+            "courseConversationMessages";
+        `)!.count;
         for (const courseConversationMessage of database.iterate<{
           id: number;
           content: string;
-        }>(
-          sql`
-            select "id", "content"
-            from "courseConversationMessages"
-            order by "id" asc;
-          `,
-        )) {
+        }>(sql`
+          select
+            "id",
+            "content"
+          from
+            "courseConversationMessages"
+          order by
+            "id" asc;
+        `)) {
           // process.stdout.write(
           //   `courseConversationMessage: ${++courseConversationMessagesIndex}/${courseConversationMessagesCount}\r`,
           // );
-          database.run(
-            sql`
-              update "courseConversationMessages"
-              set "contentSemanticSearch" = vec_f32(${await (
+          database.run(sql`
+            update "courseConversationMessages"
+            set
+              "contentSemanticSearch" = vec_f32 (${await (
                 await fetch("http://localhost:19000/vector-embedding", {
                   method: "POST",
                   headers: { "CSRF-Protection": "true" },
@@ -8562,19 +9405,17 @@ export default async (application: Application): Promise<void> => {
                             publicId: string;
                             courseState:
                               "courseStateActive" | "courseStateArchived";
-                          }>(
-                            sql`
-                              select
-                                "courses"."id" as "id",
-                                "courses"."publicId" as "publicId",
-                                "courses"."courseState" as "courseState"
-                              from "courses"
+                          }>(sql`
+                            select
+                              "courses"."id" as "id",
+                              "courses"."publicId" as "publicId",
+                              "courses"."courseState" as "courseState"
+                            from
+                              "courses"
                               join "courseConversations" on "courses"."id" = "courseConversations"."course"
-                              join "courseConversationMessages" on
-                                "courseConversations"."id" = "courseConversationMessages"."courseConversation" and
-                                "courseConversationMessages"."id" = ${courseConversationMessage.id};
-                            `,
-                          ) ??
+                              join "courseConversationMessages" on "courseConversations"."id" = "courseConversationMessages"."courseConversation"
+                              and "courseConversationMessages"."id" = ${courseConversationMessage.id};
+                          `) ??
                           (() => {
                             throw new Error();
                           })(),
@@ -8586,38 +9427,42 @@ export default async (application: Application): Promise<void> => {
                   }),
                 })
               ).text()})
-              where "id" = ${courseConversationMessage.id};
-            `,
-          );
+            where
+              "id" = ${courseConversationMessage.id};
+          `);
         }
         // console.log();
       },
 
       async (database) => {
-        database.execute(
-          sql`
-            alter table "courseConversationMessages" add column "contentSentimentAnalysisType" text null;
-            alter table "courseConversationMessages" add column "contentSentimentAnalysisIntensity" real null;
-          `,
-        );
+        database.execute(sql`
+          alter table "courseConversationMessages"
+          add column "contentSentimentAnalysisType" text null;
+
+          alter table "courseConversationMessages"
+          add column "contentSentimentAnalysisIntensity" real null;
+        `);
         let courseConversationMessagesIndex = 0;
         const courseConversationMessagesCount = database.get<{
           count: number;
-        }>(
-          sql`
-            select count(*) as "count" from "courseConversationMessages";
-          `,
-        )!.count;
+        }>(sql`
+          select
+            count(*) as "count"
+          from
+            "courseConversationMessages";
+        `)!.count;
         for (const courseConversationMessage of database.iterate<{
           id: number;
           content: string;
-        }>(
-          sql`
-            select "id", "content"
-            from "courseConversationMessages"
-            order by "id" asc;
-          `,
-        )) {
+        }>(sql`
+          select
+            "id",
+            "content"
+          from
+            "courseConversationMessages"
+          order by
+            "id" asc;
+        `)) {
           // process.stdout.write(
           //   `courseConversationMessage: ${++courseConversationMessagesIndex}/${courseConversationMessagesCount}\r`,
           // );
@@ -8634,19 +9479,17 @@ export default async (application: Application): Promise<void> => {
                         publicId: string;
                         courseState:
                           "courseStateActive" | "courseStateArchived";
-                      }>(
-                        sql`
-                          select
-                            "courses"."id" as "id",
-                            "courses"."publicId" as "publicId",
-                            "courses"."courseState" as "courseState"
-                          from "courses"
+                      }>(sql`
+                        select
+                          "courses"."id" as "id",
+                          "courses"."publicId" as "publicId",
+                          "courses"."courseState" as "courseState"
+                        from
+                          "courses"
                           join "courseConversations" on "courses"."id" = "courseConversations"."course"
-                          join "courseConversationMessages" on
-                            "courseConversations"."id" = "courseConversationMessages"."courseConversation" and
-                            "courseConversationMessages"."id" = ${courseConversationMessage.id};
-                        `,
-                      ) ??
+                          join "courseConversationMessages" on "courseConversations"."id" = "courseConversationMessages"."courseConversation"
+                          and "courseConversationMessages"."id" = ${courseConversationMessage.id};
+                      `) ??
                       (() => {
                         throw new Error();
                       })(),
@@ -8661,23 +9504,27 @@ export default async (application: Application): Promise<void> => {
             label: "positive" | "neutral" | "negative";
             score: number;
           };
-          database.run(
-            sql`
-              update "courseConversationMessages"
-              set
-                "contentSentimentAnalysisType" = ${contentSentimentAnalysis.label},
-                "contentSentimentAnalysisIntensity" = ${contentSentimentAnalysis.score}
-              where "id" = ${courseConversationMessage.id};
-            `,
-          );
+          database.run(sql`
+            update "courseConversationMessages"
+            set
+              "contentSentimentAnalysisType" = ${contentSentimentAnalysis.label},
+              "contentSentimentAnalysisIntensity" = ${contentSentimentAnalysis.score}
+            where
+              "id" = ${courseConversationMessage.id};
+          `);
         }
         // console.log();
-        database.execute(
-          sql`
-            alter table "courseConversationMessages" alter column "contentSentimentAnalysisType" set not null;
-            alter table "courseConversationMessages" alter column "contentSentimentAnalysisIntensity" set not null;
-          `,
-        );
+        database.execute(sql`
+          alter table "courseConversationMessages"
+          alter column "contentSentimentAnalysisType"
+          set
+            not null;
+
+          alter table "courseConversationMessages"
+          alter column "contentSentimentAnalysisIntensity"
+          set
+            not null;
+        `);
       },
 
       sql`
@@ -8687,35 +9534,76 @@ export default async (application: Application): Promise<void> => {
           "courseConversation" integer not null references "courseConversations",
           "courseParticipation" integer not null references "courseParticipations"
         ) strict;
+
         create index "index_courseConversationMessageEmailNotificationReplyTokens_courseConversation" on "courseConversationMessageEmailNotificationReplyTokens" ("courseConversation");
+
         create index "index_courseConversationMessageEmailNotificationReplyTokens_courseParticipation" on "courseConversationMessageEmailNotificationReplyTokens" ("courseParticipation");
-        
-        alter table "courseConversationMessages" add column "sentViaEmail" integer null;
-        update "courseConversationMessages" set "sentViaEmail" = false;
-        alter table "courseConversationMessages" alter column "sentViaEmail" set not null;
+
+        alter table "courseConversationMessages"
+        add column "sentViaEmail" integer null;
+
+        update "courseConversationMessages"
+        set
+          "sentViaEmail" = false;
+
+        alter table "courseConversationMessages"
+        alter column "sentViaEmail"
+        set
+          not null;
       `,
 
       sql`
-        alter table "userSessions" add column "timeZone" text null;
-        update "userSessions" set "timeZone" = 'UTC';
-        alter table "userSessions" alter column "timeZone" set not null;
+        alter table "userSessions"
+        add column "timeZone" text null;
+
+        update "userSessions"
+        set
+          "timeZone" = 'UTC';
+
+        alter table "userSessions"
+        alter column "timeZone"
+        set
+          not null;
       `,
 
       sql`
-        alter table "users" add column "courseAIProviderType" text null;
-        alter table "users" add column "courseAIProviderAPIKeyEncrypted" text null;
-        alter table "users" add column "courseAIProviderBaseURL" text null;
-        alter table "users" add column "courseAIProviderModel" text null;
+        alter table "users"
+        add column "courseAIProviderType" text null;
+
+        alter table "users"
+        add column "courseAIProviderAPIKeyEncrypted" text null;
+
+        alter table "users"
+        add column "courseAIProviderBaseURL" text null;
+
+        alter table "users"
+        add column "courseAIProviderModel" text null;
       `,
 
       sql`
-        alter table "courses" add column "courseAIEnabled" integer null;
-        update "courses" set "courseAIEnabled" = false;
-        alter table "courses" alter column "courseAIEnabled" set not null;
-        alter table "courses" add column "courseAIProviderType" text null;
-        alter table "courses" add column "courseAIProviderAPIKeyEncrypted" text null;
-        alter table "courses" add column "courseAIProviderBaseURL" text null;
-        alter table "courses" add column "courseAIProviderModel" text null;
+        alter table "courses"
+        add column "courseAIEnabled" integer null;
+
+        update "courses"
+        set
+          "courseAIEnabled" = false;
+
+        alter table "courses"
+        alter column "courseAIEnabled"
+        set
+          not null;
+
+        alter table "courses"
+        add column "courseAIProviderType" text null;
+
+        alter table "courses"
+        add column "courseAIProviderAPIKeyEncrypted" text null;
+
+        alter table "courses"
+        add column "courseAIProviderBaseURL" text null;
+
+        alter table "courses"
+        add column "courseAIProviderModel" text null;
       `,
 
       sql`
@@ -8727,7 +9615,7 @@ export default async (application: Application): Promise<void> => {
           "courseAISourceVisibility" text not null,
           unique ("publicId", "course")
         ) strict;
-        
+
         create table "courseAISourceChunks" (
           "id" integer primary key autoincrement,
           "courseAISource" integer not null references "courseAISources",
@@ -8736,157 +9624,418 @@ export default async (application: Application): Promise<void> => {
           "contentLexicalSearch" text not null,
           "contentSemanticSearch" blob null not null
         ) strict;
+
         create index "index_courseAISourceChunks_courseAISource" on "courseAISourceChunks" ("courseAISource");
-        create virtual table "lexicalSearch_courseAISourceChunks_contentLexicalSearch" using fts5(
+
+        create virtual table "lexicalSearch_courseAISourceChunks_contentLexicalSearch" using fts5 (
           "contentLexicalSearch",
           content = "courseAISourceChunks",
           content_rowid = "id",
           prefix = '1 2 3'
         );
+
         create trigger "lexicalSearch_courseAISourceChunks_contentLexicalSearch_insert" after insert on "courseAISourceChunks" begin
-          insert into "lexicalSearch_courseAISourceChunks_contentLexicalSearch" ("rowid", "contentLexicalSearch") values ("new"."id", "new"."contentLexicalSearch");
+        insert into
+          "lexicalSearch_courseAISourceChunks_contentLexicalSearch" ("rowid", "contentLexicalSearch")
+        values
+          ("new"."id", "new"."contentLexicalSearch");
+
         end;
-        create trigger "lexicalSearch_courseAISourceChunks_contentLexicalSearch_update" after update on "courseAISourceChunks" begin
-          update "lexicalSearch_courseAISourceChunks_contentLexicalSearch" set "contentLexicalSearch" = "new"."contentLexicalSearch" where "rowid" = "old"."id";
+
+        create trigger "lexicalSearch_courseAISourceChunks_contentLexicalSearch_update" after
+        update on "courseAISourceChunks" begin
+        update "lexicalSearch_courseAISourceChunks_contentLexicalSearch"
+        set
+          "contentLexicalSearch" = "new"."contentLexicalSearch"
+        where
+          "rowid" = "old"."id";
+
         end;
+
         create trigger "lexicalSearch_courseAISourceChunks_contentLexicalSearch_delete" after delete on "courseAISourceChunks" begin
-          delete from "lexicalSearch_courseAISourceChunks_contentLexicalSearch" where "rowid" = "old"."id";
+        delete from "lexicalSearch_courseAISourceChunks_contentLexicalSearch"
+        where
+          "rowid" = "old"."id";
+
         end;
       `,
 
       sql`
-        alter table "users" rename column "emailNotificationsForAllMessages" to "emailNotificationsForCourseForumForAllMessages";
-        alter table "users" rename column "emailNotificationsForMessagesIncludingAMention" to "emailNotificationsForCourseForumForMessagesIncludingAMention";
-        alter table "users" rename column "emailNotificationsForMessagesInConversationsInWhichYouParticipated" to "emailNotificationsForCourseForumForMessagesInConversationsInWhichYouParticipated";
-        alter table "users" rename column "emailNotificationsForMessagesInConversationsThatYouStarted" to "emailNotificationsForCourseForumForMessagesInConversationsThatYouStarted";
-        
-        alter table "courses" rename column "courseConversationRequiresTagging" to "courseForumConversationRequiresTagging";
-        alter table "courses" rename column "courseParticipationRoleStudentsMayAttachFileOrImagesToCourseConversationMessageContent" to "courseParticipationRoleStudentsMayAttachFileOrImagesToTheirMessages";
-        alter table "courses" rename column "courseConversationsNextPublicId" to "courseForumConversationsNextPublicId";
-        
-        alter table "courseParticipations" rename column "mostRecentlyVisitedCourseConversation" to "mostRecentlyVisitedCourseForumConversation";
+        alter table "users"
+        rename column "emailNotificationsForAllMessages" to "emailNotificationsForCourseForumForAllMessages";
+
+        alter table "users"
+        rename column "emailNotificationsForMessagesIncludingAMention" to "emailNotificationsForCourseForumForMessagesIncludingAMention";
+
+        alter table "users"
+        rename column "emailNotificationsForMessagesInConversationsInWhichYouParticipated" to "emailNotificationsForCourseForumForMessagesInConversationsInWhichYouParticipated";
+
+        alter table "users"
+        rename column "emailNotificationsForMessagesInConversationsThatYouStarted" to "emailNotificationsForCourseForumForMessagesInConversationsThatYouStarted";
+
+        alter table "courses"
+        rename column "courseConversationRequiresTagging" to "courseForumConversationRequiresTagging";
+
+        alter table "courses"
+        rename column "courseParticipationRoleStudentsMayAttachFileOrImagesToCourseConversationMessageContent" to "courseParticipationRoleStudentsMayAttachFileOrImagesToTheirMessages";
+
+        alter table "courses"
+        rename column "courseConversationsNextPublicId" to "courseForumConversationsNextPublicId";
+
+        alter table "courseParticipations"
+        rename column "mostRecentlyVisitedCourseConversation" to "mostRecentlyVisitedCourseForumConversation";
+
         drop index "index_courseParticipations_mostRecentlyVisitedCourseConversation";
+
         create index "index_courseParticipations_mostRecentlyVisitedCourseForumConversation" on "courseParticipations" ("mostRecentlyVisitedCourseForumConversation");
-        
-        alter table "courseConversationsTags" rename to "courseForumConversationsTags";
+
+        alter table "courseConversationsTags"
+        rename to "courseForumConversationsTags";
+
         drop index "index_courseConversationsTags_course";
+
         create index "index_courseForumConversationsTags_course" on "courseForumConversationsTags" ("course");
-        
+
         drop trigger "lexicalSearch_courseConversations_titleLexicalSearch_insert";
+
         drop trigger "lexicalSearch_courseConversations_titleLexicalSearch_update";
+
         drop trigger "lexicalSearch_courseConversations_titleLexicalSearch_delete";
+
         drop table "lexicalSearch_courseConversations_titleLexicalSearch";
-        alter table "courseConversations" rename to "courseForumConversations";
-        alter table "courseForumConversations" rename column "courseConversationType" to "courseForumConversationType";
-        update "courseForumConversations" set "courseForumConversationType" = 'courseForumConversationTypeNote' where "courseForumConversationType" = 'courseConversationTypeNote';
-        update "courseForumConversations" set "courseForumConversationType" = 'courseForumConversationTypeQuestion' where "courseForumConversationType" = 'courseConversationTypeQuestion';
-        alter table "courseForumConversations" rename column "questionResolved" to "courseForumConversationTypeQuestionResolved";
-        alter table "courseForumConversations" rename column "courseConversationVisibility" to "courseForumConversationVisibility";
-        update "courseForumConversations" set "courseForumConversationVisibility" = 'courseForumConversationVisibilityEveryone' where "courseForumConversationVisibility" = 'courseConversationVisibilityEveryone';
-        update "courseForumConversations" set "courseForumConversationVisibility" = 'courseForumConversationVisibilityCourseParticipationRoleInstructorsAndCourseForumConversationParticipations' where "courseForumConversationVisibility" = 'courseConversationVisibilityCourseParticipationRoleInstructorsAndCourseConversationParticipations';
-        update "courseForumConversations" set "courseForumConversationVisibility" = 'courseForumConversationVisibilityCourseForumConversationParticipations' where "courseForumConversationVisibility" = 'courseConversationVisibilityCourseConversationParticipations';
+
+        alter table "courseConversations"
+        rename to "courseForumConversations";
+
+        alter table "courseForumConversations"
+        rename column "courseConversationType" to "courseForumConversationType";
+
+        update "courseForumConversations"
+        set
+          "courseForumConversationType" = 'courseForumConversationTypeNote'
+        where
+          "courseForumConversationType" = 'courseConversationTypeNote';
+
+        update "courseForumConversations"
+        set
+          "courseForumConversationType" = 'courseForumConversationTypeQuestion'
+        where
+          "courseForumConversationType" = 'courseConversationTypeQuestion';
+
+        alter table "courseForumConversations"
+        rename column "questionResolved" to "courseForumConversationTypeQuestionResolved";
+
+        alter table "courseForumConversations"
+        rename column "courseConversationVisibility" to "courseForumConversationVisibility";
+
+        update "courseForumConversations"
+        set
+          "courseForumConversationVisibility" = 'courseForumConversationVisibilityEveryone'
+        where
+          "courseForumConversationVisibility" = 'courseConversationVisibilityEveryone';
+
+        update "courseForumConversations"
+        set
+          "courseForumConversationVisibility" = 'courseForumConversationVisibilityCourseParticipationRoleInstructorsAndCourseForumConversationParticipations'
+        where
+          "courseForumConversationVisibility" = 'courseConversationVisibilityCourseParticipationRoleInstructorsAndCourseConversationParticipations';
+
+        update "courseForumConversations"
+        set
+          "courseForumConversationVisibility" = 'courseForumConversationVisibilityCourseForumConversationParticipations'
+        where
+          "courseForumConversationVisibility" = 'courseConversationVisibilityCourseConversationParticipations';
+
         drop index "index_courseConversations_courseConversationType";
+
         create index "index_courseForumConversations_courseForumConversationType" on "courseForumConversations" ("courseForumConversationType");
+
         drop index "index_courseConversations_questionResolved";
+
         create index "index_courseForumConversations_courseForumConversationTypeQuestionResolved" on "courseForumConversations" ("courseForumConversationTypeQuestionResolved");
+
         drop index "index_courseConversations_pinned";
+
         create index "index_courseForumConversations_pinned" on "courseForumConversations" ("pinned");
-        create virtual table "lexicalSearch_courseForumConversations_titleLexicalSearch" using fts5(
+
+        create virtual table "lexicalSearch_courseForumConversations_titleLexicalSearch" using fts5 (
           "titleLexicalSearch",
           content = "courseForumConversations",
           content_rowid = "id",
           prefix = '1 2 3'
         );
+
         create trigger "lexicalSearch_courseForumConversations_titleLexicalSearch_insert" after insert on "courseForumConversations" begin
-          insert into "lexicalSearch_courseForumConversations_titleLexicalSearch" ("rowid", "titleLexicalSearch") values ("new"."id", "new"."titleLexicalSearch");
+        insert into
+          "lexicalSearch_courseForumConversations_titleLexicalSearch" ("rowid", "titleLexicalSearch")
+        values
+          ("new"."id", "new"."titleLexicalSearch");
+
         end;
-        create trigger "lexicalSearch_courseForumConversations_titleLexicalSearch_update" after update on "courseForumConversations" begin
-          update "lexicalSearch_courseForumConversations_titleLexicalSearch" set "titleLexicalSearch" = "new"."titleLexicalSearch" where "rowid" = "old"."id";
+
+        create trigger "lexicalSearch_courseForumConversations_titleLexicalSearch_update" after
+        update on "courseForumConversations" begin
+        update "lexicalSearch_courseForumConversations_titleLexicalSearch"
+        set
+          "titleLexicalSearch" = "new"."titleLexicalSearch"
+        where
+          "rowid" = "old"."id";
+
         end;
+
         create trigger "lexicalSearch_courseForumConversations_titleLexicalSearch_delete" after delete on "courseForumConversations" begin
-          delete from "lexicalSearch_courseForumConversations_titleLexicalSearch" where "rowid" = "old"."id";
+        delete from "lexicalSearch_courseForumConversations_titleLexicalSearch"
+        where
+          "rowid" = "old"."id";
+
         end;
-        insert into "lexicalSearch_courseForumConversations_titleLexicalSearch" ("lexicalSearch_courseForumConversations_titleLexicalSearch") values ('rebuild');
-        
-        alter table "courseConversationParticipations" rename to "courseForumConversationParticipations";
-        alter table "courseForumConversationParticipations" rename column "courseConversation" to "courseForumConversation";
-        
-        alter table "courseConversationTaggings" rename to "courseForumConversationTaggings";
-        alter table "courseForumConversationTaggings" rename column "courseConversation" to "courseForumConversation";
-        alter table "courseForumConversationTaggings" rename column "courseConversationsTag" to "courseForumConversationsTag";
-        
-        alter table "courseConversationMessageDrafts" rename to "courseForumConversationMessageDrafts";
-        alter table "courseForumConversationMessageDrafts" rename column "courseConversation" to "courseForumConversation";
-        alter table "courseForumConversationMessageDrafts" rename column "courseConversationMessageType" to "courseForumConversationMessageType";
-        update "courseForumConversationMessageDrafts" set "courseForumConversationMessageType" = 'courseForumConversationMessageTypeMessage' where "courseForumConversationMessageType" = 'courseConversationMessageTypeMessage';
-        update "courseForumConversationMessageDrafts" set "courseForumConversationMessageType" = 'courseForumConversationMessageTypeAnswer' where "courseForumConversationMessageType" = 'courseConversationMessageTypeAnswer';
-        update "courseForumConversationMessageDrafts" set "courseForumConversationMessageType" = 'courseForumConversationMessageTypeFollowUpQuestion' where "courseForumConversationMessageType" = 'courseConversationMessageTypeFollowUpQuestion';
-        alter table "courseForumConversationMessageDrafts" rename column "courseConversationMessageVisibility" to "courseForumConversationMessageVisibility";
-        update "courseForumConversationMessageDrafts" set "courseForumConversationMessageVisibility" = 'courseForumConversationMessageVisibilityEveryone' where "courseForumConversationMessageVisibility" = 'courseConversationMessageVisibilityEveryone';
-        update "courseForumConversationMessageDrafts" set "courseForumConversationMessageVisibility" = 'courseForumConversationMessageVisibilityCourseParticipationRoleInstructors' where "courseForumConversationMessageVisibility" = 'courseConversationMessageVisibilityCourseParticipationRoleInstructors';
-        alter table "courseForumConversationMessageDrafts" rename column "courseConversationMessageAnonymity" to "courseForumConversationMessageAnonymity";
-        update "courseForumConversationMessageDrafts" set "courseForumConversationMessageAnonymity" = 'courseForumConversationMessageAnonymityNone' where "courseForumConversationMessageAnonymity" = 'courseConversationMessageAnonymityNone';
-        update "courseForumConversationMessageDrafts" set "courseForumConversationMessageAnonymity" = 'courseForumConversationMessageAnonymityCourseParticipationRoleStudents' where "courseForumConversationMessageAnonymity" = 'courseConversationMessageAnonymityCourseParticipationRoleStudents';
-        update "courseForumConversationMessageDrafts" set "courseForumConversationMessageAnonymity" = 'courseForumConversationMessageAnonymityEveryone' where "courseForumConversationMessageAnonymity" = 'courseConversationMessageAnonymityEveryone';
-        
+
+        insert into
+          "lexicalSearch_courseForumConversations_titleLexicalSearch" (
+            "lexicalSearch_courseForumConversations_titleLexicalSearch"
+          )
+        values
+          ('rebuild');
+
+        alter table "courseConversationParticipations"
+        rename to "courseForumConversationParticipations";
+
+        alter table "courseForumConversationParticipations"
+        rename column "courseConversation" to "courseForumConversation";
+
+        alter table "courseConversationTaggings"
+        rename to "courseForumConversationTaggings";
+
+        alter table "courseForumConversationTaggings"
+        rename column "courseConversation" to "courseForumConversation";
+
+        alter table "courseForumConversationTaggings"
+        rename column "courseConversationsTag" to "courseForumConversationsTag";
+
+        alter table "courseConversationMessageDrafts"
+        rename to "courseForumConversationMessageDrafts";
+
+        alter table "courseForumConversationMessageDrafts"
+        rename column "courseConversation" to "courseForumConversation";
+
+        alter table "courseForumConversationMessageDrafts"
+        rename column "courseConversationMessageType" to "courseForumConversationMessageType";
+
+        update "courseForumConversationMessageDrafts"
+        set
+          "courseForumConversationMessageType" = 'courseForumConversationMessageTypeMessage'
+        where
+          "courseForumConversationMessageType" = 'courseConversationMessageTypeMessage';
+
+        update "courseForumConversationMessageDrafts"
+        set
+          "courseForumConversationMessageType" = 'courseForumConversationMessageTypeAnswer'
+        where
+          "courseForumConversationMessageType" = 'courseConversationMessageTypeAnswer';
+
+        update "courseForumConversationMessageDrafts"
+        set
+          "courseForumConversationMessageType" = 'courseForumConversationMessageTypeFollowUpQuestion'
+        where
+          "courseForumConversationMessageType" = 'courseConversationMessageTypeFollowUpQuestion';
+
+        alter table "courseForumConversationMessageDrafts"
+        rename column "courseConversationMessageVisibility" to "courseForumConversationMessageVisibility";
+
+        update "courseForumConversationMessageDrafts"
+        set
+          "courseForumConversationMessageVisibility" = 'courseForumConversationMessageVisibilityEveryone'
+        where
+          "courseForumConversationMessageVisibility" = 'courseConversationMessageVisibilityEveryone';
+
+        update "courseForumConversationMessageDrafts"
+        set
+          "courseForumConversationMessageVisibility" = 'courseForumConversationMessageVisibilityCourseParticipationRoleInstructors'
+        where
+          "courseForumConversationMessageVisibility" = 'courseConversationMessageVisibilityCourseParticipationRoleInstructors';
+
+        alter table "courseForumConversationMessageDrafts"
+        rename column "courseConversationMessageAnonymity" to "courseForumConversationMessageAnonymity";
+
+        update "courseForumConversationMessageDrafts"
+        set
+          "courseForumConversationMessageAnonymity" = 'courseForumConversationMessageAnonymityNone'
+        where
+          "courseForumConversationMessageAnonymity" = 'courseConversationMessageAnonymityNone';
+
+        update "courseForumConversationMessageDrafts"
+        set
+          "courseForumConversationMessageAnonymity" = 'courseForumConversationMessageAnonymityCourseParticipationRoleStudents'
+        where
+          "courseForumConversationMessageAnonymity" = 'courseConversationMessageAnonymityCourseParticipationRoleStudents';
+
+        update "courseForumConversationMessageDrafts"
+        set
+          "courseForumConversationMessageAnonymity" = 'courseForumConversationMessageAnonymityEveryone'
+        where
+          "courseForumConversationMessageAnonymity" = 'courseConversationMessageAnonymityEveryone';
+
         drop trigger "lexicalSearch_courseConversationMessages_contentLexicalSearch_insert";
+
         drop trigger "lexicalSearch_courseConversationMessages_contentLexicalSearch_update";
+
         drop trigger "lexicalSearch_courseConversationMessages_contentLexicalSearch_delete";
+
         drop table "lexicalSearch_courseConversationMessages_contentLexicalSearch";
-        alter table "courseConversationMessages" rename to "courseForumConversationMessages";
-        alter table "courseForumConversationMessages" rename column "courseConversation" to "courseForumConversation";
-        alter table "courseForumConversationMessages" rename column "courseConversationMessageType" to "courseForumConversationMessageType";
-        update "courseForumConversationMessages" set "courseForumConversationMessageType" = 'courseForumConversationMessageTypeMessage' where "courseForumConversationMessageType" = 'courseConversationMessageTypeMessage';
-        update "courseForumConversationMessages" set "courseForumConversationMessageType" = 'courseForumConversationMessageTypeAnswer' where "courseForumConversationMessageType" = 'courseConversationMessageTypeAnswer';
-        update "courseForumConversationMessages" set "courseForumConversationMessageType" = 'courseForumConversationMessageTypeFollowUpQuestion' where "courseForumConversationMessageType" = 'courseConversationMessageTypeFollowUpQuestion';
-        alter table "courseForumConversationMessages" rename column "courseConversationMessageVisibility" to "courseForumConversationMessageVisibility";
-        update "courseForumConversationMessages" set "courseForumConversationMessageVisibility" = 'courseForumConversationMessageVisibilityEveryone' where "courseForumConversationMessageVisibility" = 'courseConversationMessageVisibilityEveryone';
-        update "courseForumConversationMessages" set "courseForumConversationMessageVisibility" = 'courseForumConversationMessageVisibilityCourseParticipationRoleInstructors' where "courseForumConversationMessageVisibility" = 'courseConversationMessageVisibilityCourseParticipationRoleInstructors';
-        alter table "courseForumConversationMessages" rename column "courseConversationMessageAnonymity" to "courseForumConversationMessageAnonymity";
-        update "courseForumConversationMessages" set "courseForumConversationMessageAnonymity" = 'courseForumConversationMessageAnonymityNone' where "courseForumConversationMessageAnonymity" = 'courseConversationMessageAnonymityNone';
-        update "courseForumConversationMessages" set "courseForumConversationMessageAnonymity" = 'courseForumConversationMessageAnonymityCourseParticipationRoleStudents' where "courseForumConversationMessageAnonymity" = 'courseConversationMessageAnonymityCourseParticipationRoleStudents';
-        update "courseForumConversationMessages" set "courseForumConversationMessageAnonymity" = 'courseForumConversationMessageAnonymityEveryone' where "courseForumConversationMessageAnonymity" = 'courseConversationMessageAnonymityEveryone';
+
+        alter table "courseConversationMessages"
+        rename to "courseForumConversationMessages";
+
+        alter table "courseForumConversationMessages"
+        rename column "courseConversation" to "courseForumConversation";
+
+        alter table "courseForumConversationMessages"
+        rename column "courseConversationMessageType" to "courseForumConversationMessageType";
+
+        update "courseForumConversationMessages"
+        set
+          "courseForumConversationMessageType" = 'courseForumConversationMessageTypeMessage'
+        where
+          "courseForumConversationMessageType" = 'courseConversationMessageTypeMessage';
+
+        update "courseForumConversationMessages"
+        set
+          "courseForumConversationMessageType" = 'courseForumConversationMessageTypeAnswer'
+        where
+          "courseForumConversationMessageType" = 'courseConversationMessageTypeAnswer';
+
+        update "courseForumConversationMessages"
+        set
+          "courseForumConversationMessageType" = 'courseForumConversationMessageTypeFollowUpQuestion'
+        where
+          "courseForumConversationMessageType" = 'courseConversationMessageTypeFollowUpQuestion';
+
+        alter table "courseForumConversationMessages"
+        rename column "courseConversationMessageVisibility" to "courseForumConversationMessageVisibility";
+
+        update "courseForumConversationMessages"
+        set
+          "courseForumConversationMessageVisibility" = 'courseForumConversationMessageVisibilityEveryone'
+        where
+          "courseForumConversationMessageVisibility" = 'courseConversationMessageVisibilityEveryone';
+
+        update "courseForumConversationMessages"
+        set
+          "courseForumConversationMessageVisibility" = 'courseForumConversationMessageVisibilityCourseParticipationRoleInstructors'
+        where
+          "courseForumConversationMessageVisibility" = 'courseConversationMessageVisibilityCourseParticipationRoleInstructors';
+
+        alter table "courseForumConversationMessages"
+        rename column "courseConversationMessageAnonymity" to "courseForumConversationMessageAnonymity";
+
+        update "courseForumConversationMessages"
+        set
+          "courseForumConversationMessageAnonymity" = 'courseForumConversationMessageAnonymityNone'
+        where
+          "courseForumConversationMessageAnonymity" = 'courseConversationMessageAnonymityNone';
+
+        update "courseForumConversationMessages"
+        set
+          "courseForumConversationMessageAnonymity" = 'courseForumConversationMessageAnonymityCourseParticipationRoleStudents'
+        where
+          "courseForumConversationMessageAnonymity" = 'courseConversationMessageAnonymityCourseParticipationRoleStudents';
+
+        update "courseForumConversationMessages"
+        set
+          "courseForumConversationMessageAnonymity" = 'courseForumConversationMessageAnonymityEveryone'
+        where
+          "courseForumConversationMessageAnonymity" = 'courseConversationMessageAnonymityEveryone';
+
         drop index "index_courseConversationMessages_courseConversation";
+
         create index "index_courseForumConversationMessages_courseForumConversation" on "courseForumConversationMessages" ("courseForumConversation");
+
         drop index "index_courseConversationMessages_createdByCourseParticipation";
+
         create index "index_courseForumConversationMessages_createdByCourseParticipation" on "courseForumConversationMessages" ("createdByCourseParticipation");
+
         drop index "index_courseConversationMessages_courseConversationMessageType";
+
         create index "index_courseForumConversationMessages_courseForumConversationMessageType" on "courseForumConversationMessages" ("courseForumConversationMessageType");
-        create virtual table "lexicalSearch_courseForumConversationMessages_contentLexicalSearch" using fts5(
+
+        create virtual table "lexicalSearch_courseForumConversationMessages_contentLexicalSearch" using fts5 (
           "contentLexicalSearch",
           content = "courseForumConversationMessages",
           content_rowid = "id",
           prefix = '1 2 3'
         );
+
         create trigger "lexicalSearch_courseForumConversationMessages_contentLexicalSearch_insert" after insert on "courseForumConversationMessages" begin
-          insert into "lexicalSearch_courseForumConversationMessages_contentLexicalSearch" ("rowid", "contentLexicalSearch") values ("new"."id", "new"."contentLexicalSearch");
+        insert into
+          "lexicalSearch_courseForumConversationMessages_contentLexicalSearch" ("rowid", "contentLexicalSearch")
+        values
+          ("new"."id", "new"."contentLexicalSearch");
+
         end;
-        create trigger "lexicalSearch_courseForumConversationMessages_contentLexicalSearch_update" after update on "courseForumConversationMessages" begin
-          update "lexicalSearch_courseForumConversationMessages_contentLexicalSearch" set "contentLexicalSearch" = "new"."contentLexicalSearch" where "rowid" = "old"."id";
+
+        create trigger "lexicalSearch_courseForumConversationMessages_contentLexicalSearch_update" after
+        update on "courseForumConversationMessages" begin
+        update "lexicalSearch_courseForumConversationMessages_contentLexicalSearch"
+        set
+          "contentLexicalSearch" = "new"."contentLexicalSearch"
+        where
+          "rowid" = "old"."id";
+
         end;
+
         create trigger "lexicalSearch_courseForumConversationMessages_contentLexicalSearch_delete" after delete on "courseForumConversationMessages" begin
-          delete from "lexicalSearch_courseForumConversationMessages_contentLexicalSearch" where "rowid" = "old"."id";
+        delete from "lexicalSearch_courseForumConversationMessages_contentLexicalSearch"
+        where
+          "rowid" = "old"."id";
+
         end;
-        insert into "lexicalSearch_courseForumConversationMessages_contentLexicalSearch" ("lexicalSearch_courseForumConversationMessages_contentLexicalSearch") values ('rebuild');
-        
-        alter table "courseConversationMessageViews" rename to "courseForumConversationMessageViews";
-        alter table "courseForumConversationMessageViews" rename column "courseConversationMessage" to "courseForumConversationMessage";
-        
-        alter table "courseConversationMessageLikes" rename to "courseForumConversationMessageLikes";
-        alter table "courseForumConversationMessageLikes" rename column "courseConversationMessage" to "courseForumConversationMessage";
-        
-        alter table "courseConversationMessageEmailNotificationReplyTokens" rename to "courseForumConversationMessageEmailNotificationReplyTokens";
-        alter table "courseForumConversationMessageEmailNotificationReplyTokens" rename column "courseConversation" to "courseForumConversation";
+
+        insert into
+          "lexicalSearch_courseForumConversationMessages_contentLexicalSearch" (
+            "lexicalSearch_courseForumConversationMessages_contentLexicalSearch"
+          )
+        values
+          ('rebuild');
+
+        alter table "courseConversationMessageViews"
+        rename to "courseForumConversationMessageViews";
+
+        alter table "courseForumConversationMessageViews"
+        rename column "courseConversationMessage" to "courseForumConversationMessage";
+
+        alter table "courseConversationMessageLikes"
+        rename to "courseForumConversationMessageLikes";
+
+        alter table "courseForumConversationMessageLikes"
+        rename column "courseConversationMessage" to "courseForumConversationMessage";
+
+        alter table "courseConversationMessageEmailNotificationReplyTokens"
+        rename to "courseForumConversationMessageEmailNotificationReplyTokens";
+
+        alter table "courseForumConversationMessageEmailNotificationReplyTokens"
+        rename column "courseConversation" to "courseForumConversation";
+
         drop index "index_courseConversationMessageEmailNotificationReplyTokens_courseConversation";
+
         create index "index_courseForumConversationMessageEmailNotificationReplyTokens_courseForumConversation" on "courseForumConversationMessageEmailNotificationReplyTokens" ("courseForumConversation");
+
         drop index "index_courseConversationMessageEmailNotificationReplyTokens_courseParticipation";
+
         create index "index_courseForumConversationMessageEmailNotificationReplyTokens_courseParticipation" on "courseForumConversationMessageEmailNotificationReplyTokens" ("courseParticipation");
       `,
 
       sql`
-        alter table "courseParticipations" add column "mostRecentlyVisitedMode" text null;
-        update "courseParticipations" set "mostRecentlyVisitedMode" = 'courseForum';
-        alter table "courseParticipations" alter column "mostRecentlyVisitedMode" set not null;
+        alter table "courseParticipations"
+        add column "mostRecentlyVisitedMode" text null;
+
+        update "courseParticipations"
+        set
+          "mostRecentlyVisitedMode" = 'courseForum';
+
+        alter table "courseParticipations"
+        alter column "mostRecentlyVisitedMode"
+        set
+          not null;
       `,
 
       sql`
@@ -8901,24 +10050,43 @@ export default async (application: Application): Promise<void> => {
           "titleSemanticSearch" blob null not null,
           unique ("publicId", "course")
         ) strict;
+
         create index "index_courseAIChats_courseParticipation" on "courseAIChats" ("courseParticipation");
+
         create index "index_courseAIChats_pinned" on "courseAIChats" ("pinned");
-        create virtual table "lexicalSearch_courseAIChats_titleLexicalSearch" using fts5(
+
+        create virtual table "lexicalSearch_courseAIChats_titleLexicalSearch" using fts5 (
           "titleLexicalSearch",
           content = "courseAIChats",
           content_rowid = "id",
           prefix = '1 2 3'
         );
+
         create trigger "lexicalSearch_courseAIChats_titleLexicalSearch_insert" after insert on "courseAIChats" begin
-          insert into "lexicalSearch_courseAIChats_titleLexicalSearch" ("rowid", "titleLexicalSearch") values ("new"."id", "new"."titleLexicalSearch");
+        insert into
+          "lexicalSearch_courseAIChats_titleLexicalSearch" ("rowid", "titleLexicalSearch")
+        values
+          ("new"."id", "new"."titleLexicalSearch");
+
         end;
-        create trigger "lexicalSearch_courseAIChats_titleLexicalSearch_update" after update on "courseAIChats" begin
-          update "lexicalSearch_courseAIChats_titleLexicalSearch" set "titleLexicalSearch" = "new"."titleLexicalSearch" where "rowid" = "old"."id";
+
+        create trigger "lexicalSearch_courseAIChats_titleLexicalSearch_update" after
+        update on "courseAIChats" begin
+        update "lexicalSearch_courseAIChats_titleLexicalSearch"
+        set
+          "titleLexicalSearch" = "new"."titleLexicalSearch"
+        where
+          "rowid" = "old"."id";
+
         end;
+
         create trigger "lexicalSearch_courseAIChats_titleLexicalSearch_delete" after delete on "courseAIChats" begin
-          delete from "lexicalSearch_courseAIChats_titleLexicalSearch" where "rowid" = "old"."id";
+        delete from "lexicalSearch_courseAIChats_titleLexicalSearch"
+        where
+          "rowid" = "old"."id";
+
         end;
-        
+
         create table "courseAIChatMessages" (
           "id" integer primary key autoincrement,
           "publicId" text not null,
@@ -8932,49 +10100,56 @@ export default async (application: Application): Promise<void> => {
           "contentSentimentAnalysisIntensity" real null not null,
           unique ("publicId", "courseAIChat")
         ) strict;
+
         create index "index_courseAIChatMessages_courseAIChat" on "courseAIChatMessages" ("courseAIChat");
       `,
 
       async (database) => {
         if (application.userConfiguration.environment !== "development") return;
-        const user = database.get<{ id: number }>(
-          sql`
-            select "id"
-            from "users"
-            where "email" = ${"system-administrator@courselore.org"};
-          `,
-        );
+        const user = database.get<{ id: number }>(sql`
+          select
+            "id"
+          from
+            "users"
+          where
+            "email" = ${"system-administrator@courselore.org"};
+        `);
         if (user === undefined) throw new Error();
         for (const course of database.all<{
           id: number;
           publicId: string;
           name: string;
           courseState: "courseStateActive" | "courseStateArchived";
-        }>(
-          sql`
+        }>(sql`
+          select
+            "id",
+            "publicId",
+            "name",
+            "courseState"
+          from
+            "courses"
+          where
+            "name" in (
+              ${"Principles of Programming Languages"},
+              ${"Full-Stack JavaScript"}
+            );
+        `)) {
+          database.run(sql`
+            update "courses"
+            set
+              "courseAIEnabled" = ${Number(true)}
+            where
+              "id" = ${course.id};
+          `);
+          const courseParticipation = database.get<{ id: number }>(sql`
             select
-              "id",
-              "publicId",
-              "name",
-              "courseState"
-            from "courses"
-            where "name" in (${"Principles of Programming Languages"}, ${"Full-Stack JavaScript"});
-          `,
-        )) {
-          database.run(
-            sql`
-              update "courses" set "courseAIEnabled" = ${Number(true)} where "id" = ${course.id};
-            `,
-          );
-          const courseParticipation = database.get<{ id: number }>(
-            sql`
-              select "id"
-              from "courseParticipations"
-              where
-                "user" = ${user.id} and
-                "course" = ${course.id};
-            `,
-          );
+              "id"
+            from
+              "courseParticipations"
+            where
+              "user" = ${user.id}
+              and "course" = ${course.id};
+          `);
           if (courseParticipation === undefined) throw new Error();
           for (const [courseAIChatIndex, courseAIChatData] of (
             {
@@ -9159,52 +10334,50 @@ export default async (application: Application): Promise<void> => {
               ],
             } as any
           )[course.name].entries()) {
-            const courseAIChat = database.get<{ id: number }>(
-              sql`
-                select * from "courseAIChats" where "id" = ${
-                  database.run(
-                    sql`
-                      insert into "courseAIChats" (
-                        "publicId",
-                        "course",
-                        "courseParticipation",
-                        "pinned",
-                        "title",
-                        "titleLexicalSearch",
-                        "titleSemanticSearch"
-                      )
-                      values (
-                        ${cryptoRandomString({ length: 20, type: "numeric" })},
-                        ${course.id},
-                        ${courseParticipation.id},
-                        ${Number(courseAIChatData.pinned ?? false)},
-                        ${courseAIChatData.title},
-                        ${utilities
-                          .tokenize(courseAIChatData.title, {
-                            stopWords:
-                              application.applicationConfiguration.stopWords,
-                            stem: (token) => natural.PorterStemmer.stem(token),
-                          })
-                          .map((tokenWithPosition) => tokenWithPosition.token)
-                          .join(" ")},
-                        vec_f32(${await (
-                          await fetch(
-                            "http://localhost:19000/vector-embedding",
-                            {
-                              method: "POST",
-                              headers: { "CSRF-Protection": "true" },
-                              body: new URLSearchParams({
-                                text: courseAIChatData.title,
-                              }),
-                            },
-                          )
-                        ).text()})
-                      );
-                    `,
-                  ).lastInsertRowid
-                };
-              `,
-            )!;
+            const courseAIChat = database.get<{ id: number }>(sql`
+              select
+                *
+              from
+                "courseAIChats"
+              where
+                "id" = ${database.run(sql`
+                  insert into
+                    "courseAIChats" (
+                      "publicId",
+                      "course",
+                      "courseParticipation",
+                      "pinned",
+                      "title",
+                      "titleLexicalSearch",
+                      "titleSemanticSearch"
+                    )
+                  values
+                    (
+                      ${cryptoRandomString({ length: 20, type: "numeric" })},
+                      ${course.id},
+                      ${courseParticipation.id},
+                      ${Number(courseAIChatData.pinned ?? false)},
+                      ${courseAIChatData.title},
+                      ${utilities
+                        .tokenize(courseAIChatData.title, {
+                          stopWords:
+                            application.applicationConfiguration.stopWords,
+                          stem: (token) => natural.PorterStemmer.stem(token),
+                        })
+                        .map((tokenWithPosition) => tokenWithPosition.token)
+                        .join(" ")},
+                      vec_f32 (${await (
+                        await fetch("http://localhost:19000/vector-embedding", {
+                          method: "POST",
+                          headers: { "CSRF-Protection": "true" },
+                          body: new URLSearchParams({
+                            text: courseAIChatData.title,
+                          }),
+                        })
+                      ).text()})
+                    );
+                `).lastInsertRowid};
+            `)!;
             for (const [
               courseAIChatMessageIndex,
               courseAIChatMessageData,
@@ -9232,9 +10405,9 @@ export default async (application: Application): Promise<void> => {
                 label: "positive" | "neutral" | "negative";
                 score: number;
               };
-              database.run(
-                sql`
-                  insert into "courseAIChatMessages" (
+              database.run(sql`
+                insert into
+                  "courseAIChatMessages" (
                     "publicId",
                     "courseAIChat",
                     "role",
@@ -9245,7 +10418,8 @@ export default async (application: Application): Promise<void> => {
                     "contentSentimentAnalysisType",
                     "contentSentimentAnalysisIntensity"
                   )
-                  values (
+                values
+                  (
                     ${cryptoRandomString({ length: 20, type: "numeric" })},
                     ${courseAIChat.id},
                     ${courseAIChatMessageData.role},
@@ -9262,12 +10436,11 @@ export default async (application: Application): Promise<void> => {
                       })
                       .map((tokenWithPosition) => tokenWithPosition.token)
                       .join(" ")},
-                    vec_f32(${contentSemanticSearch}),
+                    vec_f32 (${contentSemanticSearch}),
                     ${contentSentimentAnalysis.label},
                     ${contentSentimentAnalysis.score}
                   );
-                `,
-              );
+              `);
             }
           }
         }
