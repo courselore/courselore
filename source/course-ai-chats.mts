@@ -84,19 +84,75 @@ export default async (application: Application): Promise<void> => {
                   >
                 `
               : html``}
-            <input
+            <div
               key="sidebar--menu--search"
-              type="text"
-              name="search"
-              aria-label="Search chats"
-              placeholder="Search…"
-              maxlength="3000"
-              class="input--text"
+              type="form"
+              method="GET"
+              action="/courses/${request.state.course.publicId}/ai/search"
               css="${css`
                 flex: 1;
                 min-width: var(--size--0rem);
+                display: flex;
               `}"
-            />
+              javascript="${javascript`
+                this.isModified = false;
+                const popover = radicallyStraightforward.popover({
+                  element: this,
+                  trigger: "none",
+                  placement: "bottom-start",
+                });
+                this.oninput = this.onfocusin = utilities.throttle(async () => {
+                  if (
+                    this.querySelector('[name="search"]').value.trim() === ""
+                  ) {
+                    popover.hidePopover();
+                    return;
+                  }
+                  popover.showPopover();
+                  radicallyStraightforward.mount(
+                    popover.firstElementChild,
+                    await (
+                      await fetch(
+                        this.getAttribute("action") +
+                          "?" +
+                          new URLSearchParams(
+                            radicallyStraightforward.serialize(this),
+                          ),
+                      )
+                    ).text(),
+                  );
+                  if (popover.matches('[state~="open"]')) popover.showPopover();
+                });
+                this.onfocusout = () => {
+                  popover.hidePopover();
+                };
+              `}"
+            >
+              <input
+                type="text"
+                name="search"
+                placeholder="Search…"
+                maxlength="3000"
+                class="input--text"
+                css="${css`
+                  flex: 1;
+                  min-width: var(--size--0rem);
+                `}"
+              />
+            </div>
+            <div type="popover">
+              <div
+                css="${css`
+                  color: light-dark(
+                    var(--color--slate--4),
+                    var(--color--slate--6)
+                  );
+                  animation: var(--animation--pulse);
+                `}"
+              >
+                <i class="bi bi-three-dots"></i>
+              </div>
+            </div>
           </div>
           $${request.state.courseParticipation.courseParticipationRole ===
           "courseParticipationRoleInstructor"
