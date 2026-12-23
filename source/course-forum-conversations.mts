@@ -222,7 +222,7 @@ export default async (application: Application): Promise<void> => {
                     "id" desc;
                 `)
                 .map((courseForumConversation) => {
-                  const firstcourseForumConversationMessage =
+                  const firstCourseForumConversationMessage =
                     application.database.get<{
                       id: number;
                       publicId: string;
@@ -257,21 +257,21 @@ export default async (application: Application): Promise<void> => {
                       limit
                         1;
                     `);
-                  if (firstcourseForumConversationMessage === undefined)
+                  if (firstCourseForumConversationMessage === undefined)
                     throw new Error();
-                  const firstcourseForumConversationMessageAnonymous =
-                    firstcourseForumConversationMessage.createdByCourseParticipation !==
+                  const firstCourseForumConversationMessageAnonymous =
+                    firstCourseForumConversationMessage.createdByCourseParticipation !==
                       request.state.courseParticipation!.id &&
-                    ((firstcourseForumConversationMessage.courseForumConversationMessageAnonymity ===
+                    ((firstCourseForumConversationMessage.courseForumConversationMessageAnonymity ===
                       "courseForumConversationMessageAnonymityCourseParticipationRoleStudents" &&
                       request.state.courseParticipation!
                         .courseParticipationRole ===
                         "courseParticipationRoleStudent") ||
-                      firstcourseForumConversationMessage.courseForumConversationMessageAnonymity ===
+                      firstCourseForumConversationMessage.courseForumConversationMessageAnonymity ===
                         "courseForumConversationMessageAnonymityEveryone");
-                  const firstcourseForumConversationMessageCreatedByCourseParticipation =
-                    typeof firstcourseForumConversationMessage.createdByCourseParticipation ===
-                      "number" && !firstcourseForumConversationMessageAnonymous
+                  const firstCourseForumConversationMessageCreatedByCourseParticipation =
+                    typeof firstCourseForumConversationMessage.createdByCourseParticipation ===
+                      "number" && !firstCourseForumConversationMessageAnonymous
                       ? application.database.get<{
                           user: number;
                           courseParticipationRole:
@@ -284,11 +284,11 @@ export default async (application: Application): Promise<void> => {
                           from
                             "courseParticipations"
                           where
-                            "id" = ${firstcourseForumConversationMessage.createdByCourseParticipation};
+                            "id" = ${firstCourseForumConversationMessage.createdByCourseParticipation};
                         `)
                       : undefined;
-                  const firstcourseForumConversationMessageCreatedByCourseParticipationUser =
-                    typeof firstcourseForumConversationMessageCreatedByCourseParticipation ===
+                  const firstCourseForumConversationMessageCreatedByCourseParticipationUser =
+                    typeof firstCourseForumConversationMessageCreatedByCourseParticipation ===
                     "object"
                       ? application.database.get<{
                           id: number;
@@ -323,7 +323,7 @@ export default async (application: Application): Promise<void> => {
                           from
                             "users"
                           where
-                            "id" = ${firstcourseForumConversationMessageCreatedByCourseParticipation.user};
+                            "id" = ${firstCourseForumConversationMessageCreatedByCourseParticipation.user};
                         `)
                       : undefined;
                   const courseForumConversationMessagesCount =
@@ -335,7 +335,7 @@ export default async (application: Application): Promise<void> => {
                       where
                         "courseForumConversation" = ${courseForumConversation.id};
                     `)!.count;
-                  const includesUnviewedcourseForumConversationMessages =
+                  const includesUnviewedCourseForumConversationMessages =
                     (request.state.courseForumConversation === undefined ||
                       request.state.courseForumConversation.id !==
                         courseForumConversation.id) &&
@@ -362,23 +362,23 @@ export default async (application: Application): Promise<void> => {
                     `) !== undefined;
                   return {
                     ...courseForumConversation,
-                    firstcourseForumConversationMessage,
-                    firstcourseForumConversationMessageAnonymous,
-                    firstcourseForumConversationMessageCreatedByCourseParticipation,
-                    firstcourseForumConversationMessageCreatedByCourseParticipationUser,
+                    firstCourseForumConversationMessage,
+                    firstCourseForumConversationMessageAnonymous,
+                    firstCourseForumConversationMessageCreatedByCourseParticipation,
+                    firstCourseForumConversationMessageCreatedByCourseParticipationUser,
                     courseForumConversationMessagesCount,
-                    includesUnviewedcourseForumConversationMessages,
+                    includesUnviewedCourseForumConversationMessages,
                   };
                 }),
               (courseForumConversation) => {
-                const courseForumConversationFirstcourseForumConversationMessageCreatedAt =
+                const courseForumConversationFirstCourseForumConversationMessageCreatedAt =
                   Temporal.Instant.from(
-                    courseForumConversation.firstcourseForumConversationMessage
+                    courseForumConversation.firstCourseForumConversationMessage
                       .createdAt,
                   ).toZonedDateTimeISO(request.state.userSession!.timeZone);
                 return Boolean(courseForumConversation.pinned)
                   ? "Pinned"
-                  : `${utilities.formatDate(courseForumConversationFirstcourseForumConversationMessageCreatedAt.subtract({ days: courseForumConversationFirstcourseForumConversationMessageCreatedAt.dayOfWeek - 1 }))} — ${utilities.formatDate(courseForumConversationFirstcourseForumConversationMessageCreatedAt.add({ days: 7 - courseForumConversationFirstcourseForumConversationMessageCreatedAt.dayOfWeek }))}`;
+                  : `${utilities.formatDate(courseForumConversationFirstCourseForumConversationMessageCreatedAt.subtract({ days: courseForumConversationFirstCourseForumConversationMessageCreatedAt.dayOfWeek - 1 }))} — ${utilities.formatDate(courseForumConversationFirstCourseForumConversationMessageCreatedAt.add({ days: 7 - courseForumConversationFirstCourseForumConversationMessageCreatedAt.dayOfWeek }))}`;
               },
             );
             const courseForumConversationsGroupsKeys = Object.keys(
@@ -415,7 +415,7 @@ export default async (application: Application): Promise<void> => {
                         $${(courseForumConversationsGroupKey === "Pinned" &&
                           courseForumConversations.some(
                             (courseForumConversation) =>
-                              courseForumConversation.includesUnviewedcourseForumConversationMessages,
+                              courseForumConversation.includesUnviewedCourseForumConversationMessages,
                           )) ||
                         (courseForumConversationsGroupKey !== "Pinned" &&
                           courseForumConversationsGroupIndex < 5) ||
@@ -496,7 +496,7 @@ export default async (application: Application): Promise<void> => {
                           $${!courseForumConversationsCurrent &&
                           courseForumConversations.some(
                             (courseForumConversation) =>
-                              courseForumConversation.includesUnviewedcourseForumConversationMessages,
+                              courseForumConversation.includesUnviewedCourseForumConversationMessages,
                           )
                             ? html`
                                 <div
@@ -638,7 +638,7 @@ export default async (application: Application): Promise<void> => {
                                       `}"
                                     >
                                       $${!courseForumConversationCurrent &&
-                                      courseForumConversation.includesUnviewedcourseForumConversationMessages
+                                      courseForumConversation.includesUnviewedCourseForumConversationMessages
                                         ? html`
                                             <div
                                               css="${css`
@@ -661,9 +661,9 @@ export default async (application: Application): Promise<void> => {
                                         : html``}
                                       <div>
                                         $${application.partials.userAvatar({
-                                          user: courseForumConversation.firstcourseForumConversationMessageAnonymous
+                                          user: courseForumConversation.firstCourseForumConversationMessageAnonymous
                                             ? "anonymous"
-                                            : (courseForumConversation.firstcourseForumConversationMessageCreatedByCourseParticipationUser ??
+                                            : (courseForumConversation.firstCourseForumConversationMessageCreatedByCourseParticipationUser ??
                                               "courseParticipationDeleted"),
                                           size: 9,
                                         })}
@@ -700,12 +700,12 @@ export default async (application: Application): Promise<void> => {
                                         courseForumConversation.courseForumConversationMessagesCount ===
                                           1 &&
                                         courseForumConversation
-                                          .firstcourseForumConversationMessage
+                                          .firstCourseForumConversationMessage
                                           .contentSentimentAnalysisType ===
                                           "negative" &&
                                         0.6 <
                                           courseForumConversation
-                                            .firstcourseForumConversationMessage
+                                            .firstCourseForumConversationMessage
                                             .contentSentimentAnalysisIntensity
                                           ? html`
                                               <span
@@ -782,28 +782,28 @@ export default async (application: Application): Promise<void> => {
                                         css="${css`
                                           font-weight: var(--font-weight--600);
                                         `}"
-                                        >${courseForumConversation.firstcourseForumConversationMessageAnonymous
+                                        >${courseForumConversation.firstCourseForumConversationMessageAnonymous
                                           ? "Anonymous"
                                           : (courseForumConversation
-                                              .firstcourseForumConversationMessageCreatedByCourseParticipationUser
+                                              .firstCourseForumConversationMessageCreatedByCourseParticipationUser
                                               ?.name ??
                                             "Deleted course participant")}</span
-                                      >${!courseForumConversation.firstcourseForumConversationMessageAnonymous
+                                      >${!courseForumConversation.firstCourseForumConversationMessageAnonymous
                                         ? `${
                                             courseForumConversation
-                                              .firstcourseForumConversationMessageCreatedByCourseParticipation
+                                              .firstCourseForumConversationMessageCreatedByCourseParticipation
                                               ?.courseParticipationRole ===
                                             "courseParticipationRoleInstructor"
                                               ? " (instructor)"
                                               : ""
                                           }${
                                             courseForumConversation
-                                              .firstcourseForumConversationMessage
+                                              .firstCourseForumConversationMessage
                                               .courseForumConversationMessageAnonymity ===
                                             "courseForumConversationMessageAnonymityCourseParticipationRoleStudents"
                                               ? " (anonymous to students)"
                                               : courseForumConversation
-                                                    .firstcourseForumConversationMessage
+                                                    .firstCourseForumConversationMessage
                                                     .courseForumConversationMessageAnonymity ===
                                                   "courseForumConversationMessageAnonymityEveryone"
                                                 ? " (anonymous to everyone)"
@@ -820,7 +820,7 @@ export default async (application: Application): Promise<void> => {
                                           utilities.zonedDateTimeToRelativeTimeFormat(
                                             Temporal.Instant.from(
                                               courseForumConversation
-                                                .firstcourseForumConversationMessage
+                                                .firstCourseForumConversationMessage
                                                 .createdAt,
                                             ).toZonedDateTimeISO(
                                               request.state.userSession!
@@ -833,7 +833,7 @@ export default async (application: Application): Promise<void> => {
                                         >${utilities.formatDateTime(
                                           Temporal.Instant.from(
                                             courseForumConversation
-                                              .firstcourseForumConversationMessage
+                                              .firstCourseForumConversationMessage
                                               .createdAt,
                                           ).toZonedDateTimeISO(
                                             request.state.userSession!.timeZone,
@@ -944,7 +944,7 @@ export default async (application: Application): Promise<void> => {
                                         and "courseParticipations"."courseParticipationRole" = 'courseParticipationRoleInstructor'
                                       where
                                         "courseForumConversationMessageLikes"."courseForumConversationMessage" = ${courseForumConversation
-                                          .firstcourseForumConversationMessage
+                                          .firstCourseForumConversationMessage
                                           .id}
                                       limit
                                         1;
@@ -1010,7 +1010,7 @@ export default async (application: Application): Promise<void> => {
                                               request.state.courseParticipation,
                                             courseForumConversation,
                                             courseForumConversationMessage:
-                                              courseForumConversation.firstcourseForumConversationMessage,
+                                              courseForumConversation.firstCourseForumConversationMessage,
                                             mode: "textContent",
                                           },
                                         )
@@ -1740,7 +1740,7 @@ export default async (application: Application): Promise<void> => {
                   );
               `)
             : undefined;
-        const firstcourseForumConversationMessage =
+        const firstCourseForumConversationMessage =
           courseForumConversation !== undefined
             ? application.database.get<{
                 content: string;
@@ -1764,13 +1764,13 @@ export default async (application: Application): Promise<void> => {
             : undefined;
         if (
           courseForumConversation !== undefined &&
-          firstcourseForumConversationMessage !== undefined
+          firstCourseForumConversationMessage !== undefined
         )
           prefill = {
             ...prefill,
             ...courseForumConversation,
             pinned: Boolean(courseForumConversation.pinned) ? "true" : "false",
-            ...firstcourseForumConversationMessage,
+            ...firstCourseForumConversationMessage,
           };
       }
       prefill = { ...prefill, ...request.search };
@@ -3708,7 +3708,7 @@ export default async (application: Application): Promise<void> => {
         request.state.courseForumConversation === undefined
       )
         return;
-      const firstcourseForumConversationMessage = application.database.get<{
+      const firstCourseForumConversationMessage = application.database.get<{
         id: number;
         createdByCourseParticipation: number | null;
       }>(sql`
@@ -3725,7 +3725,7 @@ export default async (application: Application): Promise<void> => {
         limit
           1;
       `);
-      if (firstcourseForumConversationMessage === undefined) throw new Error();
+      if (firstCourseForumConversationMessage === undefined) throw new Error();
       response.send(
         await courseForumConversationsLayout({
           request,
@@ -3819,7 +3819,7 @@ export default async (application: Application): Promise<void> => {
                       .courseParticipationRole ===
                       "courseParticipationRoleInstructor" ||
                       request.state.courseParticipation.id ===
-                        firstcourseForumConversationMessage.createdByCourseParticipation);
+                        firstCourseForumConversationMessage.createdByCourseParticipation);
                   return html`
                     $${request.state.course.courseState ===
                     "courseStateArchived"
@@ -4906,7 +4906,7 @@ export default async (application: Application): Promise<void> => {
                                                   and "courseParticipation" = ${courseParticipation.id};
                                               `) !== undefined ||
                                               (courseParticipation.id ===
-                                                firstcourseForumConversationMessage.createdByCourseParticipation &&
+                                                firstCourseForumConversationMessage.createdByCourseParticipation &&
                                                 (request.state
                                                   .courseForumConversation!
                                                   .courseForumConversationVisibility ===
@@ -6187,7 +6187,7 @@ export default async (application: Application): Promise<void> => {
                                     .courseParticipationRole ===
                                     "courseParticipationRoleInstructor" &&
                                   courseForumConversationMessage.id !==
-                                    firstcourseForumConversationMessage.id
+                                    firstCourseForumConversationMessage.id
                                     ? html`
                                         <button
                                           type="button"

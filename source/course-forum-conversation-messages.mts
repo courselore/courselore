@@ -487,7 +487,7 @@ export default async (application: Application): Promise<void> => {
             "id" = ${courseForumConversationMessage.courseForumConversation};
         `);
         if (courseForumConversation === undefined) throw new Error();
-        const firstcourseForumConversationMessage = application.database.get<{
+        const firstCourseForumConversationMessage = application.database.get<{
           createdByCourseParticipation: number | null;
         }>(sql`
           select
@@ -501,7 +501,7 @@ export default async (application: Application): Promise<void> => {
           limit
             1;
         `);
-        if (firstcourseForumConversationMessage === undefined)
+        if (firstCourseForumConversationMessage === undefined)
           throw new Error();
         const course = application.database.get<{
           id: number;
@@ -669,7 +669,7 @@ export default async (application: Application): Promise<void> => {
               (Boolean(
                 courseForumConversationMessageEmailNotificationUser.emailNotificationsForCourseForumForMessagesInConversationsThatYouStarted,
               ) &&
-                firstcourseForumConversationMessage.createdByCourseParticipation ===
+                firstCourseForumConversationMessage.createdByCourseParticipation ===
                   courseForumConversationMessageEmailNotificationCourseParticipation.id)) &&
             application.database.get(sql`
               select
@@ -920,7 +920,7 @@ export default async (application: Application): Promise<void> => {
               </div>
               $${(() => {
                 let courseForumConversationMessageEditOptionsHTML = html``;
-                const firstcourseForumConversationMessage =
+                const firstCourseForumConversationMessage =
                   application.database.get<{
                     id: number;
                   }>(sql`
@@ -936,14 +936,14 @@ export default async (application: Application): Promise<void> => {
                     limit
                       1;
                   `);
-                if (firstcourseForumConversationMessage === undefined)
+                if (firstCourseForumConversationMessage === undefined)
                   throw new Error();
                 if (
                   request.state.courseForumConversation
                     .courseForumConversationType ===
                     "courseForumConversationTypeQuestion" &&
                   request.state.courseForumConversationMessage.id !==
-                    firstcourseForumConversationMessage.id
+                    firstCourseForumConversationMessage.id
                 )
                   courseForumConversationMessageEditOptionsHTML += html`
                     <button
@@ -1089,7 +1089,7 @@ export default async (application: Application): Promise<void> => {
                   request.state.courseParticipation.courseParticipationRole ===
                     "courseParticipationRoleInstructor" &&
                   request.state.courseForumConversationMessage.id !==
-                    firstcourseForumConversationMessage.id
+                    firstCourseForumConversationMessage.id
                 )
                   courseForumConversationMessageEditOptionsHTML += html`
                     <button
@@ -1440,7 +1440,7 @@ export default async (application: Application): Promise<void> => {
         )
       )
         return;
-      const firstcourseForumConversationMessage = application.database.get<{
+      const firstCourseForumConversationMessage = application.database.get<{
         id: number;
       }>(sql`
         select
@@ -1455,7 +1455,7 @@ export default async (application: Application): Promise<void> => {
         limit
           1;
       `);
-      if (firstcourseForumConversationMessage === undefined) throw new Error();
+      if (firstCourseForumConversationMessage === undefined) throw new Error();
       if (
         typeof request.body.content !== "string" ||
         request.body.content.trim() === "" ||
@@ -1466,7 +1466,7 @@ export default async (application: Application): Promise<void> => {
               .courseForumConversationType !==
               "courseForumConversationTypeQuestion" ||
             request.state.courseForumConversationMessage.id ===
-              firstcourseForumConversationMessage.id ||
+              firstCourseForumConversationMessage.id ||
             (request.body.courseForumConversationMessageType !==
               "courseForumConversationMessageTypeMessage" &&
               request.body.courseForumConversationMessageType !==
@@ -1479,7 +1479,7 @@ export default async (application: Application): Promise<void> => {
             request.state.courseParticipation.courseParticipationRole !==
               "courseParticipationRoleInstructor" ||
             request.state.courseForumConversationMessage.id ===
-              firstcourseForumConversationMessage.id ||
+              firstCourseForumConversationMessage.id ||
             (request.body.courseForumConversationMessageVisibility !==
               "courseForumConversationMessageVisibilityEveryone" &&
               request.body.courseForumConversationMessageVisibility !==
