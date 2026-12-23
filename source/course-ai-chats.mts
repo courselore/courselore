@@ -1152,10 +1152,7 @@ export default async (application: Application): Promise<void> => {
                           </div>
                           $${await application.partials.courseAIChatMessageContentProcessor(
                             {
-                              courseAIChatMessageContent: message.content,
-                              coursePublicId: course.publicId,
-                              courseAIChatPublicId: chat.publicId,
-                              courseAIChatMessagePublicId: message.publicId,
+                              courseAIChatMessage: message,
                             },
                           )}
                         </div>

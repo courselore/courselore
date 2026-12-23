@@ -10384,8 +10384,7 @@ export default async (application: Application): Promise<void> => {
             ] of courseAIChatData.courseAIChatMessages.entries()) {
               const contentTextContent =
                 await application.partials.courseAIChatMessageContentProcessor({
-                  coursePublicId: course.publicId,
-                  courseAIChatMessageContent: courseAIChatMessageData.content,
+                  courseAIChatMessage: courseAIChatMessageData,
                   mode: "textContent",
                 });
               const contentSemanticSearch = await (
