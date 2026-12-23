@@ -99,7 +99,7 @@ export type ApplicationCourseForumConversationMessageContent = {
           | "normal"
           | "preview"
           | "textContent"
-          | "programmaticEditingOfcourseForumConversationMessageContent"
+          | "programmaticEditingOfCourseForumConversationMessageContent"
           | "emailNotification";
       }): Promise<HTML>;
       ({
@@ -2016,7 +2016,7 @@ export default async (application: Application): Promise<void> => {
                 if (
                   ((mode === "normal" && topLevel) ||
                     mode ===
-                      "programmaticEditingOfcourseForumConversationMessageContent") &&
+                      "programmaticEditingOfCourseForumConversationMessageContent") &&
                   typeof node.position?.start?.offset === "number" &&
                   typeof node.position?.end?.offset === "number"
                 )
@@ -2539,7 +2539,7 @@ export default async (application: Application): Promise<void> => {
           const votesElement = pollOption.querySelector("votes");
           if (
             mode !==
-            "programmaticEditingOfcourseForumConversationMessageContent"
+            "programmaticEditingOfCourseForumConversationMessageContent"
           )
             votesElement?.remove();
           pollOption.votes =
@@ -3317,7 +3317,7 @@ export default async (application: Application): Promise<void> => {
                       request.state.courseForumConversation,
                     courseForumConversationMessage:
                       request.state.courseForumConversationMessage,
-                    mode: "programmaticEditingOfcourseForumConversationMessageContent",
+                    mode: "programmaticEditingOfCourseForumConversationMessageContent",
                   },
                 )}
               </body>
