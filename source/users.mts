@@ -3810,7 +3810,7 @@ export default async (application: Application): Promise<void> => {
                   : user === "courseParticipationDeleted"
                     ? html`<i class="bi bi-person-x"></i>`
                     : user === "anonymous"
-                      ? html`<i class="bi bi-person"></i>`
+                      ? html`<i class="bi bi-incognito"></i>`
                       : user === "courseAI"
                         ? html`<i class="bi bi-stars"></i>`
                         : (() => {
