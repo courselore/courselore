@@ -184,6 +184,61 @@ export default async (application: Application): Promise<void> => {
           css="${css` flex: 1; `}"
         >
           $${await (async () => {
+            const courseAIChatsGroups = Object.groupBy(
+              application.database
+                .all<{
+                  id: number;
+                  publicId: string;
+                  pinned: number;
+                  title: string;
+                }>(sql`
+                  select
+                    "id",
+                    "publicId",
+                    "pinned",
+                    "title"
+                  from
+                    "courseAIChats"
+                  where
+                    "course" = ${request.state.course!.id}
+                    and "courseParticipation" = ${request.state
+                      .courseParticipation!.id}
+                  order by
+                    "id" desc;
+                `)
+                .map((courseAIChat) => {
+                  const firstCourseAIChatMessage = application.database.get<{
+                    createdAt: string;
+                  }>(sql`
+                    select
+                      "createdAt"
+                    from
+                      "courseAIChatMessages"
+                    where
+                      "courseForumConversation" = ${courseAIChat.id}
+                    order by
+                      "id" asc
+                    limit
+                      1;
+                  `);
+                  if (firstCourseAIChatMessage === undefined) throw new Error();
+                  return {
+                    ...courseAIChat,
+                    firstCourseAIChatMessage,
+                  };
+                }),
+              (courseAIChat) => {
+                const courseAIChatFirstCourseAIChatMessageCreatedAt =
+                  Temporal.Instant.from(
+                    courseAIChat.firstCourseAIChatMessage.createdAt,
+                  ).toZonedDateTimeISO(request.state.userSession!.timeZone);
+                return Boolean(courseAIChat.pinned)
+                  ? "Pinned"
+                  : `${utilities.formatDate(courseAIChatFirstCourseAIChatMessageCreatedAt.subtract({ days: courseAIChatFirstCourseAIChatMessageCreatedAt.dayOfWeek - 1 }))} — ${utilities.formatDate(courseAIChatFirstCourseAIChatMessageCreatedAt.add({ days: 7 - courseAIChatFirstCourseAIChatMessageCreatedAt.dayOfWeek }))}`;
+              },
+            );
+            const courseForumConversationsGroupsKeys =
+              Object.keys(courseAIChatsGroups);
             const groups = new Map<
               string,
               {
