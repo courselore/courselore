@@ -1140,7 +1140,7 @@ export default async (application: Application): Promise<void> => {
                 }
               `}"
           javascript="${javascript`
-                const mayAttachFileOrImagesTocourseForumConversationMessageContent =
+                const mayAttachFileOrImagesToCourseForumConversationMessageContent =
                   ${!(
                     Boolean(
                       course.courseParticipationRoleStudentsMayAttachFileOrImagesToTheirMessages,
@@ -1150,7 +1150,7 @@ export default async (application: Application): Promise<void> => {
                   )};
                 this.onpaste = async (event) => {
                   if (
-                    mayAttachFileOrImagesTocourseForumConversationMessageContent &&
+                    mayAttachFileOrImagesToCourseForumConversationMessageContent &&
                     0 < event.clipboardData.files.length
                   ) {
                     event.preventDefault();
@@ -1191,7 +1191,7 @@ export default async (application: Application): Promise<void> => {
                   }
                 };
                 if (
-                  mayAttachFileOrImagesTocourseForumConversationMessageContent
+                  mayAttachFileOrImagesToCourseForumConversationMessageContent
                 ) {
                   this.ondragenter = (event) => {
                     if (!event.dataTransfer.types.includes("Files")) return;
@@ -3066,7 +3066,7 @@ export default async (application: Application): Promise<void> => {
                   courseForumConversationPublicId,
                   courseForumConversationMessagePublicId,
                 ) => {
-                  const mentioncourseForumConversation =
+                  const mentionCourseForumConversation =
                     application.database.get<{
                       id: number;
                       publicId: string;
@@ -3103,17 +3103,17 @@ export default async (application: Application): Promise<void> => {
                             : sql``}
                         );
                     `);
-                  if (mentioncourseForumConversation === undefined)
+                  if (mentionCourseForumConversation === undefined)
                     return match;
                   if (courseForumConversationMessagePublicId === undefined)
                     return html`
                       <a
-                        href="/courses/${course.publicId}/forum/${mentioncourseForumConversation.publicId}"
+                        href="/courses/${course.publicId}/forum/${mentionCourseForumConversation.publicId}"
                         class="link"
                         >${match}</a
                       >
                     `;
-                  const mentioncourseForumConversationMessage =
+                  const mentionCourseForumConversationMessage =
                     application.database.get<{ publicId: string }>(sql`
                       select
                         "publicId"
@@ -3121,7 +3121,7 @@ export default async (application: Application): Promise<void> => {
                         "courseForumConversationMessages"
                       where
                         "publicId" = ${courseForumConversationMessagePublicId}
-                        and "courseForumConversation" = ${mentioncourseForumConversation.id} ${courseParticipation ===
+                        and "courseForumConversation" = ${mentionCourseForumConversation.id} ${courseParticipation ===
                           undefined ||
                         courseParticipation.courseParticipationRole ===
                           "courseParticipationRoleStudent"
@@ -3130,14 +3130,14 @@ export default async (application: Application): Promise<void> => {
                             `
                           : sql``};
                     `);
-                  if (mentioncourseForumConversationMessage === undefined)
+                  if (mentionCourseForumConversationMessage === undefined)
                     return match;
                   return html`
                     <a
-                      href="/courses/${course.publicId}/forum/${mentioncourseForumConversation.publicId}?${new URLSearchParams(
+                      href="/courses/${course.publicId}/forum/${mentionCourseForumConversation.publicId}?${new URLSearchParams(
                         {
                           message:
-                            mentioncourseForumConversationMessage.publicId,
+                            mentionCourseForumConversationMessage.publicId,
                         },
                       ).toString()}"
                       class="link"
@@ -3169,7 +3169,7 @@ export default async (application: Application): Promise<void> => {
             ),
           );
         if (match === null) continue;
-        const mentioncourseForumConversation = application.database.get<{
+        const mentionCourseForumConversation = application.database.get<{
           id: number;
           publicId: string;
         }>(sql`
@@ -3205,12 +3205,12 @@ export default async (application: Application): Promise<void> => {
                 : sql``}
             );
         `);
-        if (mentioncourseForumConversation === undefined) continue;
+        if (mentionCourseForumConversation === undefined) continue;
         if (match.groups.courseForumConversationMessagePublicId === undefined) {
-          element.textContent = `#${mentioncourseForumConversation.publicId}`;
+          element.textContent = `#${mentionCourseForumConversation.publicId}`;
           continue;
         }
-        const mentioncourseForumConversationMessage = application.database.get<{
+        const mentionCourseForumConversationMessage = application.database.get<{
           publicId: string;
         }>(sql`
           select
@@ -3219,7 +3219,7 @@ export default async (application: Application): Promise<void> => {
             "courseForumConversationMessages"
           where
             "publicId" = ${match.groups.courseForumConversationMessagePublicId}
-            and "courseForumConversation" = ${mentioncourseForumConversation.id} ${courseParticipation ===
+            and "courseForumConversation" = ${mentionCourseForumConversation.id} ${courseParticipation ===
               undefined ||
             courseParticipation.courseParticipationRole ===
               "courseParticipationRoleStudent"
@@ -3228,8 +3228,8 @@ export default async (application: Application): Promise<void> => {
                 `
               : sql``};
         `);
-        if (mentioncourseForumConversationMessage === undefined) continue;
-        element.textContent = `#${mentioncourseForumConversation.publicId}/${mentioncourseForumConversationMessage.publicId}`;
+        if (mentionCourseForumConversationMessage === undefined) continue;
+        element.textContent = `#${mentionCourseForumConversation.publicId}/${mentionCourseForumConversationMessage.publicId}`;
       }
       for (const element of document.querySelectorAll("a"))
         if (mode === "emailNotification")

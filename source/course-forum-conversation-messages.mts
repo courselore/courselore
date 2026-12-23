@@ -124,7 +124,7 @@ export default async (application: Application): Promise<void> => {
         throw "validation";
       let sendLiveConnectionUpdates = false;
       application.database.transaction(() => {
-        const previouscourseForumConversationMessageDraft =
+        const previousCourseForumConversationMessageDraft =
           application.database.get<{ content: string }>(sql`
             select
               "content"
@@ -137,12 +137,12 @@ export default async (application: Application): Promise<void> => {
                 .courseParticipation!.id};
           `);
         sendLiveConnectionUpdates =
-          ((previouscourseForumConversationMessageDraft === undefined ||
-            previouscourseForumConversationMessageDraft.content.trim() ===
+          ((previousCourseForumConversationMessageDraft === undefined ||
+            previousCourseForumConversationMessageDraft.content.trim() ===
               "") &&
             request.body.content!.trim() !== "") ||
-          (previouscourseForumConversationMessageDraft !== undefined &&
-            previouscourseForumConversationMessageDraft.content.trim() !== "" &&
+          (previousCourseForumConversationMessageDraft !== undefined &&
+            previousCourseForumConversationMessageDraft.content.trim() !== "" &&
             request.body.content!.trim() === "");
         application.database.run(sql`
           delete from "courseForumConversationMessageDrafts"

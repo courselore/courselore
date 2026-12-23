@@ -8500,7 +8500,7 @@ export default async (application: Application): Promise<void> => {
 
                         - [ ] Banana
                         - [ ] <votes>${(() => {
-                                const courseParticipationsForcourseConversationMessageContentPollOptionVotes =
+                                const courseParticipationsForCourseConversationMessageContentPollOptionVotes =
                                   [...courseParticipations];
                                 return JSON.stringify(
                                   Array.from(
@@ -8508,10 +8508,10 @@ export default async (application: Application): Promise<void> => {
                                       length: 3 + Math.floor(Math.random() * 5),
                                     },
                                     () =>
-                                      courseParticipationsForcourseConversationMessageContentPollOptionVotes.splice(
+                                      courseParticipationsForCourseConversationMessageContentPollOptionVotes.splice(
                                         Math.floor(
                                           Math.random() *
-                                            courseParticipationsForcourseConversationMessageContentPollOptionVotes.length,
+                                            courseParticipationsForCourseConversationMessageContentPollOptionVotes.length,
                                         ),
                                         1,
                                       )[0].publicId,
@@ -8519,7 +8519,7 @@ export default async (application: Application): Promise<void> => {
                                 );
                               })()}</votes> Pyjamas
                         - [ ] <votes>${(() => {
-                                const courseParticipationsForcourseConversationMessageContentPollOptionVotes =
+                                const courseParticipationsForCourseConversationMessageContentPollOptionVotes =
                                   [...courseParticipations];
                                 return JSON.stringify(
                                   Array.from(
@@ -8528,10 +8528,10 @@ export default async (application: Application): Promise<void> => {
                                         30 + Math.floor(Math.random() * 10),
                                     },
                                     () =>
-                                      courseParticipationsForcourseConversationMessageContentPollOptionVotes.splice(
+                                      courseParticipationsForCourseConversationMessageContentPollOptionVotes.splice(
                                         Math.floor(
                                           Math.random() *
-                                            courseParticipationsForcourseConversationMessageContentPollOptionVotes.length,
+                                            courseParticipationsForCourseConversationMessageContentPollOptionVotes.length,
                                         ),
                                         1,
                                       )[0].publicId,

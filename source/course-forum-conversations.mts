@@ -3813,7 +3813,7 @@ export default async (application: Application): Promise<void> => {
                 `}"
               >
                 $${(() => {
-                  const mayEditcourseForumConversation =
+                  const mayEditCourseForumConversation =
                     request.state.course.courseState === "courseStateActive" &&
                     (request.state.courseParticipation
                       .courseParticipationRole ===
@@ -3864,7 +3864,7 @@ export default async (application: Application): Promise<void> => {
                         >
                           ${request.state.courseForumConversation.title}
                         </div>
-                        $${mayEditcourseForumConversation
+                        $${mayEditCourseForumConversation
                           ? html`
                               <div
                                 key="courseForumConversation--header--title--edit"
@@ -3984,7 +3984,7 @@ export default async (application: Application): Promise<void> => {
                             Copy permanent link
                           </button>
                           <div type="popover">Copied</div>
-                          $${mayEditcourseForumConversation
+                          $${mayEditCourseForumConversation
                             ? html`
                                 <button
                                   type="button"
@@ -4113,7 +4113,7 @@ export default async (application: Application): Promise<void> => {
                                 `
                               : html``;
                           })()}
-                          $${mayEditcourseForumConversation &&
+                          $${mayEditCourseForumConversation &&
                           request.state.courseParticipation
                             .courseParticipationRole ===
                             "courseParticipationRoleInstructor"
@@ -4196,7 +4196,7 @@ export default async (application: Application): Promise<void> => {
                         row-gap: var(--size--0-5rem);
                       `}"
                     >
-                      $${mayEditcourseForumConversation
+                      $${mayEditCourseForumConversation
                         ? html`
                             <button
                               type="button"
@@ -4329,7 +4329,7 @@ export default async (application: Application): Promise<void> => {
                                     })()}
                             </div>
                           `}
-                      $${mayEditcourseForumConversation
+                      $${mayEditCourseForumConversation
                         ? html`
                             <div
                               key="courseForumConversation--header--courseForumConversationTypeQuestionResolved"
@@ -4493,7 +4493,7 @@ export default async (application: Application): Promise<void> => {
                               </div>
                             `
                           : html``}
-                      $${mayEditcourseForumConversation
+                      $${mayEditCourseForumConversation
                         ? html`
                             <button
                               type="button"
@@ -5248,7 +5248,7 @@ export default async (application: Application): Promise<void> => {
                                   </div>
                                 `;
                           })()}
-                      $${mayEditcourseForumConversation &&
+                      $${mayEditCourseForumConversation &&
                       request.state.courseParticipation
                         .courseParticipationRole ===
                         "courseParticipationRoleInstructor"
@@ -5388,7 +5388,7 @@ export default async (application: Application): Promise<void> => {
                                     and "courseForumConversationsTag" = ${courseForumConversationsTag.id};
                                 `) !== undefined,
                             );
-                          if (mayEditcourseForumConversation)
+                          if (mayEditCourseForumConversation)
                             courseForumConversationsTagsHTML += html`
                               <div>
                                 <button
@@ -5519,7 +5519,7 @@ export default async (application: Application): Promise<void> => {
                                     );
                                     display: flex;
                                     align-items: baseline;
-                                  `} ${mayEditcourseForumConversation
+                                  `} ${mayEditCourseForumConversation
                                     ? css` gap: var(--size--0-625rem); `
                                     : css` gap: var(--size--0-375rem); `}"
                                 >
@@ -5603,7 +5603,7 @@ export default async (application: Application): Promise<void> => {
                         "id" asc;
                     `)
                     .map(async (courseForumConversationMessage) => {
-                      const mayEditcourseForumConversationMessage =
+                      const mayEditCourseForumConversationMessage =
                         request.state.course!.courseState ===
                           "courseStateActive" &&
                         (request.state.courseParticipation!
@@ -6111,7 +6111,7 @@ export default async (application: Application): Promise<void> => {
                                         </button>
                                       `
                                     : html``}
-                                  $${mayEditcourseForumConversationMessage
+                                  $${mayEditCourseForumConversationMessage
                                     ? html`
                                         <button
                                           type="button"
@@ -6182,7 +6182,7 @@ export default async (application: Application): Promise<void> => {
                                         </button>
                                       `
                                     : html``}
-                                  $${mayEditcourseForumConversationMessage &&
+                                  $${mayEditCourseForumConversationMessage &&
                                   request.state.courseParticipation!
                                     .courseParticipationRole ===
                                     "courseParticipationRoleInstructor" &&
@@ -6920,7 +6920,7 @@ export default async (application: Application): Promise<void> => {
                                     : html``;
                                 })()}
                               </div>
-                              $${mayEditcourseForumConversationMessage
+                              $${mayEditCourseForumConversationMessage
                                 ? html`
                                     <div
                                       key="courseForumConversationMessage--main--content--loading"
@@ -7214,7 +7214,7 @@ export default async (application: Application): Promise<void> => {
                         <div
                           javascript="${javascript`
                             if (
-                              this.loadedcourseForumConversationMessageDraft ===
+                              this.loadedCourseForumConversationMessageDraft ===
                                 undefined &&
                               ${courseForumConversationMessageDraft !==
                               undefined}
@@ -7222,7 +7222,7 @@ export default async (application: Application): Promise<void> => {
                               this.querySelector('[name="content"]').value =
                                 ${courseForumConversationMessageDraft?.content ??
                                 ""};
-                            this.loadedcourseForumConversationMessageDraft = true;
+                            this.loadedCourseForumConversationMessageDraft = true;
                           `}"
                         >
                           $${application.partials.courseForumConversationMessageContentEditor(

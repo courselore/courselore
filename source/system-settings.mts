@@ -790,7 +790,7 @@ export default async (application: Application): Promise<void> => {
                                   )}
                                 </div>
                                 $${(() => {
-                                  const mostRecentcourseForumConversationMessage =
+                                  const mostRecentCourseForumConversationMessage =
                                     application.database.get<{
                                       createdAt: string;
                                     }>(sql`
@@ -805,7 +805,7 @@ export default async (application: Application): Promise<void> => {
                                       limit
                                         1;
                                     `);
-                                  return mostRecentcourseForumConversationMessage !==
+                                  return mostRecentCourseForumConversationMessage !==
                                     undefined
                                     ? html`
                                         <div>
@@ -826,7 +826,7 @@ export default async (application: Application): Promise<void> => {
                                             >${utilities.capitalize(
                                               utilities.zonedDateTimeToRelativeTimeFormat(
                                                 Temporal.Instant.from(
-                                                  mostRecentcourseForumConversationMessage.createdAt,
+                                                  mostRecentCourseForumConversationMessage.createdAt,
                                                 ).toZonedDateTimeISO(
                                                   request.state.userSession!
                                                     .timeZone,
@@ -836,7 +836,7 @@ export default async (application: Application): Promise<void> => {
                                           ><span type="popover"
                                             >${utilities.formatDateTime(
                                               Temporal.Instant.from(
-                                                mostRecentcourseForumConversationMessage.createdAt,
+                                                mostRecentCourseForumConversationMessage.createdAt,
                                               ).toZonedDateTimeISO(
                                                 request.state.userSession!
                                                   .timeZone,
