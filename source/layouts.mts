@@ -881,7 +881,7 @@ export default async (application: Application): Promise<void> => {
                           href="/"
                           class="button button--rectangle button--transparent"
                         >
-                          <i class="bi bi-arrow-left"></i> Return to courses
+                          <i class="bi bi-arrow-left"></i> Return to course
                         </a>
                       `
                     : html``}
