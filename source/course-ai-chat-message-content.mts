@@ -18,11 +18,17 @@ import { Application } from "./application.mjs";
 
 export type ApplicationCourseAIChatMessageContent = {
   partials: {
-    courseAIChatMessageContentProcessor: (options: {
-      content: string;
+    courseAIChatMessageContentProcessor: ({
+      coursePublicId,
+      courseAIChatPublicId,
+      courseAIChatMessagePublicId,
+      courseAIChatMessageContent,
+      mode,
+    }: {
       coursePublicId?: string;
       courseAIChatPublicId?: string;
       courseAIChatMessagePublicId?: string;
+      courseAIChatMessageContent: string;
       mode?: "normal" | "textContent";
     }) => Promise<HTML>;
   };
@@ -30,7 +36,7 @@ export type ApplicationCourseAIChatMessageContent = {
 
 export default async (application: Application): Promise<void> => {
   application.partials.courseAIChatMessageContentProcessor = async ({
-    content,
+    courseAIChatMessageContent,
     coursePublicId,
     courseAIChatPublicId,
     courseAIChatMessagePublicId,
@@ -45,7 +51,7 @@ export default async (application: Application): Promise<void> => {
           .use(remarkRehype, { allowDangerousHtml: true })
           .use(rehypeRaw)
           .use(rehypeStringify)
-          .process(content)
+          .process(courseAIChatMessageContent)
       ).value;
       if (typeof processed !== "string") throw new Error();
       const document = new DOMParser().parseFromString(
@@ -182,7 +188,7 @@ export default async (application: Application): Promise<void> => {
             coursePublicId,
             courseAIChatPublicId,
             courseAIChatMessagePublicId,
-            content,
+            content: courseAIChatMessageContent,
           }),
           process,
         )
