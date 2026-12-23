@@ -207,8 +207,8 @@ export default async (application: Application): Promise<void> => {
               from
                 "courseAIChats"
               where
-                "course" = ${request.state.course.id}
-                and "courseParticipation" = ${request.state.courseParticipation
+                "course" = ${request.state.course!.id}
+                and "courseParticipation" = ${request.state.courseParticipation!
                   .id}
               order by
                 "id" desc;
