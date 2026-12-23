@@ -3788,9 +3788,8 @@ export default async (application: Application): Promise<void> => {
                         ),
                       ];
                       return html`${nameParts.length === 0
-                        ? (() => {
-                            throw new Error();
-                          })()
+                        ? [...new Intl.Segmenter("en-US").segment(user.name)][0]
+                            .segment
                         : nameParts.length === 1
                           ? [
                               ...new Intl.Segmenter("en-US").segment(
