@@ -47,77 +47,6 @@ export default async (application: Application): Promise<void> => {
       request.state.courseParticipation === undefined
     )
       throw new Error();
-    const course = request.state.course;
-    const timeZone = request.state.userSession.timeZone;
-    const groups = new Map<
-      string,
-      {
-        id: number;
-        publicId: string;
-        title: string;
-        createdAt: Temporal.ZonedDateTime;
-      }[]
-    >();
-    const chats = application.database.all<{
-      id: number;
-      publicId: string;
-      title: string;
-      pinned: number;
-    }>(sql`
-      select
-        "id",
-        "publicId",
-        "title",
-        "pinned"
-      from
-        "courseAIChats"
-      where
-        "course" = ${course.id}
-        and "courseParticipation" = ${request.state.courseParticipation.id}
-      order by
-        "id" desc;
-    `);
-    const chatsWithFirstMessage = chats
-      .map((chat) => {
-        const firstMessage = application.database.get<{ createdAt: string }>(
-          sql`
-            select
-              "createdAt"
-            from
-              "courseAIChatMessages"
-            where
-              "courseAIChat" = ${chat.id}
-            order by
-              "id" asc
-            limit
-              1;
-          `,
-        );
-        if (firstMessage === undefined)
-          throw new Error("Course AI chat has no messages");
-        return {
-          chat,
-          createdAt: Temporal.Instant.from(firstMessage.createdAt),
-        };
-      })
-      .sort(
-        (a, b) =>
-          Temporal.Instant.compare(b.createdAt, a.createdAt) ||
-          b.chat.id - a.chat.id,
-      );
-    for (const { chat, createdAt: instant } of chatsWithFirstMessage) {
-      const createdAt = instant.toZonedDateTimeISO(timeZone);
-      const group = Boolean(chat.pinned)
-        ? "Pinned"
-        : `${utilities.formatDate(createdAt.subtract({ days: createdAt.dayOfWeek - 1 }))} — ${utilities.formatDate(createdAt.add({ days: 7 - createdAt.dayOfWeek }))}`;
-      const groupChats = groups.get(group) ?? [];
-      groupChats.push({ ...chat, createdAt });
-      groups.set(group, groupChats);
-    }
-    const orderedGroups = [
-      ...(groups.has("Pinned") ? ["Pinned"] : []),
-      ...[...groups.keys()].filter((group) => group !== "Pinned"),
-    ];
     return application.layouts.twoColumns({
       request,
       response,
@@ -140,10 +69,10 @@ export default async (application: Application): Promise<void> => {
               gap: var(--size--0-5rem);
             `}"
           >
-            $${course.courseState === "courseStateActive"
+            $${request.state.course.courseState === "courseStateActive"
               ? html`
                   <a
-                    href="/courses/${course.publicId}/ai/new"
+                    href="/courses/${request.state.course.publicId}/ai/new"
                     class="button button--rectangle button--blue"
                     css="${css`
                       font-size: var(--font-size--0-75rem);
@@ -184,7 +113,8 @@ export default async (application: Application): Promise<void> => {
                   `}"
                 >
                   <a
-                    href="/courses/${course.publicId}/settings?section=courseAISources"
+                    href="/courses/${request.state.course
+                      .publicId}/settings?section=courseAISources"
                     class="button button--rectangle button--transparent"
                     >Manage sources</a
                   >
@@ -193,10 +123,85 @@ export default async (application: Application): Promise<void> => {
             : html``}
         </div>
         <div
-          key="courseAIChats /courses/${course.publicId}"
+          key="courseAIChats /courses/${request.state.course.publicId}"
           class="scroll"
           css="${css` flex: 1; `}"
         >
+          $${await (async () => {
+            const groups = new Map<
+              string,
+              {
+                id: number;
+                publicId: string;
+                title: string;
+                createdAt: Temporal.ZonedDateTime;
+              }[]
+            >();
+            const chats = application.database.all<{
+              id: number;
+              publicId: string;
+              title: string;
+              pinned: number;
+            }>(sql`
+              select
+                "id",
+                "publicId",
+                "title",
+                "pinned"
+              from
+                "courseAIChats"
+              where
+                "course" = ${request.state.course.id}
+                and "courseParticipation" = ${request.state.courseParticipation
+                  .id}
+              order by
+                "id" desc;
+            `);
+            const chatsWithFirstMessage = chats
+              .map((chat) => {
+                const firstMessage = application.database.get<{
+                  createdAt: string;
+                }>(sql`
+                  select
+                    "createdAt"
+                  from
+                    "courseAIChatMessages"
+                  where
+                    "courseAIChat" = ${chat.id}
+                  order by
+                    "id" asc
+                  limit
+                    1;
+                `);
+                if (firstMessage === undefined)
+                  throw new Error("Course AI chat has no messages");
+                return {
+                  chat,
+                  createdAt: Temporal.Instant.from(firstMessage.createdAt),
+                };
+              })
+              .sort(
+                (a, b) =>
+                  Temporal.Instant.compare(b.createdAt, a.createdAt) ||
+                  b.chat.id - a.chat.id,
+              );
+            for (const { chat, createdAt: instant } of chatsWithFirstMessage) {
+              const createdAt = instant.toZonedDateTimeISO(
+                request.state.userSession.timeZone,
+              );
+              const group = Boolean(chat.pinned)
+                ? "Pinned"
+                : `${utilities.formatDate(createdAt.subtract({ days: createdAt.dayOfWeek - 1 }))} — ${utilities.formatDate(createdAt.add({ days: 7 - createdAt.dayOfWeek }))}`;
+              const groupChats = groups.get(group) ?? [];
+              groupChats.push({ ...chat, createdAt });
+              groups.set(group, groupChats);
+            }
+            const orderedGroups = [
+              ...(groups.has("Pinned") ? ["Pinned"] : []),
+              ...[...groups.keys()].filter((group) => group !== "Pinned"),
+            ];
+            return html``;
+          })()}
           $${orderedGroups.map((group, index) => {
             const groupChats = groups.get(group);
             if (groupChats === undefined) throw new Error();
@@ -288,8 +293,10 @@ export default async (application: Application): Promise<void> => {
                   const selected = chat.id === request.state.courseAIChat?.id;
                   return html`
                     <a
-                      key="courseAIChat /courses/${course.publicId}/ai/${chat.publicId}"
-                      href="/courses/${course.publicId}/ai/${chat.publicId}"
+                      key="courseAIChat /courses/${request.state.course
+                        .publicId}/ai/${chat.publicId}"
+                      href="/courses/${request.state.course
+                        .publicId}/ai/${chat.publicId}"
                       $${selected ? html`aria-current="page"` : html``}
                       css="${css`
                         padding: var(--size--0-5rem) var(--size--1rem);
